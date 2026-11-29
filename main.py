@@ -3105,7 +3105,7 @@ async def run_direct_store_radar():
             all_direct.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
             posted = 0
             for d in all_direct:
-                if posted >= 200:
+                if posted >= 500:
                     break
                 if await publish_direct_deal(d):
                     posted += 1
@@ -3229,7 +3229,7 @@ async def run_serper_shopping_radar():
             deals.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
             posted = 0
             for d in deals:
-                if posted >= 60:
+                if posted >= 500:
                     break
                 if await publish_direct_deal(d):
                     posted += 1
