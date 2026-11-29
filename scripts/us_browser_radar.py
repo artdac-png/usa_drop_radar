@@ -218,8 +218,13 @@ BAD_PROMO_CODES = {
 }
 
 
+def _has_free_shipping_near(text: str, start: int, end: int) -> bool:
+    window = text[max(0, start - 80): min(len(text), end + 80)]
+    return bool(re.search(r"free\s+(?:standard\s+|ground\s+|us\s+)?(?:ship(?:ping)?|delivery)", window, re.IGNORECASE))
+
+
 def extract_extra_promo(text: str | None) -> dict | None:
-    """Extract extra promo code (e.g. 'EXTRA 20% SAVINGS WITH CODE CHEER') or auto in-cart extra % off."""
+    """Extract extra promo code (e.g. 'EXTRA 20% SAVINGS WITH CODE CHEER'), free-shipping perks, or auto in-cart extra % off."""
     if not text:
         return None
     t = re.sub(r"\s+", " ", text).strip()
@@ -238,9 +243,25 @@ def extract_extra_promo(text: str | None) -> dict | None:
                 code, pct_s = m.group(1).upper(), m.group(2)
             pct = int(pct_s)
             if 5 <= pct <= 75 and code not in BAD_PROMO_CODES and not code.isdigit():
-                return {"code": code, "pct": pct, "auto_cart": False}
+                return {
+                    "code": code,
+                    "pct": pct,
+                    "free_shipping": _has_free_shipping_near(t, m.start(), m.end()),
+                    "auto_cart": False,
+                }
 
-    # 2. Automatic extra % off in cart / at checkout (no code required, e.g. Gap Factory "Extra 50% off at checkout")
+    # 2. Free shipping promo code (even without % off, e.g. "Free shipping with code GFSHIP")
+    m_fs = re.search(
+        r"free\s+(?:standard\s+|ground\s+|us\s+)?(?:ship(?:ping)?|delivery)[^.|\n]{0,45}?(?:with\s+)?(?:promo\s+)?code[:\s]+([A-Z0-9]{3,16})\b",
+        t,
+        re.IGNORECASE,
+    )
+    if m_fs:
+        code = m_fs.group(1).upper()
+        if code not in BAD_PROMO_CODES and not code.isdigit():
+            return {"code": code, "pct": None, "free_shipping": True, "auto_cart": False}
+
+    # 3. Automatic extra % off in cart / at checkout (no code required, e.g. Gap Factory "Extra 50% off at checkout")
     m_cart = re.search(
         r"(?:extra|additional)\s+(\d{1,2})%\s*off\s+(?:in\s+(?:cart|bag)|at\s+checkout)",
         t,
@@ -249,7 +270,12 @@ def extract_extra_promo(text: str | None) -> dict | None:
     if m_cart:
         pct = int(m_cart.group(1))
         if 5 <= pct <= 75:
-            return {"code": None, "pct": pct, "auto_cart": True}
+            return {
+                "code": None,
+                "pct": pct,
+                "free_shipping": _has_free_shipping_near(t, m_cart.start(), m_cart.end()),
+                "auto_cart": True,
+            }
 
     return None
 
@@ -274,33 +300,49 @@ def load_active_promos_from_db() -> dict[str, dict]:
     promos: dict[str, dict] = {}
     try:
         rows = supabase.table("active_promos").select("*").execute().data or []
-        now = time.time()
+        now = datetime.now(timezone.utc)
         for r in rows:
-            bk = (r.get("brand_key") or "").strip().lower()
+            bk = (r.get("brand") or "").strip().lower()
             code = (r.get("code") or "").strip().upper()
-            ts = float(r.get("updated_ts") or 0)
-            if bk and code and (now - ts) < bot_main.PROMO_TTL_SECONDS:
-                promos[bk] = {"code": code, "pct": r.get("pct"), "auto_cart": False}
+            exp_raw = r.get("expires_at")
+            if not bk or not code:
+                continue
+            if exp_raw:
+                try:
+                    exp_dt = datetime.fromisoformat(exp_raw.replace("Z", "+00:00"))
+                    if exp_dt < now:
+                        continue
+                except Exception:
+                    pass
+            promos[bk] = {
+                "code": code,
+                "pct": r.get("pct"),
+                "free_shipping": False,
+                "auto_cart": False,
+                "verified_in_cart": (r.get("source") or "").lower() == "verified_cart",
+            }
     except Exception as e:
         logger.warning("active_promos load warning: %s", e)
     return promos
 
 
 def save_official_promo_to_db(promo_key: str, promo: dict, source: str = "official") -> None:
-    if not promo_key or not promo.get("code") or not promo.get("pct"):
+    if not promo_key or not promo.get("code"):
         return
     try:
+        now = datetime.now(timezone.utc)
         supabase.table("active_promos").upsert(
             {
-                "brand_key": promo_key.lower(),
+                "brand": promo_key.lower(),
                 "code": promo["code"],
-                "pct": promo["pct"],
+                "pct": promo.get("pct"),
                 "fixed": None,
                 "fixed_cur": None,
                 "source": source,
-                "updated_ts": time.time(),
+                "expires_at": (now + timedelta(seconds=bot_main.PROMO_TTL_SECONDS)).isoformat(),
+                "updated_at": now.isoformat(),
             },
-            on_conflict="brand_key",
+            on_conflict="brand",
         ).execute()
     except Exception as e:
         logger.warning("active_promos upsert warning: %s", e)
@@ -500,28 +542,29 @@ async def send_telegram_deal(
 
 
 def is_already_posted(deal_id: str, title: str, brand: str, url: str, new_price: str) -> tuple[bool, str | None]:
-    if supabase.table("posted_deals").select("id").eq("deal_id", deal_id).limit(1).execute().data:
-        return True, None
-    since_iso = (datetime.now(timezone.utc) - timedelta(days=bot_main.DEAL_DEDUP_DAYS)).isoformat()
-    recent = (
-        supabase.table("posted_deals")
-        .select("title,url,price")
-        .eq("brand", brand)
-        .gte("created_at", since_iso)
-        .order("id", desc=True)
-        .limit(150)
-        .execute()
-        .data
-        or []
-    )
-    norm_u = bot_main.normalize_url_for_dedup(url)
-    for row in recent:
-        same_u = bool(norm_u and row.get("url") and bot_main.normalize_url_for_dedup(row["url"]) == norm_u)
-        same_t = bool(row.get("title") and bot_main.is_similar_product(title, row["title"]))
-        if same_u or same_t:
-            if bot_main.is_price_drop(row.get("price"), new_price):
-                return False, row.get("price")
+    try:
+        if supabase.table("posted_deals").select("id").eq("deal_id", deal_id).limit(1).execute().data:
             return True, None
+        since_iso = (datetime.now(timezone.utc) - timedelta(days=bot_main.DEAL_DEDUP_DAYS)).isoformat()
+        recent = (
+            supabase.table("posted_deals")
+            .select("title,url")
+            .eq("brand", brand)
+            .gte("created_at", since_iso)
+            .order("id", desc=True)
+            .limit(150)
+            .execute()
+            .data
+            or []
+        )
+        norm_u = bot_main.normalize_url_for_dedup(url)
+        for row in recent:
+            same_u = bool(norm_u and row.get("url") and bot_main.normalize_url_for_dedup(row["url"]) == norm_u)
+            same_t = bool(row.get("title") and bot_main.is_similar_product(title, row["title"]))
+            if same_u or same_t:
+                return True, None
+    except Exception as e:
+        logger.warning("is_already_posted warning: %s", e)
     return False, None
 
 
@@ -696,8 +739,8 @@ async def run() -> None:
                             "deal_id": d["deal_id"],
                             "title": d["title"],
                             "brand": d["brand"],
-                            "price": d["eval_price"],
                             "url": d["url"],
+                            "discount_pct": disc,
                         })
                         .execute()
                     )
@@ -724,17 +767,26 @@ async def run() -> None:
 
             promo_block = ""
             p = d.get("promo")
-            if p and d.get("final_price"):
-                final_multi = bot_main.format_price_multi(d["final_price"])
+            if p:
+                perks = []
+                if p.get("pct"):
+                    perks.append(f"-{p['pct']}%")
+                if p.get("free_shipping"):
+                    perks.append("🚚 Бесплатная доставка по США")
+                if p.get("verified_in_cart"):
+                    perks.append("✅ проверено в корзине")
+                perks_str = f" ({', '.join(perks)})" if perks else ""
+
                 if p.get("code"):
-                    v_tag = ", ✅ проверено в корзине" if p.get("verified_in_cart") else ""
+                    promo_block = f"\n🎟 <b>Промокод:</b> <code>{html.escape(p['code'])}</code>{perks_str}"
+                    if d.get("final_price") and p.get("pct"):
+                        final_multi = bot_main.format_price_multi(d["final_price"])
+                        promo_block += f"\n💰 <b>Итого с промокодом:</b> {html.escape(final_multi)}"
+                elif p.get("auto_cart") and p.get("pct") and d.get("final_price"):
+                    final_multi = bot_main.format_price_multi(d["final_price"])
+                    fs_note = " + 🚚 Бесплатная доставка по США" if p.get("free_shipping") else ""
                     promo_block = (
-                        f"\n🎟 <b>Промокод:</b> <code>{html.escape(p['code'])}</code> (-{p['pct']}%{v_tag})"
-                        f"\n💰 <b>Итого с промокодом:</b> {html.escape(final_multi)}"
-                    )
-                elif p.get("auto_cart"):
-                    promo_block = (
-                        f"\n🏷 <b>Доп. скидка в корзине:</b> -{p['pct']}%"
+                        f"\n🏷 <b>Доп. скидка в корзине:</b> -{p['pct']}%{fs_note}"
                         f"\n💰 <b>Итого в корзине:</b> {html.escape(final_multi)}"
                     )
 
