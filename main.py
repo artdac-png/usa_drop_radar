@@ -3147,6 +3147,43 @@ SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
 )
 
 
+def resolve_serper_link(source: str, title: str, raw_link: str) -> str:
+    """Google Shopping US overlay links (?ibp=oshop) fail from Ukraine IP; map them to direct store search URLs."""
+    if raw_link and "google.com/search" not in raw_link.lower():
+        return raw_link
+    q = quote_plus(title[:90])
+    s = (source or "").lower()
+    if "adidas" in s:
+        return f"https://www.adidas.com/us/search?q={q}"
+    if "calvin klein" in s:
+        return f"https://www.calvinklein.us/en/search?q={q}"
+    if "lacoste" in s:
+        return f"https://www.lacoste.com/us/search/?q={q}"
+    if "joe's new balance" in s or "joes new balance" in s:
+        return f"https://www.joesnewbalanceoutlet.com/search/?q={q}"
+    if "new balance" in s:
+        return f"https://www.newbalance.com/search/?q={q}"
+    if "asos" in s:
+        return f"https://www.asos.com/us/search/?q={q}"
+    if "jd sports" in s:
+        return f"https://www.jdsports.com/store/browse/search?q={q}"
+    if "simon" in s:
+        return f"https://shop.simon.com/search?q={q}"
+    if "nordstrom rack" in s:
+        return f"https://www.nordstromrack.com/search?keyword={q}"
+    if "nordstrom" in s:
+        return f"https://www.nordstrom.com/sr?keyword={q}"
+    if "foot locker" in s:
+        return f"https://www.footlocker.com/search?query={q}"
+    if "finish line" in s:
+        return f"https://www.finishline.com/store/browse/search?q={q}"
+    if "6pm" in s:
+        return f"https://www.6pm.com/search?term={q}"
+    if "zappos" in s:
+        return f"https://www.zappos.com/search?term={q}"
+    return f"https://www.google.com/search?q={quote_plus(f'{source} {title[:80]}')}"
+
+
 async def scan_serper_shopping() -> list[dict]:
     """Query Google Shopping US via Serper.dev for brands whose direct sites block datacenter IPs (0% 403, 0% proxy)."""
     if not SERPER_API_KEY:
@@ -3230,7 +3267,7 @@ async def scan_serper_shopping() -> list[dict]:
                     "price": cur_str,
                     "orig_price": orig_str,
                     "discount_pct": disc,
-                    "url": link,
+                    "url": resolve_serper_link(source, title, link),
                     "image_url": (it.get("imageUrl") or "").strip() or None,
                 })
             await asyncio.sleep(1)
