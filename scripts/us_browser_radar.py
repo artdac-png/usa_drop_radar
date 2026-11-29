@@ -124,7 +124,10 @@ TARGETS = [
         "url": "https://www.footlocker.com/category/sale.html?sort=price-asc",
         "wait_selector": ".ProductCard, [class*='ProductCard'], article, a[href*='/product/']",
     },
-    # Official US Brand Outlets on eBay (Ukraine-friendly, PayPal/cards, usually free US shipping)
+]
+
+# US stores & Official eBay Brand Outlets scanned via optional US_PROXY_URL (images/media/fonts blocked to save proxy GBs)
+PROXY_TARGETS = [
     {
         "store": "eBay • Adidas Official",
         "prefix": "ebay_adidas",
@@ -158,10 +161,6 @@ TARGETS = [
         "url": "https://www.ebay.com/str/asicsamerica?_sop=15",
         "wait_selector": "li.s-item, .brwrvr__item-card, article, a[href*='/itm/']",
     },
-]
-
-# US stores that return HTTP 200 via optional US_PROXY_URL (images/media/fonts blocked to save proxy GBs)
-PROXY_TARGETS = [
     {
         "store": "UnderArmour.com",
         "prefix": "underarmour",
