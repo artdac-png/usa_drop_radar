@@ -44,42 +44,105 @@ TARGETS = [
     {
         "store": "Puma.com",
         "prefix": "puma",
+        "brand_prefix": "PUMA",
         "url": "https://us.puma.com/us/en/sale/all-sale?sort=price-low-to-high",
         "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
     },
     {
         "store": "Puma.com",
         "prefix": "puma",
+        "brand_prefix": "PUMA",
         "url": "https://us.puma.com/us/en/women/sale?sort=price-low-to-high",
         "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
     },
     {
         "store": "Puma.com",
         "prefix": "puma",
+        "brand_prefix": "PUMA",
         "url": "https://us.puma.com/us/en/men/sale?sort=price-low-to-high",
         "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
     },
     {
         "store": "UnderArmour.com",
         "prefix": "underarmour",
+        "brand_prefix": "Under Armour",
         "url": "https://www.underarmour.com/en-us/c/outlet/?srule=price-low-to-high",
         "wait_selector": "[data-testid*='product'], article, a[href*='/p/']",
     },
     {
+        "store": "Adidas.com",
+        "prefix": "adidas",
+        "brand_prefix": "Adidas",
+        "url": "https://www.adidas.com/us/sale?sort=price-low-to-high",
+        "wait_selector": "[data-testid*='product-card'], [data-auto-id*='product-card'], article, a[href*='.html']",
+    },
+    {
+        "store": "Levis.com",
+        "prefix": "levis",
+        "brand_prefix": "Levi's",
+        "url": "https://www.levi.com/US/en_US/sale/c/levi_clothing_sale_us",
+        "wait_selector": ".product-cell, [data-testid*='product'], article, a[href*='/p/']",
+    },
+    {
+        "store": "CalvinKlein.us",
+        "prefix": "calvinklein",
+        "brand_prefix": "Calvin Klein",
+        "url": "https://www.calvinklein.us/en/sale",
+        "wait_selector": ".product-tile, [data-testid*='product'], article, a[href*='.html']",
+    },
+    {
+        "store": "Lacoste.com",
+        "prefix": "lacoste",
+        "brand_prefix": "Lacoste",
+        "url": "https://www.lacoste.com/us/lacoste/sale/",
+        "wait_selector": ".js-product-tile, .product-tile, article, a[href*='.html']",
+    },
+    {
+        "store": "Gap.com",
+        "prefix": "gap",
+        "brand_prefix": "Gap",
+        "url": "https://www.gap.com/browse/sale/women?cid=65179",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "Gap.com",
+        "prefix": "gap",
+        "brand_prefix": "Gap",
+        "url": "https://www.gap.com/browse/sale/men?cid=65289",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "GapFactory.com",
+        "prefix": "gapfactory",
+        "brand_prefix": "Gap Factory",
+        "url": "https://www.gapfactory.com/browse/clearance/women?cid=1092772",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "GapFactory.com",
+        "prefix": "gapfactory",
+        "brand_prefix": "Gap Factory",
+        "url": "https://www.gapfactory.com/browse/clearance/men?cid=1092771",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
         "store": "NordstromRack.com",
         "prefix": "nordstromrack",
+        "brand_prefix": None,
         "url": "https://www.nordstromrack.com/shop/women/shoes?sort=PercentOff",
         "wait_selector": "a[href*='/s/'], article",
     },
     {
         "store": "NordstromRack.com",
         "prefix": "nordstromrack",
+        "brand_prefix": None,
         "url": "https://www.nordstromrack.com/shop/men/shoes?sort=PercentOff",
         "wait_selector": "a[href*='/s/'], article",
     },
     {
         "store": "NordstromRack.com",
         "prefix": "nordstromrack",
+        "brand_prefix": None,
         "url": "https://www.nordstromrack.com/search?keyword=ugg&sort=PercentOff",
         "wait_selector": "a[href*='/s/'], article",
     },
@@ -90,11 +153,11 @@ EXTRACT_CARDS_JS = """
   const results = [];
   const seen = new Set();
   let cards = Array.from(document.querySelectorAll(
-    "[data-test-id='product-list-item'], [data-testid*='product-card'], article, [data-element='product-module'], .product-tile, li.product-item"
+    "[data-test-id='product-list-item'], [data-testid*='product-card'], [data-auto-id*='product-card'], article, [data-element='product-module'], .product-tile, .product-cell, .product-card, [class*='product-card'], li.product-item"
   ));
   if (cards.length === 0) {
-    // Fallback: locate product links like /s/..., /p/..., or /pd/... and walk up to their card container
-    const links = document.querySelectorAll("a[href*='/s/'], a[href*='/p/'], a[href*='/pd/']");
+    // Fallback: locate product links like /s/..., /p/..., /pd/..., product.do, or .html and walk up to their card container
+    const links = document.querySelectorAll("a[href*='/s/'], a[href*='/p/'], a[href*='/pd/'], a[href*='product.do'], a[href*='.html']");
     const parents = new Set();
     for (const a of links) {
       const box = a.closest("article, li, section, div");
@@ -259,10 +322,9 @@ async def scrape_store_cards() -> list[dict]:
                     clean_t = re.sub(r"\$\d+(?:\.\d{2})?.*", "", c["text"]).strip(" -|•")
                     if len(clean_t) < 5:
                         clean_t = c["text"][:100]
-                    if store == "Puma.com" and "puma" not in clean_t.lower():
-                        clean_t = f"PUMA {clean_t}"
-                    elif store == "UnderArmour.com" and "under armour" not in clean_t.lower():
-                        clean_t = f"Under Armour {clean_t}"
+                    bp = target.get("brand_prefix")
+                    if bp and bp.lower() not in clean_t.lower():
+                        clean_t = f"{bp} {clean_t}"
 
                     brand = bot_main.find_matched_brand(clean_t)
                     if not brand:
@@ -294,7 +356,7 @@ async def run() -> None:
 
         posted = 0
         for d in deals:
-            if posted >= 6:
+            if posted >= 8:
                 break
             flag = f"🇺🇸 [США / US] • {d['store']}"
             disc = d.get("discount_pct")
