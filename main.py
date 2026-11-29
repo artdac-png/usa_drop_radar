@@ -59,6 +59,7 @@ ADMIN_USER_ID = int(os.getenv("ADMIN_USER_ID", "0"))
 
 RADAR_STANDARD_INTERVAL = int(os.getenv("RADAR_STANDARD_INTERVAL", "600"))
 RADAR_REDDIT_INTERVAL = int(os.getenv("RADAR_REDDIT_INTERVAL", "900"))
+DIRECT_RADAR_INTERVAL = int(os.getenv("DIRECT_RADAR_INTERVAL", "2700"))
 TRACKER_INTERVAL = int(os.getenv("TRACKER_INTERVAL", "10800"))
 EMAIL_CHECK_INTERVAL = int(os.getenv("EMAIL_CHECK_INTERVAL", "600"))
 MIN_DISCOUNT_PCT = int(os.getenv("MIN_DISCOUNT_PCT", "35"))
@@ -2585,6 +2586,335 @@ async def run_radar_standard():
         await asyncio.sleep(RADAR_STANDARD_INTERVAL)
 
 
+NIKE_SALE_PAGES = [
+    "https://www.nike.com/w/mens-sale-shoes-3yaepznik1zy7ok",
+    "https://www.nike.com/w/womens-sale-shoes-3yaepz5e1x6zy7ok",
+    "https://www.nike.com/w/mens-sale-clothing-3yaepz6ymx6znik1",
+    "https://www.nike.com/w/womens-sale-clothing-3yaepz5e1x6z6ymx6",
+]
+
+SHOEBACCA_COLLECTIONS = [
+    "https://www.shoebacca.com/collections/clearance/products.json?limit=50",
+    "https://www.shoebacca.com/collections/mens-shoes/products.json?limit=50",
+    "https://www.shoebacca.com/collections/womens-shoes/products.json?limit=50",
+]
+
+SIXPM_BRAND_SEARCHES = [
+    "ugg", "nike", "new balance", "adidas", "asics",
+    "the north face", "under armour", "calvin klein",
+    "tommy hilfiger", "levis", "hoka", "salomon",
+]
+
+
+async def scan_nike_sale() -> list[dict]:
+    deals: list[dict] = []
+    seen_urls: set[str] = set()
+    try:
+        async with AsyncSession() as s:
+            for page_url in NIKE_SALE_PAGES:
+                try:
+                    r = await s.get(page_url, impersonate="chrome", timeout=15)
+                    if r.status_code != 200:
+                        continue
+                    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S)
+                    if not m:
+                        continue
+                    data = json.loads(m.group(1))
+                    groups = data.get("props", {}).get("pageProps", {}).get("initialState", {}).get("Wall", {}).get("productGroupings", [])
+                    for g in groups:
+                        for p in g.get("products") or []:
+                            pr = p.get("prices") or {}
+                            disc = int(pr.get("discountPercentage") or 0)
+                            cur = pr.get("currentPrice")
+                            init = pr.get("initialPrice")
+                            if not cur or disc < MIN_DISCOUNT_PCT:
+                                continue
+                            pdp = (p.get("pdpUrl") or {}).get("url") or ""
+                            if not pdp or pdp in seen_urls:
+                                continue
+                            seen_urls.add(pdp)
+                            copy = p.get("copy") or {}
+                            title = clean_text(f"{copy.get('title') or ''} {copy.get('subTitle') or ''}")
+                            imgs = p.get("colorwayImages") or p.get("images") or {}
+                            img_url = imgs.get("squarishURL") or imgs.get("portraitURL")
+                            deals.append({
+                                "deal_id": f"direct:nike:{pdp}",
+                                "store": "Nike.com",
+                                "brand": "Nike",
+                                "title": title,
+                                "price": f"${cur:.2f}" if isinstance(cur, float) and cur % 1 else f"${int(cur)}",
+                                "orig_price": f"${init:.0f}" if init else None,
+                                "discount_pct": disc,
+                                "url": pdp,
+                                "image_url": img_url,
+                                "sizes": [],
+                            })
+                except Exception as e:
+                    logger.debug("Nike sale scan error (%s): %s", page_url, e)
+                await asyncio.sleep(1)
+    except Exception as e:
+        logger.warning("⚠️ Ошибка прямого сканера Nike: %s", e)
+    return deals
+
+
+async def scan_shoebacca_sale() -> list[dict]:
+    deals: list[dict] = []
+    seen_handles: set[str] = set()
+    try:
+        async with AsyncSession() as s:
+            for col_url in SHOEBACCA_COLLECTIONS:
+                try:
+                    r = await s.get(col_url, impersonate="chrome", timeout=15)
+                    if r.status_code != 200:
+                        continue
+                    for p in (r.json().get("products") or []):
+                        handle = p.get("handle")
+                        if not handle or handle in seen_handles:
+                            continue
+                        vendor = clean_text(p.get("vendor") or "")
+                        raw_title = clean_text(p.get("title") or "")
+                        full_title = raw_title if vendor.lower() in raw_title.lower() else f"{vendor} {raw_title}".strip()
+                        brand = find_matched_brand(full_title)
+                        if not brand:
+                            continue
+                        avail_vars = [v for v in (p.get("variants") or []) if v.get("available")]
+                        if len(avail_vars) < 2:
+                            continue
+                        v0 = avail_vars[0]
+                        try:
+                            cur = float(v0.get("price") or 0)
+                            cmp_p = float(v0.get("compare_at_price") or 0)
+                        except (ValueError, TypeError):
+                            continue
+                        if cur <= 0 or cmp_p <= cur:
+                            continue
+                        disc = int(round((cmp_p - cur) / cmp_p * 100))
+                        if disc < MIN_DISCOUNT_PCT:
+                            continue
+                        seen_handles.add(handle)
+                        sizes = _dedupe_preserve_order([
+                            str(v.get("option1") or v.get("title") or "").strip()
+                            for v in avail_vars
+                            if str(v.get("option1") or "").strip().lower() not in ("", "default title")
+                        ])
+                        imgs = p.get("images") or []
+                        img_url = imgs[0].get("src") if imgs and isinstance(imgs[0], dict) else None
+                        deals.append({
+                            "deal_id": f"direct:shoebacca:{handle}",
+                            "store": "Shoebacca.com",
+                            "brand": brand,
+                            "title": full_title,
+                            "price": f"${cur:.2f}",
+                            "orig_price": f"${cmp_p:.2f}",
+                            "discount_pct": disc,
+                            "url": f"https://www.shoebacca.com/products/{handle}",
+                            "image_url": img_url,
+                            "sizes": sizes,
+                        })
+                except Exception as e:
+                    logger.debug("Shoebacca scan error (%s): %s", col_url, e)
+                await asyncio.sleep(1)
+    except Exception as e:
+        logger.warning("⚠️ Ошибка прямого сканера Shoebacca: %s", e)
+    return deals
+
+
+async def scan_6pm_sale() -> list[dict]:
+    deals: list[dict] = []
+    seen_urls: set[str] = set()
+    try:
+        async with AsyncSession() as s:
+            for term in SIXPM_BRAND_SEARCHES:
+                search_url = f"https://www.6pm.com/search?term={term.replace(' ', '+')}&s=percentOff/desc/"
+                try:
+                    r = await s.get(search_url, impersonate="chrome", timeout=15)
+                    if r.status_code != 200:
+                        continue
+                    m = re.search(r"window\.__INITIAL_STATE__\s*=\s*(\{.*?\});?\s*</script>", r.text, re.S)
+                    if not m:
+                        continue
+                    d = json.loads(m.group(1))
+                    items = (d.get("products") or {}).get("list") or []
+                    for it in items[:15]:
+                        b_name = clean_text(it.get("brandName") or "")
+                        p_name = clean_text(it.get("productName") or "")
+                        full_title = f"{b_name} {p_name}".strip()
+                        brand = find_matched_brand(full_title)
+                        if not brand:
+                            continue
+                        pct_raw = str(it.get("percentOff") or "").replace("%", "").strip()
+                        disc = int(pct_raw) if pct_raw.isdigit() else 0
+                        if disc < 45:
+                            continue
+                        price_str = clean_text(it.get("price") or "")
+                        orig_str = clean_text(it.get("originalPrice") or "")
+                        rel_url = it.get("productUrl") or ""
+                        if not rel_url or not price_str:
+                            continue
+                        full_url = f"https://www.6pm.com{rel_url}" if rel_url.startswith("/") else rel_url
+                        if full_url in seen_urls:
+                            continue
+                        seen_urls.add(full_url)
+                        img_url = it.get("thumbnailImageUrl")
+                        if not img_url and it.get("imageId"):
+                            img_url = f"https://m.media-amazon.com/images/I/{it['imageId']}._AC_SR736,920_.jpg"
+                        deals.append({
+                            "deal_id": f"direct:6pm:{rel_url}",
+                            "store": "6pm.com",
+                            "brand": brand,
+                            "title": full_title,
+                            "price": price_str,
+                            "orig_price": orig_str or None,
+                            "discount_pct": disc,
+                            "url": full_url,
+                            "image_url": img_url,
+                            "sizes": [],
+                        })
+                except Exception as e:
+                    logger.debug("6pm scan error (%s): %s", term, e)
+                await asyncio.sleep(1)
+    except Exception as e:
+        logger.warning("⚠️ Ошибка прямого сканера 6pm: %s", e)
+    return deals
+
+
+async def publish_direct_deal(deal: dict) -> bool:
+    brand = deal["brand"]
+    title = deal["title"]
+    price = deal["price"]
+    disc = deal["discount_pct"]
+    target_link = deal["url"]
+    deal_id = deal["deal_id"]
+    flag = f"🇺🇸 [США / US] • {deal['store']}"
+
+    if STOP_WORDS_REGEX.search(title):
+        return False
+
+    should_post, is_sniper = evaluate_sniper_deal(title, price, disc, flag)
+    if not should_post:
+        return False
+
+    already_posted, prev_price = await is_deal_already_posted(
+        deal_id, title, brand=brand, target_link=target_link, new_price=price
+    )
+    if already_posted:
+        return False
+
+    image_url = deal.get("image_url")
+    if not image_url:
+        try:
+            async with AsyncSession() as s:
+                resp = await s.get(target_link, impersonate="chrome", timeout=10)
+                if resp.status_code == 200:
+                    image_url = extract_page_image(resp.text, target_link)
+        except Exception:
+            pass
+
+    deal_row_id = None
+    try:
+        try:
+            ins = await db_exec(
+                lambda: supabase.table("posted_deals")
+                .insert({
+                    "deal_id": deal_id,
+                    "title": title,
+                    "brand": brand,
+                    "price": price,
+                    "url": target_link,
+                    "discount_pct": disc,
+                })
+                .execute()
+            )
+        except Exception:
+            ins = await db_exec(
+                lambda: supabase.table("posted_deals")
+                .insert({"deal_id": deal_id, "title": title, "brand": brand})
+                .execute()
+            )
+        if ins.data:
+            deal_row_id = ins.data[0].get("id")
+    except Exception as e:
+        logger.error("⚠️ Ошибка сохранения direct deal: %s", e)
+
+    price_with_multi = format_price_multi(price)
+    orig_part = f" (было {esc(deal['orig_price'])})" if deal.get("orig_price") else ""
+    sniper_badge = "⚡ <b>СУПЕР-ЦЕНА!</b>\n" if is_sniper else ""
+    top_badge = f"🔥🔥🔥 <b>ТОП ДРОП (-{disc}%)</b>\n" if disc >= 50 else f"🔥 <b>Скидка -{disc}%</b>\n"
+    drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {esc(prev_price)})!</b>\n" if prev_price else ""
+
+    promo_lines = []
+    if deal["store"] == "Nike.com":
+        nike_promo = ACTIVE_STORE_PROMOS.get("nike")
+        if nike_promo and (time.time() - nike_promo["ts"]) < PROMO_TTL_SECONDS:
+            promo_lines = format_promo_lines(price, nike_promo)
+
+    sizes_block = f"\n{format_sizes_block(deal['sizes'])}" if deal.get("sizes") else ""
+    promo_block = ("\n" + "\n".join(promo_lines)) if promo_lines else ""
+
+    post_text = (
+        f"{sniper_badge}"
+        f"{drop_note}"
+        f"{top_badge}"
+        f"<b>DROP SIGNAL | {brand_to_hashtag(brand)}</b>\n"
+        f"{esc(flag)}\n\n"
+        f"<b>{esc(title)}</b>\n"
+        f"💳 <b>Цена:</b> {esc(price_with_multi)}{orig_part}"
+        f"{promo_block}"
+        f"{sizes_block}"
+    )
+
+    buttons = [[InlineKeyboardButton(text="🛒 Купить (1 клик)", url=target_link)]]
+    if BOT_USERNAME and deal_row_id:
+        buttons.append([InlineKeyboardButton(text="➕ Отслеживать", url=f"https://t.me/{BOT_USERNAME}?start=track_{deal_row_id}")])
+    kb = InlineKeyboardMarkup(inline_keyboard=buttons)
+
+    try:
+        await send_photo_or_text(
+            CHANNEL_ID,
+            post_text,
+            image_url=image_url,
+            reply_markup=kb,
+            disable_web_page_preview=False,
+            disable_notification=is_quiet_hours(),
+        )
+        remember_deal(deal_id, title)
+        logger.info("🎯 Direct Sale [%s]: [%s] %s (%s, -%d%%)", deal["store"], brand, title[:60], price, disc)
+        await notify_matching_user_alerts(title, brand, post_text, image_url, kb)
+        await asyncio.sleep(3)
+        return True
+    except Exception as e:
+        logger.error("⚠️ Ошибка публикации direct deal: %s", e)
+        return False
+
+
+async def run_direct_store_radar():
+    """Periodically scan official US Sale/Clearance catalogs (Nike, Shoebacca, 6pm) for hidden high-discount gems."""
+    await asyncio.sleep(45)
+    while True:
+        try:
+            nike_deals, sb_deals, sixpm_deals = await asyncio.gather(
+                scan_nike_sale(),
+                scan_shoebacca_sale(),
+                scan_6pm_sale(),
+            )
+            all_direct = nike_deals + sb_deals + sixpm_deals
+            # Rank by highest discount % first so the channel always gets the juiciest finds
+            all_direct.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
+            posted = 0
+            for d in all_direct:
+                if posted >= 8:
+                    break
+                if await publish_direct_deal(d):
+                    posted += 1
+            logger.info(
+                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Shoebacca:%d, 6pm:%d), опубликовано %d",
+                len(all_direct), len(nike_deals), len(sb_deals), len(sixpm_deals), posted,
+            )
+        except Exception as e:
+            logger.error("⚠️ Ошибка прямого сканера US-магазинов: %s", e)
+        await asyncio.sleep(DIRECT_RADAR_INTERVAL)
+
+
 async def run_radar_reddit():
     while True:
         try:
@@ -2954,6 +3284,9 @@ def _source_name_from_deal_id(deal_id: str | None) -> str:
         return "Другие"
     low = deal_id.lower()
     mapping = [
+        ("direct:nike:", "Nike.com (прямой)"),
+        ("direct:shoebacca:", "Shoebacca (прямой)"),
+        ("direct:6pm:", "6pm.com (прямой)"),
         ("slickdeals", "Slickdeals"),
         ("dealnews", "DealNews"),
         ("sneakersteal", "SneakerSteal"),
@@ -3169,6 +3502,7 @@ async def main():
     if CHANNEL_ID:
         tasks.append(asyncio.create_task(run_radar_standard()))
         tasks.append(asyncio.create_task(run_radar_reddit()))
+        tasks.append(asyncio.create_task(run_direct_store_radar()))
         tasks.append(asyncio.create_task(run_daily_digest_loop()))
     else:
         logger.warning("⚠️ CHANNEL_ID не задан — публикация RSS-дропов в канал отключена.")
