@@ -1,4 +1,5 @@
 import asyncio
+import base64
 import email
 import html
 import imaplib
@@ -7,6 +8,7 @@ import logging
 import os
 import re
 import time
+import xml.etree.ElementTree as ET
 from collections import Counter, deque
 from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
@@ -60,6 +62,9 @@ IMPACT_ACCOUNT_SID = os.getenv("IMPACT_ACCOUNT_SID", "").strip()
 IMPACT_AUTH_TOKEN = os.getenv("IMPACT_AUTH_TOKEN", "").strip()
 SERPER_API_KEY = os.getenv("SERPER_API_KEY", "").strip()
 SERPER_INTERVAL = int(os.getenv("SERPER_INTERVAL", "43200"))
+RAKUTEN_CLIENT_ID = os.getenv("RAKUTEN_CLIENT_ID", "").strip()
+RAKUTEN_CLIENT_SECRET = os.getenv("RAKUTEN_CLIENT_SECRET", "").strip()
+RAKUTEN_SID = os.getenv("RAKUTEN_SID", "").strip()
 
 RADAR_STANDARD_INTERVAL = int(os.getenv("RADAR_STANDARD_INTERVAL", "600"))
 RADAR_REDDIT_INTERVAL = int(os.getenv("RADAR_REDDIT_INTERVAL", "900"))
@@ -3088,20 +3093,127 @@ async def scan_levis_sale() -> list[dict]:
     return deals
 
 
+async def scan_rakuten_api() -> list[dict]:
+    """Fetch official brand coupons & discounted product catalogs via Rakuten Advertising API ($0, 0% 403)."""
+    if not (RAKUTEN_CLIENT_ID and RAKUTEN_CLIENT_SECRET and RAKUTEN_SID):
+        return []
+    deals: list[dict] = []
+    seen_ids: set[str] = set()
+    sess = http_session or aiohttp.ClientSession()
+    close_after = http_session is None
+    try:
+        basic = base64.b64encode(f"{RAKUTEN_CLIENT_ID}:{RAKUTEN_CLIENT_SECRET}".encode()).decode()
+        async with sess.post(
+            "https://api.linksynergy.com/token",
+            data={"scope": RAKUTEN_SID},
+            headers={"Authorization": f"Basic {basic}", "Content-Type": "application/x-www-form-urlencoded"},
+            timeout=aiohttp.ClientTimeout(total=15),
+        ) as tr:
+            if tr.status != 200:
+                logger.warning("⚠️ Rakuten token HTTP %s", tr.status)
+                return deals
+            token = (await tr.json()).get("access_token")
+            if not token:
+                return deals
+
+        headers = {"Authorization": f"Bearer {token}"}
+
+        # 1. Official Coupon API -> register active store promo codes
+        try:
+            async with sess.get(
+                "https://api.linksynergy.com/coupon/1.0?resultsperpage=100",
+                headers=headers,
+                timeout=aiohttp.ClientTimeout(total=15),
+            ) as cr:
+                if cr.status == 200:
+                    root = ET.fromstring(await cr.text())
+                    for link_el in root.findall(".//link"):
+                        code = (link_el.findtext("couponcode") or "").strip().upper()
+                        adv = (link_el.findtext("advertisername") or "").strip()
+                        desc = (link_el.findtext("offerdescription") or "").strip()
+                        brand = find_matched_brand(f"{adv} {desc}")
+                        if not code or not brand:
+                            continue
+                        pct_m = re.search(r"(\d{1,2})%\s*(?:off|discount|savings?)", desc, re.IGNORECASE)
+                        pct = int(pct_m.group(1)) if pct_m else None
+                        if pct and 5 <= pct <= 75:
+                            register_store_promo(brand, code, pct=pct, source="official")
+        except Exception as e:
+            logger.warning("⚠️ Rakuten Coupon API error: %s", e)
+
+        # 2. Official Product Search API -> discounted items across approved advertisers
+        for kw in ("sneakers", "shoes", "hoodie", "jacket", "jeans", "polo", "tee"):
+            try:
+                async with sess.get(
+                    f"https://api.linksynergy.com/productsearch/1.0?keyword={quote_plus(kw)}&max=100",
+                    headers=headers,
+                    timeout=aiohttp.ClientTimeout(total=20),
+                ) as pr:
+                    if pr.status != 200:
+                        continue
+                    root = ET.fromstring(await pr.text())
+                    for it in root.findall(".//item"):
+                        title = (it.findtext("productname") or "").strip()
+                        merchant = (it.findtext("merchantname") or "Rakuten US").strip()
+                        link_url = (it.findtext("linkurl") or "").strip()
+                        img_url = (it.findtext("imageurl") or "").strip() or None
+                        if not title or not link_url or STOP_WORDS_REGEX.search(title):
+                            continue
+                        try:
+                            reg_val = float((it.findtext("price") or "0").strip())
+                            sale_val = float((it.findtext("saleprice") or "0").strip())
+                        except ValueError:
+                            continue
+                        if sale_val <= 0 or reg_val <= sale_val:
+                            continue
+                        disc = int(round((reg_val - sale_val) / reg_val * 100))
+                        if disc < MIN_DISCOUNT_PCT:
+                            continue
+                        brand = find_matched_brand(f"{merchant} {title}")
+                        if not brand:
+                            continue
+                        sku = (it.findtext("sku") or it.findtext("linkid") or normalize_url_for_dedup(link_url)).strip()
+                        did = f"rakuten:{sku[:80]}"
+                        if did in seen_ids:
+                            continue
+                        seen_ids.add(did)
+                        deals.append({
+                            "deal_id": did,
+                            "store": f"{merchant} (Rakuten)",
+                            "brand": brand,
+                            "title": title[:140],
+                            "price": f"${sale_val:.2f}",
+                            "orig_price": f"${reg_val:.2f}",
+                            "discount_pct": disc,
+                            "url": link_url,
+                            "image_url": img_url,
+                        })
+            except Exception as e:
+                logger.warning("⚠️ Rakuten ProductSearch (%s) error: %s", kw, e)
+            await asyncio.sleep(0.5)
+    except Exception as e:
+        logger.warning("⚠️ Rakuten API error: %s", e)
+    finally:
+        if close_after:
+            await sess.close()
+    return deals
+
+
 async def run_direct_store_radar():
-    """Periodically scan official US Sale/Clearance catalogs (Nike, Levi's, Shoebacca, 6pm, Zappos, Impact API) for hidden high-discount gems."""
+    """Periodically scan official US Sale/Clearance catalogs (Nike, Levi's, Shoebacca, 6pm, Zappos, Impact & Rakuten APIs)."""
     await asyncio.sleep(45)
     while True:
         try:
-            nike_deals, levis_deals, shopify_deals, sixpm_deals, zappos_deals, impact_deals = await asyncio.gather(
+            nike_deals, levis_deals, shopify_deals, sixpm_deals, zappos_deals, impact_deals, rakuten_deals = await asyncio.gather(
                 scan_nike_sale(),
                 scan_levis_sale(),
                 scan_shopify_stores_sale(),
                 scan_zappos_family_sale("www.6pm.com", "6pm.com", "6pm"),
                 scan_zappos_family_sale("www.zappos.com", "Zappos.com", "zappos"),
                 scan_impact_api(),
+                scan_rakuten_api(),
             )
-            all_direct = nike_deals + levis_deals + shopify_deals + sixpm_deals + zappos_deals + impact_deals
+            all_direct = nike_deals + levis_deals + shopify_deals + sixpm_deals + zappos_deals + impact_deals + rakuten_deals
             # Rank by highest discount % first so the channel always gets the juiciest finds
             all_direct.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
             posted = 0
@@ -3111,8 +3223,8 @@ async def run_direct_store_radar():
                 if await publish_direct_deal(d):
                     posted += 1
             logger.info(
-                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Levi's:%d, Shopify:%d, 6pm:%d, Zappos:%d, Impact:%d), опубликовано %d",
-                len(all_direct), len(nike_deals), len(levis_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), posted,
+                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Levi's:%d, Shopify:%d, 6pm:%d, Zappos:%d, Impact:%d, Rakuten:%d), опубликовано %d",
+                len(all_direct), len(nike_deals), len(levis_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), len(rakuten_deals), posted,
             )
         except Exception as e:
             logger.error("⚠️ Ошибка прямого сканера US-магазинов: %s", e)
