@@ -2591,6 +2591,7 @@ NIKE_SALE_PAGES = [
     "https://www.nike.com/w/womens-sale-shoes-3yaepz5e1x6zy7ok",
     "https://www.nike.com/w/mens-sale-clothing-3yaepz6ymx6znik1",
     "https://www.nike.com/w/womens-sale-clothing-3yaepz5e1x6z6ymx6",
+    "https://www.nike.com/w/sale-accessories-equipment-3yaepzawwpw",
 ]
 
 SHOEBACCA_COLLECTIONS = [
