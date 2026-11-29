@@ -1,0 +1,518 @@
+{
+  "updated_at": "2026-11-29T21:03:21.634837+00:00",
+  "count": 64,
+  "deals": [
+    {
+      "id": 2031,
+      "title": "Crocs Men's Sandals All Day Slides",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/168074672840?itmmeta=01M8KM8FM64HQVSPGJYJCX7M07&hash=item272207fac8:g:QUAAAeSwAOhq~JRG",
+      "discount_pct": 35,
+      "created_at": "2026-11-29T12:31:55.374834+00:00"
+    },
+    {
+      "id": 2030,
+      "title": "Crocs Women Kadee II Summer Sandals",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/168074652011?epid=8049218236&itmmeta=01M8KM8FM6XM0V14M3GP8PHVVC&hash=item272207a96b:g:6IYAAeSwHq1q~JMl",
+      "discount_pct": 35,
+      "created_at": "2026-11-29T12:31:50.032714+00:00"
+    },
+    {
+      "id": 2029,
+      "title": "H-Street Chrome PUMA Gold-PUMA Black Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/h-street-chrome-mens-sneakers/406126?swatch=04",
+      "discount_pct": 42,
+      "created_at": "2026-11-29T12:31:44.768158+00:00"
+    },
+    {
+      "id": 2028,
+      "title": "Crocs Adult Baya II Flip Flop Sandals",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/137863139455?epid=27063854951&itmmeta=01M8KM8FM69KE3K45VTQG5PBED&hash=item201948907f:g:kToAAeSwPkhq~JJi",
+      "discount_pct": 43,
+      "created_at": "2026-11-29T12:31:40.045723+00:00"
+    },
+    {
+      "id": 2027,
+      "title": "Homura OG+ PUMA Black-Flat Medium Gray Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/homura-og-mens-sneakers/409125?swatch=03",
+      "discount_pct": 43,
+      "created_at": "2026-11-29T12:31:35.209094+00:00"
+    },
+    {
+      "id": 2026,
+      "title": "Palermo Alpine Snow-PUMA White Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/palermo-mens-sneakers/396463?swatch=11",
+      "discount_pct": 44,
+      "created_at": "2026-11-29T12:31:30.307+00:00"
+    },
+    {
+      "id": 2025,
+      "title": "Crocs Adult Classic Cozzzy Slippers",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/168833152573?itmmeta=01M8KM8FMBE1MXGSYDQE43SE1C&hash=item274f3d763d:g:ypsAAeSwWcBq~JAX",
+      "discount_pct": 50,
+      "created_at": "2026-11-29T12:31:25.28298+00:00"
+    },
+    {
+      "id": 2024,
+      "title": "Crocs Women's Getaway Chunky Glitter Flip Flop Platform Sandals",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/147101096330?itmmeta=01M8KM8FMBR015AQ8MZARFHZNZ&hash=item223fe8998a:g:pMsAAeSw~Opq~PKt",
+      "discount_pct": 50,
+      "created_at": "2026-11-29T12:31:20.675538+00:00"
+    },
+    {
+      "id": 2023,
+      "title": "Crocs Adult Classic Fleece Lined Clogs",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/137942868133?itmmeta=01M8KM8FMJ97D5BVBFDNMJ5FX6&hash=item201e0920a5:g:QI0AAeSwBqVrAHk7",
+      "discount_pct": 50,
+      "created_at": "2026-11-29T12:31:15.403803+00:00"
+    },
+    {
+      "id": 2022,
+      "title": "Crocs Adult Baya Two-Strap Slide Sandals",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/168770617245?itmmeta=01M8KM8FM5SZWG7R6BMVABS14W&hash=item274b833f9d:g:qMgAAeSwt0hq~J6n",
+      "discount_pct": 51,
+      "created_at": "2026-11-29T12:31:10.806489+00:00"
+    },
+    {
+      "id": 2021,
+      "title": "Suede XL Puma Black-Puma White Unisex Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/suede-xl-unisex-sneakers/395205?swatch=02",
+      "discount_pct": 51,
+      "created_at": "2026-11-29T12:31:06.57477+00:00"
+    },
+    {
+      "id": 2020,
+      "title": "Crocs Adult Specialist II Clogs Work Shoes",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/135654110880?itmmeta=01M8KM8FK4B4463CK6597AP5W1&hash=item1f959d76a0:g:q-UAAeSwWixq~JMY",
+      "discount_pct": 54,
+      "created_at": "2026-11-29T12:31:01.845719+00:00"
+    },
+    {
+      "id": 2019,
+      "title": "PUMA Train All Day Essentials Apple Spritz Heather Men's Training Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/train-all-day-essentials-mens-training-tee/525920?swatch=38",
+      "discount_pct": 54,
+      "created_at": "2026-11-29T12:30:57.384194+00:00"
+    },
+    {
+      "id": 2018,
+      "title": "Crocs Adult Baya Holiday Christmas Clogs",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/137874892516?itmmeta=01M8KM8FMCBMK3P7NYH5HXD80H&hash=item2019fbe6e4:g:-FMAAeSwF8Rq~1Ha",
+      "discount_pct": 55,
+      "created_at": "2026-11-29T12:30:52.699634+00:00"
+    },
+    {
+      "id": 2017,
+      "title": "Crocs Adult Baya Clogs",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/147090081069?itmmeta=01M8KM8FMAN0WVW1GY8NZKSK8D&hash=item223f40852d:g:cdEAAeSwNGdq~JME",
+      "discount_pct": 55,
+      "created_at": "2026-11-29T12:30:47.065159+00:00"
+    },
+    {
+      "id": 2016,
+      "title": "Crocs Adult Duke University Classic Clogs",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/168770617318?itmmeta=01M8KM8FMAY4SYY2J1NFBCY9Q0&hash=item274b833fe6:g:9N4AAeSwsIhq96tU",
+      "discount_pct": 58,
+      "created_at": "2026-11-29T12:30:39.64489+00:00"
+    },
+    {
+      "id": 2015,
+      "title": "Crocs Adult University of Florida Collegiate Classic Clogs",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/168766757994?itmmeta=01M8KM8FM870ZD34KMHGFQ76FM&hash=item274b485c6a:g:CoUAAeSwN~tq91mC",
+      "discount_pct": 58,
+      "created_at": "2026-11-29T12:30:32.756089+00:00"
+    },
+    {
+      "id": 2014,
+      "title": "Crocs Adult Texas A&M Classic Clogs",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/167907995229?itmmeta=01M8KM8FM8E6NH4PDWBM97R64M&hash=item271818ae5d:g:wAAAAeSwJGZq~Xg9",
+      "discount_pct": 58,
+      "created_at": "2026-11-29T12:30:27.53742+00:00"
+    },
+    {
+      "id": 2013,
+      "title": "Crocs Adult NHL Tampa Bay Lightning Classic Clogs",
+      "brand": "Crocs",
+      "url": "https://www.ebay.com/itm/146943519755?itmmeta=01M8KM8FM8JCWYTWYM1XWAQ5NG&hash=item2236842c0b:g:tsMAAeSwF4Jq9L4l",
+      "discount_pct": 58,
+      "created_at": "2026-11-29T12:30:19.626804+00:00"
+    },
+    {
+      "id": 2012,
+      "title": "PUMA HER Seafoam Women's High Waist, Wide Leg Pants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/her-womens-high-waist-wide-leg-pants/691889?swatch=47",
+      "discount_pct": 59,
+      "created_at": "2026-11-29T12:30:15.3996+00:00"
+    },
+    {
+      "id": 2011,
+      "title": "Soccer Fanwear PUMA Red-PUMA White Men's Graphic Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/soccer-fanwear-mens-graphic-tee/660700?swatch=14",
+      "discount_pct": 60,
+      "created_at": "2026-11-29T12:30:10.711378+00:00"
+    },
+    {
+      "id": 2010,
+      "title": "PUMA WHITE / BLACK Women's Non-Terry Sneaker Socks (6 Pairs)",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-womens-non-terry-sneaker-socks-6-pairs/859190?swatch=03",
+      "discount_pct": 60,
+      "created_at": "2026-11-29T12:30:06.197537+00:00"
+    },
+    {
+      "id": 2009,
+      "title": "PUMA Flap Top NATURAL Backpack",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/flap-top-backpack/858969?swatch=08",
+      "discount_pct": 61,
+      "created_at": "2026-11-29T12:30:01.444881+00:00"
+    },
+    {
+      "id": 2008,
+      "title": "PUMA Lightspeed Ultraweave Fresh Water Men's Lightweight Running Singlet",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/lightspeed-ultraweave-mens-lightweight-running-singlet/528564?swatch=48",
+      "discount_pct": 63,
+      "created_at": "2026-11-29T12:29:56.029783+00:00"
+    },
+    {
+      "id": 2007,
+      "title": "House of Graphics PUMA BLACK Men's Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/house-of-graphics-mens-tee/632112?swatch=01",
+      "discount_pct": 63,
+      "created_at": "2026-11-29T12:29:51.480198+00:00"
+    },
+    {
+      "id": 2006,
+      "title": "Her PUMA BLACK Women's High-Waist Sweatpants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/her-womens-high-waist-sweatpants/633012?swatch=01",
+      "discount_pct": 64,
+      "created_at": "2026-11-29T12:29:44.564882+00:00"
+    },
+    {
+      "id": 2005,
+      "title": "PUMA Regenerate 2.0 LIGHT PASTEL GREEN Backpack",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/regenerate-20-backpack/942586?swatch=03",
+      "discount_pct": 64,
+      "created_at": "2026-11-29T12:29:39.97784+00:00"
+    },
+    {
+      "id": 2004,
+      "title": "PUMA Essentials FOR ALL TIME RED Men's Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/essentials-no-1-logo-mens-hoodie/682572?swatch=11",
+      "discount_pct": 64,
+      "created_at": "2026-11-29T12:29:35.501929+00:00"
+    },
+    {
+      "id": 2003,
+      "title": "PUMA Essentials Metallic Ruby Shimmer-metallic gold Women's Crew Neck Sweatshirt",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-metallic-womens-crew-neck-sweatshirt/688092?swatch=96",
+      "discount_pct": 65,
+      "created_at": "2026-11-29T12:29:31.027651+00:00"
+    },
+    {
+      "id": 2002,
+      "title": "PUMA Lorimer Navy Canvas Duffel Bag",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/lorimer-canvas-duffel-bag/942926?swatch=01",
+      "discount_pct": 65,
+      "created_at": "2026-11-29T12:29:26.622663+00:00"
+    },
+    {
+      "id": 2001,
+      "title": "Raceday Ultraweave Lightweight PUMA BLACK Men's 3\" Split Running Shorts",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/raceday-ultraweave-lightweight-mens-3-split-running-shorts/526641?swatch=01",
+      "discount_pct": 66,
+      "created_at": "2026-11-29T12:29:20.992383+00:00"
+    },
+    {
+      "id": 2000,
+      "title": "PUMA Essentials PUMA Navy Men's Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/essentials-no-1-logo-mens-tee/677463?swatch=06",
+      "discount_pct": 68,
+      "created_at": "2026-11-29T12:29:13.757692+00:00"
+    },
+    {
+      "id": 1999,
+      "title": "PUMA Elevated Essentials COOL WEATHER Women's 5\" Mid-Rise Shorts",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-elevated-essentials-womens-5-mid-rise-shorts/685020?swatch=47",
+      "discount_pct": 68,
+      "created_at": "2026-11-29T12:29:09.205508+00:00"
+    },
+    {
+      "id": 1998,
+      "title": "PUMA Ultra Soft MEDIUM GREEN Men's Ultra Soft Boxer Briefs (3 Pack)",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/mens-ultra-soft-boxer-briefs-3-pack/942708?swatch=04",
+      "discount_pct": 73,
+      "created_at": "2026-11-29T12:29:02.563623+00:00"
+    },
+    {
+      "id": 1997,
+      "title": "PUMA Evostripe Sandstone Women's Sweatpants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/evostripe-womens-sweatpants/691899?swatch=88",
+      "discount_pct": 73,
+      "created_at": "2026-11-29T12:28:57.692972+00:00"
+    },
+    {
+      "id": 1996,
+      "title": "PUMA Evercat Demand WHITE / GREEN Duffel Bag",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/evercat-demand-duffel-bag/859228?swatch=06",
+      "discount_pct": 74,
+      "created_at": "2026-11-29T12:28:53.28245+00:00"
+    },
+    {
+      "id": 1995,
+      "title": "PUMA Elevated Essentials Almost Apricot Men's 9\" Shorts",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-elevated-essentials-mens-9-shorts/684730?swatch=41",
+      "discount_pct": 77,
+      "created_at": "2026-11-29T12:28:48.437244+00:00"
+    },
+    {
+      "id": 1994,
+      "title": "PUMA Elevated Essentials Team Light Blue Men's Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-elevated-essentials-mens-hoodie/684728?swatch=57",
+      "discount_pct": 77,
+      "created_at": "2026-11-29T12:28:42.983368+00:00"
+    },
+    {
+      "id": 1993,
+      "title": "PUMA BLACK / WHITE Men's Low-Cut Socks (6 Pairs)",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-mens-low-cut-socks-6-pairs/942727?swatch=04",
+      "discount_pct": 57,
+      "created_at": "2026-11-29T12:16:11.568955+00:00"
+    },
+    {
+      "id": 1992,
+      "title": "PUMA CHRISTIAN PULISIC ULTRA 5 MATCH Chasing the Dream Elektro Purple-Green Glare Men's Firm/Artificial Ground Soccer Cleats",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-x-christian-pulisic-ultra-5-match-chasing-the-dream-firm-ground-artificial-ground-mens-soccer-cleats/108645?swatch=01",
+      "discount_pct": 57,
+      "created_at": "2026-11-29T12:16:07.691734+00:00"
+    },
+    {
+      "id": 1989,
+      "title": "PUMA Essentials New Navy-For All Time Red Men's Relaxed Windbreaker",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-mens-relaxed-windbreaker/684626?swatch=80",
+      "discount_pct": 59,
+      "created_at": "2026-11-29T12:16:04.30005+00:00"
+    },
+    {
+      "id": 1988,
+      "title": "PUMA Everyday Cloudspun Ultra Soft Apple Spritz Women's Running Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/everyday-cloudspun-ultra-soft-womens-running-tee/526652?swatch=38",
+      "discount_pct": 60,
+      "created_at": "2026-11-29T12:16:01.187007+00:00"
+    },
+    {
+      "id": 1987,
+      "title": "PUMA Half Terry WHITE Men's Quarter-Length Socks (6 Pairs)",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/mens-half-terry-quarter-length-socks-6-pairs/942729?swatch=01",
+      "discount_pct": 63,
+      "created_at": "2026-11-29T12:16:00.219902+00:00"
+    },
+    {
+      "id": 1986,
+      "title": "PUMA Her ALPINE SNOW Women's High-Waisted Shorts",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/her-5-high-waist-shorts-women/685062?swatch=87",
+      "discount_pct": 60,
+      "created_at": "2026-11-29T12:15:57.685762+00:00"
+    },
+    {
+      "id": 1985,
+      "title": "FUTURE.PUMA.ARCHIVE FOR ALL TIME RED Women's Skort",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/futurepumaarchive-womens-skort/634594?swatch=11",
+      "discount_pct": 63,
+      "created_at": "2026-11-29T12:15:57.025245+00:00"
+    },
+    {
+      "id": 1984,
+      "title": "PUMA Evostripe GREEN MOON Men's Pants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/evostripe-mens-pants/684614?swatch=30",
+      "discount_pct": 63,
+      "created_at": "2026-11-29T12:15:54.455427+00:00"
+    },
+    {
+      "id": 1983,
+      "title": "PUMA Evostripe Lux Army Women's High-Waist Leggings",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/evostripe-womens-high-waist-leggings/688144?swatch=82",
+      "discount_pct": 64,
+      "created_at": "2026-11-29T12:15:51.398267+00:00"
+    },
+    {
+      "id": 1982,
+      "title": "PUMA BMW M Motorsport Essentials Blue Wash Women's Woven Shorts",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/bmw-m-motorsport-essentials-womens-woven-shorts/630646?swatch=05",
+      "discount_pct": 63,
+      "created_at": "2026-11-29T12:15:51.297299+00:00"
+    },
+    {
+      "id": 1981,
+      "title": "PUMA Peach Touch White Glow Heather Women's Sweatpants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/peach-touch-womens-sweatpants/634583?swatch=05",
+      "discount_pct": 64,
+      "created_at": "2026-11-29T12:15:48.255596+00:00"
+    },
+    {
+      "id": 1980,
+      "title": "PUMA Club 5v5 Iced Raisin-Lilac Crush Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/club-5v5-iced-womens-sneakers/406056?swatch=01",
+      "discount_pct": 67,
+      "created_at": "2026-11-29T12:15:45.493727+00:00"
+    },
+    {
+      "id": 1979,
+      "title": "PUMA Essentials Dark Gray Heather Men's Small Logo Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/essentials-mens-hoodie/682580?swatch=07",
+      "discount_pct": 68,
+      "created_at": "2026-11-29T12:15:43.748668+00:00"
+    },
+    {
+      "id": 1978,
+      "title": "PUMA The NeverWorn VI Raisin Men's Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/the-neverworn-vi-mens-tee/632511?swatch=88",
+      "discount_pct": 71,
+      "created_at": "2026-11-29T12:15:41.054541+00:00"
+    },
+    {
+      "id": 1977,
+      "title": "Evostripe PUMA BLACK Men's Full-Zip Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/evostripe-mens-full-zip-hoodie/684613?swatch=01",
+      "discount_pct": 72,
+      "created_at": "2026-11-29T12:15:38.209176+00:00"
+    },
+    {
+      "id": 1976,
+      "title": "PUMA Essentials Bold Blue Men's Fleece Sweatpants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/essentials-mens-fleece-sweatpants/692633?swatch=47",
+      "discount_pct": 72,
+      "created_at": "2026-11-29T12:15:37.65466+00:00"
+    },
+    {
+      "id": 1973,
+      "title": "PUMA Essentials Logo Lab PUMA BLACK Men's Holiday Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-logo-lab-mens-holiday-hoodie/693707?swatch=01",
+      "discount_pct": 74,
+      "created_at": "2026-11-29T12:15:33.932087+00:00"
+    },
+    {
+      "id": 1972,
+      "title": "Gap Slim City Jeans",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=876543022&vid=1&pcid=65289&cid=65289",
+      "discount_pct": 90,
+      "created_at": "2026-11-29T12:15:28.655048+00:00"
+    },
+    {
+      "id": 1971,
+      "title": "Cloudspun Ultra Soft PUMA WHITE Women's Ribbed Crop Training Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/cloudspun-ultra-soft-womens-ribbed-crop-training-tee/528461?swatch=02",
+      "discount_pct": 50,
+      "created_at": "2026-11-29T11:29:01.615496+00:00"
+    },
+    {
+      "id": 1970,
+      "title": "MB.05 Crowd Surf PUMA Red-Magenta Gleam-Fluro Orange Pes Unisex Basketball Shoes",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/mb05-crowd-surf-unisex-basketball-shoes/312132?swatch=01",
+      "discount_pct": 51,
+      "created_at": "2026-11-29T11:28:58.817403+00:00"
+    },
+    {
+      "id": 1969,
+      "title": "PUMA SHAPELUXE Training Deep Plum Women's Racerback Tank Top",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/shapeluxe-training-womens-racerback-tank-top/528466?swatch=64",
+      "discount_pct": 55,
+      "created_at": "2026-11-29T11:28:55.496292+00:00"
+    },
+    {
+      "id": 1968,
+      "title": "PUMA Essentials Satin BERRY Women's Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-satin-womens-hoodie/690341?swatch=89",
+      "discount_pct": 60,
+      "created_at": "2026-11-29T11:28:50.855332+00:00"
+    },
+    {
+      "id": 1967,
+      "title": "Run coolCELL PUMA BLACK Women's Cooling Running Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/run-coolcell-womens-cooling-running-tee/528430?swatch=01",
+      "discount_pct": 64,
+      "created_at": "2026-11-29T11:28:45.293826+00:00"
+    },
+    {
+      "id": 1966,
+      "title": "PUMA Essentials Satin Flat Bronze Women's Joggers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-satin-womens-joggers/690343?swatch=41",
+      "discount_pct": 64,
+      "created_at": "2026-11-29T11:28:41.555127+00:00"
+    },
+    {
+      "id": 1965,
+      "title": "PUMA Beyond Labels COOL BLUE Waist Bag",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/beyond-labels-waist-bag/090395?swatch=13",
+      "discount_pct": 65,
+      "created_at": "2026-11-29T11:28:38.32518+00:00"
+    },
+    {
+      "id": 1964,
+      "title": "PUMA Elevated Essentials PUMA BLACK Women's Jacquard Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-elevated-essentials-womens-jacquard-hoodie/690348?swatch=01",
+      "discount_pct": 68,
+      "created_at": "2026-11-29T11:28:34.338177+00:00"
+    }
+  ]
+}
