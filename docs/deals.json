@@ -1,7 +1,63 @@
 {
-  "updated_at": "2026-11-29T21:03:21.634837+00:00",
-  "count": 64,
+  "updated_at": "2026-11-29T22:53:17.541117+00:00",
+  "count": 71,
   "deals": [
+    {
+      "id": 2178,
+      "title": "PUMA Suede Charles F. Stead Snow Mountain Blue-Frosted Ivory Unisex Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/suede-charles-f-stead-unisex-sneakers/405341?swatch=05",
+      "discount_pct": 43,
+      "created_at": "2026-11-29T22:53:12.567872+00:00"
+    },
+    {
+      "id": 2177,
+      "title": "PUMA Logo Essentials New Navy-Mountain Blue Men's Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-logo-essentials-mens-hoodie/684711?swatch=17",
+      "discount_pct": 62,
+      "created_at": "2026-11-29T22:53:05.796198+00:00"
+    },
+    {
+      "id": 2176,
+      "title": "PUMA x NAHMIAS PUMA BLACK Men's Oversized Knit Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-x-nahmias-mens-oversized-knit-jersey/636775?swatch=01",
+      "discount_pct": 63,
+      "created_at": "2026-11-29T22:53:01.258851+00:00"
+    },
+    {
+      "id": 2175,
+      "title": "PUMA Wardrobe Essentials Pebble Gray Men's Relaxed 6\" Cargo Shorts",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/wardrobe-essentials-mens-relaxed-6-cargo-shorts/629656?swatch=61",
+      "discount_pct": 64,
+      "created_at": "2026-11-29T22:52:54.662023+00:00"
+    },
+    {
+      "id": 2174,
+      "title": "PUMA Essentials PUMA BLACK Women's Logo Crew Neck Sweatshirt",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-womens-logo-crew-neck-sweatshirt/682412?swatch=01",
+      "discount_pct": 68,
+      "created_at": "2026-11-29T22:52:47.961161+00:00"
+    },
+    {
+      "id": 2173,
+      "title": "PUMA Class Pack Totally Taupe Men's Striped Crew Sweatshirt",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/class-pack-mens-striped-crew-sweatshirt/684647?swatch=93",
+      "discount_pct": 70,
+      "created_at": "2026-11-29T22:52:43.585421+00:00"
+    },
+    {
+      "id": 2172,
+      "title": "PUMA Essentials PUMA WHITE Women's Zip-Up Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/essentials-small-no-1-logo-french-terry-womens-comfort-full-zip-hoodie/682410?swatch=02",
+      "discount_pct": 75,
+      "created_at": "2026-11-29T22:52:38.050701+00:00"
+    },
     {
       "id": 2031,
       "title": "Crocs Men's Sandals All Day Slides",
