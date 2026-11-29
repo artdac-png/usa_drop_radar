@@ -12,7 +12,7 @@ from datetime import datetime, timedelta, timezone
 from difflib import SequenceMatcher
 from email.header import decode_header
 from email.message import Message
-from urllib.parse import parse_qs, urljoin, urlparse
+from urllib.parse import parse_qs, quote_plus, urljoin, urlparse
 try:
     from zoneinfo import ZoneInfo
     KYIV_TZ = ZoneInfo("Europe/Kyiv")
@@ -225,6 +225,10 @@ STANDARD_RSS_SOURCES = [
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nordstrom+rack&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=ebay+adidas&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=ebay+puma&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=lacoste&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=asos&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=jd+sports&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=under+armour&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://www.dealnews.com/c196/Clothing-Accessories/?rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://www.dealnews.com/c202/Clothing-Accessories/Shoes/?rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://sneakersteal.com/feed/"},
@@ -3005,19 +3009,96 @@ async def scan_impact_api() -> list[dict]:
     return deals
 
 
+async def scan_levis_sale() -> list[dict]:
+    """Scan official Levi's US Sale (general + men + women) via GAS_PROXY_URL ($0, no residential proxy needed)."""
+    if not GAS_PROXY_URL:
+        return []
+    deals: list[dict] = []
+    seen_skus: set[str] = set()
+    urls = [
+        "https://www.levi.com/US/en_US/sale/c/levi_clothing_sale_us",
+        "https://www.levi.com/US/en_US/sale/mens-sale/c/levi_clothing_men_sale_us",
+        "https://www.levi.com/US/en_US/sale/womens-sale/c/levi_clothing_women_sale_us",
+    ]
+    pat = re.compile(
+        r'"name":"([^"]{4,110})","url":"(/[^"]+/p/([A-Z0-9]+))","price":\{[^}]*?"regularPrice":(\d+(?:\.\d+)?)[^}]*?"value":(\d+(?:\.\d+)?)'
+    )
+    sess = http_session or aiohttp.ClientSession()
+    close_after = http_session is None
+    try:
+        for page_url in urls:
+            try:
+                proxy_req = f"{GAS_PROXY_URL}?raw=1&url={quote_plus(page_url)}"
+                async with sess.get(proxy_req, timeout=aiohttp.ClientTimeout(total=30)) as r:
+                    if r.status != 200:
+                        continue
+                    body = await r.text()
+            except Exception as e:
+                logger.warning("⚠️ Levi's GAS fetch error (%s): %s", page_url, e)
+                continue
+
+            # Auto-detect official Levi's extra promo code on the sale page banner
+            m_promo = re.search(
+                r"(?:extra|additional)\s+(\d{1,2})%\s*(?:off|savings?)[^.|\n%]{0,45}?(?:with\s+)?(?:promo\s+)?code[:\s]+([A-Z0-9]{3,16})\b",
+                body[:120000],
+                re.IGNORECASE,
+            )
+            if m_promo:
+                pct = int(m_promo.group(1))
+                code = m_promo.group(2).upper()
+                if 5 <= pct <= 75 and not code.isdigit():
+                    register_store_promo("Levi's", code, pct=pct, source="сайт магазина")
+
+            for name, rel_url, sku, reg_s, val_s in pat.findall(body):
+                if sku in seen_skus:
+                    continue
+                seen_skus.add(sku)
+                if STOP_WORDS_REGEX.search(name):
+                    continue
+                try:
+                    reg_val = float(reg_s)
+                    cur_val = float(val_s)
+                except ValueError:
+                    continue
+                if cur_val <= 0 or reg_val <= cur_val:
+                    continue
+                disc = int(round((reg_val - cur_val) / reg_val * 100))
+                if disc < MIN_DISCOUNT_PCT:
+                    continue
+                full_title = name if "levi" in name.lower() else f"Levi's {name}"
+                full_url = f"https://www.levi.com/US/en_US{rel_url}" if not rel_url.startswith("/US/") else f"https://www.levi.com{rel_url}"
+                img_url = f"https://lsco.scene7.com/is/image/lsco/{sku}-front-pdp?$grid_desktop_full$"
+                deals.append({
+                    "deal_id": f"direct:levis:{sku}",
+                    "store": "Levi.com",
+                    "brand": "Levi's",
+                    "title": full_title[:140],
+                    "price": f"${cur_val:.2f}",
+                    "orig_price": f"${reg_val:.2f}",
+                    "discount_pct": disc,
+                    "url": full_url,
+                    "image_url": img_url,
+                })
+    finally:
+        if close_after:
+            await sess.close()
+    return deals
+
+
 async def run_direct_store_radar():
-    """Periodically scan official US Sale/Clearance catalogs (Nike, Shoebacca, 6pm, Zappos, Impact API) for hidden high-discount gems."""
+    """Periodically scan official US Sale/Clearance catalogs (Nike, Levi's, Shoebacca, 6pm, Zappos, Impact API) for hidden high-discount gems."""
     await asyncio.sleep(45)
     while True:
         try:
-            nike_deals, shopify_deals, sixpm_deals, zappos_deals, impact_deals = await asyncio.gather(
+            nike_deals, levis_deals, shopify_deals, sixpm_deals, zappos_deals, impact_deals = await asyncio.gather(
                 scan_nike_sale(),
+                scan_levis_sale(),
                 scan_shopify_stores_sale(),
                 scan_zappos_family_sale("www.6pm.com", "6pm.com", "6pm"),
                 scan_zappos_family_sale("www.zappos.com", "Zappos.com", "zappos"),
                 scan_impact_api(),
             )
-            all_direct = nike_deals + shopify_deals + sixpm_deals + zappos_deals + impact_deals
+            all_direct = nike_deals + levis_deals + shopify_deals + sixpm_deals + zappos_deals + impact_deals
             # Rank by highest discount % first so the channel always gets the juiciest finds
             all_direct.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
             posted = 0
@@ -3027,8 +3108,8 @@ async def run_direct_store_radar():
                 if await publish_direct_deal(d):
                     posted += 1
             logger.info(
-                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Shopify:%d, 6pm:%d, Zappos:%d, Impact:%d), опубликовано %d",
-                len(all_direct), len(nike_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), posted,
+                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Levi's:%d, Shopify:%d, 6pm:%d, Zappos:%d, Impact:%d), опубликовано %d",
+                len(all_direct), len(nike_deals), len(levis_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), posted,
             )
         except Exception as e:
             logger.error("⚠️ Ошибка прямого сканера US-магазинов: %s", e)
