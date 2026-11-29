@@ -164,7 +164,6 @@ BRAND_ALIASES: list[tuple[str, str]] = [
     ("joe's new balance", "New Balance"),
     ("gap", "Gap"),
     ("old navy", "Old Navy"),
-    ("crocs", "Crocs"),
 ]
 
 COMPILED_BRANDS: list[tuple[re.Pattern[str], str]] = [

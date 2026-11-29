@@ -142,15 +142,6 @@ TARGETS = [
         "wait_selector": "li.s-item, .brwrvr__item-card, article, a[href*='/itm/']",
     },
     {
-        "store": "eBay • Crocs Official",
-        "prefix": "ebay_crocs",
-        "brand_prefix": "Crocs",
-        "promo_key": "ebay_crocs",
-        "footwear_only": True,
-        "url": "https://www.ebay.com/str/crocsoutlet?_sop=15",
-        "wait_selector": "li.s-item, .brwrvr__item-card, article, a[href*='/itm/']",
-    },
-    {
         "store": "eBay • ASICS Official",
         "prefix": "ebay_asics",
         "brand_prefix": "Asics",
@@ -169,24 +160,6 @@ PROXY_TARGETS = [
         "promo_key": "underarmour",
         "url": "https://www.underarmour.com/en-us/c/outlet/?srule=price-low-to-high",
         "wait_selector": "[data-testid*='product'], article, a[href*='/p/']",
-    },
-    {
-        "store": "Crocs.com",
-        "prefix": "crocs",
-        "brand_prefix": "Crocs",
-        "promo_key": "crocs",
-        "footwear_only": True,
-        "url": "https://www.crocs.com/c/sale/women?srule=price-low-to-high",
-        "wait_selector": ".ok-card, .product-tile, article, a[href*='.html']",
-    },
-    {
-        "store": "Crocs.com",
-        "prefix": "crocs",
-        "brand_prefix": "Crocs",
-        "promo_key": "crocs",
-        "footwear_only": True,
-        "url": "https://www.crocs.com/c/sale/men?srule=price-low-to-high",
-        "wait_selector": ".ok-card, .product-tile, article, a[href*='.html']",
     },
     {
         "store": "NordstromRack.com",
@@ -861,9 +834,29 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                 "**/*",
                 lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_(),
             )
+            proxy_bytes = [0]
+
+            def _on_proxy_resp(resp):
+                try:
+                    cl = resp.headers.get("content-length")
+                    if cl and cl.isdigit():
+                        proxy_bytes[0] += int(cl)
+                    else:
+                        proxy_bytes[0] += 8192  # fallback avg chunked response size
+                except Exception:
+                    pass
+
+            proxy_ctx.on("response", _on_proxy_resp)
             proxy_page = await proxy_ctx.new_page()
             await _scan_target_list(proxy_page, PROXY_TARGETS, db_promos, found_deals, store_samples, store_banner_promos, tag="[PROXY] ")
             await proxy_ctx.close()
+            mb = proxy_bytes[0] / (1024 * 1024)
+            est_months = (5120.0 / (mb * 60.0)) if mb > 0.05 else 99.0
+            logger.info(
+                "📊 Расход прокси за прогон: ~%.2f МБ (при 2 запусках/день 5 ГБ хватит примерно на ~%.1f мес.)",
+                mb,
+                est_months,
+            )
         else:
             logger.info("ℹ️ US_PROXY_URL не задан — защищённые сайты (%d) пропущены.", len(PROXY_TARGETS))
 
