@@ -3556,23 +3556,57 @@ async def process_email_promos(target_user_id: int | None = None) -> int:
                 if dp_str:
                     lines.append(f"• <a href=\"{url_esc}\">{title_esc}</a>: <code>{esc(bp)}</code> ➡️ <b>{esc(dp_str)}</b>")
 
-        row1 = []
+        # Auto-register official email promo so all future posts & tracker items apply it immediately
         if promo_code and brand != "Магазин":
-            row1.append(InlineKeyboardButton(text="✅ Применить к списку", callback_data=f"emapply_{key}"))
-        if CHANNEL_ID:
-            row1.append(InlineKeyboardButton(text="📢 В канал", callback_data=f"empub_{key}"))
-        buttons = []
-        if row1:
-            buttons.append(row1)
-        if em.get("link"):
-            buttons.append([InlineKeyboardButton(text="🛒 Открыть магазин", url=em["link"])])
-        kb = InlineKeyboardMarkup(inline_keyboard=buttons) if buttons else None
+            register_store_promo(
+                brand,
+                promo_code,
+                pct=pct,
+                fixed=fixed,
+                fixed_cur=fixed_cur,
+                source="почта",
+            )
 
-        try:
-            await bot.send_message(owner_id, "\n".join(lines), reply_markup=kb, disable_web_page_preview=True)
-            sent_count += 1
-        except Exception as e:
-            logger.warning("⚠️ Не удалось отправить письмо-промо в ЛС: %s", e)
+        # Auto-publish email promo post straight to the channel
+        if CHANNEL_ID:
+            ch_lines = [
+                f"🎟 <b>ПРОМОКОД | {brand_to_hashtag(brand)}</b>",
+                f"<b>{esc(em['subject'])}</b>",
+            ]
+            if promo_code:
+                ch_lines.append(f"\n🎟 <b>Промокод:</b> <code>{esc(promo_code)}</code>{disc_desc}")
+            elif disc_desc:
+                ch_lines.append(f"\n🔥 <b>Скидка:</b> <b>{disc_desc.strip(' ()')}</b>")
+            if em.get("valid_until"):
+                ch_lines.append(f"⏳ <b>Действует:</b> <code>{esc(em['valid_until'])}</code>")
+            ch_kb = (
+                InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🛒 Открыть магазин", url=em["link"])]])
+                if em.get("link")
+                else None
+            )
+            try:
+                await bot.send_message(
+                    CHANNEL_ID,
+                    "\n".join(ch_lines),
+                    reply_markup=ch_kb,
+                    disable_web_page_preview=True,
+                    disable_notification=is_quiet_hours(),
+                )
+                sent_count += 1
+            except Exception as e:
+                logger.warning("⚠️ Не удалось опубликовать письмо-промо в канал: %s", e)
+
+        # If user has matching items in their personal tracker, also notify in DM with discounted prices
+        if matching_items and promo_obj and (pct or fixed):
+            dm_kb = (
+                InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="🛒 Открыть магазин", url=em["link"])]])
+                if em.get("link")
+                else None
+            )
+            try:
+                await bot.send_message(owner_id, "\n".join(lines), reply_markup=dm_kb, disable_web_page_preview=True)
+            except Exception as e:
+                logger.warning("⚠️ Не удалось отправить письмо-промо в ЛС: %s", e)
 
     return sent_count
 
