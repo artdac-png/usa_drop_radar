@@ -3450,10 +3450,11 @@ def fetch_unread_emails_sync(limit: int = 10) -> list[dict]:
                     or extract_sender_store_name(sender)
                 )
                 promo_code = extract_promo_code(clean_subj, plain[:8000])
-                if not promo_code:
-                    continue
                 discount_pct = extract_discount_pct(clean_subj, plain[:8000])
                 fixed_disc, fixed_cur = extract_discount_fixed(clean_subj, plain[:8000])
+                # Allow emails with a real promo code OR known-brand major sale announcements (>= 40% off)
+                if not promo_code and not (brand != "Магазин" and discount_pct and discount_pct >= 40):
+                    continue
                 valid_until = extract_promo_validity(clean_subj, plain[:8000])
                 link = extract_email_store_link(raw_html)
 
@@ -3567,16 +3568,21 @@ async def process_email_promos(target_user_id: int | None = None) -> int:
                 source="почта",
             )
 
-        # Auto-publish email promo post straight to the channel
+        # Auto-publish email promo or major brand sale (>= 40%) straight to the channel
         if CHANNEL_ID:
+            header = (
+                f"🎟 <b>ПРОМОКОД | {brand_to_hashtag(brand)}</b>"
+                if promo_code
+                else f"🔥 <b>РАСПРОДАЖА ОТ БРЕНДА | {brand_to_hashtag(brand)}</b>"
+            )
             ch_lines = [
-                f"🎟 <b>ПРОМОКОД | {brand_to_hashtag(brand)}</b>",
+                header,
                 f"<b>{esc(em['subject'])}</b>",
             ]
             if promo_code:
                 ch_lines.append(f"\n🎟 <b>Промокод:</b> <code>{esc(promo_code)}</code>{disc_desc}")
             elif disc_desc:
-                ch_lines.append(f"\n🔥 <b>Скидка:</b> <b>{disc_desc.strip(' ()')}</b>")
+                ch_lines.append(f"\n🔥 <b>Скидка в письме:</b> <b>{disc_desc.strip(' ()')}</b>")
             if em.get("valid_until"):
                 ch_lines.append(f"⏳ <b>Действует:</b> <code>{esc(em['valid_until'])}</code>")
             ch_kb = (
