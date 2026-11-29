@@ -2720,13 +2720,14 @@ async def scan_shoebacca_sale() -> list[dict]:
     return deals
 
 
-async def scan_6pm_sale() -> list[dict]:
+async def scan_zappos_family_sale(base_host: str, store_name: str, id_prefix: str) -> list[dict]:
+    """Scan 6pm.com or zappos.com (identical __INITIAL_STATE__.products.list format) sorted by highest % off."""
     deals: list[dict] = []
     seen_urls: set[str] = set()
     try:
         async with AsyncSession() as s:
             for term in SIXPM_BRAND_SEARCHES:
-                search_url = f"https://www.6pm.com/search?term={term.replace(' ', '+')}&s=percentOff/desc/"
+                search_url = f"https://{base_host}/search?term={term.replace(' ', '+')}&s=percentOff/desc/"
                 try:
                     r = await s.get(search_url, impersonate="chrome", timeout=15)
                     if r.status_code != 200:
@@ -2752,7 +2753,7 @@ async def scan_6pm_sale() -> list[dict]:
                         rel_url = it.get("productUrl") or ""
                         if not rel_url or not price_str:
                             continue
-                        full_url = f"https://www.6pm.com{rel_url}" if rel_url.startswith("/") else rel_url
+                        full_url = f"https://{base_host}{rel_url}" if rel_url.startswith("/") else rel_url
                         if full_url in seen_urls:
                             continue
                         seen_urls.add(full_url)
@@ -2760,8 +2761,8 @@ async def scan_6pm_sale() -> list[dict]:
                         if not img_url and it.get("imageId"):
                             img_url = f"https://m.media-amazon.com/images/I/{it['imageId']}._AC_SR736,920_.jpg"
                         deals.append({
-                            "deal_id": f"direct:6pm:{rel_url}",
-                            "store": "6pm.com",
+                            "deal_id": f"direct:{id_prefix}:{rel_url}",
+                            "store": store_name,
                             "brand": brand,
                             "title": full_title,
                             "price": price_str,
@@ -2772,10 +2773,10 @@ async def scan_6pm_sale() -> list[dict]:
                             "sizes": [],
                         })
                 except Exception as e:
-                    logger.debug("6pm scan error (%s): %s", term, e)
+                    logger.debug("%s scan error (%s): %s", store_name, term, e)
                 await asyncio.sleep(1)
     except Exception as e:
-        logger.warning("⚠️ Ошибка прямого сканера 6pm: %s", e)
+        logger.warning("⚠️ Ошибка прямого сканера %s: %s", store_name, e)
     return deals
 
 
@@ -2893,12 +2894,13 @@ async def run_direct_store_radar():
     await asyncio.sleep(45)
     while True:
         try:
-            nike_deals, sb_deals, sixpm_deals = await asyncio.gather(
+            nike_deals, sb_deals, sixpm_deals, zappos_deals = await asyncio.gather(
                 scan_nike_sale(),
                 scan_shoebacca_sale(),
-                scan_6pm_sale(),
+                scan_zappos_family_sale("www.6pm.com", "6pm.com", "6pm"),
+                scan_zappos_family_sale("www.zappos.com", "Zappos.com", "zappos"),
             )
-            all_direct = nike_deals + sb_deals + sixpm_deals
+            all_direct = nike_deals + sb_deals + sixpm_deals + zappos_deals
             # Rank by highest discount % first so the channel always gets the juiciest finds
             all_direct.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
             posted = 0
@@ -2908,8 +2910,8 @@ async def run_direct_store_radar():
                 if await publish_direct_deal(d):
                     posted += 1
             logger.info(
-                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Shoebacca:%d, 6pm:%d), опубликовано %d",
-                len(all_direct), len(nike_deals), len(sb_deals), len(sixpm_deals), posted,
+                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Shoebacca:%d, 6pm:%d, Zappos:%d), опубликовано %d",
+                len(all_direct), len(nike_deals), len(sb_deals), len(sixpm_deals), len(zappos_deals), posted,
             )
         except Exception as e:
             logger.error("⚠️ Ошибка прямого сканера US-магазинов: %s", e)
@@ -3288,6 +3290,7 @@ def _source_name_from_deal_id(deal_id: str | None) -> str:
         ("direct:nike:", "Nike.com (прямой)"),
         ("direct:shoebacca:", "Shoebacca (прямой)"),
         ("direct:6pm:", "6pm.com (прямой)"),
+        ("direct:zappos:", "Zappos.com (прямой)"),
         ("slickdeals", "Slickdeals"),
         ("dealnews", "DealNews"),
         ("sneakersteal", "SneakerSteal"),
