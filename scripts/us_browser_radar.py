@@ -126,6 +126,20 @@ TARGETS = [
         "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
     {
+        "store": "FootLocker.com",
+        "prefix": "footlocker",
+        "brand_prefix": None,
+        "url": "https://www.footlocker.com/category/sale.html?sort=price-asc",
+        "wait_selector": ".ProductCard, [class*='ProductCard'], article, a[href*='/product/']",
+    },
+    {
+        "store": "JDSports.com",
+        "prefix": "jdsports",
+        "brand_prefix": None,
+        "url": "https://www.jdsports.com/store/sale",
+        "wait_selector": ".product-card, [class*='product-card'], article, a[href*='/product/']",
+    },
+    {
         "store": "NordstromRack.com",
         "prefix": "nordstromrack",
         "brand_prefix": None,
@@ -153,11 +167,11 @@ EXTRACT_CARDS_JS = """
   const results = [];
   const seen = new Set();
   let cards = Array.from(document.querySelectorAll(
-    "[data-test-id='product-list-item'], [data-testid*='product-card'], [data-auto-id*='product-card'], article, [data-element='product-module'], .product-tile, .product-cell, .product-card, [class*='product-card'], li.product-item"
+    "[data-test-id='product-list-item'], [data-testid*='product-card'], [data-auto-id*='product-card'], article, [data-element='product-module'], .product-tile, .product-cell, .product-card, .ProductCard, [class*='product-card'], [class*='ProductCard'], li.product-item"
   ));
   if (cards.length === 0) {
-    // Fallback: locate product links like /s/..., /p/..., /pd/..., product.do, or .html and walk up to their card container
-    const links = document.querySelectorAll("a[href*='/s/'], a[href*='/p/'], a[href*='/pd/'], a[href*='product.do'], a[href*='.html']");
+    // Fallback: locate product links like /s/..., /p/..., /pd/..., /product/..., product.do, or .html and walk up to their card container
+    const links = document.querySelectorAll("a[href*='/s/'], a[href*='/p/'], a[href*='/pd/'], a[href*='/product/'], a[href*='product.do'], a[href*='.html']");
     const parents = new Set();
     for (const a of links) {
       const box = a.closest("article, li, section, div");
