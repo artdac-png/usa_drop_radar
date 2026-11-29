@@ -60,6 +60,12 @@ TARGETS = [
         "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
     },
     {
+        "store": "UnderArmour.com",
+        "prefix": "underarmour",
+        "url": "https://www.underarmour.com/en-us/c/outlet/?srule=price-low-to-high",
+        "wait_selector": "[data-testid*='product'], article, a[href*='/p/']",
+    },
+    {
         "store": "NordstromRack.com",
         "prefix": "nordstromrack",
         "url": "https://www.nordstromrack.com/shop/women/shoes?sort=PercentOff",
@@ -84,11 +90,11 @@ EXTRACT_CARDS_JS = """
   const results = [];
   const seen = new Set();
   let cards = Array.from(document.querySelectorAll(
-    "[data-test-id='product-list-item'], article, [data-element='product-module'], .product-tile, li.product-item"
+    "[data-test-id='product-list-item'], [data-testid*='product-card'], article, [data-element='product-module'], .product-tile, li.product-item"
   ));
   if (cards.length === 0) {
-    // Fallback: locate product links like /s/... or /pd/... and walk up to their card container
-    const links = document.querySelectorAll("a[href*='/s/'], a[href*='/pd/']");
+    // Fallback: locate product links like /s/..., /p/..., or /pd/... and walk up to their card container
+    const links = document.querySelectorAll("a[href*='/s/'], a[href*='/p/'], a[href*='/pd/']");
     const parents = new Set();
     for (const a of links) {
       const box = a.closest("article, li, section, div");
@@ -255,6 +261,8 @@ async def scrape_store_cards() -> list[dict]:
                         clean_t = c["text"][:100]
                     if store == "Puma.com" and "puma" not in clean_t.lower():
                         clean_t = f"PUMA {clean_t}"
+                    elif store == "UnderArmour.com" and "under armour" not in clean_t.lower():
+                        clean_t = f"Under Armour {clean_t}"
 
                     brand = bot_main.find_matched_brand(clean_t)
                     if not brand:
