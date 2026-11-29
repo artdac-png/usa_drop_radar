@@ -164,6 +164,7 @@ BRAND_ALIASES: list[tuple[str, str]] = [
     ("joe's new balance", "New Balance"),
     ("gap", "Gap"),
     ("old navy", "Old Navy"),
+    ("crocs", "Crocs"),
 ]
 
 COMPILED_BRANDS: list[tuple[re.Pattern[str], str]] = [
@@ -189,6 +190,7 @@ EXCLUDE_STOP_WORDS = [
     "mattress", "pillow", "furniture", "bedding", "blanket", "towel", "luggage", "suitcase",
     "water bottle", "bottle", "hydro flask", "tumbler", "mug", "thermos", "flask",
     "block heel", "heel", "heels", "stiletto", "western boot", "cowboy",
+    "jibbitz", "shoe charm", "charms",
     "pet", "dog", "cat", "vitamin", "supplement", "protein", "diaper", "stroller", "tire",
     "battery", "charger", "cable", "router", "camera", "lens", "drone", "guitar", "pedal",
     "dehumidifier", "frigidaire", "air filter", "appliance", "heater", "cooler", "fridge", "refrigerator", "washing", "dryer", "microwave", "oven", "blender",

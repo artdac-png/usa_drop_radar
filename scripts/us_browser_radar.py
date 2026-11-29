@@ -154,6 +154,22 @@ TARGETS = [
         "wait_selector": "article[data-auto-id='productTile'], article, a[href*='/prd/']",
     },
     {
+        "store": "Crocs.com",
+        "prefix": "crocs",
+        "brand_prefix": "Crocs",
+        "footwear_only": True,
+        "url": "https://www.crocs.com/c/sale/women?srule=price-low-to-high",
+        "wait_selector": ".ok-card, .product-tile, [data-testid*='product'], article, a[href*='.html']",
+    },
+    {
+        "store": "Crocs.com",
+        "prefix": "crocs",
+        "brand_prefix": "Crocs",
+        "footwear_only": True,
+        "url": "https://www.crocs.com/c/sale/men?srule=price-low-to-high",
+        "wait_selector": ".ok-card, .product-tile, [data-testid*='product'], article, a[href*='.html']",
+    },
+    {
         "store": "NordstromRack.com",
         "prefix": "nordstromrack",
         "brand_prefix": None,
@@ -181,7 +197,7 @@ EXTRACT_CARDS_JS = """
   const results = [];
   const seen = new Set();
   let cards = Array.from(document.querySelectorAll(
-    "[data-test-id='product-list-item'], [data-testid*='product-card'], [data-auto-id*='product-card'], article, [data-element='product-module'], .product-tile, .product-cell, .product-card, .ProductCard, [class*='product-card'], [class*='ProductCard'], li.product-item"
+    "[data-test-id='product-list-item'], [data-testid*='product-card'], [data-auto-id*='product-card'], article, [data-element='product-module'], .ok-card, .product-tile, .product-cell, .product-card, .ProductCard, [class*='product-card'], [class*='ProductCard'], li.product-item"
   ));
   if (cards.length === 0) {
     // Fallback: locate product links like /s/..., /p/..., /pd/..., /product/..., product.do, or .html and walk up to their card container
@@ -353,6 +369,15 @@ async def scrape_store_cards() -> list[dict]:
                     bp = target.get("brand_prefix")
                     if bp and bp.lower() not in clean_t.lower():
                         clean_t = f"{bp} {clean_t}"
+
+                    if bot_main.STOP_WORDS_REGEX.search(clean_t):
+                        continue
+                    if target.get("footwear_only") and re.search(
+                        r"\b(?:jibbitz|charm|charms|sock|socks|bag|tote|backpack|pouch|hat|cap|beanie|lanyard|pack|tee|shirt|hoodie|jacket|shorts|pants|case|wallet)\b",
+                        clean_t,
+                        re.IGNORECASE,
+                    ):
+                        continue
 
                     brand = bot_main.find_matched_brand(clean_t)
                     if not brand:
