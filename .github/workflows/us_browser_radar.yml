@@ -1,0 +1,52 @@
+name: US Browser Sale Radar
+
+on:
+  schedule:
+    # Каждые 4 часа (6 запусков в день, 0% нагрузки на Oracle Cloud)
+    - cron: "15 */4 * * *"
+  workflow_dispatch:
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check secrets
+        id: check
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: |
+          if [ -z "$BOT_TOKEN" ] || [ -z "$CHANNEL_ID" ] || [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_KEY" ]; then
+            echo "ready=false" >> "$GITHUB_OUTPUT"
+            echo "⚠️ Добавь секреты BOT_TOKEN, CHANNEL_ID, SUPABASE_URL, SUPABASE_KEY в GitHub Secrets."
+          else
+            echo "ready=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout repo
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        if: steps.check.outputs.ready == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies & Chromium
+        if: steps.check.outputs.ready == 'true'
+        run: |
+          pip install -q -r requirements.txt playwright
+          playwright install chromium
+
+      - name: Run US Browser Radar
+        if: steps.check.outputs.ready == 'true'
+        env:
+          BOT_TOKEN: ${{ secrets.BOT_TOKEN }}
+          CHANNEL_ID: ${{ secrets.CHANNEL_ID }}
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+        run: python scripts/us_browser_radar.py
