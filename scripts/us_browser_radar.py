@@ -130,16 +130,16 @@ TARGETS = [
         "prefix": "ebay_adidas",
         "brand_prefix": "Adidas",
         "promo_key": "ebay_adidas",
-        "url": "https://www.ebay.com/sch/i.html?_ssn=adidas_official&_sop=15&LH_BIN=1",
-        "wait_selector": "li.s-item, .srp-results li, a[href*='/itm/']",
+        "url": "https://www.ebay.com/str/adidas?_sop=15",
+        "wait_selector": "li.s-item, .brwrvr__item-card, article, a[href*='/itm/']",
     },
     {
         "store": "eBay • Joe's New Balance",
         "prefix": "ebay_joesnb",
         "brand_prefix": "New Balance",
         "promo_key": "ebay_joesnb",
-        "url": "https://www.ebay.com/sch/i.html?_ssn=joesnewbalanceoutlet&_sop=15&LH_BIN=1",
-        "wait_selector": "li.s-item, .srp-results li, a[href*='/itm/']",
+        "url": "https://www.ebay.com/str/joesnewbalanceoutlet?_sop=15",
+        "wait_selector": "li.s-item, .brwrvr__item-card, article, a[href*='/itm/']",
     },
     {
         "store": "eBay • Crocs Official",
@@ -147,70 +147,21 @@ TARGETS = [
         "brand_prefix": "Crocs",
         "promo_key": "ebay_crocs",
         "footwear_only": True,
-        "url": "https://www.ebay.com/sch/i.html?_ssn=crocsoutlet&_sop=15&LH_BIN=1",
-        "wait_selector": "li.s-item, .srp-results li, a[href*='/itm/']",
+        "url": "https://www.ebay.com/str/crocsoutlet?_sop=15",
+        "wait_selector": "li.s-item, .brwrvr__item-card, article, a[href*='/itm/']",
     },
     {
         "store": "eBay • ASICS Official",
         "prefix": "ebay_asics",
         "brand_prefix": "Asics",
         "promo_key": "ebay_asics",
-        "url": "https://www.ebay.com/sch/i.html?_ssn=asicsamerica&_sop=15&LH_BIN=1",
-        "wait_selector": "li.s-item, .srp-results li, a[href*='/itm/']",
-    },
-    # Ukraine-friendly US multi-brand outlets (Sierra & Steep & Cheap)
-    {
-        "store": "Sierra.com",
-        "prefix": "sierra",
-        "brand_prefix": None,
-        "promo_key": "sierra",
-        "url": "https://www.sierra.com/clearance~1/shoes~d~4/",
-        "wait_selector": ".productThumbnailContainer, .productCard, article, a[href*='~p~']",
-    },
-    {
-        "store": "SteepAndCheap.com",
-        "prefix": "steepandcheap",
-        "brand_prefix": None,
-        "promo_key": "steepandcheap",
-        "url": "https://www.steepandcheap.com/rc/footwear-on-sale?sort=-discountpercent",
-        "wait_selector": "[data-id*='product'], .product-card, article, a[href*='/']",
+        "url": "https://www.ebay.com/str/asicsamerica?_sop=15",
+        "wait_selector": "li.s-item, .brwrvr__item-card, article, a[href*='/itm/']",
     },
 ]
 
-# Protected US stores scanned ONLY when optional US_PROXY_URL secret is set (images/media/fonts blocked to save proxy GBs)
+# US stores that return HTTP 200 via optional US_PROXY_URL (images/media/fonts blocked to save proxy GBs)
 PROXY_TARGETS = [
-    {
-        "store": "Adidas.com",
-        "prefix": "adidas",
-        "brand_prefix": "Adidas",
-        "promo_key": "adidas",
-        "url": "https://www.adidas.com/us/sale?sort=price-low-to-high",
-        "wait_selector": "[data-testid*='product-card'], [data-auto-id*='product-card'], article, a[href*='.html']",
-    },
-    {
-        "store": "Levis.com",
-        "prefix": "levis",
-        "brand_prefix": "Levi's",
-        "promo_key": "levis",
-        "url": "https://www.levi.com/US/en_US/sale/c/levi_clothing_sale_us",
-        "wait_selector": ".product-cell, [data-testid*='product'], article, a[href*='/p/']",
-    },
-    {
-        "store": "CalvinKlein.us",
-        "prefix": "calvinklein",
-        "brand_prefix": "Calvin Klein",
-        "promo_key": "calvinklein",
-        "url": "https://www.calvinklein.us/en/sale",
-        "wait_selector": ".product-tile, [data-testid*='product'], article, a[href*='.html']",
-    },
-    {
-        "store": "Lacoste.com",
-        "prefix": "lacoste",
-        "brand_prefix": "Lacoste",
-        "promo_key": "lacoste",
-        "url": "https://www.lacoste.com/us/lacoste/sale/",
-        "wait_selector": ".js-product-tile, .product-tile, article, a[href*='.html']",
-    },
     {
         "store": "UnderArmour.com",
         "prefix": "underarmour",
@@ -218,30 +169,6 @@ PROXY_TARGETS = [
         "promo_key": "underarmour",
         "url": "https://www.underarmour.com/en-us/c/outlet/?srule=price-low-to-high",
         "wait_selector": "[data-testid*='product'], article, a[href*='/p/']",
-    },
-    {
-        "store": "JoesNewBalance",
-        "prefix": "joesnb",
-        "brand_prefix": "New Balance",
-        "promo_key": "joesnb",
-        "url": "https://www.joesnewbalanceoutlet.com/men/shoes/?srule=price-low-to-high",
-        "wait_selector": ".product-tile, [data-testid*='product'], article, a[href*='/pd/']",
-    },
-    {
-        "store": "JDSports.com",
-        "prefix": "jdsports",
-        "brand_prefix": None,
-        "promo_key": "jdsports",
-        "url": "https://www.jdsports.com/store/sale",
-        "wait_selector": ".product-card, [class*='product-card'], article, a[href*='/product/']",
-    },
-    {
-        "store": "ASOS.com",
-        "prefix": "asos",
-        "brand_prefix": None,
-        "promo_key": "asos",
-        "url": "https://www.asos.com/us/women/sale/cat/?cid=7046&sort=priceasc",
-        "wait_selector": "article[data-auto-id='productTile'], article, a[href*='/prd/']",
     },
     {
         "store": "Crocs.com",
@@ -253,11 +180,28 @@ PROXY_TARGETS = [
         "wait_selector": ".ok-card, .product-tile, article, a[href*='.html']",
     },
     {
+        "store": "Crocs.com",
+        "prefix": "crocs",
+        "brand_prefix": "Crocs",
+        "promo_key": "crocs",
+        "footwear_only": True,
+        "url": "https://www.crocs.com/c/sale/men?srule=price-low-to-high",
+        "wait_selector": ".ok-card, .product-tile, article, a[href*='.html']",
+    },
+    {
         "store": "NordstromRack.com",
         "prefix": "nordstromrack",
         "brand_prefix": None,
         "promo_key": "nordstromrack",
         "url": "https://www.nordstromrack.com/shop/women/shoes?sort=PercentOff",
+        "wait_selector": "a[href*='/s/'], article",
+    },
+    {
+        "store": "NordstromRack.com",
+        "prefix": "nordstromrack",
+        "brand_prefix": None,
+        "promo_key": "nordstromrack",
+        "url": "https://www.nordstromrack.com/shop/men/shoes?sort=PercentOff",
         "wait_selector": "a[href*='/s/'], article",
     },
 ]
@@ -326,7 +270,7 @@ EXTRACT_CARDS_JS = """
   const pagePromoText = (bannerParts.join(" | ") + " | " + bodyHead).slice(0, 4500);
 
   let cards = Array.from(document.querySelectorAll(
-    "li.s-item, .productThumbnailContainer, [data-id*='product'], [data-test-id='product-list-item'], [data-testid*='product-card'], [data-auto-id*='product-card'], article, [data-element='product-module'], .ok-card, .product-tile, .product-cell, .product-card, .ProductCard, [class*='product-card'], [class*='ProductCard'], li.product-item"
+    "li.s-item, .brwrvr__item-card, .productThumbnailContainer, [data-id*='product'], [data-test-id='product-list-item'], [data-testid*='product-card'], [data-auto-id*='product-card'], article, [data-element='product-module'], .ok-card, .product-tile, .product-cell, .product-card, .ProductCard, [class*='product-card'], [class*='ProductCard'], li.product-item"
   ));
   if (cards.length === 0) {
     const links = document.querySelectorAll("a[href*='/itm/'], a[href*='~p~'], a[href*='/s/'], a[href*='/p/'], a[href*='/pd/'], a[href*='/prd/'], a[href*='/product/'], a[href*='product.do'], a[href*='.html']");
@@ -741,6 +685,11 @@ async def _scan_target_list(
                 await page.wait_for_selector(target["wait_selector"], timeout=8000)
             except Exception:
                 await page.wait_for_timeout(3000)
+            try:
+                await page.evaluate("window.scrollTo(0, 1200)")
+                await page.wait_for_timeout(1500)
+            except Exception:
+                pass
 
             extracted = await page.evaluate(EXTRACT_CARDS_JS)
             page_title = extracted.get("title", "")
@@ -854,7 +803,7 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
             )
             await proxy_ctx.route(
                 "**/*",
-                lambda route: route.abort() if route.request.resource_type in ("image", "media", "font", "stylesheet") else route.continue_(),
+                lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_(),
             )
             proxy_page = await proxy_ctx.new_page()
             await _scan_target_list(proxy_page, PROXY_TARGETS, db_promos, found_deals, store_samples, store_banner_promos, tag="[PROXY] ")
