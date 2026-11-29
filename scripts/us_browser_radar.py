@@ -124,10 +124,7 @@ TARGETS = [
         "url": "https://www.footlocker.com/category/sale.html?sort=price-asc",
         "wait_selector": ".ProductCard, [class*='ProductCard'], article, a[href*='/product/']",
     },
-]
-
-# US stores & Official eBay Brand Outlets scanned via optional US_PROXY_URL (images/media/fonts blocked to save proxy GBs)
-PROXY_TARGETS = [
+    # Official US Brand Outlets on eBay (free, no proxy)
     {
         "store": "eBay • Adidas Official",
         "prefix": "ebay_adidas",
@@ -161,6 +158,10 @@ PROXY_TARGETS = [
         "url": "https://www.ebay.com/str/asicsamerica?_sop=15",
         "wait_selector": "li.s-item, .brwrvr__item-card, article, a[href*='/itm/']",
     },
+]
+
+# Official US stores scanned via optional US_PROXY_URL (images/media/fonts blocked to save proxy GBs)
+PROXY_TARGETS = [
     {
         "store": "UnderArmour.com",
         "prefix": "underarmour",
@@ -202,6 +203,22 @@ PROXY_TARGETS = [
         "promo_key": "nordstromrack",
         "url": "https://www.nordstromrack.com/shop/men/shoes?sort=PercentOff",
         "wait_selector": "a[href*='/s/'], article",
+    },
+    {
+        "store": "ASOS.com",
+        "prefix": "asos",
+        "brand_prefix": None,
+        "promo_key": "asos",
+        "url": "https://www.asos.com/us/women/sale/cat/?cid=7046&sort=priceasc",
+        "wait_selector": "article[data-auto-id='productTile'], article, a[href*='/prd/']",
+    },
+    {
+        "store": "ASOS.com",
+        "prefix": "asos",
+        "brand_prefix": None,
+        "promo_key": "asos",
+        "url": "https://www.asos.com/us/men/sale/cat/?cid=8409&sort=priceasc",
+        "wait_selector": "article[data-auto-id='productTile'], article, a[href*='/prd/']",
     },
 ]
 
