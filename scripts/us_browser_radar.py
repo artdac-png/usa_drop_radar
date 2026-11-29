@@ -341,7 +341,7 @@ EXTRACT_CARDS_JS = """
       pct: pctMatch ? parseInt(pctMatch[1], 10) : null,
       image: imgSrc,
     });
-    if (results.length >= 30) break;
+    if (results.length >= 80) break;
   }
   return { title: document.title || "", promoText: pagePromoText, cards: results };
 }
@@ -654,28 +654,44 @@ async def send_telegram_deal(
     kb: dict,
     silent: bool,
 ) -> bool:
-    if image_url and image_url.startswith("http"):
+    for _ in range(2):
+        if image_url and image_url.startswith("http"):
+            payload = {
+                "chat_id": CHANNEL_ID,
+                "photo": image_url,
+                "caption": text[:1024],
+                "parse_mode": "HTML",
+                "reply_markup": kb,
+                "disable_notification": silent,
+            }
+            async with session.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto", json=payload, timeout=aiohttp.ClientTimeout(total=15)) as r:
+                if r.status == 200:
+                    return True
+                if r.status == 429:
+                    data = await r.json()
+                    wait_s = int((data.get("parameters") or {}).get("retry_after", 5)) + 1
+                    logger.info("⏳ Telegram 429 — жду %d сек...", wait_s)
+                    await asyncio.sleep(wait_s)
+                    continue
         payload = {
             "chat_id": CHANNEL_ID,
-            "photo": image_url,
-            "caption": text[:1024],
+            "text": text[:4096],
             "parse_mode": "HTML",
             "reply_markup": kb,
+            "disable_web_page_preview": False,
             "disable_notification": silent,
         }
-        async with session.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto", json=payload, timeout=aiohttp.ClientTimeout(total=15)) as r:
+        async with session.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", json=payload, timeout=aiohttp.ClientTimeout(total=15)) as r:
             if r.status == 200:
                 return True
-    payload = {
-        "chat_id": CHANNEL_ID,
-        "text": text[:4096],
-        "parse_mode": "HTML",
-        "reply_markup": kb,
-        "disable_web_page_preview": False,
-        "disable_notification": silent,
-    }
-    async with session.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", json=payload, timeout=aiohttp.ClientTimeout(total=15)) as r:
-        return r.status == 200
+            if r.status == 429:
+                data = await r.json()
+                wait_s = int((data.get("parameters") or {}).get("retry_after", 5)) + 1
+                logger.info("⏳ Telegram 429 — жду %d сек...", wait_s)
+                await asyncio.sleep(wait_s)
+                continue
+            return False
+    return False
 
 
 def is_already_posted(deal_id: str, title: str, brand: str, url: str, new_price: str) -> tuple[bool, str | None]:
@@ -904,7 +920,7 @@ async def run() -> None:
 
         posted = 0
         for d in deals:
-            if posted >= 10:
+            if posted >= 200:
                 break
             flag = f"🇺🇸 [США / US] • {d['store']}"
             disc = d.get("discount_pct")
@@ -993,7 +1009,7 @@ async def run() -> None:
             if await send_telegram_deal(session, post_text, d.get("image_url"), kb, silent=bot_main.is_quiet_hours()):
                 logger.info("✅ Опубликовано [%s]: %s (%s, -%s%%)", d["store"], d["title"][:60], d["eval_price"], disc or "?")
                 posted += 1
-                await asyncio.sleep(2)
+                await asyncio.sleep(3.2)
 
         logger.info("🏁 Готово: найдено %d кандидатов, опубликовано %d", len(deals), posted)
 
