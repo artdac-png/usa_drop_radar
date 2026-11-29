@@ -3120,13 +3120,31 @@ async def run_direct_store_radar():
 
 
 SERPER_SHOPPING_QUERIES: list[tuple[str, str]] = [
-    ("Calvin Klein", "calvin klein clearance sale men women"),
-    ("Lacoste", "lacoste sale men women"),
-    ("Adidas", "adidas sale sneakers apparel men women"),
+    ("Calvin Klein", "calvin klein official sale men women"),
+    ("Lacoste", "lacoste official sale men women"),
+    ("Adidas", "adidas official sale sneakers apparel"),
     ("New Balance", "joes new balance outlet sale shoes"),
     ("ASOS", "asos us sale sneakers hoodie jacket"),
     ("JD Sports", "jd sports us sale shoes apparel"),
 ]
+
+SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
+    "calvin klein",
+    "lacoste",
+    "adidas",
+    "joe's new balance",
+    "joes new balance",
+    "new balance",
+    "asos",
+    "jd sports",
+    "shopsimon",
+    "shop simon",
+    "nordstrom",
+    "foot locker",
+    "finish line",
+    "6pm",
+    "zappos",
+)
 
 
 async def scan_serper_shopping() -> list[dict]:
@@ -3162,6 +3180,9 @@ async def scan_serper_shopping() -> list[dict]:
                 link = (it.get("link") or "").strip()
                 source = (it.get("source") or "Google Shopping US").strip()
                 if not title or not price_raw or not link:
+                    continue
+                src_low = source.lower()
+                if "macy" in src_low or not any(ok in src_low for ok in SERPER_ALLOWED_SOURCES):
                     continue
                 if STOP_WORDS_REGEX.search(title):
                     continue
