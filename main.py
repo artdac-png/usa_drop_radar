@@ -2594,10 +2594,17 @@ NIKE_SALE_PAGES = [
     "https://www.nike.com/w/sale-accessories-equipment-3yaepzawwpw",
 ]
 
-SHOEBACCA_COLLECTIONS = [
-    "https://www.shoebacca.com/collections/clearance/products.json?limit=50",
-    "https://www.shoebacca.com/collections/mens-shoes/products.json?limit=50",
-    "https://www.shoebacca.com/collections/womens-shoes/products.json?limit=50",
+SHOPIFY_SALE_STORES: list[tuple[str, str, str, str]] = [
+    # (store_name, id_prefix, base_url, collection_json_url)
+    ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/clearance/products.json?limit=50"),
+    ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/mens-shoes/products.json?limit=50"),
+    ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/womens-shoes/products.json?limit=50"),
+    ("DTLR.com", "dtlr", "https://www.dtlr.com", "https://www.dtlr.com/collections/sale/products.json?limit=50"),
+    ("SneakerPolitics", "sneakerpolitics", "https://sneakerpolitics.com", "https://sneakerpolitics.com/collections/sale/products.json?limit=50"),
+    ("Bodega", "bodega", "https://bdgastore.com", "https://bdgastore.com/collections/sale/products.json?limit=50"),
+    ("ExtraButter", "extrabutter", "https://extrabutterny.com", "https://extrabutterny.com/collections/sale/products.json?limit=50"),
+    ("PackerShoes", "packer", "https://packershoes.com", "https://packershoes.com/collections/sale/products.json?limit=50"),
+    ("OnenessBoutique", "oneness", "https://www.onenessboutique.com", "https://www.onenessboutique.com/collections/sale/products.json?limit=50"),
 ]
 
 SIXPM_BRAND_SEARCHES = [
@@ -2658,19 +2665,21 @@ async def scan_nike_sale() -> list[dict]:
     return deals
 
 
-async def scan_shoebacca_sale() -> list[dict]:
+async def scan_shopify_stores_sale() -> list[dict]:
+    """Scan US Shopify sneaker/fashion outlets (Shoebacca, DTLR, Sneaker Politics, Bodega, Extra Butter, Packer, Oneness)."""
     deals: list[dict] = []
-    seen_handles: set[str] = set()
+    seen_keys: set[str] = set()
     try:
         async with AsyncSession() as s:
-            for col_url in SHOEBACCA_COLLECTIONS:
+            for store_name, id_prefix, base_url, col_url in SHOPIFY_SALE_STORES:
                 try:
                     r = await s.get(col_url, impersonate="chrome", timeout=15)
                     if r.status_code != 200:
                         continue
                     for p in (r.json().get("products") or []):
                         handle = p.get("handle")
-                        if not handle or handle in seen_handles:
+                        dedup_key = f"{id_prefix}:{handle}"
+                        if not handle or dedup_key in seen_keys:
                             continue
                         vendor = clean_text(p.get("vendor") or "")
                         raw_title = clean_text(p.get("title") or "")
@@ -2692,7 +2701,7 @@ async def scan_shoebacca_sale() -> list[dict]:
                         disc = int(round((cmp_p - cur) / cmp_p * 100))
                         if disc < MIN_DISCOUNT_PCT:
                             continue
-                        seen_handles.add(handle)
+                        seen_keys.add(dedup_key)
                         sizes = _dedupe_preserve_order([
                             str(v.get("option1") or v.get("title") or "").strip()
                             for v in avail_vars
@@ -2701,22 +2710,22 @@ async def scan_shoebacca_sale() -> list[dict]:
                         imgs = p.get("images") or []
                         img_url = imgs[0].get("src") if imgs and isinstance(imgs[0], dict) else None
                         deals.append({
-                            "deal_id": f"direct:shoebacca:{handle}",
-                            "store": "Shoebacca.com",
+                            "deal_id": f"direct:{dedup_key}",
+                            "store": store_name,
                             "brand": brand,
                             "title": full_title,
                             "price": f"${cur:.2f}",
                             "orig_price": f"${cmp_p:.2f}",
                             "discount_pct": disc,
-                            "url": f"https://www.shoebacca.com/products/{handle}",
+                            "url": f"{base_url}/products/{handle}",
                             "image_url": img_url,
                             "sizes": sizes,
                         })
                 except Exception as e:
-                    logger.debug("Shoebacca scan error (%s): %s", col_url, e)
-                await asyncio.sleep(1)
+                    logger.debug("Shopify scan error (%s): %s", store_name, e)
+                await asyncio.sleep(0.8)
     except Exception as e:
-        logger.warning("⚠️ Ошибка прямого сканера Shoebacca: %s", e)
+        logger.warning("⚠️ Ошибка прямого сканера Shopify-магазинов: %s", e)
     return deals
 
 
@@ -2894,13 +2903,13 @@ async def run_direct_store_radar():
     await asyncio.sleep(45)
     while True:
         try:
-            nike_deals, sb_deals, sixpm_deals, zappos_deals = await asyncio.gather(
+            nike_deals, shopify_deals, sixpm_deals, zappos_deals = await asyncio.gather(
                 scan_nike_sale(),
-                scan_shoebacca_sale(),
+                scan_shopify_stores_sale(),
                 scan_zappos_family_sale("www.6pm.com", "6pm.com", "6pm"),
                 scan_zappos_family_sale("www.zappos.com", "Zappos.com", "zappos"),
             )
-            all_direct = nike_deals + sb_deals + sixpm_deals + zappos_deals
+            all_direct = nike_deals + shopify_deals + sixpm_deals + zappos_deals
             # Rank by highest discount % first so the channel always gets the juiciest finds
             all_direct.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
             posted = 0
@@ -2910,8 +2919,8 @@ async def run_direct_store_radar():
                 if await publish_direct_deal(d):
                     posted += 1
             logger.info(
-                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Shoebacca:%d, 6pm:%d, Zappos:%d), опубликовано %d",
-                len(all_direct), len(nike_deals), len(sb_deals), len(sixpm_deals), len(zappos_deals), posted,
+                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Shopify:%d, 6pm:%d, Zappos:%d), опубликовано %d",
+                len(all_direct), len(nike_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), posted,
             )
         except Exception as e:
             logger.error("⚠️ Ошибка прямого сканера US-магазинов: %s", e)
@@ -3289,6 +3298,12 @@ def _source_name_from_deal_id(deal_id: str | None) -> str:
     mapping = [
         ("direct:nike:", "Nike.com (прямой)"),
         ("direct:shoebacca:", "Shoebacca (прямой)"),
+        ("direct:dtlr:", "DTLR (прямой)"),
+        ("direct:sneakerpolitics:", "SneakerPolitics (прямой)"),
+        ("direct:bodega:", "Bodega (прямой)"),
+        ("direct:extrabutter:", "ExtraButter (прямой)"),
+        ("direct:packer:", "PackerShoes (прямой)"),
+        ("direct:oneness:", "Oneness (прямой)"),
         ("direct:6pm:", "6pm.com (прямой)"),
         ("direct:zappos:", "Zappos.com (прямой)"),
         ("slickdeals", "Slickdeals"),
