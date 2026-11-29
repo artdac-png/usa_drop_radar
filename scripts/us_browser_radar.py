@@ -109,6 +109,51 @@ TARGETS = [
     },
 ]
 
+STORE_PROMO_CONFIG = {
+    "puma": {"cf": "us.puma.com", "cart": "https://us.puma.com/us/en/cart"},
+    "gapfactory": {"cf": "gapfactory.com", "cart": "https://www.gapfactory.com/shopping-bag"},
+    "gap": {"cf": "gap.com", "cart": "https://www.gap.com/shopping-bag"},
+    "footlocker": {"cf": "footlocker.com", "cart": "https://www.footlocker.com/cart"},
+}
+
+EXTRACT_CART_TOTAL_JS = """
+() => {
+  const txt = (document.body ? (document.body.innerText || "") : "").replace(/\\s+/g, " ");
+  const patterns = [
+    /(?:estimated\\s+total|order\\s+total|bag\\s+total|subtotal|total)[:\\s]*\\$(\\d+(?:\\.\\d{2})?)/ig,
+  ];
+  const found = [];
+  for (const pat of patterns) {
+    let m;
+    while ((m = pat.exec(txt)) !== null) {
+      const val = parseFloat(m[1]);
+      if (val >= 5 && val <= 2000) found.push(val);
+    }
+  }
+  if (found.length) return found[found.length - 1];
+  const all = (txt.match(/\\$\\d+\\.\\d{2}/g) || []).map(x => parseFloat(x.slice(1))).filter(v => v >= 5 && v <= 2000);
+  return all.length ? Math.max(...all) : null;
+}
+"""
+
+EXTRACT_COUPONFOLLOW_JS = """
+() => {
+  const codes = [];
+  const seen = new Set();
+  const nodes = document.querySelectorAll("[data-clipboard-text], [data-code], .code, [class*='coupon-code' i], [class*='promo-code' i]");
+  for (const el of nodes) {
+    const raw = (el.getAttribute("data-clipboard-text") || el.getAttribute("data-code") || el.innerText || "").trim().toUpperCase();
+    if (/^[A-Z0-9]{4,16}$/.test(raw) && !seen.has(raw)) {
+      seen.add(raw);
+      codes.push(raw);
+    }
+    if (codes.length >= 6) break;
+  }
+  const body = (document.body ? (document.body.innerText || "") : "").replace(/\\s+/g, " ").slice(0, 6000);
+  return { codes, body };
+}
+"""
+
 EXTRACT_CARDS_JS = """
 () => {
   const results = [];
@@ -241,7 +286,7 @@ def load_active_promos_from_db() -> dict[str, dict]:
     return promos
 
 
-def save_official_promo_to_db(promo_key: str, promo: dict) -> None:
+def save_official_promo_to_db(promo_key: str, promo: dict, source: str = "official") -> None:
     if not promo_key or not promo.get("code") or not promo.get("pct"):
         return
     try:
@@ -252,13 +297,147 @@ def save_official_promo_to_db(promo_key: str, promo: dict) -> None:
                 "pct": promo["pct"],
                 "fixed": None,
                 "fixed_cur": None,
-                "source": "official",
+                "source": source,
                 "updated_ts": time.time(),
             },
             on_conflict="brand_key",
         ).execute()
     except Exception as e:
         logger.warning("active_promos upsert warning: %s", e)
+
+
+async def fetch_couponfollow_codes(page, cf_slug: str) -> list[str]:
+    """Fetch top candidate promo codes from CouponFollow for a store domain."""
+    if not cf_slug:
+        return []
+    url = f"https://couponfollow.com/site/{cf_slug}"
+    codes: list[str] = []
+    try:
+        resp = await page.goto(url, wait_until="domcontentloaded", timeout=15000)
+        if not resp or resp.status >= 400:
+            logger.info("🏷 CouponFollow (%s): HTTP %s", cf_slug, resp.status if resp else 0)
+            return []
+        await page.wait_for_timeout(1500)
+        data = await page.evaluate(EXTRACT_COUPONFOLLOW_JS)
+        for c in data.get("codes", []):
+            if c not in BAD_PROMO_CODES and not c.isdigit() and c not in codes:
+                codes.append(c)
+        # Also parse explicit "code XYZ" mentions from CouponFollow text
+        p = extract_extra_promo(data.get("body", ""))
+        if p and p.get("code") and p["code"] not in codes:
+            codes.insert(0, p["code"])
+        logger.info("🏷 CouponFollow (%s): найдено кандидатов: %s", cf_slug, codes[:3])
+    except Exception as e:
+        logger.info("🏷 CouponFollow (%s) пропущен: %s", cf_slug, str(e)[:80])
+    return codes[:3]
+
+
+async def verify_promo_in_cart(page, sample_url: str, cart_url: str, candidate_codes: list[str]) -> dict | None:
+    """Add 1 test item to cart, apply candidate promo codes, and return the first code that truly lowers the cart total."""
+    if not sample_url or not cart_url or not candidate_codes:
+        return None
+    try:
+        resp = await page.goto(sample_url, wait_until="domcontentloaded", timeout=20000)
+        if not resp or resp.status >= 400:
+            return None
+        await page.wait_for_timeout(2000)
+
+        # Select an available size if required (try common size button selectors)
+        size_selectors = [
+            "button[data-test-id*='size' i]:not([disabled])",
+            "[data-testid*='size' i] button:not([disabled])",
+            "button[aria-label*='Size' i]:not([disabled])",
+            "label[class*='size' i]",
+            ".size-selector button:not([disabled])",
+        ]
+        for sel in size_selectors:
+            loc = page.locator(sel)
+            if await loc.count() > 0:
+                try:
+                    await loc.first.click(timeout=2500)
+                    await page.wait_for_timeout(500)
+                    break
+                except Exception:
+                    pass
+
+        # Click Add to Cart / Add to Bag
+        atc_selectors = [
+            "button[data-test-id*='add-to-cart' i]",
+            "button[data-testid*='add-to-cart' i]",
+            "button[data-testid*='add-to-bag' i]",
+            "button:has-text('Add to Cart')",
+            "button:has-text('Add to Bag')",
+            "button:has-text('ADD TO CART')",
+            "button:has-text('ADD TO BAG')",
+        ]
+        added = False
+        for sel in atc_selectors:
+            loc = page.locator(sel)
+            if await loc.count() > 0:
+                try:
+                    await loc.first.click(timeout=3000)
+                    added = True
+                    await page.wait_for_timeout(2500)
+                    break
+                except Exception:
+                    pass
+        if not added:
+            logger.info("🛒 Cart verify: не удалось нажать Add to Cart на %s", sample_url[:55])
+            return None
+
+        await page.goto(cart_url, wait_until="domcontentloaded", timeout=20000)
+        await page.wait_for_timeout(2500)
+        before_total = await page.evaluate(EXTRACT_CART_TOTAL_JS)
+        if not before_total:
+            logger.info("🛒 Cart verify (%s): не удалось прочитать сумму корзины", cart_url)
+            return None
+
+        # Expand promo code input if collapsed behind an accordion/button
+        for toggle_sel in [
+            "button:has-text('Promo')",
+            "button:has-text('Apply a Promo')",
+            "summary:has-text('Promo')",
+            "button:has-text('Coupon')",
+        ]:
+            loc = page.locator(toggle_sel)
+            if await loc.count() > 0:
+                try:
+                    await loc.first.click(timeout=2000)
+                    await page.wait_for_timeout(500)
+                    break
+                except Exception:
+                    pass
+
+        input_sel = "input[name*='promo' i], input[id*='promo' i], input[placeholder*='promo' i], input[placeholder*='code' i], input[name*='coupon' i], input[id*='coupon' i]"
+        promo_input = page.locator(input_sel)
+        if await promo_input.count() == 0:
+            logger.info("🛒 Cart verify (%s): поле промокода не найдено (сумма $%.2f)", cart_url, before_total)
+            return None
+
+        for code in candidate_codes[:3]:
+            try:
+                await promo_input.first.fill(code, timeout=2500)
+                apply_btn = page.locator("button:has-text('Apply'), button:has-text('APPLY'), button[type='submit']:has-text('Apply')")
+                if await apply_btn.count() > 0:
+                    await apply_btn.first.click(timeout=2500)
+                else:
+                    await promo_input.first.press("Enter")
+                await page.wait_for_timeout(2500)
+                after_total = await page.evaluate(EXTRACT_CART_TOTAL_JS)
+                if after_total and after_total < before_total - 0.50:
+                    pct = int(round((before_total - after_total) / before_total * 100))
+                    if 5 <= pct <= 75:
+                        logger.info(
+                            "✅ Cart verify (%s): код %s СРАБОТАЛ! $%.2f -> $%.2f (-%d%%)",
+                            cart_url, code, before_total, after_total, pct,
+                        )
+                        return {"code": code, "pct": pct, "auto_cart": False, "verified_in_cart": True}
+                logger.info("❌ Cart verify (%s): код %s не снизил цену ($%.2f)", cart_url, code, before_total)
+            except Exception as e:
+                logger.info("⚠️ Cart verify (%s) код %s ошибка: %s", cart_url, code, str(e)[:70])
+    except Exception as e:
+        logger.info("⚠️ Cart verify (%s) пропущен: %s", cart_url, str(e)[:80])
+    return None
 
 
 async def fetch_rates(session: aiohttp.ClientSession) -> None:
@@ -348,6 +527,9 @@ def is_already_posted(deal_id: str, title: str, brand: str, url: str, new_price:
 
 async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
     found_deals: list[dict] = []
+    store_samples: dict[str, str] = {}
+    store_banner_promos: dict[str, dict] = {}
+
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         context = await browser.new_context(
@@ -375,9 +557,13 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                 raw_cards = extracted.get("cards", [])
                 page_promo = extract_extra_promo(extracted.get("promoText", ""))
                 if page_promo and page_promo.get("code") and promo_key:
-                    save_official_promo_to_db(promo_key, page_promo)
+                    store_banner_promos[promo_key] = page_promo
+                    save_official_promo_to_db(promo_key, page_promo, source="official")
                 if not page_promo and promo_key and promo_key in db_promos:
                     page_promo = db_promos[promo_key]
+
+                if raw_cards and promo_key and promo_key not in store_samples:
+                    store_samples[promo_key] = raw_cards[0]["url"]
 
                 promo_log = (
                     f" | 🎟 {page_promo['code']} (-{page_promo['pct']}%)"
@@ -409,9 +595,6 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                     elif not disc and card_promo and card_promo.get("pct"):
                         disc = card_promo["pct"]
 
-                    if disc is not None and disc < bot_main.MIN_DISCOUNT_PCT:
-                        continue
-
                     clean_t = clean_card_title(c["text"], target.get("brand_prefix"))
                     if bot_main.STOP_WORDS_REGEX.search(clean_t):
                         continue
@@ -423,9 +606,12 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                     found_deals.append({
                         "deal_id": f"direct:{target['prefix']}:{bot_main.normalize_url_for_dedup(c['url'])}",
                         "store": store,
+                        "promo_key": promo_key,
                         "brand": brand,
                         "title": clean_t,
                         "price": cur_str,
+                        "cur_val": cur_val,
+                        "orig_val": orig_val,
                         "final_price": final_str if card_promo else None,
                         "eval_price": final_str,
                         "orig_price": orig_str,
@@ -436,8 +622,48 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                     })
             except Exception as e:
                 logger.warning("⚠️ Ошибка %s: %s", store, e)
+
+        # Stage 2: CouponFollow + real cart verification (1 test item per open store)
+        verified_by_store: dict[str, dict] = {}
+        for promo_key, sample_url in store_samples.items():
+            cfg = STORE_PROMO_CONFIG.get(promo_key)
+            if not cfg:
+                continue
+            candidates: list[str] = []
+            bp = store_banner_promos.get(promo_key)
+            if bp and bp.get("code"):
+                candidates.append(bp["code"])
+            cf_codes = await fetch_couponfollow_codes(page, cfg["cf"])
+            for c_code in cf_codes:
+                if c_code not in candidates:
+                    candidates.append(c_code)
+            if not candidates:
+                continue
+            verified = await verify_promo_in_cart(page, sample_url, cfg["cart"], candidates[:3])
+            if verified:
+                verified_by_store[promo_key] = verified
+                save_official_promo_to_db(promo_key, verified, source="verified_cart")
+
         await browser.close()
-    return found_deals
+
+    # Apply cart-verified promos & filter by MIN_DISCOUNT_PCT
+    final_deals: list[dict] = []
+    for d in found_deals:
+        vp = verified_by_store.get(d.get("promo_key", ""))
+        if vp:
+            d["promo"] = vp
+            final_val = round(d["cur_val"] * (1.0 - vp["pct"] / 100.0), 2)
+            d["final_price"] = f"${final_val:.2f}"
+            d["eval_price"] = d["final_price"]
+            if d.get("orig_val") and d["orig_val"] > final_val:
+                d["discount_pct"] = int(round((d["orig_val"] - final_val) / d["orig_val"] * 100))
+            elif not d.get("discount_pct") or vp["pct"] > d["discount_pct"]:
+                d["discount_pct"] = vp["pct"]
+        if d.get("discount_pct") is not None and d["discount_pct"] < bot_main.MIN_DISCOUNT_PCT:
+            continue
+        final_deals.append(d)
+
+    return final_deals
 
 
 async def run() -> None:
@@ -501,8 +727,9 @@ async def run() -> None:
             if p and d.get("final_price"):
                 final_multi = bot_main.format_price_multi(d["final_price"])
                 if p.get("code"):
+                    v_tag = ", ✅ проверено в корзине" if p.get("verified_in_cart") else ""
                     promo_block = (
-                        f"\n🎟 <b>Промокод:</b> <code>{html.escape(p['code'])}</code> (-{p['pct']}%)"
+                        f"\n🎟 <b>Промокод:</b> <code>{html.escape(p['code'])}</code> (-{p['pct']}%{v_tag})"
                         f"\n💰 <b>Итого с промокодом:</b> {html.escape(final_multi)}"
                     )
                 elif p.get("auto_cart"):

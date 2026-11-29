@@ -699,9 +699,9 @@ def is_official_brand_url(brand: str, url: str) -> bool:
 
 def _promo_source_priority(source: str | None) -> int:
     s = (source or "").lower()
-    if s in ("вручную", "почта"):
+    if s in ("вручную", "почта", "verified_cart"):
         return 3
-    if s in ("nike.com", "сайт магазина", "gas"):
+    if s in ("nike.com", "сайт магазина", "gas", "official"):
         return 2
     return 1
 
@@ -794,7 +794,8 @@ def format_promo_lines(price_str: str | None, promo: dict | None) -> list[str]:
     elif promo.get("fixed") and promo.get("fixed_cur"):
         sym = {"USD": "$", "GBP": "£", "EUR": "€"}.get(promo["fixed_cur"], "$")
         disc_desc = f" (-{sym}{promo['fixed']:.0f})"
-    lines = [f"🎟 <b>Промокод сегодня:</b> <code>{esc(code)}</code>{disc_desc}"]
+    verified_tag = " ✅" if (promo.get("source") or "").lower() == "verified_cart" else ""
+    lines = [f"🎟 <b>Промокод сегодня:</b> <code>{esc(code)}</code>{disc_desc}{verified_tag}"]
     discounted_multi = apply_promo_to_price(price_str, promo)
     if discounted_multi:
         lines.append(f"🔥 <b>С промокодом сейчас:</b> <code>{esc(discounted_multi)}</code>")
