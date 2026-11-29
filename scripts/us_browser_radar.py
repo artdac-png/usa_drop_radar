@@ -177,46 +177,6 @@ PROXY_TARGETS = [
         "url": "https://www.nordstromrack.com/shop/men/shoes?sort=PercentOff",
         "wait_selector": "a[href*='/s/'], article",
     },
-    {
-        "store": "ASOS.com",
-        "prefix": "asos",
-        "brand_prefix": None,
-        "promo_key": "asos",
-        "url": "https://www.asos.com/us/women/sale/cat/?cid=7046&sort=priceasc",
-        "wait_selector": "article[data-auto-id='productTile'], article, a[href*='/prd/']",
-    },
-    {
-        "store": "ASOS.com",
-        "prefix": "asos",
-        "brand_prefix": None,
-        "promo_key": "asos",
-        "url": "https://www.asos.com/us/men/sale/cat/?cid=8409&sort=priceasc",
-        "wait_selector": "article[data-auto-id='productTile'], article, a[href*='/prd/']",
-    },
-    {
-        "store": "CalvinKlein.us",
-        "prefix": "calvinklein",
-        "brand_prefix": "Calvin Klein",
-        "promo_key": "calvinklein",
-        "url": "https://www.calvinklein.us/en/sale",
-        "wait_selector": ".product-tile, [data-testid*='product'], article, a[href*='.html']",
-    },
-    {
-        "store": "Levis.com",
-        "prefix": "levis",
-        "brand_prefix": "Levi's",
-        "promo_key": "levis",
-        "url": "https://www.levi.com/US/en_US/sale/c/levi_clothing_sale_us",
-        "wait_selector": ".product-cell, [data-testid*='product'], article, a[href*='/p/']",
-    },
-    {
-        "store": "Lacoste.com",
-        "prefix": "lacoste",
-        "brand_prefix": "Lacoste",
-        "promo_key": "lacoste",
-        "url": "https://www.lacoste.com/us/lacoste/sale/",
-        "wait_selector": ".js-product-tile, .product-tile, article, a[href*='.html']",
-    },
 ]
 
 STORE_PROMO_CONFIG = {
