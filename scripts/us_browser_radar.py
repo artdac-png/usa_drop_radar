@@ -42,28 +42,40 @@ supabase = create_client(SUPABASE_URL, SUPABASE_KEY)
 
 TARGETS = [
     {
+        "store": "Puma.com",
+        "prefix": "puma",
+        "url": "https://us.puma.com/us/en/sale/all-sale?sort=price-low-to-high",
+        "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
+    },
+    {
+        "store": "Puma.com",
+        "prefix": "puma",
+        "url": "https://us.puma.com/us/en/women/sale?sort=price-low-to-high",
+        "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
+    },
+    {
+        "store": "Puma.com",
+        "prefix": "puma",
+        "url": "https://us.puma.com/us/en/men/sale?sort=price-low-to-high",
+        "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
+    },
+    {
+        "store": "NordstromRack.com",
+        "prefix": "nordstromrack",
+        "url": "https://www.nordstromrack.com/shop/women/shoes?sort=PercentOff",
+        "wait_selector": "a[href*='/s/'], article",
+    },
+    {
         "store": "NordstromRack.com",
         "prefix": "nordstromrack",
         "url": "https://www.nordstromrack.com/shop/men/shoes?sort=PercentOff",
-        "wait_selector": "article, [data-element='product-module']",
+        "wait_selector": "a[href*='/s/'], article",
     },
     {
         "store": "NordstromRack.com",
         "prefix": "nordstromrack",
         "url": "https://www.nordstromrack.com/search?keyword=ugg&sort=PercentOff",
-        "wait_selector": "article, [data-element='product-module']",
-    },
-    {
-        "store": "Puma.com",
-        "prefix": "puma",
-        "url": "https://us.puma.com/us/en/sale/all-sale",
-        "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
-    },
-    {
-        "store": "JoesNewBalance",
-        "prefix": "joesnb",
-        "url": "https://www.joesnewbalanceoutlet.com/men/shoes/?srule=percent-off-high-to-low",
-        "wait_selector": ".product-tile, .product",
+        "wait_selector": "a[href*='/s/'], article",
     },
 ]
 
@@ -71,11 +83,21 @@ EXTRACT_CARDS_JS = """
 () => {
   const results = [];
   const seen = new Set();
-  const cards = document.querySelectorAll(
-    "article, [data-element='product-module'], [data-test-id='product-list-item'], .product-tile, li.product-item"
-  );
+  let cards = Array.from(document.querySelectorAll(
+    "[data-test-id='product-list-item'], article, [data-element='product-module'], .product-tile, li.product-item"
+  ));
+  if (cards.length === 0) {
+    // Fallback: locate product links like /s/... or /pd/... and walk up to their card container
+    const links = document.querySelectorAll("a[href*='/s/'], a[href*='/pd/']");
+    const parents = new Set();
+    for (const a of links) {
+      const box = a.closest("article, li, section, div");
+      if (box) parents.add(box);
+    }
+    cards = Array.from(parents);
+  }
   for (const card of cards) {
-    const a = card.querySelector("a[href]");
+    const a = card.querySelector("a[href]") || (card.tagName === "A" ? card : null);
     if (!a) continue;
     const href = a.href;
     if (!href || seen.has(href)) continue;
@@ -90,13 +112,13 @@ EXTRACT_CARDS_JS = """
     results.push({
       url: href,
       text: text.slice(0, 260),
-      prices: prices.slice(0, 3),
+      prices: prices.slice(0, 4),
       pct: pctMatch ? parseInt(pctMatch[1], 10) : null,
       image: imgSrc,
     });
     if (results.length >= 30) break;
   }
-  return results;
+  return { title: document.title || "", cards: results };
 }
 """
 
@@ -209,29 +231,30 @@ async def scrape_store_cards() -> list[dict]:
                 except Exception:
                     await page.wait_for_timeout(3000)
 
-                raw_cards = await page.evaluate(EXTRACT_CARDS_JS)
-                logger.info("🌐 %s (%s): HTTP %s | найдено карточек: %d", store, url[:55], status, len(raw_cards))
+                extracted = await page.evaluate(EXTRACT_CARDS_JS)
+                page_title = extracted.get("title", "")
+                raw_cards = extracted.get("cards", [])
+                logger.info("🌐 %s (%s): HTTP %s | title=%r | карточек: %d", store, url[:50], status, page_title[:45], len(raw_cards))
+                if raw_cards:
+                    logger.info("   sample: %r | prices=%s", raw_cards[0]["text"][:90], raw_cards[0]["prices"])
 
                 for c in raw_cards:
                     prices = c["prices"]
-                    # Lowest price is current sale price; highest is original price
                     nums = sorted([(float(x.replace("$", "")), x) for x in prices], key=lambda t: t[0])
                     cur_val, cur_str = nums[0]
                     orig_val, orig_str = (nums[-1] if len(nums) >= 2 and nums[-1][0] > cur_val else (None, None))
                     disc = c.get("pct")
                     if not disc and orig_val and orig_val > cur_val:
                         disc = int(round((orig_val - cur_val) / orig_val * 100))
-                    if not disc or disc < bot_main.MIN_DISCOUNT_PCT:
+                    # Allow cards that have a valid discount >= 35%, OR a single sale price on /sale/ that passes our sniper cap
+                    if disc is not None and disc < bot_main.MIN_DISCOUNT_PCT:
                         continue
 
-                    # Clean title from card text (remove price/rating noise)
                     clean_t = re.sub(r"\$\d+(?:\.\d{2})?.*", "", c["text"]).strip(" -|•")
                     if len(clean_t) < 5:
                         clean_t = c["text"][:100]
                     if store == "Puma.com" and "puma" not in clean_t.lower():
                         clean_t = f"PUMA {clean_t}"
-                    elif store == "JoesNewBalance" and "new balance" not in clean_t.lower():
-                        clean_t = f"New Balance {clean_t}"
 
                     brand = bot_main.find_matched_brand(clean_t)
                     if not brand:
@@ -259,14 +282,15 @@ async def run() -> None:
         await fetch_rates(session)
         bot_username = await get_bot_username(session)
         deals = await scrape_store_cards()
-        deals.sort(key=lambda d: d["discount_pct"], reverse=True)
+        deals.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
 
         posted = 0
         for d in deals:
             if posted >= 6:
                 break
             flag = f"🇺🇸 [США / US] • {d['store']}"
-            should_post, is_sniper = bot_main.evaluate_sniper_deal(d["title"], d["price"], d["discount_pct"], flag)
+            disc = d.get("discount_pct")
+            should_post, is_sniper = bot_main.evaluate_sniper_deal(d["title"], d["price"], disc, flag)
             if not should_post:
                 continue
             already, prev_price = is_already_posted(d["deal_id"], d["title"], d["brand"], d["url"], d["price"])
@@ -283,7 +307,7 @@ async def run() -> None:
                         "brand": d["brand"],
                         "price": d["price"],
                         "url": d["url"],
-                        "discount_pct": d["discount_pct"],
+                        "discount_pct": disc,
                     })
                     .execute()
                 )
@@ -295,7 +319,7 @@ async def run() -> None:
             price_multi = bot_main.format_price_multi(d["price"])
             orig_part = f" (было {html.escape(d['orig_price'])})" if d.get("orig_price") else ""
             sniper_badge = "⚡ <b>СУПЕР-ЦЕНА!</b>\n" if is_sniper else ""
-            top_badge = f"🔥🔥🔥 <b>ТОП ДРОП (-{d['discount_pct']}%)</b>\n" if d["discount_pct"] >= 50 else f"🔥 <b>Скидка -{d['discount_pct']}%</b>\n"
+            top_badge = f"🔥🔥🔥 <b>ТОП ДРОП (-{disc}%)</b>\n" if (disc and disc >= 50) else (f"🔥 <b>Скидка -{disc}%</b>\n" if disc else "")
             drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {html.escape(prev_price)})!</b>\n" if prev_price else ""
 
             post_text = (
@@ -313,7 +337,7 @@ async def run() -> None:
             kb = {"inline_keyboard": buttons}
 
             if await send_telegram_deal(session, post_text, d.get("image_url"), kb, silent=bot_main.is_quiet_hours()):
-                logger.info("✅ Опубликовано [%s]: %s (%s, -%d%%)", d["store"], d["title"][:60], d["price"], d["discount_pct"])
+                logger.info("✅ Опубликовано [%s]: %s (%s, -%s%%)", d["store"], d["title"][:60], d["price"], disc or "?")
                 posted += 1
                 await asyncio.sleep(2)
 
