@@ -2557,7 +2557,7 @@ async def fetch_feed(source: dict):
                 async with http_session.get(
                     GAS_PROXY_URL,
                     params={"url": url, "raw": "1"},
-                    timeout=aiohttp.ClientTimeout(total=15),
+                    timeout=aiohttp.ClientTimeout(total=25),
                 ) as g_resp:
                     if g_resp.status == 200:
                         raw_xml = await g_resp.text()
@@ -2808,7 +2808,7 @@ async def publish_direct_deal(deal: dict) -> bool:
     brand = deal["brand"]
     title = deal["title"]
     price = deal["price"]
-    disc = deal["discount_pct"]
+    disc = deal.get("discount_pct") or None
     target_link = deal["url"]
     deal_id = deal["deal_id"]
     flag = f"🇺🇸 [США / US] • {deal['store']}"
@@ -2865,7 +2865,8 @@ async def publish_direct_deal(deal: dict) -> bool:
     price_with_multi = format_price_multi(price)
     orig_part = f" (было {esc(deal['orig_price'])})" if deal.get("orig_price") else ""
     sniper_badge = "⚡ <b>СУПЕР-ЦЕНА!</b>\n" if is_sniper else ""
-    top_badge = f"🔥🔥🔥 <b>ТОП ДРОП (-{disc}%)</b>\n" if disc >= 50 else (f"🔥 <b>Скидка -{disc}%</b>\n" if disc > 0 else "")
+    disc_num = disc or 0
+    top_badge = f"🔥🔥🔥 <b>ТОП ДРОП (-{disc_num}%)</b>\n" if disc_num >= 50 else (f"🔥 <b>Скидка -{disc_num}%</b>\n" if disc_num > 0 else "")
     drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {esc(prev_price)})!</b>\n" if prev_price else ""
 
     promo_lines = []
@@ -2914,7 +2915,7 @@ async def publish_direct_deal(deal: dict) -> bool:
             disable_notification=is_quiet_hours(),
         )
         remember_deal(deal_id, title)
-        logger.info("🎯 Direct Sale [%s]: [%s] %s (%s, -%d%%)", deal["store"], brand, title[:60], price, disc)
+        logger.info("🎯 Direct Sale [%s]: [%s] %s (%s, -%d%%)", deal["store"], brand, title[:60], price, disc_num)
         await notify_matching_user_alerts(title, brand, post_text, image_url, kb)
         await asyncio.sleep(3)
         return True
@@ -3145,7 +3146,7 @@ async def scan_serper_shopping() -> list[dict]:
                     "https://google.serper.dev/shopping",
                     json=payload,
                     headers=headers,
-                    timeout=aiohttp.ClientTimeout(total=15),
+                    timeout=aiohttp.ClientTimeout(total=25),
                 ) as r:
                     if r.status != 200:
                         logger.warning("⚠️ Serper Shopping (%s): HTTP %s", label, r.status)
