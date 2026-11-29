@@ -1,6 +1,7 @@
 """
 GitHub Actions US Browser Radar (Playwright Chromium on US runners, 0% load on Oracle Cloud).
-Scans JS-rendered US Sale catalogs (Nordstrom Rack, Puma US, Joe's New Balance),
+Scans JS-rendered US Sale catalogs (Puma US, Gap Factory, Gap, Foot Locker),
+auto-detects site-wide & card-level extra promo codes/discounts, computes final prices,
 applies the same brand + category sniper + 7-day dedup rules, and posts top deals to Telegram.
 """
 import asyncio
@@ -9,6 +10,7 @@ import logging
 import os
 import re
 import sys
+import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
@@ -45,6 +47,7 @@ TARGETS = [
         "store": "Puma.com",
         "prefix": "puma",
         "brand_prefix": "PUMA",
+        "promo_key": "puma",
         "url": "https://us.puma.com/us/en/sale/all-sale?sort=price-low-to-high",
         "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
     },
@@ -52,6 +55,7 @@ TARGETS = [
         "store": "Puma.com",
         "prefix": "puma",
         "brand_prefix": "PUMA",
+        "promo_key": "puma",
         "url": "https://us.puma.com/us/en/women/sale?sort=price-low-to-high",
         "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
     },
@@ -59,62 +63,15 @@ TARGETS = [
         "store": "Puma.com",
         "prefix": "puma",
         "brand_prefix": "PUMA",
+        "promo_key": "puma",
         "url": "https://us.puma.com/us/en/men/sale?sort=price-low-to-high",
         "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
-    },
-    {
-        "store": "UnderArmour.com",
-        "prefix": "underarmour",
-        "brand_prefix": "Under Armour",
-        "url": "https://www.underarmour.com/en-us/c/outlet/?srule=price-low-to-high",
-        "wait_selector": "[data-testid*='product'], article, a[href*='/p/']",
-    },
-    {
-        "store": "Adidas.com",
-        "prefix": "adidas",
-        "brand_prefix": "Adidas",
-        "url": "https://www.adidas.com/us/sale?sort=price-low-to-high",
-        "wait_selector": "[data-testid*='product-card'], [data-auto-id*='product-card'], article, a[href*='.html']",
-    },
-    {
-        "store": "Levis.com",
-        "prefix": "levis",
-        "brand_prefix": "Levi's",
-        "url": "https://www.levi.com/US/en_US/sale/c/levi_clothing_sale_us",
-        "wait_selector": ".product-cell, [data-testid*='product'], article, a[href*='/p/']",
-    },
-    {
-        "store": "CalvinKlein.us",
-        "prefix": "calvinklein",
-        "brand_prefix": "Calvin Klein",
-        "url": "https://www.calvinklein.us/en/sale",
-        "wait_selector": ".product-tile, [data-testid*='product'], article, a[href*='.html']",
-    },
-    {
-        "store": "Lacoste.com",
-        "prefix": "lacoste",
-        "brand_prefix": "Lacoste",
-        "url": "https://www.lacoste.com/us/lacoste/sale/",
-        "wait_selector": ".js-product-tile, .product-tile, article, a[href*='.html']",
-    },
-    {
-        "store": "Gap.com",
-        "prefix": "gap",
-        "brand_prefix": "Gap",
-        "url": "https://www.gap.com/browse/sale/women?cid=65179",
-        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
-    },
-    {
-        "store": "Gap.com",
-        "prefix": "gap",
-        "brand_prefix": "Gap",
-        "url": "https://www.gap.com/browse/sale/men?cid=65289",
-        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
     {
         "store": "GapFactory.com",
         "prefix": "gapfactory",
         "brand_prefix": "Gap Factory",
+        "promo_key": "gapfactory",
         "url": "https://www.gapfactory.com/browse/clearance/women?cid=1092772",
         "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
@@ -122,73 +79,33 @@ TARGETS = [
         "store": "GapFactory.com",
         "prefix": "gapfactory",
         "brand_prefix": "Gap Factory",
+        "promo_key": "gapfactory",
         "url": "https://www.gapfactory.com/browse/clearance/men?cid=1092771",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "Gap.com",
+        "prefix": "gap",
+        "brand_prefix": "Gap",
+        "promo_key": "gap",
+        "url": "https://www.gap.com/browse/category.do?cid=65179",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "Gap.com",
+        "prefix": "gap",
+        "brand_prefix": "Gap",
+        "promo_key": "gap",
+        "url": "https://www.gap.com/browse/category.do?cid=65289",
         "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
     {
         "store": "FootLocker.com",
         "prefix": "footlocker",
         "brand_prefix": None,
+        "promo_key": "footlocker",
         "url": "https://www.footlocker.com/category/sale.html?sort=price-asc",
         "wait_selector": ".ProductCard, [class*='ProductCard'], article, a[href*='/product/']",
-    },
-    {
-        "store": "JDSports.com",
-        "prefix": "jdsports",
-        "brand_prefix": None,
-        "url": "https://www.jdsports.com/store/sale",
-        "wait_selector": ".product-card, [class*='product-card'], article, a[href*='/product/']",
-    },
-    {
-        "store": "ASOS.com",
-        "prefix": "asos",
-        "brand_prefix": None,
-        "url": "https://www.asos.com/us/women/sale/cat/?cid=7046&sort=priceasc",
-        "wait_selector": "article[data-auto-id='productTile'], article, a[href*='/prd/']",
-    },
-    {
-        "store": "ASOS.com",
-        "prefix": "asos",
-        "brand_prefix": None,
-        "url": "https://www.asos.com/us/men/sale/cat/?cid=8409&sort=priceasc",
-        "wait_selector": "article[data-auto-id='productTile'], article, a[href*='/prd/']",
-    },
-    {
-        "store": "Crocs.com",
-        "prefix": "crocs",
-        "brand_prefix": "Crocs",
-        "footwear_only": True,
-        "url": "https://www.crocs.com/c/sale/women?srule=price-low-to-high",
-        "wait_selector": ".ok-card, .product-tile, [data-testid*='product'], article, a[href*='.html']",
-    },
-    {
-        "store": "Crocs.com",
-        "prefix": "crocs",
-        "brand_prefix": "Crocs",
-        "footwear_only": True,
-        "url": "https://www.crocs.com/c/sale/men?srule=price-low-to-high",
-        "wait_selector": ".ok-card, .product-tile, [data-testid*='product'], article, a[href*='.html']",
-    },
-    {
-        "store": "NordstromRack.com",
-        "prefix": "nordstromrack",
-        "brand_prefix": None,
-        "url": "https://www.nordstromrack.com/shop/women/shoes?sort=PercentOff",
-        "wait_selector": "a[href*='/s/'], article",
-    },
-    {
-        "store": "NordstromRack.com",
-        "prefix": "nordstromrack",
-        "brand_prefix": None,
-        "url": "https://www.nordstromrack.com/shop/men/shoes?sort=PercentOff",
-        "wait_selector": "a[href*='/s/'], article",
-    },
-    {
-        "store": "NordstromRack.com",
-        "prefix": "nordstromrack",
-        "brand_prefix": None,
-        "url": "https://www.nordstromrack.com/search?keyword=ugg&sort=PercentOff",
-        "wait_selector": "a[href*='/s/'], article",
     },
 ]
 
@@ -196,12 +113,25 @@ EXTRACT_CARDS_JS = """
 () => {
   const results = [];
   const seen = new Set();
+
+  // Collect promo banner text from header / announcement bars / hero banners
+  const bannerNodes = document.querySelectorAll(
+    "header, [role='banner'], [class*='promo' i], [class*='banner' i], [class*='announcement' i], [data-test-id*='promo' i], [data-testid*='promo' i]"
+  );
+  const bannerParts = [];
+  for (const el of bannerNodes) {
+    const t = (el.innerText || "").replace(/\\s+/g, " ").trim();
+    if (t && t.length >= 8 && t.length <= 400) bannerParts.push(t);
+    if (bannerParts.length >= 12) break;
+  }
+  const bodyHead = (document.body ? (document.body.innerText || "") : "").replace(/\\s+/g, " ").slice(0, 2500);
+  const pagePromoText = (bannerParts.join(" | ") + " | " + bodyHead).slice(0, 4500);
+
   let cards = Array.from(document.querySelectorAll(
-    "[data-test-id='product-list-item'], [data-testid*='product-card'], [data-auto-id*='product-card'], article, [data-element='product-module'], .ok-card, .product-tile, .product-cell, .product-card, .ProductCard, [class*='product-card'], [class*='ProductCard'], li.product-item"
+    "[data-test-id='product-list-item'], [data-testid*='product-card'], [data-auto-id*='product-card'], article, [data-element='product-module'], .product-tile, .product-cell, .product-card, .ProductCard, [class*='product-card'], [class*='ProductCard'], li.product-item"
   ));
   if (cards.length === 0) {
-    // Fallback: locate product links like /s/..., /p/..., /pd/..., /product/..., product.do, or .html and walk up to their card container
-    const links = document.querySelectorAll("a[href*='/s/'], a[href*='/p/'], a[href*='/pd/'], a[href*='/prd/'], a[href*='/product/'], a[href*='product.do'], a[href*='.html']");
+    const links = document.querySelectorAll("a[href*='/s/'], a[href*='/p/'], a[href*='/pd/'], a[href*='/product/'], a[href*='product.do'], a[href*='.html']");
     const parents = new Set();
     for (const a of links) {
       const box = a.closest("article, li, section, div");
@@ -224,16 +154,111 @@ EXTRACT_CARDS_JS = """
     seen.add(href);
     results.push({
       url: href,
-      text: text.slice(0, 260),
+      text: text.slice(0, 300),
       prices: prices.slice(0, 4),
       pct: pctMatch ? parseInt(pctMatch[1], 10) : null,
       image: imgSrc,
     });
     if (results.length >= 30) break;
   }
-  return { title: document.title || "", cards: results };
+  return { title: document.title || "", promoText: pagePromoText, cards: results };
 }
 """
+
+BAD_PROMO_CODES = {
+    "OFF", "SALE", "CODE", "EXTRA", "SAVE", "DEAL", "FREE", "SHIP", "SHIPPING",
+    "CART", "BAG", "NOW", "ONLY", "TODAY", "SHOP", "ONLINE", "STORE", "APPLY",
+    "APPLIED", "EXCLUSIONS", "DETAILS", "TERMS", "VALID", "MORE", "ALL", "SELECT",
+    "ITEMS", "STYLES", "WITH", "PROMO", "COUPON", "DISCOUNT", "SAVINGS", "CHECKOUT",
+}
+
+
+def extract_extra_promo(text: str | None) -> dict | None:
+    """Extract extra promo code (e.g. 'EXTRA 20% SAVINGS WITH CODE CHEER') or auto in-cart extra % off."""
+    if not text:
+        return None
+    t = re.sub(r"\s+", " ", text).strip()
+
+    # 1. Explicit % off + promo code (never cross another '%' so "UP TO 60% OFF + EXTRA 20% WITH CODE CHEER" captures 20%, not 60%)
+    patterns_code = [
+        r"(?:extra|additional)\s+(\d{1,2})%\s*(?:off|savings?|discount)[^.|\n%]{0,45}?(?:with\s+)?(?:promo\s+)?code[:\s]+([A-Z0-9]{3,16})\b",
+        r"(\d{1,2})%\s*(?:off|savings?|discount)[^.|\n%]{0,45}?(?:with\s+)?(?:promo\s+)?code[:\s]+([A-Z0-9]{3,16})\b",
+        r"(?:use\s+)?(?:promo\s+)?code[:\s]+([A-Z0-9]{3,16})\b[^.|\n%]{0,45}?(?:for\s+)?(?:an?\s+)?(?:extra\s+)?(\d{1,2})%\s*(?:off|savings?|discount)",
+    ]
+    for idx, pat in enumerate(patterns_code):
+        for m in re.finditer(pat, t, re.IGNORECASE):
+            if idx in (0, 1):
+                pct_s, code = m.group(1), m.group(2).upper()
+            else:
+                code, pct_s = m.group(1).upper(), m.group(2)
+            pct = int(pct_s)
+            if 5 <= pct <= 75 and code not in BAD_PROMO_CODES and not code.isdigit():
+                return {"code": code, "pct": pct, "auto_cart": False}
+
+    # 2. Automatic extra % off in cart / at checkout (no code required, e.g. Gap Factory "Extra 50% off at checkout")
+    m_cart = re.search(
+        r"(?:extra|additional)\s+(\d{1,2})%\s*off\s+(?:in\s+(?:cart|bag)|at\s+checkout)",
+        t,
+        re.IGNORECASE,
+    )
+    if m_cart:
+        pct = int(m_cart.group(1))
+        if 5 <= pct <= 75:
+            return {"code": None, "pct": pct, "auto_cart": True}
+
+    return None
+
+
+def clean_card_title(raw_text: str, brand_prefix: str | None) -> str:
+    clean_t = re.sub(r"\$\d+(?:\.\d{2})?.*", "", raw_text).strip(" -|•")
+    if len(clean_t) < 5:
+        clean_t = raw_text[:100]
+    # Remove noisy UI badges like "2 COLORS", "1 COLOR", "NEW", "BESTSELLER", "ONLINE EXCLUSIVE"
+    clean_t = re.sub(
+        r"^(?:\d+\s+colors?|new(?:\s+arrival)?|best\s*seller|online\s+exclusive|limited\s+edition|member\s+exclusive|quick\s+view|extra\s+\d+%[^|•]+)\b[\s\-|•]*",
+        "",
+        clean_t,
+        flags=re.IGNORECASE,
+    ).strip(" -|•")
+    if brand_prefix and brand_prefix.lower() not in clean_t.lower():
+        clean_t = f"{brand_prefix} {clean_t}"
+    return clean_t[:140]
+
+
+def load_active_promos_from_db() -> dict[str, dict]:
+    promos: dict[str, dict] = {}
+    try:
+        rows = supabase.table("active_promos").select("*").execute().data or []
+        now = time.time()
+        for r in rows:
+            bk = (r.get("brand_key") or "").strip().lower()
+            code = (r.get("code") or "").strip().upper()
+            ts = float(r.get("updated_ts") or 0)
+            if bk and code and (now - ts) < bot_main.PROMO_TTL_SECONDS:
+                promos[bk] = {"code": code, "pct": r.get("pct"), "auto_cart": False}
+    except Exception as e:
+        logger.warning("active_promos load warning: %s", e)
+    return promos
+
+
+def save_official_promo_to_db(promo_key: str, promo: dict) -> None:
+    if not promo_key or not promo.get("code") or not promo.get("pct"):
+        return
+    try:
+        supabase.table("active_promos").upsert(
+            {
+                "brand_key": promo_key.lower(),
+                "code": promo["code"],
+                "pct": promo["pct"],
+                "fixed": None,
+                "fixed_cur": None,
+                "source": "official",
+                "updated_ts": time.time(),
+            },
+            on_conflict="brand_key",
+        ).execute()
+    except Exception as e:
+        logger.warning("active_promos upsert warning: %s", e)
 
 
 async def fetch_rates(session: aiohttp.ClientSession) -> None:
@@ -321,7 +346,7 @@ def is_already_posted(deal_id: str, title: str, brand: str, url: str, new_price:
     return False, None
 
 
-async def scrape_store_cards() -> list[dict]:
+async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
     found_deals: list[dict] = []
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
@@ -336,6 +361,7 @@ async def scrape_store_cards() -> list[dict]:
         for target in TARGETS:
             store = target["store"]
             url = target["url"]
+            promo_key = target.get("promo_key", "")
             try:
                 resp = await page.goto(url, wait_until="domcontentloaded", timeout=25000)
                 status = resp.status if resp else 0
@@ -347,36 +373,47 @@ async def scrape_store_cards() -> list[dict]:
                 extracted = await page.evaluate(EXTRACT_CARDS_JS)
                 page_title = extracted.get("title", "")
                 raw_cards = extracted.get("cards", [])
-                logger.info("🌐 %s (%s): HTTP %s | title=%r | карточек: %d", store, url[:50], status, page_title[:45], len(raw_cards))
-                if raw_cards:
-                    logger.info("   sample: %r | prices=%s", raw_cards[0]["text"][:90], raw_cards[0]["prices"])
+                page_promo = extract_extra_promo(extracted.get("promoText", ""))
+                if page_promo and page_promo.get("code") and promo_key:
+                    save_official_promo_to_db(promo_key, page_promo)
+                if not page_promo and promo_key and promo_key in db_promos:
+                    page_promo = db_promos[promo_key]
+
+                promo_log = (
+                    f" | 🎟 {page_promo['code']} (-{page_promo['pct']}%)"
+                    if (page_promo and page_promo.get("code"))
+                    else (f" | 🏷 -{page_promo['pct']}% в корзине" if page_promo else "")
+                )
+                logger.info(
+                    "🌐 %s (%s): HTTP %s | title=%r | карточек: %d%s",
+                    store, url[:50], status, page_title[:45], len(raw_cards), promo_log,
+                )
 
                 for c in raw_cards:
                     prices = c["prices"]
                     nums = sorted([(float(x.replace("$", "")), x) for x in prices], key=lambda t: t[0])
                     cur_val, cur_str = nums[0]
                     orig_val, orig_str = (nums[-1] if len(nums) >= 2 and nums[-1][0] > cur_val else (None, None))
+
+                    # Card-level promo overrides page-level promo if present
+                    card_promo = extract_extra_promo(c["text"]) or page_promo
+                    final_val = cur_val
+                    final_str = cur_str
+                    if card_promo and card_promo.get("pct"):
+                        final_val = round(cur_val * (1.0 - card_promo["pct"] / 100.0), 2)
+                        final_str = f"${final_val:.2f}"
+
                     disc = c.get("pct")
-                    if not disc and orig_val and orig_val > cur_val:
-                        disc = int(round((orig_val - cur_val) / orig_val * 100))
-                    # Allow cards that have a valid discount >= 35%, OR a single sale price on /sale/ that passes our sniper cap
+                    if orig_val and orig_val > final_val:
+                        disc = int(round((orig_val - final_val) / orig_val * 100))
+                    elif not disc and card_promo and card_promo.get("pct"):
+                        disc = card_promo["pct"]
+
                     if disc is not None and disc < bot_main.MIN_DISCOUNT_PCT:
                         continue
 
-                    clean_t = re.sub(r"\$\d+(?:\.\d{2})?.*", "", c["text"]).strip(" -|•")
-                    if len(clean_t) < 5:
-                        clean_t = c["text"][:100]
-                    bp = target.get("brand_prefix")
-                    if bp and bp.lower() not in clean_t.lower():
-                        clean_t = f"{bp} {clean_t}"
-
+                    clean_t = clean_card_title(c["text"], target.get("brand_prefix"))
                     if bot_main.STOP_WORDS_REGEX.search(clean_t):
-                        continue
-                    if target.get("footwear_only") and re.search(
-                        r"\b(?:jibbitz|charm|charms|sock|socks|bag|tote|backpack|pouch|hat|cap|beanie|lanyard|pack|tee|shirt|hoodie|jacket|shorts|pants|case|wallet)\b",
-                        clean_t,
-                        re.IGNORECASE,
-                    ):
                         continue
 
                     brand = bot_main.find_matched_brand(clean_t)
@@ -387,10 +424,13 @@ async def scrape_store_cards() -> list[dict]:
                         "deal_id": f"direct:{target['prefix']}:{bot_main.normalize_url_for_dedup(c['url'])}",
                         "store": store,
                         "brand": brand,
-                        "title": clean_t[:140],
+                        "title": clean_t,
                         "price": cur_str,
+                        "final_price": final_str if card_promo else None,
+                        "eval_price": final_str,
                         "orig_price": orig_str,
                         "discount_pct": disc,
+                        "promo": card_promo,
                         "url": c["url"],
                         "image_url": c.get("image") or None,
                     })
@@ -404,7 +444,8 @@ async def run() -> None:
     async with aiohttp.ClientSession() as session:
         await fetch_rates(session)
         bot_username = await get_bot_username(session)
-        deals = await scrape_store_cards()
+        db_promos = load_active_promos_from_db()
+        deals = await scrape_store_cards(db_promos)
         deals.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
 
         posted = 0
@@ -413,27 +454,37 @@ async def run() -> None:
                 break
             flag = f"🇺🇸 [США / US] • {d['store']}"
             disc = d.get("discount_pct")
-            should_post, is_sniper = bot_main.evaluate_sniper_deal(d["title"], d["price"], disc, flag)
+            should_post, is_sniper = bot_main.evaluate_sniper_deal(d["title"], d["eval_price"], disc, flag)
             if not should_post:
                 continue
-            already, prev_price = is_already_posted(d["deal_id"], d["title"], d["brand"], d["url"], d["price"])
+            already, prev_price = is_already_posted(d["deal_id"], d["title"], d["brand"], d["url"], d["eval_price"])
             if already:
                 continue
 
             row_id = None
             try:
-                ins = (
-                    supabase.table("posted_deals")
-                    .insert({
-                        "deal_id": d["deal_id"],
-                        "title": d["title"],
-                        "brand": d["brand"],
-                        "price": d["price"],
-                        "url": d["url"],
-                        "discount_pct": disc,
-                    })
-                    .execute()
-                )
+                try:
+                    ins = (
+                        supabase.table("posted_deals")
+                        .insert({
+                            "deal_id": d["deal_id"],
+                            "title": d["title"],
+                            "brand": d["brand"],
+                            "price": d["eval_price"],
+                            "url": d["url"],
+                        })
+                        .execute()
+                    )
+                except Exception:
+                    ins = (
+                        supabase.table("posted_deals")
+                        .insert({
+                            "deal_id": d["deal_id"],
+                            "title": d["title"],
+                            "brand": d["brand"],
+                        })
+                        .execute()
+                    )
                 if ins.data:
                     row_id = ins.data[0].get("id")
             except Exception as e:
@@ -445,6 +496,21 @@ async def run() -> None:
             top_badge = f"🔥🔥🔥 <b>ТОП ДРОП (-{disc}%)</b>\n" if (disc and disc >= 50) else (f"🔥 <b>Скидка -{disc}%</b>\n" if disc else "")
             drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {html.escape(prev_price)})!</b>\n" if prev_price else ""
 
+            promo_block = ""
+            p = d.get("promo")
+            if p and d.get("final_price"):
+                final_multi = bot_main.format_price_multi(d["final_price"])
+                if p.get("code"):
+                    promo_block = (
+                        f"\n🎟 <b>Промокод:</b> <code>{html.escape(p['code'])}</code> (-{p['pct']}%)"
+                        f"\n💰 <b>Итого с промокодом:</b> {html.escape(final_multi)}"
+                    )
+                elif p.get("auto_cart"):
+                    promo_block = (
+                        f"\n🏷 <b>Доп. скидка в корзине:</b> -{p['pct']}%"
+                        f"\n💰 <b>Итого в корзине:</b> {html.escape(final_multi)}"
+                    )
+
             post_text = (
                 f"{sniper_badge}"
                 f"{drop_note}"
@@ -453,6 +519,7 @@ async def run() -> None:
                 f"{html.escape(flag)}\n\n"
                 f"<b>{html.escape(d['title'])}</b>\n"
                 f"💳 <b>Цена:</b> {html.escape(price_multi)}{orig_part}"
+                f"{promo_block}"
             )
             buttons = [[{"text": "🛒 Купить (1 клик)", "url": d["url"]}]]
             if bot_username and row_id:
@@ -460,7 +527,7 @@ async def run() -> None:
             kb = {"inline_keyboard": buttons}
 
             if await send_telegram_deal(session, post_text, d.get("image_url"), kb, silent=bot_main.is_quiet_hours()):
-                logger.info("✅ Опубликовано [%s]: %s (%s, -%s%%)", d["store"], d["title"][:60], d["price"], disc or "?")
+                logger.info("✅ Опубликовано [%s]: %s (%s, -%s%%)", d["store"], d["title"][:60], d["eval_price"], disc or "?")
                 posted += 1
                 await asyncio.sleep(2)
 

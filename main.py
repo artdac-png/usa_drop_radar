@@ -2859,10 +2859,20 @@ async def publish_direct_deal(deal: dict) -> bool:
     drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {esc(prev_price)})!</b>\n" if prev_price else ""
 
     promo_lines = []
-    if deal["store"] == "Nike.com":
-        nike_promo = ACTIVE_STORE_PROMOS.get("nike")
-        if nike_promo and (time.time() - nike_promo["ts"]) < PROMO_TTL_SECONDS:
-            promo_lines = format_promo_lines(price, nike_promo)
+    store_key = re.sub(r"\.(com|us|net|org)$", "", deal["store"].lower()).strip()
+    now_ts = time.time()
+    # Prefer deal-specific promo, then store-level active promo, then brand promo on official brand site
+    active_p = deal.get("promo")
+    if not active_p:
+        sp = ACTIVE_STORE_PROMOS.get(store_key)
+        if sp and (now_ts - sp["ts"]) < PROMO_TTL_SECONDS:
+            active_p = sp
+    if not active_p and is_official_brand_url(target_link, brand):
+        bp = ACTIVE_STORE_PROMOS.get(brand.lower())
+        if bp and (now_ts - bp["ts"]) < PROMO_TTL_SECONDS:
+            active_p = bp
+    if active_p:
+        promo_lines = format_promo_lines(price, active_p)
 
     sizes_block = f"\n{format_sizes_block(deal['sizes'])}" if deal.get("sizes") else ""
     promo_block = ("\n" + "\n".join(promo_lines)) if promo_lines else ""
