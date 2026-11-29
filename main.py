@@ -58,6 +58,8 @@ IMAP_PORT = int(os.getenv("IMAP_PORT", "993"))
 ADMIN_USER_ID = int(os.getenv("ADMIN_USER_ID", "0"))
 IMPACT_ACCOUNT_SID = os.getenv("IMPACT_ACCOUNT_SID", "").strip()
 IMPACT_AUTH_TOKEN = os.getenv("IMPACT_AUTH_TOKEN", "").strip()
+SERPER_API_KEY = os.getenv("SERPER_API_KEY", "").strip()
+SERPER_INTERVAL = int(os.getenv("SERPER_INTERVAL", "43200"))
 
 RADAR_STANDARD_INTERVAL = int(os.getenv("RADAR_STANDARD_INTERVAL", "600"))
 RADAR_REDDIT_INTERVAL = int(os.getenv("RADAR_REDDIT_INTERVAL", "900"))
@@ -2863,7 +2865,7 @@ async def publish_direct_deal(deal: dict) -> bool:
     price_with_multi = format_price_multi(price)
     orig_part = f" (было {esc(deal['orig_price'])})" if deal.get("orig_price") else ""
     sniper_badge = "⚡ <b>СУПЕР-ЦЕНА!</b>\n" if is_sniper else ""
-    top_badge = f"🔥🔥🔥 <b>ТОП ДРОП (-{disc}%)</b>\n" if disc >= 50 else f"🔥 <b>Скидка -{disc}%</b>\n"
+    top_badge = f"🔥🔥🔥 <b>ТОП ДРОП (-{disc}%)</b>\n" if disc >= 50 else (f"🔥 <b>Скидка -{disc}%</b>\n" if disc > 0 else "")
     drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {esc(prev_price)})!</b>\n" if prev_price else ""
 
     promo_lines = []
@@ -3114,6 +3116,127 @@ async def run_direct_store_radar():
         except Exception as e:
             logger.error("⚠️ Ошибка прямого сканера US-магазинов: %s", e)
         await asyncio.sleep(DIRECT_RADAR_INTERVAL)
+
+
+SERPER_SHOPPING_QUERIES: list[tuple[str, str]] = [
+    ("Calvin Klein", "calvin klein clearance sale men women"),
+    ("Lacoste", "lacoste sale men women"),
+    ("Adidas", "adidas sale sneakers apparel men women"),
+    ("New Balance", "joes new balance outlet sale shoes"),
+    ("ASOS", "asos us sale sneakers hoodie jacket"),
+    ("JD Sports", "jd sports us sale shoes apparel"),
+]
+
+
+async def scan_serper_shopping() -> list[dict]:
+    """Query Google Shopping US via Serper.dev for brands whose direct sites block datacenter IPs (0% 403, 0% proxy)."""
+    if not SERPER_API_KEY:
+        return []
+    deals: list[dict] = []
+    seen_ids: set[str] = set()
+    headers = {"X-API-KEY": SERPER_API_KEY, "Content-Type": "application/json"}
+    sess = http_session or aiohttp.ClientSession()
+    close_after = http_session is None
+    try:
+        for label, query in SERPER_SHOPPING_QUERIES:
+            try:
+                payload = {"q": query, "gl": "us", "hl": "en"}
+                async with sess.post(
+                    "https://google.serper.dev/shopping",
+                    json=payload,
+                    headers=headers,
+                    timeout=aiohttp.ClientTimeout(total=15),
+                ) as r:
+                    if r.status != 200:
+                        logger.warning("⚠️ Serper Shopping (%s): HTTP %s", label, r.status)
+                        continue
+                    data = await r.json()
+            except Exception as e:
+                logger.warning("⚠️ Serper Shopping (%s) error: %s", label, e)
+                continue
+
+            for it in data.get("shopping") or []:
+                title = (it.get("title") or "").strip()
+                price_raw = (it.get("price") or "").strip()
+                link = (it.get("link") or "").strip()
+                source = (it.get("source") or "Google Shopping US").strip()
+                if not title or not price_raw or not link:
+                    continue
+                if STOP_WORDS_REGEX.search(title):
+                    continue
+                brand = find_matched_brand(title)
+                if not brand:
+                    continue
+                m_p = re.search(r"\$\d+(?:\.\d{2})?", price_raw)
+                if not m_p:
+                    continue
+                cur_str = m_p.group(0)
+                cur_val = float(cur_str.replace("$", ""))
+                if cur_val <= 3.0:
+                    continue
+                orig_raw = (it.get("originalPrice") or "").strip()
+                orig_str = None
+                disc = 0
+                if orig_raw:
+                    m_o = re.search(r"\$\d+(?:\.\d{2})?", orig_raw)
+                    if m_o:
+                        orig_val = float(m_o.group(0).replace("$", ""))
+                        if orig_val > cur_val:
+                            orig_str = m_o.group(0)
+                            disc = int(round((orig_val - cur_val) / orig_val * 100))
+
+                flag = f"🇺🇸 [США / US] • {source}"
+                # Strict filter: only publish if it passes our Category Price Sniper cap (or >= MIN_DISCOUNT_PCT)
+                should_post, _ = evaluate_sniper_deal(title, cur_str, disc or None, flag)
+                if not should_post:
+                    continue
+
+                prod_id = str(it.get("productId") or normalize_url_for_dedup(f"{source}:{title.lower()}"))
+                deal_id = f"serper:{prod_id[:80]}"
+                if deal_id in seen_ids:
+                    continue
+                seen_ids.add(deal_id)
+
+                delivery = (it.get("delivery") or "").strip()
+                store_label = f"{source} • 🚚 Free US Ship" if "free" in delivery.lower() else source
+
+                deals.append({
+                    "deal_id": deal_id,
+                    "store": store_label,
+                    "brand": brand,
+                    "title": title[:140],
+                    "price": cur_str,
+                    "orig_price": orig_str,
+                    "discount_pct": disc,
+                    "url": link,
+                    "image_url": (it.get("imageUrl") or "").strip() or None,
+                })
+            await asyncio.sleep(1)
+    finally:
+        if close_after:
+            await sess.close()
+    return deals
+
+
+async def run_serper_shopping_radar():
+    """Run Serper Google Shopping US scan twice a day (every 12h) to stay well within free 2,500 credits."""
+    if not SERPER_API_KEY:
+        return
+    await asyncio.sleep(90)
+    while True:
+        try:
+            deals = await scan_serper_shopping()
+            deals.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
+            posted = 0
+            for d in deals:
+                if posted >= 60:
+                    break
+                if await publish_direct_deal(d):
+                    posted += 1
+            logger.info("🛒 Serper Google Shopping US: найдено %d снайпер-находок, опубликовано %d", len(deals), posted)
+        except Exception as e:
+            logger.error("⚠️ Ошибка Serper Shopping радара: %s", e)
+        await asyncio.sleep(SERPER_INTERVAL)
 
 
 async def run_radar_reddit():
@@ -3711,6 +3834,8 @@ async def main():
         tasks.append(asyncio.create_task(run_radar_standard()))
         tasks.append(asyncio.create_task(run_radar_reddit()))
         tasks.append(asyncio.create_task(run_direct_store_radar()))
+        if SERPER_API_KEY:
+            tasks.append(asyncio.create_task(run_serper_shopping_radar()))
         tasks.append(asyncio.create_task(run_daily_digest_loop()))
     else:
         logger.warning("⚠️ CHANNEL_ID не задан — публикация RSS-дропов в канал отключена.")
