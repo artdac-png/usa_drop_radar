@@ -56,6 +56,8 @@ EMAIL_PASS = os.getenv("EMAIL_PASS")
 IMAP_HOST = os.getenv("IMAP_HOST", "imap.ukr.net")
 IMAP_PORT = int(os.getenv("IMAP_PORT", "993"))
 ADMIN_USER_ID = int(os.getenv("ADMIN_USER_ID", "0"))
+IMPACT_ACCOUNT_SID = os.getenv("IMPACT_ACCOUNT_SID", "").strip()
+IMPACT_AUTH_TOKEN = os.getenv("IMPACT_AUTH_TOKEN", "").strip()
 
 RADAR_STANDARD_INTERVAL = int(os.getenv("RADAR_STANDARD_INTERVAL", "600"))
 RADAR_REDDIT_INTERVAL = int(os.getenv("RADAR_REDDIT_INTERVAL", "900"))
@@ -2915,18 +2917,107 @@ async def publish_direct_deal(deal: dict) -> bool:
         return False
 
 
+async def scan_impact_api() -> list[dict]:
+    """Fetch official brand promo codes & discounted catalog items via Impact.com Partner API (free, 0% 403)."""
+    if not IMPACT_ACCOUNT_SID or not IMPACT_AUTH_TOKEN:
+        return []
+    deals: list[dict] = []
+    base = f"https://api.impact.com/Mediapartners/{IMPACT_ACCOUNT_SID}"
+    auth = aiohttp.BasicAuth(IMPACT_ACCOUNT_SID, IMPACT_AUTH_TOKEN)
+    headers = {"Accept": "application/json"}
+    try:
+        sess = http_session or aiohttp.ClientSession()
+        close_after = http_session is None
+        try:
+            # 1. Official Promo Codes from approved brands
+            async with sess.get(f"{base}/PromoCodes?PageSize=100", auth=auth, headers=headers, timeout=aiohttp.ClientTimeout(total=15)) as r:
+                if r.status == 200:
+                    data = await r.json()
+                    for p in data.get("PromoCodes") or []:
+                        code = (p.get("PromoCode") or p.get("Code") or "").strip().upper()
+                        camp = (p.get("CampaignName") or "").strip()
+                        desc = f"{p.get('Name') or ''} {p.get('Description') or ''}"
+                        brand = find_matched_brand(f"{camp} {desc}")
+                        if not code or not brand:
+                            continue
+                        pct_m = re.search(r"(\d{1,2})%\s*(?:off|discount|savings?)", desc, re.IGNORECASE)
+                        pct = int(pct_m.group(1)) if pct_m else None
+                        if pct and 5 <= pct <= 75:
+                            register_store_promo(brand, code, pct=pct, source="official")
+
+            # 2. Official Brand Catalogs -> discounted items
+            async with sess.get(f"{base}/Catalogs?PageSize=50", auth=auth, headers=headers, timeout=aiohttp.ClientTimeout(total=15)) as r:
+                if r.status != 200:
+                    return deals
+                catalogs = (await r.json()).get("Catalogs") or []
+
+            for cat in catalogs[:15]:
+                cat_id = cat.get("Id")
+                camp_name = (cat.get("CampaignName") or cat.get("Name") or "Impact US").strip()
+                if not cat_id:
+                    continue
+                items_url = f"{base}/Catalogs/{cat_id}/Items?PageSize=100"
+                async with sess.get(items_url, auth=auth, headers=headers, timeout=aiohttp.ClientTimeout(total=20)) as ir:
+                    if ir.status != 200:
+                        continue
+                    items = (await ir.json()).get("Items") or []
+
+                for it in items:
+                    if str(it.get("StockAvailability") or "").lower() in ("outofstock", "out of stock", "false"):
+                        continue
+                    title = (it.get("Name") or "").strip()
+                    if not title or STOP_WORDS_REGEX.search(title):
+                        continue
+                    cur_s = it.get("CurrentPrice")
+                    orig_s = it.get("OriginalPrice")
+                    try:
+                        cur_val = float(cur_s)
+                        orig_val = float(orig_s) if orig_s else 0.0
+                    except (TypeError, ValueError):
+                        continue
+                    if cur_val <= 0:
+                        continue
+                    disc = int(round((orig_val - cur_val) / orig_val * 100)) if orig_val > cur_val else 0
+                    if disc < MIN_DISCOUNT_PCT:
+                        continue
+                    brand = find_matched_brand(f"{it.get('Manufacturer') or ''} {camp_name} {title}")
+                    if not brand:
+                        continue
+                    item_url = (it.get("Url") or "").strip()
+                    if not item_url:
+                        continue
+                    deals.append({
+                        "deal_id": f"impact:{cat_id}:{it.get('CatalogItemId') or normalize_url_for_dedup(item_url)}",
+                        "store": f"{camp_name} (Impact)",
+                        "brand": brand,
+                        "title": title[:140],
+                        "price": f"${cur_val:.2f}",
+                        "orig_price": f"${orig_val:.2f}" if orig_val > cur_val else None,
+                        "discount_pct": disc,
+                        "url": item_url,
+                        "image_url": (it.get("ImageUrl") or "").strip() or None,
+                    })
+        finally:
+            if close_after:
+                await sess.close()
+    except Exception as e:
+        logger.warning("⚠️ Impact API error: %s", e)
+    return deals
+
+
 async def run_direct_store_radar():
-    """Periodically scan official US Sale/Clearance catalogs (Nike, Shoebacca, 6pm) for hidden high-discount gems."""
+    """Periodically scan official US Sale/Clearance catalogs (Nike, Shoebacca, 6pm, Zappos, Impact API) for hidden high-discount gems."""
     await asyncio.sleep(45)
     while True:
         try:
-            nike_deals, shopify_deals, sixpm_deals, zappos_deals = await asyncio.gather(
+            nike_deals, shopify_deals, sixpm_deals, zappos_deals, impact_deals = await asyncio.gather(
                 scan_nike_sale(),
                 scan_shopify_stores_sale(),
                 scan_zappos_family_sale("www.6pm.com", "6pm.com", "6pm"),
                 scan_zappos_family_sale("www.zappos.com", "Zappos.com", "zappos"),
+                scan_impact_api(),
             )
-            all_direct = nike_deals + shopify_deals + sixpm_deals + zappos_deals
+            all_direct = nike_deals + shopify_deals + sixpm_deals + zappos_deals + impact_deals
             # Rank by highest discount % first so the channel always gets the juiciest finds
             all_direct.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
             posted = 0
@@ -2936,8 +3027,8 @@ async def run_direct_store_radar():
                 if await publish_direct_deal(d):
                     posted += 1
             logger.info(
-                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Shopify:%d, 6pm:%d, Zappos:%d), опубликовано %d",
-                len(all_direct), len(nike_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), posted,
+                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Shopify:%d, 6pm:%d, Zappos:%d, Impact:%d), опубликовано %d",
+                len(all_direct), len(nike_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), posted,
             )
         except Exception as e:
             logger.error("⚠️ Ошибка прямого сканера US-магазинов: %s", e)
