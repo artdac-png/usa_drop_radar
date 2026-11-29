@@ -140,6 +140,20 @@ TARGETS = [
         "wait_selector": ".product-card, [class*='product-card'], article, a[href*='/product/']",
     },
     {
+        "store": "ASOS.com",
+        "prefix": "asos",
+        "brand_prefix": None,
+        "url": "https://www.asos.com/us/women/sale/cat/?cid=7046&sort=priceasc",
+        "wait_selector": "article[data-auto-id='productTile'], article, a[href*='/prd/']",
+    },
+    {
+        "store": "ASOS.com",
+        "prefix": "asos",
+        "brand_prefix": None,
+        "url": "https://www.asos.com/us/men/sale/cat/?cid=8409&sort=priceasc",
+        "wait_selector": "article[data-auto-id='productTile'], article, a[href*='/prd/']",
+    },
+    {
         "store": "NordstromRack.com",
         "prefix": "nordstromrack",
         "brand_prefix": None,
@@ -171,7 +185,7 @@ EXTRACT_CARDS_JS = """
   ));
   if (cards.length === 0) {
     // Fallback: locate product links like /s/..., /p/..., /pd/..., /product/..., product.do, or .html and walk up to their card container
-    const links = document.querySelectorAll("a[href*='/s/'], a[href*='/p/'], a[href*='/pd/'], a[href*='/product/'], a[href*='product.do'], a[href*='.html']");
+    const links = document.querySelectorAll("a[href*='/s/'], a[href*='/p/'], a[href*='/pd/'], a[href*='/prd/'], a[href*='/product/'], a[href*='product.do'], a[href*='.html']");
     const parents = new Set();
     for (const a of links) {
       const box = a.closest("article, li, section, div");
