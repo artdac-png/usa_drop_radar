@@ -1,7 +1,303 @@
 {
-  "updated_at": "2026-11-29T22:53:17.541117+00:00",
-  "count": 71,
+  "updated_at": "2026-11-30T21:43:46.861254+00:00",
+  "count": 90,
   "deals": [
+    {
+      "id": 2321,
+      "title": "PUMA Manchester City Icy Blue-Regal Blue Men's Warmup Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/manchester-city-mens-warmup-jersey/786251?swatch=15",
+      "discount_pct": 36,
+      "created_at": "2026-11-30T21:43:41.759388+00:00"
+    },
+    {
+      "id": 2320,
+      "title": "PUMA CLOUDSPUN Ultra Soft Misty Pink Women's High-Waisted Training Tights",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/cloudspun-ultra-soft-womens-high-waisted-training-tights/529156?swatch=49",
+      "discount_pct": 36,
+      "created_at": "2026-11-30T21:43:37.578451+00:00"
+    },
+    {
+      "id": 2319,
+      "title": "PUMA PWRMODE Inky Depths Women's 7/8 Training Tights",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/pwrmode-womens-7-8-training-tights/529063?swatch=35",
+      "discount_pct": 36,
+      "created_at": "2026-11-30T21:43:33.371617+00:00"
+    },
+    {
+      "id": 2318,
+      "title": "Snake Pack PUMA BLACK Women's Printed T7 Skirt",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/snake-pack-womens-printed-t7-skirt/638744?swatch=01",
+      "discount_pct": 36,
+      "created_at": "2026-11-30T21:43:29.17569+00:00"
+    },
+    {
+      "id": 2317,
+      "title": "PUMA NYC Light Lavender Women's T7 Track Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/nyc-womens-t7-track-jacket/638625?swatch=46",
+      "discount_pct": 36,
+      "created_at": "2026-11-30T21:43:24.889989+00:00"
+    },
+    {
+      "id": 2316,
+      "title": "Suede Classic Olive Green-PUMA White Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/suede-classic-womens-sneakers/400775?swatch=36",
+      "discount_pct": 42,
+      "created_at": "2026-11-30T21:43:18.415232+00:00"
+    },
+    {
+      "id": 2315,
+      "title": "PUMA Speedcat Vibes Red Glamour-Gum Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/speedcat-vibes-womens-sneakers/406143?swatch=01",
+      "discount_pct": 44,
+      "created_at": "2026-11-30T21:43:13.929357+00:00"
+    },
+    {
+      "id": 2314,
+      "title": "Speedcat Embellished Misty Pink-PUMA Black Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/speedcat-embellished-mens-sneakers/407256?swatch=02",
+      "discount_pct": 45,
+      "created_at": "2026-11-30T21:43:09.484431+00:00"
+    },
+    {
+      "id": 2313,
+      "title": "Train All Day Essentials PUMA BLACK Women's Training Racerback Tank",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/train-all-day-essentials-womens-training-racerback-tank/525887?swatch=01",
+      "discount_pct": 45,
+      "created_at": "2026-11-30T21:43:05.406332+00:00"
+    },
+    {
+      "id": 2312,
+      "title": "France KING Soccer Fanwear Blazing Blue-PUMA Red-PUMA White Men's Relaxed Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/germany-king-soccer-fanwear-mens-relaxed-jersey/660643?swatch=07",
+      "discount_pct": 51,
+      "created_at": "2026-11-30T21:42:59.021793+00:00"
+    },
+    {
+      "id": 2311,
+      "title": "Brazil KING Soccer Fanwear Pelé Yellow-PUMA Green-PUMA Black Men's Relaxed Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/brazil-king-soccer-fanwear-mens-relaxed-jersey/660637?swatch=11",
+      "discount_pct": 51,
+      "created_at": "2026-11-30T21:42:54.150133+00:00"
+    },
+    {
+      "id": 2310,
+      "title": "Spain KING Soccer Fanwear For All Time Red-PUMA White-Pelé Yellow Men's Relaxed Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/spain-king-soccer-fanwear-mens-relaxed-jersey/660644?swatch=06",
+      "discount_pct": 55,
+      "created_at": "2026-11-30T21:42:49.287351+00:00"
+    },
+    {
+      "id": 2309,
+      "title": "Germany KING Soccer Fanwear PUMA Black-PUMA White-Matte Puma Gold Men's Relaxed Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/germany-king-soccer-fanwear-mens-relaxed-jersey/660641?swatch=09",
+      "discount_pct": 55,
+      "created_at": "2026-11-30T21:42:44.988897+00:00"
+    },
+    {
+      "id": 2308,
+      "title": "Voltaic Evo PUMA Black-PUMA Gold Women's Shoes",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/voltaic-evo-womens-shoes/309720?swatch=07",
+      "discount_pct": 55,
+      "created_at": "2026-11-30T21:42:40.531144+00:00"
+    },
+    {
+      "id": 2307,
+      "title": "PUMA Wardrobe Essentials Wild Pink Women's Oversized Sweatshirt",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/wardrobe-essentials-womens-oversized-sweatshirt/636035?swatch=25",
+      "discount_pct": 56,
+      "created_at": "2026-11-30T21:42:35.897597+00:00"
+    },
+    {
+      "id": 2306,
+      "title": "C.F. Monterrey Home Replica 25/26 PUMA Navy Women's Soccer Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/cf-monterrey-home-replica-25-26-womens-soccer-jersey/713594?swatch=01",
+      "discount_pct": 56,
+      "created_at": "2026-11-30T21:42:31.525527+00:00"
+    },
+    {
+      "id": 2305,
+      "title": "Softride Harli PUMA Black-Galactic Gray Women's Wide Slip-On Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/softride-harli-wide-slip-on-sneakers-women/313824?swatch=01",
+      "discount_pct": 56,
+      "created_at": "2026-11-30T21:42:27.091417+00:00"
+    },
+    {
+      "id": 2304,
+      "title": "Mexico Soccer Fanwear PUMA Black-Power Green-PUMA White Men's Relaxed Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/mexico-soccer-fanwear-mens-relaxed-jersey/660676?swatch=10",
+      "discount_pct": 58,
+      "created_at": "2026-11-30T21:42:22.539997+00:00"
+    },
+    {
+      "id": 2303,
+      "title": "T7 PUMA BLACK Women's Pleather Bomber Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/t7-womens-pleather-bomber-jacket/633479?swatch=01",
+      "discount_pct": 58,
+      "created_at": "2026-11-30T21:42:18.366794+00:00"
+    },
+    {
+      "id": 2302,
+      "title": "FUTURE.PUMA.ARCHIVE T7 PUMA BLACK Women's Pants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/futurepumaarchive-t7-womens-pants/634593?swatch=01",
+      "discount_pct": 59,
+      "created_at": "2026-11-30T21:42:13.82192+00:00"
+    },
+    {
+      "id": 2301,
+      "title": "PUMA x WICKED Speedcat Goodness Lilac Crush-Silver Mist-Intense Lavender Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-x-wicked-speedcat-goodness-womens-sneakers/407132?swatch=01",
+      "discount_pct": 59,
+      "created_at": "2026-11-30T21:42:09.518838+00:00"
+    },
+    {
+      "id": 2300,
+      "title": "Soccer Nations Fanwear Varsity Green-PUMA White Men's Polo",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/soccer-nations-fanwear-mens-polo/660702?swatch=10",
+      "discount_pct": 60,
+      "created_at": "2026-11-30T21:42:04.928579+00:00"
+    },
+    {
+      "id": 2299,
+      "title": "PUMA Bedazzled JASMINE FLOWER Women's Relaxed Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/bedazzled-womens-relaxed-tee/636899?swatch=21",
+      "discount_pct": 60,
+      "created_at": "2026-11-30T21:42:00.184511+00:00"
+    },
+    {
+      "id": 2298,
+      "title": "PUMA Holiday Snow Globe ALPINE SNOW Women's Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/holiday-snow-globe-womens-tee/693030?swatch=87",
+      "discount_pct": 62,
+      "created_at": "2026-11-30T21:41:55.688137+00:00"
+    },
+    {
+      "id": 2297,
+      "title": "PUMA Softride Remi Slip-On Knit Rose Mauve-Warm White-Rose Gold Women's Slip-On Shoes",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/softride-remi-slip-on-knit-womens-slip-on-shoes/309834?swatch=10",
+      "discount_pct": 62,
+      "created_at": "2026-11-30T21:41:51.002961+00:00"
+    },
+    {
+      "id": 2296,
+      "title": "FUTURE.PUMA.ARCHIVE SILVER MIST Women's Pants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/futurepumaarchive-womens-pants/632124?swatch=42",
+      "discount_pct": 63,
+      "created_at": "2026-11-30T21:41:46.666326+00:00"
+    },
+    {
+      "id": 2295,
+      "title": "Everyday Cloudspun Ultra Soft PUMA BLACK Women's Running Tank Top",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/everyday-cloudspun-ultra-soft-womens-running-tank-top/526658?swatch=01",
+      "discount_pct": 63,
+      "created_at": "2026-11-30T21:41:42.66609+00:00"
+    },
+    {
+      "id": 2294,
+      "title": "PUMA Speedcat Patent Pebble Gray-Feather Gray Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/speedcat-patent-womens-sneakers/405418?swatch=01",
+      "discount_pct": 63,
+      "created_at": "2026-11-30T21:41:38.237017+00:00"
+    },
+    {
+      "id": 2293,
+      "title": "PUMA Road to Unity Red Fire Women's Oversized Crew Sweatshirt",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/road-to-unity-womens-oversized-crew-sweatshirt/629791?swatch=15",
+      "discount_pct": 63,
+      "created_at": "2026-11-30T21:41:34.013411+00:00"
+    },
+    {
+      "id": 2292,
+      "title": "INDIVIDUAL Jer-SHE PUMA WHITE Women's Soccer Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/individual-jer-she-womens-soccer-tee/660039?swatch=10",
+      "discount_pct": 64,
+      "created_at": "2026-11-30T21:41:26.699593+00:00"
+    },
+    {
+      "id": 2291,
+      "title": "Softride Harmony PUMA White-PUMA Navy Women's Slip-On Shoes",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/softride-harmony-womens-slip-on-shoes/379606?swatch=12",
+      "discount_pct": 65,
+      "created_at": "2026-11-30T21:41:21.521027+00:00"
+    },
+    {
+      "id": 2290,
+      "title": "PUMA Essentials Medium Gray Heather Men's Crewneck Sweatshirt",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-mens-crewneck-sweatshirt/682566?swatch=03",
+      "discount_pct": 65,
+      "created_at": "2026-11-30T21:41:16.44051+00:00"
+    },
+    {
+      "id": 2289,
+      "title": "PUMA Train All Day Essentials Blue Crystal-AW-048287-0001 Women's 7/8 Training Leggings",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/train-all-day-essentials-womens-7-8-training-leggings/525901?swatch=46",
+      "discount_pct": 66,
+      "created_at": "2026-11-30T21:41:11.782973+00:00"
+    },
+    {
+      "id": 2288,
+      "title": "PUMA Club 5v5 Animal Alpine Snow-Warm White-Toasted Almond Women's Animal Print Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/club-5v5-animal-womens-animal-print-sneakers/405401?swatch=01",
+      "discount_pct": 68,
+      "created_at": "2026-11-30T21:41:06.48723+00:00"
+    },
+    {
+      "id": 2287,
+      "title": "PUMA x SAYSKY Blue Crystal Women's Running Crop Top",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-x-saysky-womens-running-crop-top/526839?swatch=46",
+      "discount_pct": 71,
+      "created_at": "2026-11-30T21:41:01.549986+00:00"
+    },
+    {
+      "id": 2286,
+      "title": "PUMA Polar Fleece SANDSTORM Women's Hooded Fleece Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/polar-fleece-womens-hooded-fleece-jacket/943326?swatch=01",
+      "discount_pct": 71,
+      "created_at": "2026-11-30T21:40:56.372268+00:00"
+    },
+    {
+      "id": 2285,
+      "title": "Class Pack PUMA BLACK Men's Washed Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/class-pack-mens-washed-hoodie/684641?swatch=01",
+      "discount_pct": 71,
+      "created_at": "2026-11-30T21:40:51.457411+00:00"
+    },
     {
       "id": 2178,
       "title": "PUMA Suede Charles F. Stead Snow Mountain Blue-Frosted Ivory Unisex Sneakers",
@@ -425,150 +721,6 @@
       "url": "https://us.puma.com/us/en/pd/evostripe-mens-pants/684614?swatch=30",
       "discount_pct": 63,
       "created_at": "2026-11-29T12:15:54.455427+00:00"
-    },
-    {
-      "id": 1983,
-      "title": "PUMA Evostripe Lux Army Women's High-Waist Leggings",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/evostripe-womens-high-waist-leggings/688144?swatch=82",
-      "discount_pct": 64,
-      "created_at": "2026-11-29T12:15:51.398267+00:00"
-    },
-    {
-      "id": 1982,
-      "title": "PUMA BMW M Motorsport Essentials Blue Wash Women's Woven Shorts",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/bmw-m-motorsport-essentials-womens-woven-shorts/630646?swatch=05",
-      "discount_pct": 63,
-      "created_at": "2026-11-29T12:15:51.297299+00:00"
-    },
-    {
-      "id": 1981,
-      "title": "PUMA Peach Touch White Glow Heather Women's Sweatpants",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/peach-touch-womens-sweatpants/634583?swatch=05",
-      "discount_pct": 64,
-      "created_at": "2026-11-29T12:15:48.255596+00:00"
-    },
-    {
-      "id": 1980,
-      "title": "PUMA Club 5v5 Iced Raisin-Lilac Crush Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/club-5v5-iced-womens-sneakers/406056?swatch=01",
-      "discount_pct": 67,
-      "created_at": "2026-11-29T12:15:45.493727+00:00"
-    },
-    {
-      "id": 1979,
-      "title": "PUMA Essentials Dark Gray Heather Men's Small Logo Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/essentials-mens-hoodie/682580?swatch=07",
-      "discount_pct": 68,
-      "created_at": "2026-11-29T12:15:43.748668+00:00"
-    },
-    {
-      "id": 1978,
-      "title": "PUMA The NeverWorn VI Raisin Men's Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/the-neverworn-vi-mens-tee/632511?swatch=88",
-      "discount_pct": 71,
-      "created_at": "2026-11-29T12:15:41.054541+00:00"
-    },
-    {
-      "id": 1977,
-      "title": "Evostripe PUMA BLACK Men's Full-Zip Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/evostripe-mens-full-zip-hoodie/684613?swatch=01",
-      "discount_pct": 72,
-      "created_at": "2026-11-29T12:15:38.209176+00:00"
-    },
-    {
-      "id": 1976,
-      "title": "PUMA Essentials Bold Blue Men's Fleece Sweatpants",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/essentials-mens-fleece-sweatpants/692633?swatch=47",
-      "discount_pct": 72,
-      "created_at": "2026-11-29T12:15:37.65466+00:00"
-    },
-    {
-      "id": 1973,
-      "title": "PUMA Essentials Logo Lab PUMA BLACK Men's Holiday Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-essentials-logo-lab-mens-holiday-hoodie/693707?swatch=01",
-      "discount_pct": 74,
-      "created_at": "2026-11-29T12:15:33.932087+00:00"
-    },
-    {
-      "id": 1972,
-      "title": "Gap Slim City Jeans",
-      "brand": "Gap",
-      "url": "https://www.gap.com/browse/product.do?pid=876543022&vid=1&pcid=65289&cid=65289",
-      "discount_pct": 90,
-      "created_at": "2026-11-29T12:15:28.655048+00:00"
-    },
-    {
-      "id": 1971,
-      "title": "Cloudspun Ultra Soft PUMA WHITE Women's Ribbed Crop Training Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/cloudspun-ultra-soft-womens-ribbed-crop-training-tee/528461?swatch=02",
-      "discount_pct": 50,
-      "created_at": "2026-11-29T11:29:01.615496+00:00"
-    },
-    {
-      "id": 1970,
-      "title": "MB.05 Crowd Surf PUMA Red-Magenta Gleam-Fluro Orange Pes Unisex Basketball Shoes",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/mb05-crowd-surf-unisex-basketball-shoes/312132?swatch=01",
-      "discount_pct": 51,
-      "created_at": "2026-11-29T11:28:58.817403+00:00"
-    },
-    {
-      "id": 1969,
-      "title": "PUMA SHAPELUXE Training Deep Plum Women's Racerback Tank Top",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/shapeluxe-training-womens-racerback-tank-top/528466?swatch=64",
-      "discount_pct": 55,
-      "created_at": "2026-11-29T11:28:55.496292+00:00"
-    },
-    {
-      "id": 1968,
-      "title": "PUMA Essentials Satin BERRY Women's Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-essentials-satin-womens-hoodie/690341?swatch=89",
-      "discount_pct": 60,
-      "created_at": "2026-11-29T11:28:50.855332+00:00"
-    },
-    {
-      "id": 1967,
-      "title": "Run coolCELL PUMA BLACK Women's Cooling Running Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/run-coolcell-womens-cooling-running-tee/528430?swatch=01",
-      "discount_pct": 64,
-      "created_at": "2026-11-29T11:28:45.293826+00:00"
-    },
-    {
-      "id": 1966,
-      "title": "PUMA Essentials Satin Flat Bronze Women's Joggers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-essentials-satin-womens-joggers/690343?swatch=41",
-      "discount_pct": 64,
-      "created_at": "2026-11-29T11:28:41.555127+00:00"
-    },
-    {
-      "id": 1965,
-      "title": "PUMA Beyond Labels COOL BLUE Waist Bag",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/beyond-labels-waist-bag/090395?swatch=13",
-      "discount_pct": 65,
-      "created_at": "2026-11-29T11:28:38.32518+00:00"
-    },
-    {
-      "id": 1964,
-      "title": "PUMA Elevated Essentials PUMA BLACK Women's Jacquard Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-elevated-essentials-womens-jacquard-hoodie/690348?swatch=01",
-      "discount_pct": 68,
-      "created_at": "2026-11-29T11:28:34.338177+00:00"
     }
   ]
 }
