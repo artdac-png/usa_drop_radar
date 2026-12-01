@@ -2892,6 +2892,12 @@ async def publish_direct_deal(deal: dict) -> bool:
 
     sizes_block = f"\n{format_sizes_block(deal['sizes'])}" if deal.get("sizes") else ""
     promo_block = ("\n" + "\n".join(promo_lines)) if promo_lines else ""
+    feed_block = ""
+    if deal.get("feed_note") == "rakuten":
+        if disc_num >= 75:
+            feed_block = "\n⚠️ <i>Необычно низкая цена по фиду Rakuten — возможна ошибка или акция уже закончилась. Проверьте цену на сайте!</i>"
+        else:
+            feed_block = "\nℹ️ <i>Цена по данным фида Rakuten — проверьте на сайте перед покупкой.</i>"
 
     post_text = (
         f"{sniper_badge}"
@@ -2903,6 +2909,7 @@ async def publish_direct_deal(deal: dict) -> bool:
         f"💳 <b>Цена:</b> {esc(price_with_multi)}{orig_part}"
         f"{promo_block}"
         f"{sizes_block}"
+        f"{feed_block}"
     )
 
     buttons = [[InlineKeyboardButton(text="🛒 Купить (1 клик)", url=target_link)]]
@@ -3099,7 +3106,7 @@ RAKUTEN_BRAND_KEYWORDS: list[str] = list(dict.fromkeys(
 ))
 RAKUTEN_PAGES_PER_CYCLE = 3
 RAKUTEN_PAGE_CURSOR: dict[str, int] = {}
-RAKUTEN_SIZE_RE = re.compile(r"\s*[-,]\s*Size\s+([^()]+?)\s*$", re.IGNORECASE)
+RAKUTEN_SIZE_RE = re.compile(r"\s*(?:[-,]\s*\bSize:?|\bSize:)\s+([^()]+?)\s*$", re.IGNORECASE)
 RAKUTEN_SKU_SIZE_RE = re.compile(r"^(.+?)-\d{1,2}(?:\.\d)?[A-Z0-9]{0,3}$", re.IGNORECASE)
 
 
@@ -3282,6 +3289,7 @@ async def scan_rakuten_api() -> list[dict]:
                 "url": best["url"],
                 "image_url": best["img"],
                 "sizes": sort_rakuten_sizes(g["sizes"]),
+                "feed_note": "rakuten",
             })
     except Exception as e:
         logger.warning("⚠️ Rakuten API error: %s", e)
