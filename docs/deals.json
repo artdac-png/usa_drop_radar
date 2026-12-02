@@ -1,7 +1,111 @@
 {
-  "updated_at": "2026-12-02T18:33:21.535892+00:00",
+  "updated_at": "2026-12-02T18:49:07.760640+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3171,
+      "title": "Mostro OG Posie Pink-PUMA Silver-PUMA Black Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/mostro-og-womens-sneakers/403571?swatch=15",
+      "discount_pct": 43,
+      "created_at": "2026-12-02T18:49:01.914852+00:00"
+    },
+    {
+      "id": 3170,
+      "title": "PUMA H-Street Warm White-Alpine Snow Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/h-street-womens-sneakers/405422?swatch=04",
+      "discount_pct": 44,
+      "created_at": "2026-12-02T18:48:57.399423+00:00"
+    },
+    {
+      "id": 3169,
+      "title": "PUMA Speedcat Lou Metallic Vibrant Silver-Gum Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/speedcat-lou-metallic-womens-sneakers/405501?swatch=01",
+      "discount_pct": 45,
+      "created_at": "2026-12-02T18:48:52.811906+00:00"
+    },
+    {
+      "id": 3168,
+      "title": "PUMA Las Vegas WHITE / BLACK Women's Low Crew Socks (3-Pack)",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/las-vegas-womens-low-crew-socks-3-pack/942979?swatch=01",
+      "discount_pct": 55,
+      "created_at": "2026-12-02T18:48:47.454911+00:00"
+    },
+    {
+      "id": 3167,
+      "title": "All-Pro NITRO™ 2 Team Light Blue-PUMA White Unisex Basketball Shoes",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/all-pro-nitro-2-unisex-basketball-shoes/312306?swatch=01",
+      "discount_pct": 56,
+      "created_at": "2026-12-02T18:48:42.974937+00:00"
+    },
+    {
+      "id": 3166,
+      "title": "Las Vegas PUMA WHITE Women's Chapel Graphic Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/las-vegas-womens-chapel-graphic-tee/693382?swatch=02",
+      "discount_pct": 57,
+      "created_at": "2026-12-02T18:48:38.195439+00:00"
+    },
+    {
+      "id": 3165,
+      "title": "PUMA Graphics Pack Intense Lavender Women's Cherry Graphic Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/graphics-pack-womens-cherry-graphic-tee/691911?swatch=60",
+      "discount_pct": 60,
+      "created_at": "2026-12-02T18:48:31.682019+00:00"
+    },
+    {
+      "id": 3164,
+      "title": "PUMA Essentials Rich Cocoa Women's Monochromatic Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/essentials-womens-monochromatic-tee/693380?swatch=91",
+      "discount_pct": 66,
+      "created_at": "2026-12-02T18:48:26.420806+00:00"
+    },
+    {
+      "id": 3163,
+      "title": "Weave Zip PUMA Black-PUMA Black Women's Training Shoes",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/weave-zip-womens-training-shoes/193923?swatch=02",
+      "discount_pct": 66,
+      "created_at": "2026-12-02T18:48:21.940145+00:00"
+    },
+    {
+      "id": 3162,
+      "title": "PUMA Her ALPINE SNOW Women's Tote Bag",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/her-womens-tote-bag/091717?swatch=03",
+      "discount_pct": 66,
+      "created_at": "2026-12-02T18:48:17.601664+00:00"
+    },
+    {
+      "id": 3161,
+      "title": "PUMA Palm Resort Safe Lake Women's 5\" Shorts",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/palm-resort-womens-5-shorts/688544?swatch=44",
+      "discount_pct": 70,
+      "created_at": "2026-12-02T18:48:12.091033+00:00"
+    },
+    {
+      "id": 3160,
+      "title": "PUMA Sport Heritage Lux Army Women's Woven Cargo Pants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/sport-heritage-womens-woven-cargo-pants/688125?swatch=82",
+      "discount_pct": 72,
+      "created_at": "2026-12-02T18:48:07.121632+00:00"
+    },
+    {
+      "id": 3159,
+      "title": "PUMA Training Strong Port Women's High-Waisted 7/8 Leggings",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/training-strong-womens-high-waisted-7-8-leggings/526679?swatch=17",
+      "discount_pct": 73,
+      "created_at": "2026-12-02T18:48:02.400552+00:00"
+    },
     {
       "id": 3151,
       "title": "PUMA Senegal KING Anthem Wild Green-Pelé Yellow Men's Soccer Jacket",
@@ -617,110 +721,6 @@
       "url": "https://us.puma.com/us/en/pd/softride-remi-slip-on-knit-womens-slip-on-shoes/309834?swatch=10",
       "discount_pct": 62,
       "created_at": "2026-11-30T21:41:51.002961+00:00"
-    },
-    {
-      "id": 2296,
-      "title": "FUTURE.PUMA.ARCHIVE SILVER MIST Women's Pants",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/futurepumaarchive-womens-pants/632124?swatch=42",
-      "discount_pct": 63,
-      "created_at": "2026-11-30T21:41:46.666326+00:00"
-    },
-    {
-      "id": 2295,
-      "title": "Everyday Cloudspun Ultra Soft PUMA BLACK Women's Running Tank Top",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/everyday-cloudspun-ultra-soft-womens-running-tank-top/526658?swatch=01",
-      "discount_pct": 63,
-      "created_at": "2026-11-30T21:41:42.66609+00:00"
-    },
-    {
-      "id": 2294,
-      "title": "PUMA Speedcat Patent Pebble Gray-Feather Gray Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/speedcat-patent-womens-sneakers/405418?swatch=01",
-      "discount_pct": 63,
-      "created_at": "2026-11-30T21:41:38.237017+00:00"
-    },
-    {
-      "id": 2293,
-      "title": "PUMA Road to Unity Red Fire Women's Oversized Crew Sweatshirt",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/road-to-unity-womens-oversized-crew-sweatshirt/629791?swatch=15",
-      "discount_pct": 63,
-      "created_at": "2026-11-30T21:41:34.013411+00:00"
-    },
-    {
-      "id": 2292,
-      "title": "INDIVIDUAL Jer-SHE PUMA WHITE Women's Soccer Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/individual-jer-she-womens-soccer-tee/660039?swatch=10",
-      "discount_pct": 64,
-      "created_at": "2026-11-30T21:41:26.699593+00:00"
-    },
-    {
-      "id": 2291,
-      "title": "Softride Harmony PUMA White-PUMA Navy Women's Slip-On Shoes",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/softride-harmony-womens-slip-on-shoes/379606?swatch=12",
-      "discount_pct": 65,
-      "created_at": "2026-11-30T21:41:21.521027+00:00"
-    },
-    {
-      "id": 2290,
-      "title": "PUMA Essentials Medium Gray Heather Men's Crewneck Sweatshirt",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-essentials-mens-crewneck-sweatshirt/682566?swatch=03",
-      "discount_pct": 65,
-      "created_at": "2026-11-30T21:41:16.44051+00:00"
-    },
-    {
-      "id": 2289,
-      "title": "PUMA Train All Day Essentials Blue Crystal-AW-048287-0001 Women's 7/8 Training Leggings",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/train-all-day-essentials-womens-7-8-training-leggings/525901?swatch=46",
-      "discount_pct": 66,
-      "created_at": "2026-11-30T21:41:11.782973+00:00"
-    },
-    {
-      "id": 2288,
-      "title": "PUMA Club 5v5 Animal Alpine Snow-Warm White-Toasted Almond Women's Animal Print Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/club-5v5-animal-womens-animal-print-sneakers/405401?swatch=01",
-      "discount_pct": 68,
-      "created_at": "2026-11-30T21:41:06.48723+00:00"
-    },
-    {
-      "id": 2287,
-      "title": "PUMA x SAYSKY Blue Crystal Women's Running Crop Top",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-x-saysky-womens-running-crop-top/526839?swatch=46",
-      "discount_pct": 71,
-      "created_at": "2026-11-30T21:41:01.549986+00:00"
-    },
-    {
-      "id": 2286,
-      "title": "PUMA Polar Fleece SANDSTORM Women's Hooded Fleece Jacket",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/polar-fleece-womens-hooded-fleece-jacket/943326?swatch=01",
-      "discount_pct": 71,
-      "created_at": "2026-11-30T21:40:56.372268+00:00"
-    },
-    {
-      "id": 2285,
-      "title": "Class Pack PUMA BLACK Men's Washed Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/class-pack-mens-washed-hoodie/684641?swatch=01",
-      "discount_pct": 71,
-      "created_at": "2026-11-30T21:40:51.457411+00:00"
-    },
-    {
-      "id": 2178,
-      "title": "PUMA Suede Charles F. Stead Snow Mountain Blue-Frosted Ivory Unisex Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/suede-charles-f-stead-unisex-sneakers/405341?swatch=05",
-      "discount_pct": 43,
-      "created_at": "2026-11-29T22:53:12.567872+00:00"
     }
   ]
 }
