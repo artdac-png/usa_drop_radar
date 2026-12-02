@@ -18,16 +18,28 @@ if not SUPABASE_URL or not SUPABASE_KEY:
     sys.exit(0)
 
 sb = create_client(SUPABASE_URL, SUPABASE_KEY)
-rows = (
-    sb.table("posted_deals")
-    .select("id,title,brand,url,discount_pct,created_at")
-    .not_.is_("url", "null")
-    .order("id", desc=True)
-    .limit(500)
-    .execute()
-    .data
-    or []
-)
+try:
+    rows = (
+        sb.table("posted_deals")
+        .select("id,title,brand,url,discount_pct,image_url,price,orig_price,created_at")
+        .not_.is_("url", "null")
+        .order("id", desc=True)
+        .limit(500)
+        .execute()
+        .data
+        or []
+    )
+except Exception:
+    rows = (
+        sb.table("posted_deals")
+        .select("id,title,brand,url,discount_pct,created_at")
+        .not_.is_("url", "null")
+        .order("id", desc=True)
+        .limit(500)
+        .execute()
+        .data
+        or []
+    )
 
 clean = []
 seen = set()
@@ -46,12 +58,18 @@ for r in rows:
         continue
     seen.add(key)
     brand_counts[brand.lower()] = brand_counts.get(brand.lower(), 0) + 1
+    img = (r.get("image_url") or "").strip()
+    if not img.startswith("http"):
+        img = ""
     clean.append({
         "id": r.get("id"),
         "title": title,
         "brand": brand,
         "url": url,
         "discount_pct": r.get("discount_pct"),
+        "image_url": img or None,
+        "price": (r.get("price") or "").strip() or None,
+        "orig_price": (r.get("orig_price") or "").strip() or None,
         "created_at": r.get("created_at"),
     })
     if len(clean) >= 90:

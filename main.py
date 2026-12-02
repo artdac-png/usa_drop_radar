@@ -2481,6 +2481,8 @@ async def process_entry(entry, flag: str):
                     "brand": brand,
                     "url": target_link,
                     "discount_pct": effective_discount,
+                    "image_url": image_url,
+                    "price": price,
                 })
                 .execute()
             )
@@ -2488,13 +2490,19 @@ async def process_entry(entry, flag: str):
             try:
                 ins = await db_exec(
                     lambda: supabase.table("posted_deals")
-                    .insert({"deal_id": deal_id, "title": title, "brand": brand, "url": target_link})
+                    .insert({
+                        "deal_id": deal_id,
+                        "title": title,
+                        "brand": brand,
+                        "url": target_link,
+                        "discount_pct": effective_discount,
+                    })
                     .execute()
                 )
             except Exception:
                 ins = await db_exec(
                     lambda: supabase.table("posted_deals")
-                    .insert({"deal_id": deal_id, "title": title, "brand": brand})
+                    .insert({"deal_id": deal_id, "title": title, "brand": brand, "url": target_link})
                     .execute()
                 )
         if ins.data:
@@ -2852,15 +2860,31 @@ async def publish_direct_deal(deal: dict) -> bool:
                     "brand": brand,
                     "url": target_link,
                     "discount_pct": disc,
+                    "image_url": image_url,
+                    "price": price,
+                    "orig_price": deal.get("orig_price"),
                 })
                 .execute()
             )
         except Exception:
-            ins = await db_exec(
-                lambda: supabase.table("posted_deals")
-                .insert({"deal_id": deal_id, "title": title, "brand": brand, "url": target_link})
-                .execute()
-            )
+            try:
+                ins = await db_exec(
+                    lambda: supabase.table("posted_deals")
+                    .insert({
+                        "deal_id": deal_id,
+                        "title": title,
+                        "brand": brand,
+                        "url": target_link,
+                        "discount_pct": disc,
+                    })
+                    .execute()
+                )
+            except Exception:
+                ins = await db_exec(
+                    lambda: supabase.table("posted_deals")
+                    .insert({"deal_id": deal_id, "title": title, "brand": brand, "url": target_link})
+                    .execute()
+                )
         if ins.data:
             deal_row_id = ins.data[0].get("id")
     except Exception as e:

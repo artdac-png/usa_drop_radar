@@ -962,19 +962,35 @@ async def run() -> None:
                             "brand": d["brand"],
                             "url": d["url"],
                             "discount_pct": disc,
+                            "image_url": d.get("image_url"),
+                            "price": d.get("eval_price") or d.get("price"),
+                            "orig_price": d.get("orig_price"),
                         })
                         .execute()
                     )
                 except Exception:
-                    ins = (
-                        supabase.table("posted_deals")
-                        .insert({
-                            "deal_id": d["deal_id"],
-                            "title": d["title"],
-                            "brand": d["brand"],
-                        })
-                        .execute()
-                    )
+                    try:
+                        ins = (
+                            supabase.table("posted_deals")
+                            .insert({
+                                "deal_id": d["deal_id"],
+                                "title": d["title"],
+                                "brand": d["brand"],
+                                "url": d["url"],
+                                "discount_pct": disc,
+                            })
+                            .execute()
+                        )
+                    except Exception:
+                        ins = (
+                            supabase.table("posted_deals")
+                            .insert({
+                                "deal_id": d["deal_id"],
+                                "title": d["title"],
+                                "brand": d["brand"],
+                            })
+                            .execute()
+                        )
                 if ins.data:
                     row_id = ins.data[0].get("id")
             except Exception as e:
