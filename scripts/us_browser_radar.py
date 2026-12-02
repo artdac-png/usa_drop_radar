@@ -998,8 +998,7 @@ async def run() -> None:
 
             price_multi = bot_main.format_price_multi(d["price"])
             orig_part = f" (было {html.escape(d['orig_price'])})" if d.get("orig_price") else ""
-            sniper_badge = "⚡ <b>СУПЕР-ЦЕНА!</b>\n" if is_sniper else ""
-            top_badge = f"🔥🔥🔥 <b>ТОП ДРОП (-{disc}%)</b>\n" if (disc and disc >= 50) else (f"🔥 <b>Скидка -{disc}%</b>\n" if disc else "")
+            disc_badge = f"🔥 <b>Скидка -{disc}%</b>\n" if (disc and disc > 0) else ""
             drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {html.escape(prev_price)})!</b>\n" if prev_price else ""
 
             promo_block = ""
@@ -1031,9 +1030,8 @@ async def run() -> None:
             live_note = "\n✅ <i>Проверено на сайте — товар активен</i>" if d.get("verified_live") else ""
 
             post_text = (
-                f"{sniper_badge}"
                 f"{drop_note}"
-                f"{top_badge}"
+                f"{disc_badge}"
                 f"<b>DROP SIGNAL | {bot_main.brand_to_hashtag(d['brand'])}</b>\n"
                 f"{html.escape(flag)}\n\n"
                 f"<b>{html.escape(d['title'])}</b>\n"

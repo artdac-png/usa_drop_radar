@@ -2511,16 +2511,13 @@ async def process_entry(entry, flag: str):
         logger.error("⚠️ Ошибка сохранения posted_deals: %s", e)
 
     price_with_multi = format_price_multi(price)
-    sniper_badge = "⚡ <b>СУПЕР-ЦЕНА!</b>\n" if is_sniper else ""
-    top_badge = f"🔥🔥🔥 <b>ТОП ДРОП (-{effective_discount}%)</b>\n" if (effective_discount and effective_discount >= 50) else ""
-    disc_badge = f"🔥 <b>Скидка ~{effective_discount}%</b>\n" if (effective_discount and MIN_DISCOUNT_PCT <= effective_discount < 50) else ""
+    disc_badge = f"🔥 <b>Скидка -{effective_discount}%</b>\n" if (effective_discount and effective_discount > 0) else ""
     drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {esc(prev_price)})!</b>\n" if prev_price else ""
     promo_line = f"\n🎟 <b>Промокод:</b> <code>{esc(promo_code)}</code>" if promo_code else ""
 
     post_text = (
-        f"{sniper_badge}"
         f"{drop_note}"
-        f"{top_badge or disc_badge}"
+        f"{disc_badge}"
         f"<b>DROP SIGNAL | {brand_to_hashtag(brand)}</b>\n"
         f"{esc(flag)}\n\n"
         f"<b>{esc(title)}</b>\n"
@@ -2892,9 +2889,8 @@ async def publish_direct_deal(deal: dict) -> bool:
 
     price_with_multi = format_price_multi(price)
     orig_part = f" (было {esc(deal['orig_price'])})" if deal.get("orig_price") else ""
-    sniper_badge = "⚡ <b>СУПЕР-ЦЕНА!</b>\n" if is_sniper else ""
     disc_num = disc or 0
-    top_badge = f"🔥🔥🔥 <b>ТОП ДРОП (-{disc_num}%)</b>\n" if disc_num >= 50 else (f"🔥 <b>Скидка -{disc_num}%</b>\n" if disc_num > 0 else "")
+    disc_badge = f"🔥 <b>Скидка -{disc_num}%</b>\n" if disc_num > 0 else ""
     drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {esc(prev_price)})!</b>\n" if prev_price else ""
 
     promo_lines = []
@@ -2923,9 +2919,8 @@ async def publish_direct_deal(deal: dict) -> bool:
             feed_block = "\nℹ️ <i>Цена по данным фида Rakuten — проверьте на сайте перед покупкой.</i>"
 
     post_text = (
-        f"{sniper_badge}"
         f"{drop_note}"
-        f"{top_badge}"
+        f"{disc_badge}"
         f"<b>DROP SIGNAL | {brand_to_hashtag(brand)}</b>\n"
         f"{esc(flag)}\n\n"
         f"<b>{esc(title)}</b>\n"
