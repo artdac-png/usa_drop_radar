@@ -1,7 +1,207 @@
 {
-  "updated_at": "2026-12-02T06:08:35.793988+00:00",
+  "updated_at": "2026-12-02T18:33:21.535892+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3151,
+      "title": "PUMA Senegal KING Anthem Wild Green-Pelé Yellow Men's Soccer Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/senegal-king-anthem-mens-soccer-jacket/784754?swatch=20",
+      "discount_pct": 36,
+      "created_at": "2026-12-02T18:33:16.109938+00:00"
+    },
+    {
+      "id": 3150,
+      "title": "PUMA Iceland KING Anthem Cool Light Gray-Cool Dark Gray Men's Soccer Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/iceland-king-anthem-mens-soccer-jacket/784690?swatch=04",
+      "discount_pct": 36,
+      "created_at": "2026-12-02T18:33:11.381244+00:00"
+    },
+    {
+      "id": 3149,
+      "title": "Switzerland KING Anthem PUMA Red-Green Glimmer Men's Soccer Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/switzerland-king-anthem-mens-soccer-jacket/784214?swatch=05",
+      "discount_pct": 36,
+      "created_at": "2026-12-02T18:33:06.634948+00:00"
+    },
+    {
+      "id": 3148,
+      "title": "PUMA H-Street Blue Guppy-Warm White Unisex Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/h-street-unisex-sneakers/403775?swatch=18",
+      "discount_pct": 44,
+      "created_at": "2026-12-02T18:33:01.900894+00:00"
+    },
+    {
+      "id": 3147,
+      "title": "H-Street OG Gray Echo-PUMA Silver Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/h-street-og-mens-sneakers/403692?swatch=25",
+      "discount_pct": 44,
+      "created_at": "2026-12-02T18:32:56.842696+00:00"
+    },
+    {
+      "id": 3146,
+      "title": "Scuderia Ferrari T7 PUMA BLACK Men's Vest",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/scuderia-ferrari-t7-mens-vest/627042?swatch=01",
+      "discount_pct": 51,
+      "created_at": "2026-12-02T18:32:52.426233+00:00"
+    },
+    {
+      "id": 3145,
+      "title": "PUMA MB.01 Alien Safari Green Glimmer-Pure Magenta-Hyperlink Blue Men's Basketball Shoes",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/mb01-alien-safari-mens-basketball-shoes/311401?swatch=01",
+      "discount_pct": 57,
+      "created_at": "2026-12-02T18:32:46.437477+00:00"
+    },
+    {
+      "id": 3144,
+      "title": "PUMA Manchester City Club Navy-Team Light Blue Mini Soccer Ball",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/manchester-city-ftblculture-miniball/084419?swatch=66",
+      "discount_pct": 57,
+      "created_at": "2026-12-02T18:32:41.525256+00:00"
+    },
+    {
+      "id": 3143,
+      "title": "Soccer Nations 90s Fanwear PUMA Black-Pelé Yellow Men's Graphic Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/soccer-nations-90s-fanwear-mens-graphic-tee/660602?swatch=02",
+      "discount_pct": 59,
+      "created_at": "2026-12-02T18:32:36.01087+00:00"
+    },
+    {
+      "id": 3142,
+      "title": "PUMA T7 Lemon Meringue Women's Balloon Skirt",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/t7-womens-balloon-skirt/635461?swatch=35",
+      "discount_pct": 60,
+      "created_at": "2026-12-02T18:32:29.808015+00:00"
+    },
+    {
+      "id": 3141,
+      "title": "PUMA x CHRISTIAN PULISIC NEW NAVY Men's Full Zip Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-x-christian-pulisic-chasing-the-dream-mens-full-zip-hoodie/660074?swatch=10",
+      "discount_pct": 61,
+      "created_at": "2026-12-02T18:32:25.291127+00:00"
+    },
+    {
+      "id": 3140,
+      "title": "Scoot Lab PUMA Black-Yellow Sizzle-For All Time Red Men's Hockey-style Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/scoot-lab-mens-hockey-style-jersey/632354?swatch=01",
+      "discount_pct": 61,
+      "created_at": "2026-12-02T18:32:20.537644+00:00"
+    },
+    {
+      "id": 3139,
+      "title": "Christian Pulisic Never Stop PUMA Black-PUMA White-Fast Red Men's Soccer Sweatpants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/christian-pulisic-never-stop-mens-soccer-sweatpants/660299?swatch=10",
+      "discount_pct": 63,
+      "created_at": "2026-12-02T18:32:15.356378+00:00"
+    },
+    {
+      "id": 3138,
+      "title": "PUMA Scuderia Ferrari Rosso Corsa Men's Graphic Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/scuderia-ferrari-mens-graphic-tee/632997?swatch=02",
+      "discount_pct": 64,
+      "created_at": "2026-12-02T18:32:10.277112+00:00"
+    },
+    {
+      "id": 3137,
+      "title": "PUMA Formula 1® 75 Years GREEN TERRAIN Men's Long Sleeve Motorsport Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/formula-1-75-years-mens-long-sleeve-motorsport-jersey/632991?swatch=04",
+      "discount_pct": 64,
+      "created_at": "2026-12-02T18:32:05.490172+00:00"
+    },
+    {
+      "id": 3136,
+      "title": "BMW M Motorsport PUMA WHITE Men's Motorsport Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/bmw-m-motorsport-mens-motorsport-tee/627466?swatch=02",
+      "discount_pct": 66,
+      "created_at": "2026-12-02T18:32:00.736198+00:00"
+    },
+    {
+      "id": 3135,
+      "title": "PUMA Lamelo Ball World Tour-nament Dusky Gray Men's Long Sleeve Basketball Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/lamelo-ball-world-tour-nament-mens-long-sleeve-basketball-tee/632367?swatch=01",
+      "discount_pct": 67,
+      "created_at": "2026-12-02T18:31:55.742996+00:00"
+    },
+    {
+      "id": 3134,
+      "title": "Formula 1® 75 Years PUMA BLACK Men's Motorsport Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/formula-1-75-years-mens-motorsport-tee/632992?swatch=01",
+      "discount_pct": 68,
+      "created_at": "2026-12-02T18:31:51.159089+00:00"
+    },
+    {
+      "id": 3133,
+      "title": "Lamelo Ball Supernova PUMA Red-AOP Men's Oversized Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/lamelo-ball-supernova-mens-oversized-tee/632443?swatch=01",
+      "discount_pct": 68,
+      "created_at": "2026-12-02T18:31:46.593477+00:00"
+    },
+    {
+      "id": 3132,
+      "title": "PUMA Essentials Vibrant Green Men's Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-mens-tee/687988?swatch=40",
+      "discount_pct": 68,
+      "created_at": "2026-12-02T18:31:41.65993+00:00"
+    },
+    {
+      "id": 3131,
+      "title": "PUMA Sport Pack SILVER MIST Men's Relaxed Fit Cargo Pants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/sport-pack-mensnbsprelaxed-fit-cargo-pants/691664?swatch=42",
+      "discount_pct": 71,
+      "created_at": "2026-12-02T18:31:35.848792+00:00"
+    },
+    {
+      "id": 3130,
+      "title": "PUMA Essentials Light Moss Men's Relaxed Fleece Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-mens-relaxed-fleece-hoodie/691965?swatch=37",
+      "discount_pct": 72,
+      "created_at": "2026-12-02T18:31:30.496186+00:00"
+    },
+    {
+      "id": 3129,
+      "title": "PUMA Sport Heritage Medium Gray Heather Men's Fleece Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/sport-heritage-mens-fleece-hoodie/691958?swatch=03",
+      "discount_pct": 72,
+      "created_at": "2026-12-02T18:31:25.530455+00:00"
+    },
+    {
+      "id": 3128,
+      "title": "PUMA House of Graphics MOUNTAIN BLUE Men's Zip-Up Fleece Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/house-of-graphics-mens-zip-up-fleece-hoodie/691956?swatch=13",
+      "discount_pct": 72,
+      "created_at": "2026-12-02T18:31:20.921307+00:00"
+    },
+    {
+      "id": 3127,
+      "title": "Melo PUMA BLACK Beanie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/melo-beanie/026622?swatch=01",
+      "discount_pct": 77,
+      "created_at": "2026-12-02T18:31:15.494334+00:00"
+    },
     {
       "id": 3005,
       "title": "Lace Pack T7 PUMA BLACK Women's Skort",
@@ -521,206 +721,6 @@
       "url": "https://us.puma.com/us/en/pd/suede-charles-f-stead-unisex-sneakers/405341?swatch=05",
       "discount_pct": 43,
       "created_at": "2026-11-29T22:53:12.567872+00:00"
-    },
-    {
-      "id": 2177,
-      "title": "PUMA Logo Essentials New Navy-Mountain Blue Men's Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-logo-essentials-mens-hoodie/684711?swatch=17",
-      "discount_pct": 62,
-      "created_at": "2026-11-29T22:53:05.796198+00:00"
-    },
-    {
-      "id": 2176,
-      "title": "PUMA x NAHMIAS PUMA BLACK Men's Oversized Knit Jersey",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-x-nahmias-mens-oversized-knit-jersey/636775?swatch=01",
-      "discount_pct": 63,
-      "created_at": "2026-11-29T22:53:01.258851+00:00"
-    },
-    {
-      "id": 2175,
-      "title": "PUMA Wardrobe Essentials Pebble Gray Men's Relaxed 6\" Cargo Shorts",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/wardrobe-essentials-mens-relaxed-6-cargo-shorts/629656?swatch=61",
-      "discount_pct": 64,
-      "created_at": "2026-11-29T22:52:54.662023+00:00"
-    },
-    {
-      "id": 2174,
-      "title": "PUMA Essentials PUMA BLACK Women's Logo Crew Neck Sweatshirt",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-essentials-womens-logo-crew-neck-sweatshirt/682412?swatch=01",
-      "discount_pct": 68,
-      "created_at": "2026-11-29T22:52:47.961161+00:00"
-    },
-    {
-      "id": 2173,
-      "title": "PUMA Class Pack Totally Taupe Men's Striped Crew Sweatshirt",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/class-pack-mens-striped-crew-sweatshirt/684647?swatch=93",
-      "discount_pct": 70,
-      "created_at": "2026-11-29T22:52:43.585421+00:00"
-    },
-    {
-      "id": 2172,
-      "title": "PUMA Essentials PUMA WHITE Women's Zip-Up Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/essentials-small-no-1-logo-french-terry-womens-comfort-full-zip-hoodie/682410?swatch=02",
-      "discount_pct": 75,
-      "created_at": "2026-11-29T22:52:38.050701+00:00"
-    },
-    {
-      "id": 2031,
-      "title": "Crocs Men's Sandals All Day Slides",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/168074672840?itmmeta=01M8KM8FM64HQVSPGJYJCX7M07&hash=item272207fac8:g:QUAAAeSwAOhq~JRG",
-      "discount_pct": 35,
-      "created_at": "2026-11-29T12:31:55.374834+00:00"
-    },
-    {
-      "id": 2030,
-      "title": "Crocs Women Kadee II Summer Sandals",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/168074652011?epid=8049218236&itmmeta=01M8KM8FM6XM0V14M3GP8PHVVC&hash=item272207a96b:g:6IYAAeSwHq1q~JMl",
-      "discount_pct": 35,
-      "created_at": "2026-11-29T12:31:50.032714+00:00"
-    },
-    {
-      "id": 2029,
-      "title": "H-Street Chrome PUMA Gold-PUMA Black Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/h-street-chrome-mens-sneakers/406126?swatch=04",
-      "discount_pct": 42,
-      "created_at": "2026-11-29T12:31:44.768158+00:00"
-    },
-    {
-      "id": 2028,
-      "title": "Crocs Adult Baya II Flip Flop Sandals",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/137863139455?epid=27063854951&itmmeta=01M8KM8FM69KE3K45VTQG5PBED&hash=item201948907f:g:kToAAeSwPkhq~JJi",
-      "discount_pct": 43,
-      "created_at": "2026-11-29T12:31:40.045723+00:00"
-    },
-    {
-      "id": 2027,
-      "title": "Homura OG+ PUMA Black-Flat Medium Gray Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/homura-og-mens-sneakers/409125?swatch=03",
-      "discount_pct": 43,
-      "created_at": "2026-11-29T12:31:35.209094+00:00"
-    },
-    {
-      "id": 2026,
-      "title": "Palermo Alpine Snow-PUMA White Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/palermo-mens-sneakers/396463?swatch=11",
-      "discount_pct": 44,
-      "created_at": "2026-11-29T12:31:30.307+00:00"
-    },
-    {
-      "id": 2025,
-      "title": "Crocs Adult Classic Cozzzy Slippers",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/168833152573?itmmeta=01M8KM8FMBE1MXGSYDQE43SE1C&hash=item274f3d763d:g:ypsAAeSwWcBq~JAX",
-      "discount_pct": 50,
-      "created_at": "2026-11-29T12:31:25.28298+00:00"
-    },
-    {
-      "id": 2024,
-      "title": "Crocs Women's Getaway Chunky Glitter Flip Flop Platform Sandals",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/147101096330?itmmeta=01M8KM8FMBR015AQ8MZARFHZNZ&hash=item223fe8998a:g:pMsAAeSw~Opq~PKt",
-      "discount_pct": 50,
-      "created_at": "2026-11-29T12:31:20.675538+00:00"
-    },
-    {
-      "id": 2023,
-      "title": "Crocs Adult Classic Fleece Lined Clogs",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/137942868133?itmmeta=01M8KM8FMJ97D5BVBFDNMJ5FX6&hash=item201e0920a5:g:QI0AAeSwBqVrAHk7",
-      "discount_pct": 50,
-      "created_at": "2026-11-29T12:31:15.403803+00:00"
-    },
-    {
-      "id": 2022,
-      "title": "Crocs Adult Baya Two-Strap Slide Sandals",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/168770617245?itmmeta=01M8KM8FM5SZWG7R6BMVABS14W&hash=item274b833f9d:g:qMgAAeSwt0hq~J6n",
-      "discount_pct": 51,
-      "created_at": "2026-11-29T12:31:10.806489+00:00"
-    },
-    {
-      "id": 2021,
-      "title": "Suede XL Puma Black-Puma White Unisex Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/suede-xl-unisex-sneakers/395205?swatch=02",
-      "discount_pct": 51,
-      "created_at": "2026-11-29T12:31:06.57477+00:00"
-    },
-    {
-      "id": 2020,
-      "title": "Crocs Adult Specialist II Clogs Work Shoes",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/135654110880?itmmeta=01M8KM8FK4B4463CK6597AP5W1&hash=item1f959d76a0:g:q-UAAeSwWixq~JMY",
-      "discount_pct": 54,
-      "created_at": "2026-11-29T12:31:01.845719+00:00"
-    },
-    {
-      "id": 2019,
-      "title": "PUMA Train All Day Essentials Apple Spritz Heather Men's Training Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/train-all-day-essentials-mens-training-tee/525920?swatch=38",
-      "discount_pct": 54,
-      "created_at": "2026-11-29T12:30:57.384194+00:00"
-    },
-    {
-      "id": 2018,
-      "title": "Crocs Adult Baya Holiday Christmas Clogs",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/137874892516?itmmeta=01M8KM8FMCBMK3P7NYH5HXD80H&hash=item2019fbe6e4:g:-FMAAeSwF8Rq~1Ha",
-      "discount_pct": 55,
-      "created_at": "2026-11-29T12:30:52.699634+00:00"
-    },
-    {
-      "id": 2017,
-      "title": "Crocs Adult Baya Clogs",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/147090081069?itmmeta=01M8KM8FMAN0WVW1GY8NZKSK8D&hash=item223f40852d:g:cdEAAeSwNGdq~JME",
-      "discount_pct": 55,
-      "created_at": "2026-11-29T12:30:47.065159+00:00"
-    },
-    {
-      "id": 2016,
-      "title": "Crocs Adult Duke University Classic Clogs",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/168770617318?itmmeta=01M8KM8FMAY4SYY2J1NFBCY9Q0&hash=item274b833fe6:g:9N4AAeSwsIhq96tU",
-      "discount_pct": 58,
-      "created_at": "2026-11-29T12:30:39.64489+00:00"
-    },
-    {
-      "id": 2015,
-      "title": "Crocs Adult University of Florida Collegiate Classic Clogs",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/168766757994?itmmeta=01M8KM8FM870ZD34KMHGFQ76FM&hash=item274b485c6a:g:CoUAAeSwN~tq91mC",
-      "discount_pct": 58,
-      "created_at": "2026-11-29T12:30:32.756089+00:00"
-    },
-    {
-      "id": 2014,
-      "title": "Crocs Adult Texas A&M Classic Clogs",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/167907995229?itmmeta=01M8KM8FM8E6NH4PDWBM97R64M&hash=item271818ae5d:g:wAAAAeSwJGZq~Xg9",
-      "discount_pct": 58,
-      "created_at": "2026-11-29T12:30:27.53742+00:00"
-    },
-    {
-      "id": 2013,
-      "title": "Crocs Adult NHL Tampa Bay Lightning Classic Clogs",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/146943519755?itmmeta=01M8KM8FM8JCWYTWYM1XWAQ5NG&hash=item2236842c0b:g:tsMAAeSwF4Jq9L4l",
-      "discount_pct": 58,
-      "created_at": "2026-11-29T12:30:19.626804+00:00"
     }
   ]
 }
