@@ -124,60 +124,10 @@ TARGETS = [
         "url": "https://www.footlocker.com/category/sale.html?sort=price-asc",
         "wait_selector": ".ProductCard, [class*='ProductCard'], article, a[href*='/product/']",
     },
-    # Official US Brand Outlets on eBay (free, no proxy)
-    {
-        "store": "eBay • Adidas Official",
-        "prefix": "ebay_adidas",
-        "brand_prefix": "Adidas",
-        "promo_key": "ebay_adidas",
-        "url": "https://www.ebay.com/str/adidas?_sop=15",
-        "wait_selector": "li.s-item, .brwrvr__item-card, article, a[href*='/itm/']",
-    },
-    {
-        "store": "eBay • Joe's New Balance",
-        "prefix": "ebay_joesnb",
-        "brand_prefix": "New Balance",
-        "promo_key": "ebay_joesnb",
-        "url": "https://www.ebay.com/str/joesnewbalanceoutlet?_sop=15",
-        "wait_selector": "li.s-item, .brwrvr__item-card, article, a[href*='/itm/']",
-    },
-    {
-        "store": "eBay • ASICS Official",
-        "prefix": "ebay_asics",
-        "brand_prefix": "Asics",
-        "promo_key": "ebay_asics",
-        "url": "https://www.ebay.com/str/asicsamerica?_sop=15",
-        "wait_selector": "li.s-item, .brwrvr__item-card, article, a[href*='/itm/']",
-    },
 ]
 
-# Official US stores scanned via optional US_PROXY_URL (images/media/fonts blocked to save proxy GBs)
-PROXY_TARGETS = [
-    {
-        "store": "UnderArmour.com",
-        "prefix": "underarmour",
-        "brand_prefix": "Under Armour",
-        "promo_key": "underarmour",
-        "url": "https://www.underarmour.com/en-us/c/outlet/?srule=price-low-to-high",
-        "wait_selector": "[data-testid*='product'], article, a[href*='/p/']",
-    },
-    {
-        "store": "NordstromRack.com",
-        "prefix": "nordstromrack",
-        "brand_prefix": None,
-        "promo_key": "nordstromrack",
-        "url": "https://www.nordstromrack.com/shop/women/shoes?sort=PercentOff",
-        "wait_selector": "a[href*='/s/'], article",
-    },
-    {
-        "store": "NordstromRack.com",
-        "prefix": "nordstromrack",
-        "brand_prefix": None,
-        "promo_key": "nordstromrack",
-        "url": "https://www.nordstromrack.com/shop/men/shoes?sort=PercentOff",
-        "wait_selector": "a[href*='/s/'], article",
-    },
-]
+# Optional US_PROXY_URL is kept ready for on-demand 403 retries (e.g. Rakuten Live Verify) without wasting GBs on 0-card sites
+PROXY_TARGETS: list[dict] = []
 
 STORE_PROMO_CONFIG = {
     "puma": {"cf": "us.puma.com", "cart": "https://us.puma.com/us/en/cart"},
@@ -299,7 +249,7 @@ def extract_extra_promo(text: str | None) -> dict | None:
         return None
     t = re.sub(r"\s+", " ", text).strip()
 
-    # 1. Explicit % off + promo code (never cross another '%' so "UP TO 60% OFF + EXTRA 20% WITH CODE CHEER" captures 20%, not 60%)
+    # 1. Explicit % off + promo code (never cross another '%' and ignore 'up to XX%' banner headlines)
     patterns_code = [
         r"(?:extra|additional)\s+(\d{1,2})%\s*(?:off|savings?|discount)[^.|\n%]{0,45}?(?:with\s+)?(?:promo\s+)?code[:\s]+([A-Z0-9]{3,16})\b",
         r"(\d{1,2})%\s*(?:off|savings?|discount)[^.|\n%]{0,45}?(?:with\s+)?(?:promo\s+)?code[:\s]+([A-Z0-9]{3,16})\b",
@@ -307,6 +257,8 @@ def extract_extra_promo(text: str | None) -> dict | None:
     ]
     for idx, pat in enumerate(patterns_code):
         for m in re.finditer(pat, t, re.IGNORECASE):
+            if idx == 1 and re.search(r"up\s+to\s*$", t[max(0, m.start() - 10): m.start()], re.IGNORECASE):
+                continue
             if idx in (0, 1):
                 pct_s, code = m.group(1), m.group(2).upper()
             else:
@@ -883,6 +835,11 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
         # Stage 3: Rakuten Product Search -> verify each new candidate URL live in Playwright before posting
         if os.getenv("RAKUTEN_CLIENT_ID") and os.getenv("RAKUTEN_CLIENT_SECRET") and os.getenv("RAKUTEN_SID"):
             try:
+                now_utc = datetime.now(timezone.utc)
+                rot_page = ((now_utc.timetuple().tm_yday * 3 + now_utc.hour) % 8) + 2
+                for kw in getattr(bot_main, "RAKUTEN_BRAND_KEYWORDS", ()):
+                    bot_main.RAKUTEN_PAGE_CURSOR[kw] = rot_page
+                logger.info("🔎 Rakuten Live Verify: стартую со страницы %d", rot_page)
                 rakuten_raw = await bot_main.scan_rakuten_api(include_products=True)
                 rakuten_raw.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
                 checked = live_cnt = dead_cnt = blocked_cnt = 0
