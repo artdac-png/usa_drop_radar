@@ -2479,7 +2479,6 @@ async def process_entry(entry, flag: str):
                     "deal_id": deal_id,
                     "title": title,
                     "brand": brand,
-                    "price": price,
                     "url": target_link,
                     "discount_pct": effective_discount,
                 })
@@ -2489,7 +2488,7 @@ async def process_entry(entry, flag: str):
             try:
                 ins = await db_exec(
                     lambda: supabase.table("posted_deals")
-                    .insert({"deal_id": deal_id, "title": title, "brand": brand, "price": price, "url": target_link})
+                    .insert({"deal_id": deal_id, "title": title, "brand": brand, "url": target_link})
                     .execute()
                 )
             except Exception:
@@ -2851,7 +2850,6 @@ async def publish_direct_deal(deal: dict) -> bool:
                     "deal_id": deal_id,
                     "title": title,
                     "brand": brand,
-                    "price": price,
                     "url": target_link,
                     "discount_pct": disc,
                 })
@@ -2860,7 +2858,7 @@ async def publish_direct_deal(deal: dict) -> bool:
         except Exception:
             ins = await db_exec(
                 lambda: supabase.table("posted_deals")
-                .insert({"deal_id": deal_id, "title": title, "brand": brand})
+                .insert({"deal_id": deal_id, "title": title, "brand": brand, "url": target_link})
                 .execute()
             )
         if ins.data:

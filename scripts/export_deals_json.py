@@ -23,7 +23,7 @@ rows = (
     .select("id,title,brand,url,discount_pct,created_at")
     .not_.is_("url", "null")
     .order("id", desc=True)
-    .limit(120)
+    .limit(500)
     .execute()
     .data
     or []
@@ -31,20 +31,25 @@ rows = (
 
 clean = []
 seen = set()
+brand_counts: dict[str, int] = {}
+MAX_PER_BRAND = 12
 for r in rows:
     title = (r.get("title") or "").strip()
     url = (r.get("url") or "").strip()
-    brand = (r.get("brand") or "").strip()
-    if not title or not url or not url.startswith("http"):
+    brand = (r.get("brand") or "").strip() or "Fashion"
+    if not title or not url or not url.startswith("http") or title.startswith("[DEAD]"):
         continue
     key = (brand.lower(), title.lower()[:60])
     if key in seen:
         continue
+    if brand_counts.get(brand.lower(), 0) >= MAX_PER_BRAND:
+        continue
     seen.add(key)
+    brand_counts[brand.lower()] = brand_counts.get(brand.lower(), 0) + 1
     clean.append({
         "id": r.get("id"),
         "title": title,
-        "brand": brand or "Fashion",
+        "brand": brand,
         "url": url,
         "discount_pct": r.get("discount_pct"),
         "created_at": r.get("created_at"),
