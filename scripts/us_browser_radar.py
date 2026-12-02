@@ -13,7 +13,7 @@ import sys
 import time
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import urlparse
+from urllib.parse import parse_qs, urlparse
 
 import aiohttp
 from playwright.async_api import async_playwright
@@ -761,6 +761,51 @@ async def _scan_target_list(
             logger.warning("⚠️ Ошибка %s: %s", store, e)
 
 
+DEAD_PAGE_MARKERS = (
+    "sorry about that",
+    "can't find the page",
+    "cannot find the page",
+    "page not found",
+    "page you're looking for",
+    "no longer available",
+    "out of stock",
+    "currently unavailable",
+    "sold out",
+)
+
+
+async def _check_page_live(pg, url: str) -> str:
+    """Return 'live', 'dead', or 'blocked' for a single product URL."""
+    try:
+        resp = await pg.goto(url, wait_until="domcontentloaded", timeout=18000)
+        status = resp.status if resp else 0
+        if status in (404, 410):
+            return "dead"
+        if status == 403 or status == 0:
+            return "blocked"
+        await pg.wait_for_timeout(1500)
+        body_text = await pg.evaluate(
+            "() => (document.body ? (document.body.innerText || '') : '').slice(0, 6000).toLowerCase()"
+        )
+        if any(m in body_text for m in DEAD_PAGE_MARKERS):
+            return "dead"
+        if "$" in body_text or "add to cart" in body_text or "add to bag" in body_text:
+            return "live"
+        return "blocked"
+    except Exception:
+        return "blocked"
+
+
+async def verify_rakuten_url_live(page, proxy_page, raw_url: str) -> str:
+    """Unwrap Rakuten murl= and verify via free Playwright first, then proxy_page if 403."""
+    qs = parse_qs(urlparse(raw_url).query)
+    real_url = qs.get("murl", [raw_url])[0]
+    res = await _check_page_live(page, real_url)
+    if res == "blocked" and proxy_page is not None:
+        res = await _check_page_live(proxy_page, real_url)
+    return res
+
+
 async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
     found_deals: list[dict] = []
     store_samples: dict[str, str] = {}
@@ -779,8 +824,11 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
         # Stage 1A: Open US stores + eBay Official Outlets + Sierra + Steep & Cheap (free, no proxy)
         await _scan_target_list(page, TARGETS, db_promos, found_deals, store_samples, store_banner_promos)
 
-        # Stage 1B: Protected US stores via optional US_PROXY_URL (blocks images/fonts/css/media to save GBs)
+        # Stage 1B: Protected US stores via optional US_PROXY_URL (blocks images/fonts/media to save GBs)
         proxy_cfg = parse_proxy_config(US_PROXY_URL)
+        proxy_ctx = None
+        proxy_page = None
+        proxy_bytes = [0]
         if proxy_cfg:
             logger.info("🛡️ US_PROXY_URL активен — сканирую %d защищённых US-сайтов (экономия трафика включена)", len(PROXY_TARGETS))
             proxy_ctx = await browser.new_context(
@@ -794,7 +842,6 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                 "**/*",
                 lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_(),
             )
-            proxy_bytes = [0]
 
             def _on_proxy_resp(resp):
                 try:
@@ -809,14 +856,6 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
             proxy_ctx.on("response", _on_proxy_resp)
             proxy_page = await proxy_ctx.new_page()
             await _scan_target_list(proxy_page, PROXY_TARGETS, db_promos, found_deals, store_samples, store_banner_promos, tag="[PROXY] ")
-            await proxy_ctx.close()
-            mb = proxy_bytes[0] / (1024 * 1024)
-            est_months = (5120.0 / (mb * 60.0)) if mb > 0.05 else 99.0
-            logger.info(
-                "📊 Расход прокси за прогон: ~%.2f МБ (при 2 запусках/день 5 ГБ хватит примерно на ~%.1f мес.)",
-                mb,
-                est_months,
-            )
         else:
             logger.info("ℹ️ US_PROXY_URL не задан — защищённые сайты (%d) пропущены.", len(PROXY_TARGETS))
 
@@ -840,6 +879,77 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
             if verified:
                 verified_by_store[promo_key] = verified
                 save_official_promo_to_db(promo_key, verified, source="verified_cart")
+
+        # Stage 3: Rakuten Product Search -> verify each new candidate URL live in Playwright before posting
+        if os.getenv("RAKUTEN_CLIENT_ID") and os.getenv("RAKUTEN_CLIENT_SECRET") and os.getenv("RAKUTEN_SID"):
+            try:
+                rakuten_raw = await bot_main.scan_rakuten_api(include_products=True)
+                rakuten_raw.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
+                checked = live_cnt = dead_cnt = blocked_cnt = 0
+                for rd in rakuten_raw:
+                    if checked >= 25:
+                        break
+                    flag = f"🇺🇸 [США / US] • {rd['store']}"
+                    should_post, _ = bot_main.evaluate_sniper_deal(rd["title"], rd["price"], rd.get("discount_pct"), flag)
+                    if not should_post:
+                        continue
+                    already, _ = is_already_posted(rd["deal_id"], rd["title"], rd["brand"], rd["url"], rd["price"])
+                    if already:
+                        continue
+                    checked += 1
+                    status_live = await verify_rakuten_url_live(page, proxy_page, rd["url"])
+                    if status_live == "live":
+                        live_cnt += 1
+                        cur_val = float(rd["price"].replace("$", ""))
+                        orig_val = float(rd["orig_price"].replace("$", "")) if rd.get("orig_price") else None
+                        found_deals.append({
+                            "deal_id": rd["deal_id"],
+                            "store": rd["store"],
+                            "promo_key": "rakuten",
+                            "brand": rd["brand"],
+                            "title": rd["title"],
+                            "price": rd["price"],
+                            "cur_val": cur_val,
+                            "orig_val": orig_val,
+                            "final_price": None,
+                            "eval_price": rd["price"],
+                            "orig_price": rd.get("orig_price"),
+                            "discount_pct": rd.get("discount_pct"),
+                            "promo": None,
+                            "sizes": rd.get("sizes") or [],
+                            "verified_live": True,
+                            "url": rd["url"],
+                            "image_url": rd.get("image_url"),
+                        })
+                    elif status_live == "dead":
+                        dead_cnt += 1
+                        # Remember dead Rakuten deal_id so we never waste time/MBs re-checking it
+                        try:
+                            supabase.table("posted_deals").insert({
+                                "deal_id": rd["deal_id"],
+                                "title": f"[DEAD] {rd['title'][:120]}",
+                                "brand": rd["brand"],
+                            }).execute()
+                        except Exception:
+                            pass
+                    else:
+                        blocked_cnt += 1
+                logger.info(
+                    "🔎 Rakuten Live Verify: всего в фиде %d | проверено %d -> ✅ живых: %d | ❌ мёртвых (404/OOS): %d | ⛔ 403/блок: %d",
+                    len(rakuten_raw), checked, live_cnt, dead_cnt, blocked_cnt,
+                )
+            except Exception as e:
+                logger.warning("⚠️ Rakuten Live Verify ошибка: %s", e)
+
+        if proxy_ctx is not None:
+            await proxy_ctx.close()
+            mb = proxy_bytes[0] / (1024 * 1024)
+            est_months = (5120.0 / (mb * 60.0)) if mb > 0.05 else 99.0
+            logger.info(
+                "📊 Расход прокси за прогон: ~%.2f МБ (при 2 запусках/день 5 ГБ хватит примерно на ~%.1f мес.)",
+                mb,
+                est_months,
+            )
 
         await browser.close()
 
@@ -944,6 +1054,9 @@ async def run() -> None:
                         f"\n💰 <b>Итого в корзине:</b> {html.escape(final_multi)}"
                     )
 
+            sizes_block = f"\n{bot_main.format_sizes_block(d['sizes'])}" if d.get("sizes") else ""
+            live_note = "\n✅ <i>Проверено на сайте — товар активен</i>" if d.get("verified_live") else ""
+
             post_text = (
                 f"{sniper_badge}"
                 f"{drop_note}"
@@ -953,6 +1066,8 @@ async def run() -> None:
                 f"<b>{html.escape(d['title'])}</b>\n"
                 f"💳 <b>Цена:</b> {html.escape(price_multi)}{orig_part}"
                 f"{promo_block}"
+                f"{sizes_block}"
+                f"{live_note}"
             )
             buttons = [[{"text": "🛒 Купить (1 клик)", "url": d["url"]}]]
             if bot_username and row_id:

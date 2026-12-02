@@ -65,6 +65,7 @@ SERPER_INTERVAL = int(os.getenv("SERPER_INTERVAL", "43200"))
 RAKUTEN_CLIENT_ID = os.getenv("RAKUTEN_CLIENT_ID", "").strip()
 RAKUTEN_CLIENT_SECRET = os.getenv("RAKUTEN_CLIENT_SECRET", "").strip()
 RAKUTEN_SID = os.getenv("RAKUTEN_SID", "").strip()
+RAKUTEN_VERIFY_IN_GH = os.getenv("RAKUTEN_VERIFY_IN_GH", "1") == "1"
 
 RADAR_STANDARD_INTERVAL = int(os.getenv("RADAR_STANDARD_INTERVAL", "600"))
 RADAR_REDDIT_INTERVAL = int(os.getenv("RADAR_REDDIT_INTERVAL", "900"))
@@ -3180,10 +3181,12 @@ def _rakuten_collect_item(it, groups: dict[str, dict]) -> None:
         }
 
 
-async def scan_rakuten_api() -> list[dict]:
+async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
     """Fetch official brand coupons & discounted product catalogs via Rakuten Advertising API ($0, 0% 403)."""
     if not (RAKUTEN_CLIENT_ID and RAKUTEN_CLIENT_SECRET and RAKUTEN_SID):
         return []
+    if include_products is None:
+        include_products = not RAKUTEN_VERIFY_IN_GH
     deals: list[dict] = []
     seen_ids: set[str] = set()
     sess = http_session or aiohttp.ClientSession()
@@ -3227,6 +3230,9 @@ async def scan_rakuten_api() -> list[dict]:
                             register_store_promo(brand, code, pct=pct, source="official")
         except Exception as e:
             logger.warning("⚠️ Rakuten Coupon API error: %s", e)
+
+        if not include_products:
+            return deals
 
         # 2. Official Product Search API -> search by OUR brands with a rotating page cursor
         #    (catalogs are huge, e.g. Nike = 50 pages, and Rakuten can't sort by discount),
@@ -3274,6 +3280,10 @@ async def scan_rakuten_api() -> list[dict]:
             best = g["best"]
             if best["disc"] < MIN_DISCOUNT_PCT:
                 continue
+            sizes_sorted = sort_rakuten_sizes(g["sizes"])
+            # Pre-filter: 1-size remnants at >=70% off in stale Rakuten feeds are almost always 404/sold out
+            if len(sizes_sorted) <= 1 and best["disc"] >= 70:
+                continue
             did = g["deal_id"]
             if did in seen_ids:
                 continue
@@ -3288,7 +3298,7 @@ async def scan_rakuten_api() -> list[dict]:
                 "discount_pct": best["disc"],
                 "url": best["url"],
                 "image_url": best["img"],
-                "sizes": sort_rakuten_sizes(g["sizes"]),
+                "sizes": sizes_sorted,
                 "feed_note": "rakuten",
             })
     except Exception as e:
