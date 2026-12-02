@@ -2930,8 +2930,9 @@ async def publish_direct_deal(deal: dict) -> bool:
         f"{feed_block}"
     )
 
-    buttons = [[InlineKeyboardButton(text="🛒 Купить (1 клик)", url=target_link)]]
-    if BOT_USERNAME and deal_row_id:
+    btn_text = "🔎 Найти модель на сайте" if deal.get("is_search_link") else "🛒 Купить (1 клик)"
+    buttons = [[InlineKeyboardButton(text=btn_text, url=target_link)]]
+    if BOT_USERNAME and deal_row_id and not deal.get("is_search_link"):
         buttons.append([InlineKeyboardButton(text="➕ Отслеживать", url=f"https://t.me/{BOT_USERNAME}?start=track_{deal_row_id}")])
     kb = InlineKeyboardMarkup(inline_keyboard=buttons)
 
@@ -3507,6 +3508,7 @@ async def scan_serper_shopping() -> list[dict]:
                     "orig_price": orig_str,
                     "discount_pct": disc,
                     "url": resolve_serper_link(source, title, link),
+                    "is_search_link": not (link and "google.com/search" not in link.lower()),
                     "image_url": (it.get("imageUrl") or "").strip() or None,
                 })
             await asyncio.sleep(1)
