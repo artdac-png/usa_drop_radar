@@ -1,7 +1,62 @@
 {
-  "updated_at": "2026-12-04T09:06:35.450068+00:00",
+  "updated_at": "2026-12-04T10:39:48.083569+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3309,
+      "title": "On Running Womens Cloudcore 1 Running Shoes Trainers (Iron/Lavender) - Sizes 3 to 8.5",
+      "brand": "On Running",
+      "url": "https://www.hotukdeals.com/deals/on-running-womens-cloudcore-1-running-shoes-trainers-ironlavender-sizes-3-to-85-5056092",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T10:09:03.836328+00:00"
+    },
+    {
+      "id": 3308,
+      "title": "Adidas Men's Lite Racer Adapt 7.0 Black/Grey/Grey (Various Sizes) $23 - Amazon",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20469777-adidas-men-s-lite-racer-adapt-7-0-black-grey-grey-various-sizes-23-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T10:08:38.632671+00:00"
+    },
+    {
+      "id": 3307,
+      "title": "Puma Unisex Anzarun Lite Sneaker most sizes",
+      "brand": "Puma",
+      "url": "https://www.hotukdeals.com/deals/puma-unisex-anzarun-litesneaker-most-sizes-5056084",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T09:58:17.741655+00:00"
+    },
+    {
+      "id": 3306,
+      "title": "adidas Men's Entrada 26 Shorts, Team Navy Blue/White, Medium Tall $4.05 at Amazon",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20472999-adidas-men-s-entrada-26-shorts-team-navy-blue-white-medium-tall-4-05-at-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": 77,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T09:26:07.432336+00:00"
+    },
+    {
+      "id": 3305,
+      "title": "Men's Adidas Terrex Eastrail 3id Cp Waterproof Hiking Shoes (Green) UK 7",
+      "brand": "Adidas",
+      "url": "https://www.hotukdeals.com/deals/mens-adidas-terrex-eastrail-3id-cp-waterproof-hiking-shoes-green-uk-7-5056060",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T09:15:46.734717+00:00"
+    },
     {
       "id": 3304,
       "title": "PUMA Porsche Legacy Motorsport Essentials Redmazing Men's Hoodie",
@@ -122,17 +177,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-04T09:05:41.081851+00:00"
-    },
-    {
-      "id": 3293,
-      "title": "PUMA Sonic BLUE Stretch Fit Hat",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-sonic-stretch-fit-baseball-hat/858963?swatch=16",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T09:05:36.033356+00:00"
     },
     {
       "id": 3288,
@@ -575,28 +619,6 @@
       "created_at": "2026-12-03T13:25:30.015799+00:00"
     },
     {
-      "id": 3230,
-      "title": "adidas Holiday Gifting Sale: Save up to 50% Off + Free Shipping",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20466882-adidas-holiday-gifting-sale-save-up-to-50-off-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T13:14:23.790008+00:00"
-    },
-    {
-      "id": 3229,
-      "title": "adidas Cloudfoam Flex Sneaker Herrenschuhe bis Gr. 47 1/3",
-      "brand": "Adidas",
-      "url": "https://www.picksport.de/",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T13:04:08.31474+00:00"
-    },
-    {
       "id": 3228,
       "title": "Jordan Brooklyn Long-Sleeve Jersey",
       "brand": "Jordan",
@@ -617,17 +639,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-03T12:53:02.051661+00:00"
-    },
-    {
-      "id": 3226,
-      "title": "adidas Italien 26 Auswärtstrikot Aeroblue bis XXL | 100 % Polyester | Fußballtrikot",
-      "brand": "Adidas",
-      "url": "https://www.picksport.de/adidas-italien-26-auswaertstrikot-aeroblue-kc8704-kc8704030000603",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T10:46:12.299087+00:00"
     },
     {
       "id": 3205,
@@ -980,17 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-11-29T12:30:52.699634+00:00"
-    },
-    {
-      "id": 2017,
-      "title": "Crocs Adult Baya Clogs",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/147090081069?itmmeta=01M8KM8FMAN0WVW1GY8NZKSK8D&hash=item223f40852d:g:cdEAAeSwNGdq~JME",
-      "discount_pct": 55,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-11-29T12:30:47.065159+00:00"
     }
   ]
 }
