@@ -1,7 +1,260 @@
 {
-  "updated_at": "2026-12-04T10:39:48.083569+00:00",
+  "updated_at": "2026-12-04T19:43:56.250604+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3332,
+      "title": "New Balance FuelCell 796 V4 Tennis Shoes (Black Cement/Cyber Jade/Clementine, 7) $33.85",
+      "brand": "New Balance",
+      "url": "https://slickdeals.net/f/20473359-new-balance-fuelcell-796-v4-tennis-shoes-black-cement-cyber-jade-clementine-7-33-85?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T19:12:37.776498+00:00"
+    },
+    {
+      "id": 3331,
+      "title": "Extra 50% Off adidas Men's Or Women's Evo SL Exo shoes (Various) $60 + Free Shipping",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20475780-extra-50-off-adidas-men-s-or-women-s-evo-sl-exo-shoes-various-60-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T18:40:37.680508+00:00"
+    },
+    {
+      "id": 3330,
+      "title": "Nike Men's SB Zoom Janoski OG+ Skate Shoes (Cool Grey/Gum Light Brown) $39.75",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20472264-nike-men-s-sb-zoom-janoski-og-skate-shoes-cool-grey-gum-light-brown-39-73-free-shipping-on-50?utm_source=rss&utm_content=fp&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T18:29:56.99754+00:00"
+    },
+    {
+      "id": 3329,
+      "title": "adidas Men's Adipower 26 Golf Shoes (Various Sizes) $51.87 w/ Coupon",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20473548-adidas-men-s-adipower-26-golf-shoes-various-sizes-51-87-w-coupon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T17:47:23.115814+00:00"
+    },
+    {
+      "id": 3328,
+      "title": "Salomon Aero Glide",
+      "brand": "Salomon",
+      "url": "https://www.6pm.com/p/salomon-aero-glide-phantom-black-black/product/10003321/color/187830",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T17:42:40.230443+00:00"
+    },
+    {
+      "id": 3327,
+      "title": "Nike V5 Runner",
+      "brand": "Nike",
+      "url": "https://www.6pm.com/p/nike-v5-runner-phantom-phantom-moon-particle/product/10020688/color/1128058",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T17:42:35.021926+00:00"
+    },
+    {
+      "id": 3326,
+      "title": "Nike Men's Luka 77 Basketball Shoes for $43 + free shipping w/ $50",
+      "brand": "Nike",
+      "url": "https://www.dealnews.com/Nike-Mens-Luka-77-Basketball-Shoes-for-43-free-shipping-w-50/22465053.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T16:54:19.575822+00:00"
+    },
+    {
+      "id": 3325,
+      "title": "ASICS Laufschuh GT-2000 15 Schwarz, Nur Größe 41.5, 43.5, 44",
+      "brand": "Asics",
+      "url": "https://runrepeat.com/asics-gt-2000-15",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T16:43:43.037217+00:00"
+    },
+    {
+      "id": 3324,
+      "title": "Nike Alpha Lip Guard Mouthguard (University Red/White) $9.72",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20473008-nike-alpha-lip-guard-mouthguard-university-red-white-9-72?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T16:43:09.642223+00:00"
+    },
+    {
+      "id": 3323,
+      "title": "[CB] Adidas Lite Racer 4.0 • Cloudfoam Zwischensohle • Schwarz • 39 1/3 - 48 | 38,50€ ohne CB",
+      "brand": "Adidas",
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/204386280_-lite-racer-4-0-core-black-core-black-grey-six-adidas.html",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T16:22:14.433958+00:00"
+    },
+    {
+      "id": 3322,
+      "title": "adidas Squadra 25 Jersey - all sizes",
+      "brand": "Adidas",
+      "url": "https://www.hotukdeals.com/deals/adidas-squadra-25-jersey-5056356",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T15:50:02.409734+00:00"
+    },
+    {
+      "id": 3321,
+      "title": "New Balance Holiday Sale: Up to 40% off + free shipping",
+      "brand": "New Balance",
+      "url": "https://www.dealnews.com/New-Balance-Holiday-Sale-Up-to-40-off-free-shipping/22464897.html?iref=rss-c202",
+      "discount_pct": 40,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T14:56:35.584143+00:00"
+    },
+    {
+      "id": 3320,
+      "title": "adidas F50 Soccer Shin Guards (X-Large, Solar Turbo/Ivory/Gold Metallic/Black/League) $7.10",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20473005-adidas-f50-soccer-shin-guards-x-large-solar-turbo-ivory-gold-metallic-black-league-7-10?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T14:56:14.06423+00:00"
+    },
+    {
+      "id": 3319,
+      "title": "adidas Men's Sereno 3-Stripes Track Jacket (Ink/White, Small) $15.36",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20472228-adidas-men-s-sereno-3-stripes-track-jacket-ink-white-small-15-36?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T14:45:27.763459+00:00"
+    },
+    {
+      "id": 3318,
+      "title": "Nike Weekend Sale Deals at Fanatics: Up to Extra 60% off + Get it by Xmas",
+      "brand": "Nike",
+      "url": "https://www.dealnews.com/Nike-Weekend-Sale-Deals-at-Fanatics-Up-to-Extra-60-off-Get-it-by-Xmas/22464872.html?iref=rss-c202",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T14:35:00.000783+00:00"
+    },
+    {
+      "id": 3317,
+      "title": "adidas Men's Terrex Skychaser AX5 Gore-Tex Hiking Shoes (2 Colors) $56",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20472027-adidas-men-s-terrex-skychaser-ax5-gore-tex-hiking-shoes-2-colors-56?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T14:24:00.285577+00:00"
+    },
+    {
+      "id": 3316,
+      "title": "Under Armour Men's Freedom Graphic T-Shirt (Various Sizes) $10.48 w/ Coupon",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20473095-under-armour-men-s-freedom-graphic-t-shirt-various-sizes-10-48-w-coupon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T14:13:34.841454+00:00"
+    },
+    {
+      "id": 3315,
+      "title": "Levi's Men's Hooded Waterproof Arctic Cloth Rain Jacket for $44 + free shipping",
+      "brand": "Levi's",
+      "url": "https://www.dealnews.com/Levis-Mens-Hooded-Waterproof-Arctic-Cloth-Rain-Jacket-for-44-free-shipping/22464783.html?iref=rss-c202",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T13:30:55.387875+00:00"
+    },
+    {
+      "id": 3314,
+      "title": "New Balance Men's ABZORB 2000 Sneakers for $50 + free shipping",
+      "brand": "New Balance",
+      "url": "https://www.dealnews.com/New-Balance-Mens-ABZORB-2000-Sneakers-for-50-free-shipping/22464787.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T13:30:50.24206+00:00"
+    },
+    {
+      "id": 3313,
+      "title": "adidas Unisex Real Madrid Heimrucksack (Farbe: White / Aurora Ivy) (Prime)",
+      "brand": "Adidas",
+      "url": "https://www.mydealz.de/deals/adidas-unisex-real-madrid-heimrucksack-farbe-white-aurora-ivy-prime-2889064",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T12:48:25.057349+00:00"
+    },
+    {
+      "id": 3312,
+      "title": "Joe's New Balance Outlet Holiday Cheer Sale: Extra 50% off + free shipping",
+      "brand": "New Balance",
+      "url": "https://www.dealnews.com/Joes-New-Balance-Outlet-Holiday-Cheer-Sale-Extra-50-off-free-shipping/22464705.html?iref=rss-c202",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T12:37:35.170277+00:00"
+    },
+    {
+      "id": 3311,
+      "title": "2-Pack adidas Interval Bicep Arm Band (Team Victory Red/White) $4.01 + Free Shipping w/ Prime or on $35+",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20473866-2-pack-adidas-interval-bicep-arm-band-team-victory-red-white-4-01-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T12:37:14.672045+00:00"
+    },
+    {
+      "id": 3310,
+      "title": "[BS/Picksport] ADIDAS Herren Sneaker RUN 84 für 39,99€ (auch bei Picksport) + Versand",
+      "brand": "Adidas",
+      "url": "https://www.picksport.de/herren-sneaker-run-84-jr7480-jr7480030000113?bid=584846-135816-aYkiXPTtxIdCk2sAZhMjog&adcref=www.idealo.de%2F&aexp=1798974034&avrf=C6EfjGo40DqZAlStsxfIdg&aclk=1796382034",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-04T11:23:25.041536+00:00"
+    },
     {
       "id": 3309,
       "title": "On Running Womens Cloudcore 1 Running Shoes Trainers (Iron/Lavender) - Sizes 3 to 8.5",
@@ -45,17 +298,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-04T09:26:07.432336+00:00"
-    },
-    {
-      "id": 3305,
-      "title": "Men's Adidas Terrex Eastrail 3id Cp Waterproof Hiking Shoes (Green) UK 7",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/mens-adidas-terrex-eastrail-3id-cp-waterproof-hiking-shoes-green-uk-7-5056060",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T09:15:46.734717+00:00"
     },
     {
       "id": 3304,
@@ -179,17 +421,6 @@
       "created_at": "2026-12-04T09:05:41.081851+00:00"
     },
     {
-      "id": 3288,
-      "title": "[BS] adidas Performance Laufschuhe Response Runner 2 für 23,19€ + Versand (Nk gratis) Gr 36 bis 46 2/3",
-      "brand": "Adidas",
-      "url": "https://www.mydealz.de/deals/bs-adidas-performance-laufschuhe-response-runner-2-fur-2319eur-versand-nk-gratis-gr-36-bis-46-23-2888895",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T09:05:10.73353+00:00"
-    },
-    {
       "id": 3269,
       "title": "Under Armour Men's Armour Fleece Storm Pants (Various) from $23.18 + Free Shipping",
       "brand": "Under Armour",
@@ -210,28 +441,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-04T08:01:30.929876+00:00"
-    },
-    {
-      "id": 3267,
-      "title": "adidas Originals Powerphase",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-originals-powerphase-5055988",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T07:29:45.534794+00:00"
-    },
-    {
-      "id": 3266,
-      "title": "Adidas men's ultraboost 5x shoes (core black / cloud white / carbon) - $48 + free shipping",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20471523-adidas-men-s-ultraboost-5x-shoes-core-black-cloud-white-carbon-48-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T07:08:15.797858+00:00"
     },
     {
       "id": 3265,
@@ -256,28 +465,6 @@
       "created_at": "2026-12-04T07:07:55.467184+00:00"
     },
     {
-      "id": 3263,
-      "title": "adidas Men's Lite Racer 4.0 Shoes (grey four / carbon / carbon) $18.5",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20471805-adidas-men-s-lite-racer-4-0-shoes-grey-four-carbon-carbon-18-5?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T05:22:20.954571+00:00"
-    },
-    {
-      "id": 3262,
-      "title": "adidas Men's VL Court Base Shoes (3 Colors) $24",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20471832-adidas-men-s-vl-court-base-shoes-3-colors-24?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T05:22:15.727938+00:00"
-    },
-    {
       "id": 3261,
       "title": "Under Armour Women's Crossback Strappy Low-Support Sports Bra (Black / White) $9.18 + Free Shipping",
       "brand": "Under Armour",
@@ -287,28 +474,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-04T04:50:40.43711+00:00"
-    },
-    {
-      "id": 3260,
-      "title": "adidas Ready Drawstring Sackpack (Black/White) $7.65 + Free Shipping w/ Prime or on $35+",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20471742-adidas-ready-drawstring-sackpack-black-white-7-65-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T04:50:19.377741+00:00"
-    },
-    {
-      "id": 3259,
-      "title": "Adidas via Shopsimon - Extra 50% Off + Free Shipping",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20471331-adidas-via-shopsimon-extra-50-off-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T04:39:36.1967+00:00"
     },
     {
       "id": 3258,
@@ -386,17 +551,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-03T21:56:39.336685+00:00"
-    },
-    {
-      "id": 3251,
-      "title": "adidas Men's Purechill Slides (Various Prices/Sizes/Colors) from $19.97 - Amazon",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20468973-adidas-men-s-purechill-slides-various-prices-sizes-colors-from-19-97-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T20:53:02.436083+00:00"
     },
     {
       "id": 3250,
@@ -553,17 +707,6 @@
       "created_at": "2026-12-03T16:15:26.215172+00:00"
     },
     {
-      "id": 3236,
-      "title": "Adidas Mens Outerskin FG | Leapord | Football Boots - Sold & shipped by Kicks Worldwide",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-mens-glitch-outerskin-fg-leapord-football-boots-5055541",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T15:33:11.673055+00:00"
-    },
-    {
       "id": 3235,
       "title": "Gap Factory: Up to 75% Off Select Apparel & More, Plus Extra 20% Off & Extra 15% Off + Free S&H",
       "brand": "Gap",
@@ -595,17 +738,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-03T15:11:16.992559+00:00"
-    },
-    {
-      "id": 3232,
-      "title": "Nike ACG Pegasus Trailrunning-Schuhe für Herren - HO26 ( 40-46 )",
-      "brand": "Nike",
-      "url": "https://www.mydealz.de/deals/nike-acg-pegasus-trailrunning-schuhe-fur-herren-ho26-40-46-2888507",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T15:00:58.749001+00:00"
     },
     {
       "id": 3231,
@@ -674,28 +806,6 @@
       "created_at": "2026-12-03T03:40:03.779246+00:00"
     },
     {
-      "id": 3197,
-      "title": "[BS] Resterampe | Nike Air Force 1 '07 • 24 Varianten • Sammeldeal • 48,99€ - 71,99€",
-      "brand": "Nike",
-      "url": "https://www.bestsecret.com/product.htm?code=40893244&colorCode=001383375",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T03:08:09.607059+00:00"
-    },
-    {
-      "id": 3196,
-      "title": "Nike Men's Flex Train Workout Shoes (2 Colors) $32.23",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20463852-nike-men-s-flex-train-workout-shoes-2-colors-32-23?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T01:42:30.104966+00:00"
-    },
-    {
       "id": 3195,
       "title": "Old Navy Very Merry Gift Guide: Gifts for Every Budget + free shipping w/ $50",
       "brand": "Old Navy",
@@ -729,17 +839,6 @@
       "created_at": "2026-12-03T00:38:44.267608+00:00"
     },
     {
-      "id": 3192,
-      "title": "Nike Men's or Women's LeBron Witness 8 Basketball Shoes (3 Colors) from $43.48",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20463753-nike-men-s-or-women-s-lebron-witness-8-basketball-shoes-3-colors-from-43-48?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T00:27:38.98992+00:00"
-    },
-    {
       "id": 3191,
       "title": "$16.11* | Under Armour Men's Storm Liner at Amazon",
       "brand": "Under Armour",
@@ -749,17 +848,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-03T00:17:16.621644+00:00"
-    },
-    {
-      "id": 3190,
-      "title": "Under Armour Men's Armour Fleece Camo Emboss Hoodie $21.98 + Free Shipping",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20462673-under-armour-men-s-armour-fleece-camo-emboss-hoodie-21-98-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-02T23:55:54.538058+00:00"
     },
     {
       "id": 3189,
@@ -903,94 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-11-29T12:31:55.374834+00:00"
-    },
-    {
-      "id": 2030,
-      "title": "Crocs Women Kadee II Summer Sandals",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/168074652011?epid=8049218236&itmmeta=01M8KM8FM6XM0V14M3GP8PHVVC&hash=item272207a96b:g:6IYAAeSwHq1q~JMl",
-      "discount_pct": 35,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-11-29T12:31:50.032714+00:00"
-    },
-    {
-      "id": 2028,
-      "title": "Crocs Adult Baya II Flip Flop Sandals",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/137863139455?epid=27063854951&itmmeta=01M8KM8FM69KE3K45VTQG5PBED&hash=item201948907f:g:kToAAeSwPkhq~JJi",
-      "discount_pct": 43,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-11-29T12:31:40.045723+00:00"
-    },
-    {
-      "id": 2025,
-      "title": "Crocs Adult Classic Cozzzy Slippers",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/168833152573?itmmeta=01M8KM8FMBE1MXGSYDQE43SE1C&hash=item274f3d763d:g:ypsAAeSwWcBq~JAX",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-11-29T12:31:25.28298+00:00"
-    },
-    {
-      "id": 2024,
-      "title": "Crocs Women's Getaway Chunky Glitter Flip Flop Platform Sandals",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/147101096330?itmmeta=01M8KM8FMBR015AQ8MZARFHZNZ&hash=item223fe8998a:g:pMsAAeSw~Opq~PKt",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-11-29T12:31:20.675538+00:00"
-    },
-    {
-      "id": 2023,
-      "title": "Crocs Adult Classic Fleece Lined Clogs",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/137942868133?itmmeta=01M8KM8FMJ97D5BVBFDNMJ5FX6&hash=item201e0920a5:g:QI0AAeSwBqVrAHk7",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-11-29T12:31:15.403803+00:00"
-    },
-    {
-      "id": 2022,
-      "title": "Crocs Adult Baya Two-Strap Slide Sandals",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/168770617245?itmmeta=01M8KM8FM5SZWG7R6BMVABS14W&hash=item274b833f9d:g:qMgAAeSwt0hq~J6n",
-      "discount_pct": 51,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-11-29T12:31:10.806489+00:00"
-    },
-    {
-      "id": 2020,
-      "title": "Crocs Adult Specialist II Clogs Work Shoes",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/135654110880?itmmeta=01M8KM8FK4B4463CK6597AP5W1&hash=item1f959d76a0:g:q-UAAeSwWixq~JMY",
-      "discount_pct": 54,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-11-29T12:31:01.845719+00:00"
-    },
-    {
-      "id": 2018,
-      "title": "Crocs Adult Baya Holiday Christmas Clogs",
-      "brand": "Crocs",
-      "url": "https://www.ebay.com/itm/137874892516?itmmeta=01M8KM8FMCBMK3P7NYH5HXD80H&hash=item2019fbe6e4:g:-FMAAeSwF8Rq~1Ha",
-      "discount_pct": 55,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-11-29T12:30:52.699634+00:00"
     }
   ]
 }
