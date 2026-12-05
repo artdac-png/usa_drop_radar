@@ -66,6 +66,8 @@ RAKUTEN_CLIENT_ID = os.getenv("RAKUTEN_CLIENT_ID", "").strip()
 RAKUTEN_CLIENT_SECRET = os.getenv("RAKUTEN_CLIENT_SECRET", "").strip()
 RAKUTEN_SID = os.getenv("RAKUTEN_SID", "").strip()
 RAKUTEN_VERIFY_IN_GH = os.getenv("RAKUTEN_VERIFY_IN_GH", "1") == "1"
+EBAY_CLIENT_ID = os.getenv("EBAY_CLIENT_ID", "").strip()
+EBAY_CLIENT_SECRET = os.getenv("EBAY_CLIENT_SECRET", "").strip()
 
 RADAR_STANDARD_INTERVAL = int(os.getenv("RADAR_STANDARD_INTERVAL", "600"))
 RADAR_REDDIT_INTERVAL = int(os.getenv("RADAR_REDDIT_INTERVAL", "900"))
@@ -3327,12 +3329,188 @@ async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
     return deals
 
 
+EBAY_OFFICIAL_SELLERS: list[tuple[str, str, str | None, int]] = [
+    ("adidas_official", "eBay • Adidas Official", "Adidas", 2),
+    ("reebok_official", "eBay • Reebok Official", "Reebok", 1),
+    ("official_shoebacca", "eBay • Shoebacca Official", None, 2),
+]
+EBAY_PAGE_CURSOR: dict[str, int] = {}
+_EBAY_TOKEN_CACHE: dict[str, object] = {"token": None, "exp": 0.0}
+
+
+async def _get_ebay_oauth_token(sess: aiohttp.ClientSession) -> str | None:
+    if not (EBAY_CLIENT_ID and EBAY_CLIENT_SECRET):
+        return None
+    now = time.time()
+    if _EBAY_TOKEN_CACHE.get("token") and now < float(_EBAY_TOKEN_CACHE.get("exp") or 0):
+        return _EBAY_TOKEN_CACHE["token"]
+    b64 = base64.b64encode(f"{EBAY_CLIENT_ID}:{EBAY_CLIENT_SECRET}".encode()).decode()
+    try:
+        async with sess.post(
+            "https://api.ebay.com/identity/v1/oauth2/token",
+            data={
+                "grant_type": "client_credentials",
+                "scope": "https://api.ebay.com/oauth/api_scope",
+            },
+            headers={
+                "Authorization": f"Basic {b64}",
+                "Content-Type": "application/x-www-form-urlencoded",
+            },
+            timeout=aiohttp.ClientTimeout(total=15),
+        ) as resp:
+            if resp.status != 200:
+                logger.warning("⚠️ eBay OAuth HTTP %s: %s", resp.status, (await resp.text())[:200])
+                return None
+            data = await resp.json()
+            tok = data.get("access_token")
+            ttl = int(data.get("expires_in") or 7200)
+            if tok:
+                _EBAY_TOKEN_CACHE["token"] = tok
+                _EBAY_TOKEN_CACHE["exp"] = now + max(300, ttl - 120)
+            return tok
+    except Exception as e:
+        logger.warning("⚠️ eBay OAuth error: %s", e)
+        return None
+
+
+async def scan_ebay_browse_api() -> list[dict]:
+    """Fetch discounted official US outlet listings via eBay Browse API ($0, 5k calls/day, 0% 403)."""
+    if not (EBAY_CLIENT_ID and EBAY_CLIENT_SECRET):
+        return []
+    deals: list[dict] = []
+    seen_ids: set[str] = set()
+    sess = http_session or aiohttp.ClientSession()
+    close_after = http_session is None
+    try:
+        token = await _get_ebay_oauth_token(sess)
+        if not token:
+            return []
+        headers = {
+            "Authorization": f"Bearer {token}",
+            "X-EBAY-C-MARKETPLACE-ID": "EBAY_US",
+            "X-EBAY-C-ENDUSERCTX": "contextualLocation=country=US,zip=19720",
+        }
+        page_size = 100
+        for seller, store_label, default_brand, pages_per_run in EBAY_OFFICIAL_SELLERS:
+            cur_offset = EBAY_PAGE_CURSOR.get(seller, 0)
+            total_avail = 0
+            for _ in range(pages_per_run):
+                cond_part = ",conditions:{NEW}" if default_brand else ""
+                params = {
+                    "category_ids": "11450",
+                    "filter": f"sellers:{{{seller}}},buyingOptions:{{FIXED_PRICE}}{cond_part}",
+                    "limit": str(page_size),
+                    "offset": str(cur_offset),
+                }
+                try:
+                    async with sess.get(
+                        "https://api.ebay.com/buy/browse/v1/item_summary/search",
+                        params=params,
+                        headers=headers,
+                        timeout=aiohttp.ClientTimeout(total=20),
+                    ) as resp:
+                        if resp.status != 200:
+                            logger.warning("⚠️ eBay Browse [%s] HTTP %s", seller, resp.status)
+                            break
+                        data = await resp.json()
+                except Exception as e:
+                    logger.warning("⚠️ eBay Browse [%s] error: %s", seller, e)
+                    break
+
+                total_avail = int(data.get("total") or 0)
+                items = data.get("itemSummaries") or []
+                if not items:
+                    cur_offset = 0
+                    break
+
+                for it in items:
+                    got_seller = ((it.get("seller") or {}).get("username") or "").strip().lower()
+                    if got_seller != seller.lower():
+                        continue
+                    title = (it.get("title") or "").strip()
+                    if not title or is_kids_item(title):
+                        continue
+                    if "crocs" in title.lower():
+                        continue
+
+                    brand = default_brand or find_matched_brand(title)
+                    if not brand:
+                        continue
+
+                    price_obj = it.get("price") or {}
+                    if (price_obj.get("currency") or "USD").upper() != "USD":
+                        continue
+                    try:
+                        sale_val = float(price_obj.get("value") or 0)
+                    except (TypeError, ValueError):
+                        continue
+                    if sale_val <= 1.0:
+                        continue
+
+                    mp = it.get("marketingPrice") or {}
+                    orig_val = None
+                    disc = None
+                    try:
+                        if (mp.get("originalPrice") or {}).get("value"):
+                            orig_val = float(mp["originalPrice"]["value"])
+                    except (TypeError, ValueError):
+                        orig_val = None
+                    try:
+                        if mp.get("discountPercentage"):
+                            disc = int(round(float(mp["discountPercentage"])))
+                    except (TypeError, ValueError):
+                        disc = None
+                    if disc is None and orig_val and orig_val > sale_val:
+                        disc = int(round((orig_val - sale_val) / orig_val * 100))
+
+                    if not disc or disc < MIN_DISCOUNT_PCT or disc > 92:
+                        continue
+
+                    raw_url = (it.get("itemWebUrl") or "").strip()
+                    if not raw_url:
+                        continue
+                    clean_url = raw_url.split("?", 1)[0]
+                    item_id = str(it.get("legacyItemId") or it.get("itemId") or clean_url).strip()
+                    deal_id = f"ebay:{seller}:{item_id}"
+                    if deal_id in seen_ids:
+                        continue
+                    seen_ids.add(deal_id)
+
+                    img = ((it.get("image") or {}).get("imageUrl") or "").strip()
+                    if img:
+                        img = re.sub(r"/s-l\d+\.(jpg|jpeg|png|webp)$", r"/s-l1600.\1", img, flags=re.I)
+
+                    deals.append({
+                        "deal_id": deal_id,
+                        "store": store_label,
+                        "brand": brand,
+                        "title": title,
+                        "price": f"${sale_val:.2f}",
+                        "orig_price": f"${orig_val:.2f}" if (orig_val and orig_val > sale_val) else None,
+                        "discount_pct": disc,
+                        "url": clean_url,
+                        "image_url": img or None,
+                    })
+
+                cur_offset += page_size
+                if cur_offset >= min(total_avail, 1000):
+                    cur_offset = 0
+                    break
+                await asyncio.sleep(0.3)
+
+            EBAY_PAGE_CURSOR[seller] = cur_offset
+    finally:
+        if close_after:
+            await sess.close()
+    return deals
+
+
 async def run_direct_store_radar():
-    """Periodically scan official US Sale/Clearance catalogs (Nike, Levi's, Shoebacca, 6pm, Zappos, Impact & Rakuten APIs)."""
+    """Periodically scan official US Sale/Clearance catalogs (Nike, Levi's, Shoebacca, 6pm, Zappos, Impact, Rakuten & eBay APIs)."""
     await asyncio.sleep(45)
     while True:
         try:
-            nike_deals, levis_deals, shopify_deals, sixpm_deals, zappos_deals, impact_deals, rakuten_deals = await asyncio.gather(
+            nike_deals, levis_deals, shopify_deals, sixpm_deals, zappos_deals, impact_deals, rakuten_deals, ebay_deals = await asyncio.gather(
                 scan_nike_sale(),
                 scan_levis_sale(),
                 scan_shopify_stores_sale(),
@@ -3340,8 +3518,9 @@ async def run_direct_store_radar():
                 scan_zappos_family_sale("www.zappos.com", "Zappos.com", "zappos"),
                 scan_impact_api(),
                 scan_rakuten_api(),
+                scan_ebay_browse_api(),
             )
-            all_direct = nike_deals + levis_deals + shopify_deals + sixpm_deals + zappos_deals + impact_deals + rakuten_deals
+            all_direct = nike_deals + levis_deals + shopify_deals + sixpm_deals + zappos_deals + impact_deals + rakuten_deals + ebay_deals
             # Rank by highest discount % first so the channel always gets the juiciest finds
             all_direct.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
             posted = 0
@@ -3351,8 +3530,8 @@ async def run_direct_store_radar():
                 if await publish_direct_deal(d):
                     posted += 1
             logger.info(
-                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Levi's:%d, Shopify:%d, 6pm:%d, Zappos:%d, Impact:%d, Rakuten:%d), опубликовано %d",
-                len(all_direct), len(nike_deals), len(levis_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), len(rakuten_deals), posted,
+                "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Levi's:%d, Shopify:%d, 6pm:%d, Zappos:%d, Impact:%d, Rakuten:%d, eBay:%d), опубликовано %d",
+                len(all_direct), len(nike_deals), len(levis_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), len(rakuten_deals), len(ebay_deals), posted,
             )
         except Exception as e:
             logger.error("⚠️ Ошибка прямого сканера US-магазинов: %s", e)
