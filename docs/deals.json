@@ -1,7 +1,29 @@
 {
-  "updated_at": "2026-12-05T17:30:40.596661+00:00",
+  "updated_at": "2026-12-05T20:29:52.987467+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3413,
+      "title": "Under Armour Women's Fly-By 5\" Running Shorts (Halo Gray/Reflective) $11.18 + Free Shipping",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20479401-under-armour-women-s-fly-by-5-running-shorts-halo-gray-reflective-11-18-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-05T20:14:48.430162+00:00"
+    },
+    {
+      "id": 3412,
+      "title": "Nike MC Trainer 4 Women's Training Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/mc-trainer-4-womens-training-shoes-CyvFVwrO/IM3744-001",
+      "discount_pct": 46,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-05T20:08:37.584941+00:00"
+    },
     {
       "id": 3411,
       "title": "Softride Enzo Evo PUMA Black-Cool Dark Gray Men's Sneakers",
@@ -564,17 +586,6 @@
       "created_at": "2026-12-04T20:59:22.108494+00:00"
     },
     {
-      "id": 3334,
-      "title": "Under Armour Men's UA Rival Fleece Jogger Pants: Grey $18.78, Black $19.18 + Free Shipping",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20475798-under-armour-men-s-ua-rival-fleece-jogger-pants-grey-18-78-black-19-18-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T20:06:12.185863+00:00"
-    },
-    {
       "id": 3333,
       "title": "Levi's Women's Faux Leather Motocross Racer Jacket, Black, X-Large $36.70 at Amazon",
       "brand": "Levi's",
@@ -650,17 +661,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-04T16:43:43.037217+00:00"
-    },
-    {
-      "id": 3324,
-      "title": "Nike Alpha Lip Guard Mouthguard (University Red/White) $9.72",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20473008-nike-alpha-lip-guard-mouthguard-university-red-white-9-72?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T16:43:09.642223+00:00"
     },
     {
       "id": 3321,
