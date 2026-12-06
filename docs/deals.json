@@ -1,7 +1,216 @@
 {
-  "updated_at": "2026-12-06T11:54:50.447796+00:00",
+  "updated_at": "2026-12-06T17:30:00.762513+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3460,
+      "title": "PUMA Manchester City Deep Navy-Tropical Blue Men's Warmup Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/manchester-city-mens-warmup-jersey/785778?swatch=04",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:29:55.452415+00:00"
+    },
+    {
+      "id": 3459,
+      "title": "PUMA AC Milan ftblCulture Dark Myrtle-Sunny Yellow Men's Sweatpants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/ac-milan-ftblculture-mens-sweatpants/784722?swatch=03",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:29:50.615931+00:00"
+    },
+    {
+      "id": 3458,
+      "title": "Essentials No. 1 Logo PUMA WHITE Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/ess-no-1-logo-tee/682370?swatch=02",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:29:46.068714+00:00"
+    },
+    {
+      "id": 3457,
+      "title": "teamGOAL PUMA White-PUMA Black-Feather Gray Men's Soccer Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/teamgoal-mens-soccer-jersey/658636?swatch=04",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:29:41.616699+00:00"
+    },
+    {
+      "id": 3456,
+      "title": "PUMA Softride ST Miler New Navy-Emerald Ice Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/softride-st-miler-mens-sneakers/402635?swatch=14",
+      "discount_pct": 42,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:29:37.156751+00:00"
+    },
+    {
+      "id": 3455,
+      "title": "ATTACANTO II Puma Black-Puma White Men's Turf Soccer Cleats",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/attacanto-ii-mens-turf-soccer-cleats/108494?swatch=01",
+      "discount_pct": 49,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:29:32.405758+00:00"
+    },
+    {
+      "id": 3454,
+      "title": "Elevated Essentials Tonal PUMA BLACK Men's Graphic Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/elevated-essentials-tonal-mens-graphic-hoodie/640407?swatch=01",
+      "discount_pct": 49,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:29:27.5927+00:00"
+    },
+    {
+      "id": 3453,
+      "title": "PUMA HOOPS x C.F. Monterrey NEW NAVY Men's Basketball Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-hoops-x-cf-monterrey-mens-basketball-tee/631709?swatch=01",
+      "discount_pct": 49,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:29:23.536028+00:00"
+    },
+    {
+      "id": 3452,
+      "title": "Essentials PUMA WHITE Women's Fleece Zip-Up Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/essentials-womens-fleece-zip-up-hoodie/695941?swatch=02",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:29:19.048054+00:00"
+    },
+    {
+      "id": 3451,
+      "title": "GV Special Stars Light Aqua-PUMA Gold-Safe Lake Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/gv-special-stars-womens-sneakers/405723?swatch=01",
+      "discount_pct": 51,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:29:14.173467+00:00"
+    },
+    {
+      "id": 3450,
+      "title": "Rebound Femme Mid Suede PUMA White-PUMA Black-Frosted Ivory Women's Platform Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/rebound-femme-mid-suede-womens-platform-sneakers/402595?swatch=01",
+      "discount_pct": 52,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:29:08.942954+00:00"
+    },
+    {
+      "id": 3449,
+      "title": "Rebound Femme Mid PUMA White-Gray Echo-Mauve Mist Women's Mid-Top Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/rebound-femme-mid-womens-mid-top-sneakers/402594?swatch=06",
+      "discount_pct": 55,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:29:03.676215+00:00"
+    },
+    {
+      "id": 3443,
+      "title": "adidas Men's Essentials 3-Stripes Fleece Shorts (White/Black, Small) $10.89",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20484348-adidas-men-s-essentials-3-stripes-fleece-shorts-white-black-small-10-89?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:20:14.191982+00:00"
+    },
+    {
+      "id": 3442,
+      "title": "2-Pack Tioollev Car Seat Gap Filler (Black) $6.99",
+      "brand": "Gap",
+      "url": "https://slickdeals.net/f/20483082-2-pack-tioollev-car-seat-gap-filler-black-6-99?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T16:48:11.404159+00:00"
+    },
+    {
+      "id": 3441,
+      "title": "Nike Men's Air Max Alpha Trainer 6 Premium Workout Shoes (Black / Pencil Point / Anthracite / Bright Crimson) $44.98",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20485848-nike-men-s-air-max-alpha-trainer-6-premium-workout-shoes-black-pencil-point-anthracite-bright-crimson-44-98?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T15:33:37.199422+00:00"
+    },
+    {
+      "id": 3440,
+      "title": "Nike Women's Dunk Low Shoes (4 Colors) from $47.98",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20485926-nike-women-s-dunk-low-shoes-4-colors-from-47-98?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T15:22:54.805563+00:00"
+    },
+    {
+      "id": 3439,
+      "title": "Calvin Klein Men's Maslo Loafers (Various Sizes) $52.50",
+      "brand": "Calvin Klein",
+      "url": "https://slickdeals.net/f/20439837-calvin-klein-men-s-maslo-loafers-various-sizes-52-50?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T14:29:49.65317+00:00"
+    },
+    {
+      "id": 3438,
+      "title": "[CB] Salomon XC-Roam • 2 Farben • 40 - 48 || 60€ ohne CB",
+      "brand": "Salomon",
+      "url": "https://www.salomon.com/de-de/product/xc-roam-li8504/L49124600?sizeId=L49124600027",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T13:15:40.37046+00:00"
+    },
+    {
+      "id": 3437,
+      "title": "adidas Damen ULTIMASHOW 2.0 Sneaker Gr. 36-40+44 [Prime]",
+      "brand": "Adidas",
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/210594891_-ultimashow-2-0-core-black-core-black-core-black-adidas.html?utm_source=share&utm_medium=crm&utm_campaign=app_android_send_product_collapsed&camp=braze",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T13:04:57.265884+00:00"
+    },
     {
       "id": 3436,
       "title": "The North Face Evolution EMB Sweatpants (Pale Blossom, Medium) $17.33",
@@ -278,149 +487,6 @@
       "created_at": "2026-12-05T20:08:37.584941+00:00"
     },
     {
-      "id": 3411,
-      "title": "Softride Enzo Evo PUMA Black-Cool Dark Gray Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/softride-enzo-evo-mens-sneakers/313222?swatch=01",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:30:34.993473+00:00"
-    },
-    {
-      "id": 3410,
-      "title": "Cell Thrill Dash PUMA Navy-PUMA White Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/cell-thrill-dash-mens-sneakers/311728?swatch=05",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:30:30.143775+00:00"
-    },
-    {
-      "id": 3409,
-      "title": "PUMA Porsche Legacy Motorsport Essentials DESERT DUST Men's Pants",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/porsche-legacy-motorsport-essentials-mens-pants/626382?swatch=02",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:30:25.526126+00:00"
-    },
-    {
-      "id": 3408,
-      "title": "Aveline Suede Alpine Snow-PUMA Black-PUMA Gold Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/aveline-suede-womens-sneakers/405576?swatch=01",
-      "discount_pct": 42,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:30:20.331998+00:00"
-    },
-    {
-      "id": 3407,
-      "title": "AC Milan '25/'26 Home Replica For All Time Red-PUMA Black Women's Soccer Jersey",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/ac-milan-25-26-home-replica-womens-soccer-jersey/779964?swatch=01",
-      "discount_pct": 44,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:30:15.86939+00:00"
-    },
-    {
-      "id": 3406,
-      "title": "PUMA Evostripe NEW NAVY Men's Pants",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/evostripe-mens-pants/688234?swatch=16",
-      "discount_pct": 47,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:30:11.274659+00:00"
-    },
-    {
-      "id": 3405,
-      "title": "Sport Heritage PUMA BLACK Men's Zip-Up Jacket",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/sport-heritage-mens-zip-up-jacket/691495?swatch=01",
-      "discount_pct": 48,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:30:06.55967+00:00"
-    },
-    {
-      "id": 3404,
-      "title": "Camo Print PUMA BLACK Men's Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/camo-print-mens-tee/692035?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:29:59.096963+00:00"
-    },
-    {
-      "id": 3403,
-      "title": "PUMA Palermo Pearl Frosted Ivory-Alpine Snow Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/palermo-pearl-womens-sneakers/405727?swatch=01",
-      "discount_pct": 51,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:29:54.681765+00:00"
-    },
-    {
-      "id": 3402,
-      "title": "PUMATECH PUMA BLACK Men's Half-Zip Crew Neck Sweatshirt",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/pumatech-mens-half-zip-crew-neck-sweatshirt/632101?swatch=01",
-      "discount_pct": 54,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:29:49.641809+00:00"
-    },
-    {
-      "id": 3401,
-      "title": "PUMA Cloudspun Ultra Soft Light Gray Heather Women's Training Crew Sweatshirt",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/cloudspun-ultra-soft-womens-training-crew-sweatshirt/527461?swatch=04",
-      "discount_pct": 55,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:29:44.770171+00:00"
-    },
-    {
-      "id": 3400,
-      "title": "PUMA House of Graphics DESERT DUST Men's Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/graphics-bball-mens-tee/688892?swatch=68",
-      "discount_pct": 56,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:29:39.751583+00:00"
-    },
-    {
-      "id": 3395,
-      "title": "[CB] Adidas Terrex Hikster LT Wanderschuh Gr 36 bis 42 2/3 und 46 2/3 (adiclub member)",
-      "brand": "Adidas",
-      "url": "https://www.mydealz.de/deals/cb-adidas-terrex-hikster-lt-wanderschuh-gr-36-bis-42-23-und-46-23-adiclub-member-2889821",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:03:21.47055+00:00"
-    },
-    {
       "id": 3394,
       "title": "Under Armour Men's Charged Edge Suede (Various Sizes) $26.98 w/ Coupon",
       "brand": "Under Armour",
@@ -441,17 +507,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-05T16:52:25.023618+00:00"
-    },
-    {
-      "id": 3392,
-      "title": "adidas Men's Chile FIFA World Cup 2026 T-Shirt (Pure Ruby, L) $8.64 + Free Shipping w/ Prime or on $35+",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20479221-adidas-men-s-chile-fifa-world-cup-2026-t-shirt-pure-ruby-l-8-64-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T16:52:04.534366+00:00"
     },
     {
       "id": 3391,
@@ -685,17 +740,6 @@
       "created_at": "2026-12-05T00:21:18.458167+00:00"
     },
     {
-      "id": 3360,
-      "title": "Nike Men's Air Max 2017 Shoes, White, Size 8 $72.33 at Amazon",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20477277-nike-men-s-air-max-2017-shoes-white-size-8-72-33-at-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 66,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T23:38:37.468368+00:00"
-    },
-    {
       "id": 3333,
       "title": "Levi's Women's Faux Leather Motocross Racer Jacket, Black, X-Large $36.70 at Amazon",
       "brand": "Levi's",
@@ -716,17 +760,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-04T19:12:37.776498+00:00"
-    },
-    {
-      "id": 3330,
-      "title": "Nike Men's SB Zoom Janoski OG+ Skate Shoes (Cool Grey/Gum Light Brown) $39.75",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20472264-nike-men-s-sb-zoom-janoski-og-skate-shoes-cool-grey-gum-light-brown-39-73-free-shipping-on-50?utm_source=rss&utm_content=fp&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T18:29:56.99754+00:00"
     },
     {
       "id": 3328,
@@ -958,39 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-03T13:25:30.015799+00:00"
-    },
-    {
-      "id": 3228,
-      "title": "Jordan Brooklyn Long-Sleeve Jersey",
-      "brand": "Jordan",
-      "url": "https://www.dtlr.com/products/jordan-brooklyn-long-sleeve-jersey-wa-white-iq4019-100",
-      "discount_pct": 38,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T12:57:55.750219+00:00"
-    },
-    {
-      "id": 3227,
-      "title": "The North Face Men’s 1996 Retro Nuptse Down Puffer Jacket $247",
-      "brand": "The North Face",
-      "url": "https://slickdeals.net/f/20423088-the-north-face-men-s-1996-retro-nuptse-down-puffer-jacket-247?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 35,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T12:53:02.051661+00:00"
-    },
-    {
-      "id": 3205,
-      "title": "Tommy Hilfiger Chino Trousers",
-      "brand": "Tommy Hilfiger",
-      "url": "https://www.hotukdeals.com/deals/tommy-hilfiger-chino-trousers-5055291",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T10:24:45.499639+00:00"
     }
   ]
 }
