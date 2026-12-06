@@ -1,7 +1,128 @@
 {
-  "updated_at": "2026-12-05T20:29:52.987467+00:00",
+  "updated_at": "2026-12-06T02:21:44.803517+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3424,
+      "title": "New Balance Men's 202XA Slides (Sizes 5, 6 & 12) $13.54",
+      "brand": "New Balance",
+      "url": "https://slickdeals.net/f/20480811-new-balance-men-s-202xa-slides-sizes-5-6-12-13-54?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T02:14:11.748057+00:00"
+    },
+    {
+      "id": 3423,
+      "title": "Under Armour Men's Left Chest Lockup T-Shirt (Various Sizes) $9.48 w/ Coupon",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20483712-under-armour-men-s-left-chest-lockup-t-shirt-various-sizes-9-48-w-coupon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T02:03:42.05499+00:00"
+    },
+    {
+      "id": 3422,
+      "title": "adidas Men's Terrex Xploric Crewneck Sweater (Black) $25.5",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20482920-adidas-men-s-terrex-xploric-crewneck-sweater-black-25-5?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-05T23:55:08.53367+00:00"
+    },
+    {
+      "id": 3421,
+      "title": "Under Armour Men's Armour Fleece Twist Hoodie for $16 + shipping varies",
+      "brand": "Under Armour",
+      "url": "https://www.dealnews.com/Under-Armour-Mens-Armour-Fleece-Twist-Hoodie-for-16-shipping-varies/22467086.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-05T23:01:54.012956+00:00"
+    },
+    {
+      "id": 3420,
+      "title": "Lacoste Men's Classic Fit L.12.12 Piqué Polo Shirt, Viennese, Large $45.99 at Amazon",
+      "brand": "Lacoste",
+      "url": "https://slickdeals.net/f/20449188-lacoste-men-s-classic-fit-l-12-12-piqu-polo-shirt-viennese-large-45-99-at-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-05T23:01:30.791174+00:00"
+    },
+    {
+      "id": 3419,
+      "title": "50% to 60% Off Everything + Extra 20% Off on $100+: Old Navy Cyber Monday Sale",
+      "brand": "Old Navy",
+      "url": "https://slickdeals.net/f/20441115-50-to-60-off-everything-extra-20-off-on-100-old-navy-cyber-monday-sale?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-05T23:01:15.765606+00:00"
+    },
+    {
+      "id": 3418,
+      "title": "Levi’s Black Friday Sale 40% Off + Free Shipping",
+      "brand": "Levi's",
+      "url": "https://slickdeals.net/f/20383011-levi-s-black-friday-sale-40-off-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": 40,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-05T23:00:48.428529+00:00"
+    },
+    {
+      "id": 3417,
+      "title": "Levi’s 501 Jeans 50% Off Black Friday Deal",
+      "brand": "Levi's",
+      "url": "https://slickdeals.net/f/20409624-levi-s-501-jeans-50-off-black-friday-deal?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-05T23:00:42.180921+00:00"
+    },
+    {
+      "id": 3416,
+      "title": "adidas Men's Big Logo Graphic Hoodie (Various Colors & Sizes) $20.53 w/ Coupon",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20482005-adidas-men-s-big-logo-graphic-hoodie-various-colors-sizes-20-53-w-coupon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-05T22:23:05.685462+00:00"
+    },
+    {
+      "id": 3415,
+      "title": "Adidas Messi Samba Suede & Leather Trainers - with code - UK 4-7 & 9",
+      "brand": "Adidas",
+      "url": "https://www.hotukdeals.com/deals/adidas-messi-samba-suede-leather-trainers-with-code-uk-4-7-9-5057087",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-05T21:08:43.562097+00:00"
+    },
+    {
+      "id": 3414,
+      "title": "adidas Breaknet Sleek Shoes",
+      "brand": "Adidas",
+      "url": "https://www.hotukdeals.com/deals/adidas-breaknet-sleek-shoes-5057079",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-05T20:47:22.002343+00:00"
+    },
     {
       "id": 3413,
       "title": "Under Armour Women's Fly-By 5\" Running Shorts (Halo Gray/Reflective) $11.18 + Free Shipping",
@@ -399,17 +520,6 @@
       "created_at": "2026-12-05T03:22:42.365902+00:00"
     },
     {
-      "id": 3373,
-      "title": "adidas Women's Barreda Low Shoes, Frozen Purple, Size 6 $42 at Amazon",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20478288-adidas-women-s-barreda-low-shoes-frozen-purple-size-6-42-at-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 40,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T03:01:21.279006+00:00"
-    },
-    {
       "id": 3372,
       "title": "Under Armour Men's Tech Golf Polo (Various Colors & Sizes) $9.99",
       "brand": "Under Armour",
@@ -419,17 +529,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-05T01:36:21.771724+00:00"
-    },
-    {
-      "id": 3371,
-      "title": "adidas Men's Adilette Lite Slides (White) $8 + Free Shipping",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20475456-adidas-men-s-adilette-lite-slides-white-8-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T01:25:18.787866+00:00"
     },
     {
       "id": 3370,
@@ -487,17 +586,6 @@
       "created_at": "2026-12-05T01:15:47.358607+00:00"
     },
     {
-      "id": 3365,
-      "title": "adidas Unisex Cushioned Sportswear Crew Socks 3 Pair Pack Socks",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-unisex-cushioned-sportswear-crew-socks-3-pair-pack-socks-5056611",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T01:14:58.018288+00:00"
-    },
-    {
       "id": 3364,
       "title": "Under Armour Women's Breathe Lite Liner Socks 6-Pack, Gray Medium $8.48 w/ coupon at Amazon",
       "brand": "Under Armour",
@@ -551,39 +639,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-04T23:38:37.468368+00:00"
-    },
-    {
-      "id": 3338,
-      "title": "Under Armour Unisex Essential No Show Socks, 6 Pairs $8.48 w/ $8.49 Coupon at Amazon",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20472441-under-armour-unisex-essential-no-show-socks-6-pairs-8-48-w-8-49-coupon-at-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 61,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T23:28:13.800762+00:00"
-    },
-    {
-      "id": 3337,
-      "title": "Adidas Run 70s 2.0 Sneaker • Weiß • Blau für 32,79€ • viele Größen | Amazon",
-      "brand": "Adidas",
-      "url": "https://www.amazon.de/dp/B0CYTC7FG5?ref=cm_sw_r_cso_cp_apin_dp_7SZDDBP3KR2BWYB116FT&ref_=cm_sw_r_cso_cp_apin_dp_7SZDDBP3KR2BWYB116FT&social_share=cm_sw_r_cso_cp_apin_dp_7SZDDBP3KR2BWYB116FT&rsd=nGRWJoOF1w2bmbY5Zmmaapc4kzsOxTLeJMl1XvQsi9UNqJ2UapZmwqacErH%2FyI%2FCSai1KsC4KEEHr3WrluOFuezTcfCzCjw4pZfbeyIapsHckZthyde415TpaXij5fWr&edk=AQIDAHjAODKTTsMqo0pwmdAtRi46O%2B3Vl9XxFHo%2FkOrjANqMBgEiwGcmdkyvj5phBYBp%2FHr4AAAAfjB8BgkqhkiG9w0BBwagbzBtAgEAMGgGCSqGSIb3DQEHATAeBglghkgBZQMEAS4wEQQM7Pqe3RI5%2B%2BV41SsMAgEQgDvVsikyMVc2hGyuv3qmD1Q8DKjmtz5R5dpFp2qO%2Fphwlv%2B5NnsB6jb6q4CjSYcH9i9ZuGMAa%2FDvV30B1Q%3D%3D",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T23:17:38.770688+00:00"
-    },
-    {
-      "id": 3335,
-      "title": "Under Armour Men's UA Velocity Short Sleeve T-Shirt (various) $7.58,Left Chest Lockup Men's T-Shirt $7.58, Logo Men's T-Shirt $7.58, More + Free Shipping",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20476119-under-armour-men-s-ua-velocity-short-sleeve-t-shirt-various-7-58-left-chest-lockup-men-s-t-shirt-7-58-logo-men-s-t-shirt-7-58-more-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T20:59:22.108494+00:00"
     },
     {
       "id": 3333,
@@ -936,61 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-03T00:49:34.30649+00:00"
-    },
-    {
-      "id": 3193,
-      "title": "Old Navy Big Jingle Jammie Sale: Up to 73% off + free shipping w/ $50",
-      "brand": "Old Navy",
-      "url": "https://www.dealnews.com/Old-Navy-Big-Jingle-Jammie-Sale-Up-to-73-off-free-shipping-w-50/22459563.html?iref=rss-c202",
-      "discount_pct": 73,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T00:38:44.267608+00:00"
-    },
-    {
-      "id": 3189,
-      "title": "Levi's Perfect T-Shirt",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/women/shirts-blouses-tops/perfect-t-shirt/p/173693387",
-      "discount_pct": 39,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-02T21:51:34.603628+00:00"
-    },
-    {
-      "id": 3188,
-      "title": "Levi's Cinch Baggy Women's Jeans",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/women/jeans/loose/cinch-baggy-womens-jeans/p/001UP0028",
-      "discount_pct": 59,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-02T21:51:29.710607+00:00"
-    },
-    {
-      "id": 3187,
-      "title": "Levi's 501® '90s Women's Jeans",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/women/jeans/straight/501-90s-womens-jeans/p/A19590064",
-      "discount_pct": 64,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-02T21:51:24.338809+00:00"
-    },
-    {
-      "id": 3185,
-      "title": "Hugo Boss Men's Clothing Friends & Family Deals at Macy's: Extra 30% off, up to 61% off + free shipping w/ $39",
-      "brand": "Hugo Boss",
-      "url": "https://www.dealnews.com/Hugo-Boss-Mens-Clothing-Friends-Family-Deals-at-Macys-Extra-30-off-up-to-61-off-free-shipping-w-39/22459271.html?iref=rss-c202",
-      "discount_pct": 61,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-02T21:26:08.602311+00:00"
     }
   ]
 }
