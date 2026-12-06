@@ -1,7 +1,73 @@
 {
-  "updated_at": "2026-12-06T17:30:00.762513+00:00",
+  "updated_at": "2026-12-06T20:32:05.942825+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3466,
+      "title": "Calvin Klein Men's Logo Sleep Tee (Various Colors & Sizes) $13.59 w/ Coupon",
+      "brand": "Calvin Klein",
+      "url": "https://slickdeals.net/f/20487534-calvin-klein-men-s-logo-sleep-tee-various-colors-sizes-13-59-w-coupon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T20:21:44.212665+00:00"
+    },
+    {
+      "id": 3465,
+      "title": "Calvin Klein Men's Classic Fit Layered Logo Crewneck T-Shirt (Various Colors & Sizes) $12.59",
+      "brand": "Calvin Klein",
+      "url": "https://slickdeals.net/f/20485140-calvin-klein-men-s-classic-fit-layered-logo-crewneck-t-shirt-various-colors-sizes-12-59?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T19:49:42.681291+00:00"
+    },
+    {
+      "id": 3464,
+      "title": "GAP Women's Stride Ankle Denim (Various Colors & Sizes) $26.09",
+      "brand": "Gap",
+      "url": "https://slickdeals.net/f/20485386-gap-women-s-stride-ankle-denim-various-colors-sizes-26-09?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T19:38:58.773302+00:00"
+    },
+    {
+      "id": 3463,
+      "title": "Nike Blazer Low Platform Women's Shoes, White/Black-Orange $38.85 at Amazon",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20477289-nike-blazer-low-platform-women-s-shoes-white-black-orange-38-85-at-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": 51,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T18:45:44.944806+00:00"
+    },
+    {
+      "id": 3462,
+      "title": "Tommy Hilfiger Women's Tienna Pumps (Black, 6.5) $17.57",
+      "brand": "Tommy Hilfiger",
+      "url": "https://slickdeals.net/f/20487483-tommy-hilfiger-women-s-tienna-pumps-black-6-5-17-57?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T18:34:56.808004+00:00"
+    },
+    {
+      "id": 3461,
+      "title": "Nike Infinity G NN Golf Shoes (Pearl Pink / White / Black) $31.48",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20486286-nike-infinity-g-nn-golf-shoes-pearl-pink-white-black-31-48?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T17:41:34.203805+00:00"
+    },
     {
       "id": 3460,
       "title": "PUMA Manchester City Deep Navy-Tropical Blue Men's Warmup Jersey",
@@ -696,17 +762,6 @@
       "created_at": "2026-12-05T01:15:51.566714+00:00"
     },
     {
-      "id": 3366,
-      "title": "NIKE BLAZY",
-      "brand": "Nike",
-      "url": "https://bdgastore.com/products/nike-blazy",
-      "discount_pct": 40,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T01:15:47.358607+00:00"
-    },
-    {
       "id": 3364,
       "title": "Under Armour Women's Breathe Lite Liner Socks 6-Pack, Gray Medium $8.48 w/ coupon at Amazon",
       "brand": "Under Armour",
@@ -727,17 +782,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-05T00:32:01.167125+00:00"
-    },
-    {
-      "id": 3362,
-      "title": "$9.99* | Nike Dri-Fit Unisex Fury Sweat-Wicking Head Tie (Various Colors) at Amazon",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20477391-9-99-nike-dri-fit-unisex-fury-sweat-wicking-head-tie-various-colors-at-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T00:21:18.458167+00:00"
     },
     {
       "id": 3333,
@@ -947,50 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-03T17:30:08.761849+00:00"
-    },
-    {
-      "id": 3237,
-      "title": "The North Face Men’s Evolution Simple Dome Hoodie (Various) $32.50 + Free Shipping",
-      "brand": "The North Face",
-      "url": "https://slickdeals.net/f/20467614-the-north-face-men-s-evolution-simple-dome-hoodie-various-32-50-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T16:15:26.215172+00:00"
-    },
-    {
-      "id": 3235,
-      "title": "Gap Factory: Up to 75% Off Select Apparel & More, Plus Extra 20% Off & Extra 15% Off + Free S&H",
-      "brand": "Gap",
-      "url": "https://slickdeals.net/f/20461500-gap-factory-up-to-75-off-select-apparel-more-plus-extra-20-off-extra-15-off-free-s-h?utm_source=rss&utm_content=fp&utm_medium=RSS2",
-      "discount_pct": 75,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T15:32:42.676549+00:00"
-    },
-    {
-      "id": 3234,
-      "title": "New Balance Fresh Foam 680 v8 Waterproof Schuhe ( 40-47.5 )",
-      "brand": "New Balance",
-      "url": "https://www.mydealz.de/deals/new-balance-fresh-foam-680-v8-waterproof-schuhe-40-475-2888514",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T15:11:48.300339+00:00"
-    },
-    {
-      "id": 3231,
-      "title": "Mizuno Wind Guard Running Gloves (Size Large)",
-      "brand": "Mizuno",
-      "url": "https://www.hotukdeals.com/deals/mizuno-wind-guard-running-gloves-size-large-5055480",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T13:25:30.015799+00:00"
     }
   ]
 }
