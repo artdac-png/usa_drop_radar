@@ -1,7 +1,106 @@
 {
-  "updated_at": "2026-12-06T20:32:05.942825+00:00",
+  "updated_at": "2026-12-07T02:33:59.390978+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3475,
+      "title": "Tommy Hilfiger Clothing & Accessories Deals at Belk: Up to 60% off + free shipping w/ $99",
+      "brand": "Tommy Hilfiger",
+      "url": "https://www.dealnews.com/Tommy-Hilfiger-Clothing-Accessories-Deals-at-Belk-Up-to-60-off-free-shipping-w-99/22470230.html?iref=rss-c202",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T00:37:56.964299+00:00"
+    },
+    {
+      "id": 3474,
+      "title": "Under Armour Men's Storm ColdGear Infrared Shield Jacket for $36 + free shipping",
+      "brand": "Under Armour",
+      "url": "https://www.dealnews.com/Under-Armour-Mens-Storm-Cold-Gear-Infrared-Shield-Jacket-for-36-free-shipping/22470177.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T23:33:56.733941+00:00"
+    },
+    {
+      "id": 3473,
+      "title": "New Balance 574 Sneakers (Various Sizes) $41.97",
+      "brand": "New Balance",
+      "url": "https://slickdeals.net/f/20477919-new-balance-574-sneakers-various-sizes-41-97?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T23:22:59.059155+00:00"
+    },
+    {
+      "id": 3472,
+      "title": "Under Armour Men's UA Velocity Hoodie for $12 + free shipping",
+      "brand": "Under Armour",
+      "url": "https://www.dealnews.com/Under-Armour-Mens-UA-Velocity-Hoodie-for-12-free-shipping/22470166.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T23:12:31.102152+00:00"
+    },
+    {
+      "id": 3471,
+      "title": "Under Armour Hustle Sport 6.0 26L Backpack (Aegean Blue) $14.78, Other Colors from $15.18+ Free Shipping",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20488197-under-armour-hustle-sport-6-0-26l-backpack-aegean-blue-14-78-other-colors-from-15-18-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T23:12:26.525661+00:00"
+    },
+    {
+      "id": 3470,
+      "title": "adidas Women's Tokyo",
+      "brand": "Adidas",
+      "url": "https://www.nordstrom.com/sr?keyword=adidas+Women%27s+Tokyo",
+      "discount_pct": 40,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T23:02:31.845024+00:00"
+    },
+    {
+      "id": 3469,
+      "title": "Calvin Klein Icon Cotton Stretch 3 Pack Relaxed Dart Trunks - Black/White, All Sizes",
+      "brand": "Calvin Klein",
+      "url": "https://www.hotukdeals.com/deals/calvin-klein-icon-cotton-stretch-3-pack-relaxed-dart-trunks-blackwhite-all-sizes-5057693",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T22:40:28.030415+00:00"
+    },
+    {
+      "id": 3468,
+      "title": "Nike Men's USMNT Dri-FIT Soccer Anthem Jacket for $52 + free shipping",
+      "brand": "Nike",
+      "url": "https://www.dealnews.com/Nike-Mens-USMNT-Dri-FIT-Soccer-Anthem-Jacket-for-52-free-shipping/22470127.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T21:25:58.517679+00:00"
+    },
+    {
+      "id": 3467,
+      "title": "Nike Men's Air Force 1 '07 LV8 Shoes (University Red / Sail / Metallic Silver / Black) $62.23",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20485686-nike-men-s-air-force-1-07-lv8-shoes-university-red-sail-metallic-silver-black-62-23?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-06T20:32:27.814421+00:00"
+    },
     {
       "id": 3466,
       "title": "Calvin Klein Men's Logo Sleep Tee (Various Colors & Sizes) $13.59 w/ Coupon",
@@ -520,17 +619,6 @@
       "created_at": "2026-12-05T21:08:43.562097+00:00"
     },
     {
-      "id": 3414,
-      "title": "adidas Breaknet Sleek Shoes",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-breaknet-sleek-shoes-5057079",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T20:47:22.002343+00:00"
-    },
-    {
       "id": 3413,
       "title": "Under Armour Women's Fly-By 5\" Running Shorts (Halo Gray/Reflective) $11.18 + Free Shipping",
       "brand": "Under Armour",
@@ -707,17 +795,6 @@
       "created_at": "2026-12-05T06:12:54.305567+00:00"
     },
     {
-      "id": 3372,
-      "title": "Under Armour Men's Tech Golf Polo (Various Colors & Sizes) $9.99",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20478135-under-armour-men-s-tech-golf-polo-various-colors-sizes-9-99?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T01:36:21.771724+00:00"
-    },
-    {
       "id": 3370,
       "title": "Nike ENGLAND PREMIUM GOALKEEPER",
       "brand": "Nike",
@@ -738,50 +815,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-05T01:16:00.608081+00:00"
-    },
-    {
-      "id": 3368,
-      "title": "NIKE SPORTSWEAR CLUB GOALIE TOP",
-      "brand": "Nike",
-      "url": "https://bdgastore.com/products/nike-sportswear-club-goalie-top-1",
-      "discount_pct": 40,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T01:15:56.676915+00:00"
-    },
-    {
-      "id": 3367,
-      "title": "W NIKE FIELD GENERAL",
-      "brand": "Nike",
-      "url": "https://bdgastore.com/products/w-nike-field-general-1",
-      "discount_pct": 40,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T01:15:51.566714+00:00"
-    },
-    {
-      "id": 3364,
-      "title": "Under Armour Women's Breathe Lite Liner Socks 6-Pack, Gray Medium $8.48 w/ coupon at Amazon",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20476959-under-armour-women-s-breathe-lite-liner-socks-6-pack-gray-medium-8-48-w-coupon-at-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 61,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T00:32:23.682574+00:00"
-    },
-    {
-      "id": 3363,
-      "title": "Under Armour Men's UA ST Court Suede Shoes (Black/White) $27.20 + Free S&H",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20469867-ua-st-court-suede-men-s-shoes-27-18?utm_source=rss&utm_content=fp&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T00:32:01.167125+00:00"
     },
     {
       "id": 3333,
@@ -958,39 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-03T20:31:54.248651+00:00"
-    },
-    {
-      "id": 3241,
-      "title": "Men's & Women's Levi Jeans: Men's 505 Regular Fit Straight Leg Jeans $20, Women's 501 Original High-Rise Jeans from $21 & More + Free Shipping",
-      "brand": "Levi's",
-      "url": "https://slickdeals.net/f/20467530-men-s-women-s-levi-jeans-men-s-505-regular-fit-straight-leg-jeans-20-women-s-501-original-high-rise-jeans-from-21-more-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T18:02:31.23517+00:00"
-    },
-    {
-      "id": 3239,
-      "title": "Hoka Footwear Sale save up to 59% e.g Womens Rincon 4 Running Shoes/ Mens Mach 6 Running Shoes £59.99 / Stinson 7 Trail Running £69.99",
-      "brand": "Hoka",
-      "url": "https://www.sportpursuit.com/catalog/product/view/id/5204667/",
-      "discount_pct": 61,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T17:30:16.291339+00:00"
-    },
-    {
-      "id": 3238,
-      "title": "Converse Unisex Hi Trainers - White, Size 3-4 & 8-12, Free C&C",
-      "brand": "Converse",
-      "url": "https://www.hotukdeals.com/deals/converse-unisex-hi-trainers-white-size-3-4-8-12-free-cc-5055658",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T17:30:08.761849+00:00"
     }
   ]
 }
