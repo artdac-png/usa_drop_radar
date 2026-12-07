@@ -1,7 +1,183 @@
 {
-  "updated_at": "2026-12-07T02:33:59.390978+00:00",
+  "updated_at": "2026-12-07T13:27:22.948699+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3491,
+      "title": "Gap Factory Men's Relaxed Denim Jacket for $40 + free shipping w/ $50",
+      "brand": "Gap",
+      "url": "https://www.dealnews.com/Gap-Factory-Mens-Relaxed-Denim-Jacket-for-40-free-shipping-w-50/22472683.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T12:52:58.067419+00:00"
+    },
+    {
+      "id": 3490,
+      "title": "Nike Sportswear Womens Dunk High Panda Shoes - Size 3.5-4 / Low PRM White - Size 4 £38 / High Sandrift/Pink/Silver - Size 4.5 £38 & More",
+      "brand": "Nike",
+      "url": "https://www.prodirectsport.com/products/nike-sportswear-womens-dunk-low-prm-white-photo-blue-photon-dust-trainers-womens-shoes-1019782",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T12:42:20.62997+00:00"
+    },
+    {
+      "id": 3489,
+      "title": "Tommy Jeans Men's Reg Entry Sign Pullover Hoodie - Navy (Size XL)",
+      "brand": "Tommy Hilfiger",
+      "url": "https://www.hotukdeals.com/deals/tommy-jeans-mens-reg-entry-sign-pullover-hoodie-navy-size-xl-5058228",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T12:10:22.007555+00:00"
+    },
+    {
+      "id": 3488,
+      "title": "Hoka Deals at Woot: Up to 35% off + extra 20% to 30% off + free shipping w/ Prime",
+      "brand": "Hoka",
+      "url": "https://www.dealnews.com/Hoka-Deals-at-Woot-Up-to-35-off-extra-20-to-30-off-free-shipping-w-Prime/22472614.html?iref=rss-c202",
+      "discount_pct": 35,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T11:49:00.424139+00:00"
+    },
+    {
+      "id": 3487,
+      "title": "Calvin Klein Women's Thong 5 Pack, Blue, Size Large",
+      "brand": "Calvin Klein",
+      "url": "https://www.hotukdeals.com/deals/calvin-klein-womens-thong-5-pk-lv00qd5221-thongs-pack-of-5-5058189",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T11:38:23.714666+00:00"
+    },
+    {
+      "id": 3486,
+      "title": "Nike Holiday Men's Accessories & Equipment Deals: Up to 40% off + extra 25% off + free shipping w/ $50",
+      "brand": "Nike",
+      "url": "https://www.dealnews.com/Nike-Holiday-Mens-Accessories-Equipment-Deals-Up-to-40-off-extra-25-off-free-shipping-w-50/22472571.html?iref=rss-c202",
+      "discount_pct": 40,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T11:17:02.854912+00:00"
+    },
+    {
+      "id": 3485,
+      "title": "Gap Factory Sale: Up to 75% off + extra 20% off + free shipping w/ $50",
+      "brand": "Gap",
+      "url": "https://www.dealnews.com/Gap-Factory-Sale-Up-to-75-off-extra-20-off-free-shipping-w-50/22472552.html?iref=rss-c202",
+      "discount_pct": 75,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T11:06:19.985272+00:00"
+    },
+    {
+      "id": 3484,
+      "title": "Nike Holiday Air Force 1 Shoes Deals: Up to 60% off + extra 25% off + free shipping w/ $50",
+      "brand": "Nike",
+      "url": "https://www.dealnews.com/Nike-Holiday-Air-Force-1-Shoes-Deals-Up-to-60-off-extra-25-off-free-shipping-w-50/22472553.html?iref=rss-c202",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T11:06:15.72757+00:00"
+    },
+    {
+      "id": 3483,
+      "title": "Nike Holiday Sale: Up to 60% off + extra 25% off + free shipping w/ $50",
+      "brand": "Nike",
+      "url": "https://www.dealnews.com/Nike-Holiday-Sale-Up-to-60-off-extra-25-off-free-shipping-w-50/22472535.html?iref=rss-c202",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T10:55:33.975246+00:00"
+    },
+    {
+      "id": 3482,
+      "title": "adidas Men's Essential Three Stripes French Terry Hooded Sweatshirt - Black (Sizes S & M)",
+      "brand": "Adidas",
+      "url": "https://www.hotukdeals.com/deals/adidas-mens-essential-three-stripes-french-terry-hooded-sweatshirt-black-sizes-s-m-5058095",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T10:34:18.497729+00:00"
+    },
+    {
+      "id": 3481,
+      "title": "Puma Unisex Dasher Lite Sliptech Laufschuhe / Sneaker - verschiedene Farben und Größen - Prime",
+      "brand": "Puma",
+      "url": "https://www.amazon.de/dp/B0FV8ZJN21?th=1&psc=1",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T09:41:16.644712+00:00"
+    },
+    {
+      "id": 3480,
+      "title": "Under Armour Sale - z.B. 3er Pack Boxershort • Halo Racer Laufschuhe • Challenger Pro Midlayer • Explor Trailrunning • Hustle Lite Rucksack",
+      "brand": "Under Armour",
+      "url": "http://Zalando.de",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T08:58:40.84065+00:00"
+    },
+    {
+      "id": 3479,
+      "title": "Tommy Hilfiger Jeans Slim Graphic T-Shirt - Black, Size XS-L, White £13.24 Size XS-L, Navy £14.53 Size XS-M",
+      "brand": "Tommy Hilfiger",
+      "url": "https://www.hotukdeals.com/deals/tommy-hilfiger-jeans-slim-graphic-t-shirt-black-size-xs-l-white-ps1324-size-xs-l-navy-ps1453-size-xs-m-5057948",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T08:47:52.571337+00:00"
+    },
+    {
+      "id": 3478,
+      "title": "Puma Class Relaxed Pinnacle Full Zip Jacket - Black, Size XS-L",
+      "brand": "Puma",
+      "url": "https://www.hotukdeals.com/deals/puma-class-relaxed-pinnacle-full-zip-jacket-black-size-xs-l-5057935",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T08:37:11.073154+00:00"
+    },
+    {
+      "id": 3477,
+      "title": "Puma Club Klassika Trainers - Canvas/Peach Frost, Size 6.5-8",
+      "brand": "Puma",
+      "url": "https://www.hotukdeals.com/deals/puma-club-klassika-trainers-canvaspeach-frost-size-65-8-5057919",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T08:26:27.369805+00:00"
+    },
+    {
+      "id": 3476,
+      "title": "Get £15 Amazon reward when you spend £100 nike Gift Card",
+      "brand": "Nike",
+      "url": "https://www.hotukdeals.com/vouchers/get-ps15-amazon-reward-when-you-spend-ps100-nike-gift-card-5057909",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T08:15:45.796989+00:00"
+    },
     {
       "id": 3475,
       "title": "Tommy Hilfiger Clothing & Accessories Deals at Belk: Up to 60% off + free shipping w/ $99",
@@ -267,39 +443,6 @@
       "created_at": "2026-12-06T17:29:19.048054+00:00"
     },
     {
-      "id": 3451,
-      "title": "GV Special Stars Light Aqua-PUMA Gold-Safe Lake Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/gv-special-stars-womens-sneakers/405723?swatch=01",
-      "discount_pct": 51,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-06T17:29:14.173467+00:00"
-    },
-    {
-      "id": 3450,
-      "title": "Rebound Femme Mid Suede PUMA White-PUMA Black-Frosted Ivory Women's Platform Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/rebound-femme-mid-suede-womens-platform-sneakers/402595?swatch=01",
-      "discount_pct": 52,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-06T17:29:08.942954+00:00"
-    },
-    {
-      "id": 3449,
-      "title": "Rebound Femme Mid PUMA White-Gray Echo-Mauve Mist Women's Mid-Top Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/rebound-femme-mid-womens-mid-top-sneakers/402594?swatch=06",
-      "discount_pct": 55,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-06T17:29:03.676215+00:00"
-    },
-    {
       "id": 3443,
       "title": "adidas Men's Essentials 3-Stripes Fleece Shorts (White/Black, Small) $10.89",
       "brand": "Adidas",
@@ -441,17 +584,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-06T08:49:04.764533+00:00"
-    },
-    {
-      "id": 3430,
-      "title": "Nike Men's Ava X Shoes (Various) from $49.48",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20485338-nike-men-s-ava-x-shoes-various-from-49-48?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-06T08:16:39.928529+00:00"
     },
     {
       "id": 3429,
@@ -608,17 +740,6 @@
       "created_at": "2026-12-05T22:23:05.685462+00:00"
     },
     {
-      "id": 3415,
-      "title": "Adidas Messi Samba Suede & Leather Trainers - with code - UK 4-7 & 9",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-messi-samba-suede-leather-trainers-with-code-uk-4-7-9-5057087",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T21:08:43.562097+00:00"
-    },
-    {
       "id": 3413,
       "title": "Under Armour Women's Fly-By 5\" Running Shorts (Halo Gray/Reflective) $11.18 + Free Shipping",
       "brand": "Under Armour",
@@ -628,17 +749,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-05T20:14:48.430162+00:00"
-    },
-    {
-      "id": 3412,
-      "title": "Nike MC Trainer 4 Women's Training Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/mc-trainer-4-womens-training-shoes-CyvFVwrO/IM3744-001",
-      "discount_pct": 46,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T20:08:37.584941+00:00"
     },
     {
       "id": 3394,
@@ -672,17 +782,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-05T16:41:35.788777+00:00"
-    },
-    {
-      "id": 3389,
-      "title": "Sneaker Sale - Nike Air Max 270 • Nike P-6000 • Nike Air Max 97 • Nike Charge • Reebok Prime Club • Adidas Adistar Control 5 uvm...",
-      "brand": "Nike",
-      "url": "https://www.zalando-lounge.de/campaigns/ZZO4S5Q",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T15:58:54.348282+00:00"
     },
     {
       "id": 3388,
@@ -782,39 +881,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-05T07:06:20.067769+00:00"
-    },
-    {
-      "id": 3375,
-      "title": "Under Armour Women's UA Charged Gemini Running Shoes $33.60 + Free S&H",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20442510-under-armour-women-s-ua-charged-gemini-running-shoes-black-white-sizes-7-5-14-33-58-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T06:12:54.305567+00:00"
-    },
-    {
-      "id": 3370,
-      "title": "Nike ENGLAND PREMIUM GOALKEEPER",
-      "brand": "Nike",
-      "url": "https://bdgastore.com/products/nigeria-premium-goalkeeper-copy",
-      "discount_pct": 40,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T01:16:04.566438+00:00"
-    },
-    {
-      "id": 3369,
-      "title": "NIKE WINDRUNNER",
-      "brand": "Nike",
-      "url": "https://bdgastore.com/products/nike-windrunner",
-      "discount_pct": 40,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T01:16:00.608081+00:00"
     },
     {
       "id": 3333,
@@ -925,72 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-04T08:01:30.929876+00:00"
-    },
-    {
-      "id": 3257,
-      "title": "Levi's Men's 578 Baggy Fit Cargo Jeans for $20 + free shipping",
-      "brand": "Levi's",
-      "url": "https://www.dealnews.com/Levis-Mens-578-Baggy-Fit-Cargo-Jeans-for-20-free-shipping/22463054.html?iref=rss-c202",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T00:57:21.643337+00:00"
-    },
-    {
-      "id": 3256,
-      "title": "£20 Bonus on £80+ Spend at New Balance",
-      "brand": "New Balance",
-      "url": "https://www.hotukdeals.com/deals/ps20-bonus-on-ps80-spend-at-new-balance-5055862",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T00:04:26.78114+00:00"
-    },
-    {
-      "id": 3254,
-      "title": "Levi’s Sale on Sale Up to 75% Off Sale Styles",
-      "brand": "Levi's",
-      "url": "https://slickdeals.net/f/20425149-levi-s-sale-on-sale-up-to-75-off-sale-styles?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 75,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T21:56:56.093286+00:00"
-    },
-    {
-      "id": 3253,
-      "title": "$25.30: Levi's Men's XX Standard Tapered Chino Pants",
-      "brand": "Levi's",
-      "url": "https://slickdeals.net/f/20446542-25-30-levi-s-men-s-xx-standard-tapered-chino-pants?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T21:56:51.200214+00:00"
-    },
-    {
-      "id": 3250,
-      "title": "$48.75: Tommy Hilfiger Men's Ultra Loft Puffer Jacket",
-      "brand": "Tommy Hilfiger",
-      "url": "https://slickdeals.net/f/20444433-48-75-tommy-hilfiger-men-s-ultra-loft-puffer-jacket?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T20:42:29.071383+00:00"
-    },
-    {
-      "id": 3248,
-      "title": "ASICS Last Chance Men's Styles: Up to 40% off + free shipping",
-      "brand": "Asics",
-      "url": "https://www.dealnews.com/ASICS-Last-Chance-Mens-Styles-Up-to-40-off-free-shipping/22462843.html?iref=rss-c202",
-      "discount_pct": 40,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-03T20:31:54.248651+00:00"
     }
   ]
 }
