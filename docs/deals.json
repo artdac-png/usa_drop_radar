@@ -1,7 +1,117 @@
 {
-  "updated_at": "2026-12-07T22:11:41.015573+00:00",
+  "updated_at": "2026-12-08T03:32:30.269933+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3569,
+      "title": "adidas Originals Mens Retropy E5 (Various Prices/Sizes/Colors) from $42.47 - Amazon",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20492745-adidas-originals-mens-retropy-e5-various-prices-sizes-colors-from-42-47-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T02:34:57.38376+00:00"
+    },
+    {
+      "id": 3568,
+      "title": "adidas Mens Defiant Speed 2 Tennis (Various Prices/Sizes/Colors) from $49.64 - Amazon",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20493312-adidas-mens-defiant-speed-2-tennis-various-prices-sizes-colors-from-49-64-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T01:41:47.968693+00:00"
+    },
+    {
+      "id": 3567,
+      "title": "Michael Kors Women's Bryant Medium Nubuck Wallet for $34 + free shipping",
+      "brand": "Michael Kors",
+      "url": "https://www.dealnews.com/Michael-Kors-Womens-Bryant-Medium-Nubuck-Wallet-for-34-free-shipping/22473633.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T01:31:21.433244+00:00"
+    },
+    {
+      "id": 3566,
+      "title": "Under Armour Harper 10 Baseball Cleats (Various Colors & Sizes) $25.97",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20494362-under-armour-harper-10-baseball-cleats-various-colors-sizes-25-97?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T01:31:08.339857+00:00"
+    },
+    {
+      "id": 3565,
+      "title": "Michael Kors Winter Sale: Up to 75% off + extra 30% off + free shipping",
+      "brand": "Michael Kors",
+      "url": "https://www.dealnews.com/Michael-Kors-Winter-Sale-Up-to-75-off-extra-30-off-free-shipping/22473602.html?iref=rss-c202",
+      "discount_pct": 75,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T01:20:35.588979+00:00"
+    },
+    {
+      "id": 3564,
+      "title": "adidas Men's Adizero Ubersonic 5 Tennis Shoes (2 Colors) from $44.50 + Free S&H",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20471604-adidas-men-s-adizero-ubersonic-5-tennis-shoes-2-options-from-44-50-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T01:20:10.037706+00:00"
+    },
+    {
+      "id": 3563,
+      "title": "Nike Air Max Ishod Skate Shoes (Blue Void/Radiant Blue/Bright Blue/Metallic Silver) $54.75 + Free S&H",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20492160-nike-air-max-ishod-skate-shoes-blue-void-54-73-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T01:09:24.650288+00:00"
+    },
+    {
+      "id": 3562,
+      "title": "Under Armour Men's UA Velocity 2.0 1/4 Zip Top from $14 + Free S&H",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20490774-under-armour-men-s-velocity-2-0-1-4-zip-13-98-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T00:37:21.864712+00:00"
+    },
+    {
+      "id": 3561,
+      "title": "Adidas Linear Crew Cushioned Socks 3 Pairs (size 6.5-8 / 11-12.5)",
+      "brand": "Adidas",
+      "url": "https://www.hotukdeals.com/deals/adidas-linear-crew-cushioned-socks-3-pairs-size-65-8-11-125-5058761",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T00:05:47.402069+00:00"
+    },
+    {
+      "id": 3560,
+      "title": "New Balance Unisex Fresh Foam X 574 Lux",
+      "brand": "New Balance",
+      "url": "https://www.joesnewbalanceoutlet.com/search/?q=New+Balance+Unisex+Fresh+Foam+X+574+Lux",
+      "discount_pct": 65,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-07T23:03:05.161364+00:00"
+    },
     {
       "id": 3559,
       "title": "PUMA Arizona Venus Apple Spritz-Warm White Women's Sneakers",
@@ -443,17 +553,6 @@
       "created_at": "2026-12-07T10:55:33.975246+00:00"
     },
     {
-      "id": 3482,
-      "title": "adidas Men's Essential Three Stripes French Terry Hooded Sweatshirt - Black (Sizes S & M)",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-mens-essential-three-stripes-french-terry-hooded-sweatshirt-black-sizes-s-m-5058095",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-07T10:34:18.497729+00:00"
-    },
-    {
       "id": 3480,
       "title": "Under Armour Sale - z.B. 3er Pack Boxershort • Halo Racer Laufschuhe • Challenger Pro Midlayer • Explor Trailrunning • Hustle Lite Rucksack",
       "brand": "Under Armour",
@@ -540,17 +639,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-06T23:12:26.525661+00:00"
-    },
-    {
-      "id": 3470,
-      "title": "adidas Women's Tokyo",
-      "brand": "Adidas",
-      "url": "https://www.nordstrom.com/sr?keyword=adidas+Women%27s+Tokyo",
-      "discount_pct": 40,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-06T23:02:31.845024+00:00"
     },
     {
       "id": 3469,
@@ -641,28 +729,6 @@
       "created_at": "2026-12-06T18:34:56.808004+00:00"
     },
     {
-      "id": 3461,
-      "title": "Nike Infinity G NN Golf Shoes (Pearl Pink / White / Black) $31.48",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20486286-nike-infinity-g-nn-golf-shoes-pearl-pink-white-black-31-48?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-06T17:41:34.203805+00:00"
-    },
-    {
-      "id": 3443,
-      "title": "adidas Men's Essentials 3-Stripes Fleece Shorts (White/Black, Small) $10.89",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20484348-adidas-men-s-essentials-3-stripes-fleece-shorts-white-black-small-10-89?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-06T17:20:14.191982+00:00"
-    },
-    {
       "id": 3442,
       "title": "2-Pack Tioollev Car Seat Gap Filler (Black) $6.99",
       "brand": "Gap",
@@ -694,17 +760,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-06T13:15:40.37046+00:00"
-    },
-    {
-      "id": 3437,
-      "title": "adidas Damen ULTIMASHOW 2.0 Sneaker Gr. 36-40+44 [Prime]",
-      "brand": "Adidas",
-      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/210594891_-ultimashow-2-0-core-black-core-black-core-black-adidas.html?utm_source=share&utm_medium=crm&utm_campaign=app_android_send_product_collapsed&camp=braze",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-06T13:04:57.265884+00:00"
     },
     {
       "id": 3436,
@@ -828,28 +883,6 @@
       "created_at": "2026-12-05T23:00:42.180921+00:00"
     },
     {
-      "id": 3413,
-      "title": "Under Armour Women's Fly-By 5\" Running Shorts (Halo Gray/Reflective) $11.18 + Free Shipping",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20479401-under-armour-women-s-fly-by-5-running-shorts-halo-gray-reflective-11-18-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T20:14:48.430162+00:00"
-    },
-    {
-      "id": 3394,
-      "title": "Under Armour Men's Charged Edge Suede (Various Sizes) $26.98 w/ Coupon",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20478831-under-armour-men-s-charged-edge-suede-various-sizes-26-98-w-coupon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T17:03:07.592403+00:00"
-    },
-    {
       "id": 3393,
       "title": "Lacoste Semi-Annual Sale: Up to 50% off + free shipping",
       "brand": "Lacoste",
@@ -958,39 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-04T19:12:37.776498+00:00"
-    },
-    {
-      "id": 3328,
-      "title": "Salomon Aero Glide",
-      "brand": "Salomon",
-      "url": "https://www.6pm.com/p/salomon-aero-glide-phantom-black-black/product/10003321/color/187830",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T17:42:40.230443+00:00"
-    },
-    {
-      "id": 3325,
-      "title": "ASICS Laufschuh GT-2000 15 Schwarz, Nur Größe 41.5, 43.5, 44",
-      "brand": "Asics",
-      "url": "https://runrepeat.com/asics-gt-2000-15",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T16:43:43.037217+00:00"
-    },
-    {
-      "id": 3321,
-      "title": "New Balance Holiday Sale: Up to 40% off + free shipping",
-      "brand": "New Balance",
-      "url": "https://www.dealnews.com/New-Balance-Holiday-Sale-Up-to-40-off-free-shipping/22464897.html?iref=rss-c202",
-      "discount_pct": 40,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-04T14:56:35.584143+00:00"
     }
   ]
 }
