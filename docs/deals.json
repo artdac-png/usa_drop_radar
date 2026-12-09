@@ -1,7 +1,95 @@
 {
-  "updated_at": "2026-12-08T20:51:33.191489+00:00",
+  "updated_at": "2026-12-09T01:51:37.438102+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3632,
+      "title": "Old Navy x Disney Graphic Baseball Hat for $9 + free shipping w/ $50",
+      "brand": "Old Navy",
+      "url": "https://www.dealnews.com/Old-Navy-x-Disney-Graphic-Baseball-Hat-for-9-free-shipping-w-50/22478122.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-09T00:51:17.605314+00:00"
+    },
+    {
+      "id": 3631,
+      "title": "New Balance Men's Fresh Foam 520 v9 Running Shoe (Various Sizes) $35.58",
+      "brand": "New Balance",
+      "url": "https://slickdeals.net/f/20500812-new-balance-men-s-fresh-foam-520-v9-running-shoe-various-sizes-35-58?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-09T00:50:55.297499+00:00"
+    },
+    {
+      "id": 3630,
+      "title": "Coach Outlet Sale: Up to 50% off + free shipping",
+      "brand": "Coach",
+      "url": "https://www.dealnews.com/Coach-Outlet-Sale-Up-to-50-off-free-shipping/22478073.html?iref=rss-c202",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-09T00:08:27.520973+00:00"
+    },
+    {
+      "id": 3629,
+      "title": "Coach Mini Skinny ID Case w/ Split Key Ring for $39 + free shipping",
+      "brand": "Coach",
+      "url": "https://www.dealnews.com/Coach-Mini-Skinny-ID-Case-w-Split-Key-Ring-for-39-free-shipping/22478074.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-09T00:08:22.77146+00:00"
+    },
+    {
+      "id": 3628,
+      "title": "adidas Men's Golf Originals Bomber Jacket for $56 + free shipping",
+      "brand": "Adidas",
+      "url": "https://www.dealnews.com/adidas-Mens-Golf-Originals-Bomber-Jacket-for-56-free-shipping/22478023.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T23:36:11.490239+00:00"
+    },
+    {
+      "id": 3627,
+      "title": "UGG Men's Tasman Lug Sole Clog (Molasses) $63.96 + Free Shipping $89+",
+      "brand": "UGG",
+      "url": "https://slickdeals.net/f/20499147-ugg-men-s-tasman-lug-sole-clog-molasses-63-96-free-shipping-89?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T23:25:18.710822+00:00"
+    },
+    {
+      "id": 3626,
+      "title": "adidas Men's Rod Laver Vintage Sneakers for $54 + free shipping",
+      "brand": "Adidas",
+      "url": "https://www.dealnews.com/adidas-Mens-Rod-Laver-Vintage-Sneakers-for-54-free-shipping/22477955.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T22:21:22.311658+00:00"
+    },
+    {
+      "id": 3625,
+      "title": "Converse Chuck Taylor All Star Low Shoes 3-9.5 / Malden Street Mid Shoes 3-5.5",
+      "brand": "Converse",
+      "url": "https://www.mandmdirect.com/gb/en/product/co30695/converse-chuck-taylor-all-star-malden-street-mid-trainers-incensed-white-black",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-08T21:49:19.31839+00:00"
+    },
     {
       "id": 3624,
       "title": "PUMA Premium Essentials FOR ALL TIME RED Unisex Graphic Hoodie",
@@ -419,28 +507,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-08T08:48:30.606731+00:00"
-    },
-    {
-      "id": 3570,
-      "title": "adidas Gameday Balaclava (Black) $7.91",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20495463-adidas-gameday-balaclava-black-7-91?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-08T05:14:16.729307+00:00"
-    },
-    {
-      "id": 3569,
-      "title": "adidas Originals Mens Retropy E5 (Various Prices/Sizes/Colors) from $42.47 - Amazon",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20492745-adidas-originals-mens-retropy-e5-various-prices-sizes-colors-from-42-47-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-08T02:34:57.38376+00:00"
     },
     {
       "id": 3567,
@@ -925,72 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-06T02:03:42.05499+00:00"
-    },
-    {
-      "id": 3421,
-      "title": "Under Armour Men's Armour Fleece Twist Hoodie for $16 + shipping varies",
-      "brand": "Under Armour",
-      "url": "https://www.dealnews.com/Under-Armour-Mens-Armour-Fleece-Twist-Hoodie-for-16-shipping-varies/22467086.html?iref=rss-c202",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T23:01:54.012956+00:00"
-    },
-    {
-      "id": 3420,
-      "title": "Lacoste Men's Classic Fit L.12.12 Piqué Polo Shirt, Viennese, Large $45.99 at Amazon",
-      "brand": "Lacoste",
-      "url": "https://slickdeals.net/f/20449188-lacoste-men-s-classic-fit-l-12-12-piqu-polo-shirt-viennese-large-45-99-at-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 60,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T23:01:30.791174+00:00"
-    },
-    {
-      "id": 3419,
-      "title": "50% to 60% Off Everything + Extra 20% Off on $100+: Old Navy Cyber Monday Sale",
-      "brand": "Old Navy",
-      "url": "https://slickdeals.net/f/20441115-50-to-60-off-everything-extra-20-off-on-100-old-navy-cyber-monday-sale?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 60,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T23:01:15.765606+00:00"
-    },
-    {
-      "id": 3418,
-      "title": "Levi’s Black Friday Sale 40% Off + Free Shipping",
-      "brand": "Levi's",
-      "url": "https://slickdeals.net/f/20383011-levi-s-black-friday-sale-40-off-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 40,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T23:00:48.428529+00:00"
-    },
-    {
-      "id": 3417,
-      "title": "Levi’s 501 Jeans 50% Off Black Friday Deal",
-      "brand": "Levi's",
-      "url": "https://slickdeals.net/f/20409624-levi-s-501-jeans-50-off-black-friday-deal?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T23:00:42.180921+00:00"
-    },
-    {
-      "id": 3393,
-      "title": "Lacoste Semi-Annual Sale: Up to 50% off + free shipping",
-      "brand": "Lacoste",
-      "url": "https://www.dealnews.com/Lacoste-Semi-Annual-Sale-Up-to-50-off-free-shipping/22467237.html?iref=rss-c202",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-05T16:52:25.023618+00:00"
     }
   ]
 }
