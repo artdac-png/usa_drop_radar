@@ -1,7 +1,40 @@
 {
-  "updated_at": "2026-12-09T23:44:41.689355+00:00",
+  "updated_at": "2026-12-10T05:43:23.222872+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3698,
+      "title": "Saucony Women's Ride Millennium Athletic Shoe (White / Sage) $39.98 + Free Shipping",
+      "brand": "Saucony",
+      "url": "https://slickdeals.net/f/20503818-saucony-women-s-ride-millennium-athletic-shoe-white-sage-39-98-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-10T04:34:03.575119+00:00"
+    },
+    {
+      "id": 3697,
+      "title": "[AC] $25.50: adidas Men's Campus 00s Shoes, Blue/White (Sizes 10.5 or 11.5 ONLY)",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20506842-ac-25-50-adidas-men-s-campus-00s-shoes-blue-white-sizes-10-5-or-11-5-only?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-10T02:36:21.873964+00:00"
+    },
+    {
+      "id": 3696,
+      "title": "$40, GAP $50 Gift Card (Email Delivery), Newegg",
+      "brand": "Gap",
+      "url": "https://slickdeals.net/f/20503185-40-gap-50-gift-card-email-delivery-newegg?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-10T00:17:10.815826+00:00"
+    },
     {
       "id": 3695,
       "title": "Voltra Dark Olive-PUMA Black-Apple Spritz Men's Sneakers",
@@ -487,17 +520,6 @@
       "created_at": "2026-12-09T10:51:44.222614+00:00"
     },
     {
-      "id": 3640,
-      "title": "SportSpar: adidas ULTRA Sale, z. B. adidas Regenjacke Kinder | Pufferjacken, Stiefel, Trikots, Schuhe",
-      "brand": "Adidas",
-      "url": "https://youtu.be/5ep6XUPtbHM?si=ipHDykVrxWWq6U6u",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T10:08:58.826007+00:00"
-    },
-    {
       "id": 3639,
       "title": "Calvin Klein T-Shirt SS 30S EU Slim Fit - Black, Size XL",
       "brand": "Calvin Klein",
@@ -969,28 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-07T11:38:23.714666+00:00"
-    },
-    {
-      "id": 3485,
-      "title": "Gap Factory Sale: Up to 75% off + extra 20% off + free shipping w/ $50",
-      "brand": "Gap",
-      "url": "https://www.dealnews.com/Gap-Factory-Sale-Up-to-75-off-extra-20-off-free-shipping-w-50/22472552.html?iref=rss-c202",
-      "discount_pct": 75,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-07T11:06:19.985272+00:00"
-    },
-    {
-      "id": 3479,
-      "title": "Tommy Hilfiger Jeans Slim Graphic T-Shirt - Black, Size XS-L, White £13.24 Size XS-L, Navy £14.53 Size XS-M",
-      "brand": "Tommy Hilfiger",
-      "url": "https://www.hotukdeals.com/deals/tommy-hilfiger-jeans-slim-graphic-t-shirt-black-size-xs-l-white-ps1324-size-xs-l-navy-ps1453-size-xs-m-5057948",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-07T08:47:52.571337+00:00"
     }
   ]
 }
