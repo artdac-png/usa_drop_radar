@@ -1,7 +1,183 @@
 {
-  "updated_at": "2026-12-10T22:44:48.146955+00:00",
+  "updated_at": "2026-12-11T01:58:38.241142+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3765,
+      "title": "teamFINAL PUMA Red-PUMA White-Fast Red Men's Soccer Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/teamfinal-mens-soccer-jersey/705737?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:58:27.416857+00:00"
+    },
+    {
+      "id": 3764,
+      "title": "King Anthem PUMA Black-PUMA Gold Men's Soccer Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/king-anthem-mens-soccer-jacket/660297?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:58:14.420404+00:00"
+    },
+    {
+      "id": 3763,
+      "title": "PUMA Fade Overload Vermillion-Amarena-Olive Green Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/fade-overload-mens-sneakers/408353?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:58:09.887055+00:00"
+    },
+    {
+      "id": 3762,
+      "title": "PUMA Speedcat Dress-Up Matte Bronze-Gum Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/speedcat-dress-up-mens-sneakers/406998?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:58:05.706905+00:00"
+    },
+    {
+      "id": 3761,
+      "title": "Evostripe PUMA BLACK Men's Shorts",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/evostripe-mens-shorts/692192?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:58:01.698288+00:00"
+    },
+    {
+      "id": 3760,
+      "title": "Clyde Las Vegas PUMA Black-Flat Dark Gray-Sugared Almond Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/clyde-las-vegas-mens-sneakers/406741?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:57:57.29431+00:00"
+    },
+    {
+      "id": 3759,
+      "title": "RS-X Hyper Prep Fall Chili Oil-Fierce Red-PUMA Black Unisex Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/rs-x-hyper-prep-fall-unisex-sneakers/405734?swatch=02",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:57:52.976977+00:00"
+    },
+    {
+      "id": 3758,
+      "title": "PUMA Elevated Essentials Earthy Green Men's Relaxed Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-elevated-essentials-mens-relaxed-tee/636714?swatch=68",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:57:47.950718+00:00"
+    },
+    {
+      "id": 3757,
+      "title": "Speedcat Metallic PUMA Silver-PUMA Black Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/speedcat-metallic-womens-sneakers/405357?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:57:41.060411+00:00"
+    },
+    {
+      "id": 3756,
+      "title": "PUMA Bari Comfort Shearling Dark Indigo-Whisper White Women's Slip-On Shoes",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/bari-comfort-shearling-womens-slip-on-shoes/390657?swatch=05",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:57:36.737678+00:00"
+    },
+    {
+      "id": 3755,
+      "title": "IndividualBLAZE Gray Sky-PUMA White-Royal Sapphire Women's Quarter-Zip Soccer Top",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/individualblaze-womens-quarter-zip-soccer-top/659906?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:57:32.418093+00:00"
+    },
+    {
+      "id": 3754,
+      "title": "PUMA Essentials PUMA BLACK Women's Cropped Balloon Sleeve Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-womens-cropped-balloon-sleeve-hoodie/636671?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:57:26.746491+00:00"
+    },
+    {
+      "id": 3732,
+      "title": "adidas Men's Codechaos 25 Spikeless Golf Shoes (Various Sizes) $57.91",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20512431-adidas-men-s-codechaos-25-spikeless-golf-shoes-various-sizes-57-91?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T01:11:42.172283+00:00"
+    },
+    {
+      "id": 3731,
+      "title": "adidas White Thin and Light Low-Cut Socks size 11-12.5 - 6 Pairs",
+      "brand": "Adidas",
+      "url": "https://www.hotukdeals.com/deals/adidas-white-thin-and-light-low-cut-socks-size-11-125-6-pairs-5061738?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=adidas-white-thin-and-light-low-cut-socks-size-11-125-6-pairs-5061738",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T00:50:26.66179+00:00"
+    },
+    {
+      "id": 3730,
+      "title": "[BestSecret] Nike Vomero 18 • Laufschuh • White - Midnight Navy - Green Spark • 38.5 - 49.5",
+      "brand": "Nike",
+      "url": "https://runrepeat.com/nike-vomero-18",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T00:06:50.518487+00:00"
+    },
+    {
+      "id": 3729,
+      "title": "Nike Women's Zenvy High-Waisted 8\" Biker Shorts (4 Colors) from $9.73 + Free Shipping on $49+",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20512329-nike-women-s-zenvy-high-waisted-8-biker-shorts-4-colors-from-9-73-free-shipping-on-49?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-10T23:44:54.514054+00:00"
+    },
     {
       "id": 3728,
       "title": "Nike Women's One Dri-FIT Mid-Rise 3\" Brief-Lined Shorts from $8.97 + Free Shipping on $49+",
@@ -34,17 +210,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-10T21:56:57.527322+00:00"
-    },
-    {
-      "id": 3725,
-      "title": "Puma Men's Ultra 5 Play Mg Firm Ground Football Boots size 7.5 - 10.5",
-      "brand": "Puma",
-      "url": "https://www.sportsdirect.com/puma",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T21:45:46.432872+00:00"
     },
     {
       "id": 3724,
@@ -344,17 +509,6 @@
       "created_at": "2026-12-10T04:34:03.575119+00:00"
     },
     {
-      "id": 3697,
-      "title": "[AC] $25.50: adidas Men's Campus 00s Shoes, Blue/White (Sizes 10.5 or 11.5 ONLY)",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20506842-ac-25-50-adidas-men-s-campus-00s-shoes-blue-white-sizes-10-5-or-11-5-only?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T02:36:21.873964+00:00"
-    },
-    {
       "id": 3696,
       "title": "$40, GAP $50 Gift Card (Email Delivery), Newegg",
       "brand": "Gap",
@@ -366,127 +520,6 @@
       "created_at": "2026-12-10T00:17:10.815826+00:00"
     },
     {
-      "id": 3695,
-      "title": "Voltra Dark Olive-PUMA Black-Apple Spritz Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/voltra-mens-sneakers/312589?swatch=06",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T23:44:34.99394+00:00"
-    },
-    {
-      "id": 3694,
-      "title": "PUMA Softride Enzo 5 Premium Dusky Gray-Gray Echo Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/softride-enzo-5-premium-mens-sneakers/312423?swatch=02",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T23:44:25.378968+00:00"
-    },
-    {
-      "id": 3693,
-      "title": "Serve Pro Lite Puma White-Puma White-Puma Silver-Gray Violet Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/serve-pro-lite-womens-sneakers/397411?swatch=01",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T23:44:20.187595+00:00"
-    },
-    {
-      "id": 3692,
-      "title": "Carina Mia Metallic PUMA White-Matte Silver-PUMA Silver Women's Platform Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/carina-mia-metallic-womens-platform-sneakers/405697?swatch=01",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T23:44:15.975754+00:00"
-    },
-    {
-      "id": 3691,
-      "title": "PUMA Mayra Puretex Frosted Ivory-Alpine Snow-Bronze Women's Waterproof Leather Boots",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/mayra-puretex-womens-waterproof-leather-boots/405696?swatch=01",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T23:44:11.305926+00:00"
-    },
-    {
-      "id": 3690,
-      "title": "PUMA H-Street Premium Alpine Snow-Warm White-Gum Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/h-street-premium-womens-sneakers/405421?swatch=02",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T23:44:06.58349+00:00"
-    },
-    {
-      "id": 3689,
-      "title": "Carina 3.0 Metallic Whisper PUMA White-PUMA Silver Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/carina-30-metallic-whisper-womens-sneakers/404511?swatch=01",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T23:44:01.320532+00:00"
-    },
-    {
-      "id": 3688,
-      "title": "Tifosi Calcio PUMA Black-PUMA Silver Unisex Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/tifosi-calcio-unisex-sneakers/404453?swatch=03",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T23:43:56.483292+00:00"
-    },
-    {
-      "id": 3687,
-      "title": "PUMA Arizona Nylon Light Lavender-Buttercream Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/arizona-nylon-womens-sneakers/404258?swatch=35",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T23:43:51.699212+00:00"
-    },
-    {
-      "id": 3686,
-      "title": "Arizona Retro PUMA White-Rich Cocoa Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/arizona-retro-womens-sneakers/404257?swatch=15",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T23:43:47.209966+00:00"
-    },
-    {
-      "id": 3685,
-      "title": "PUMA Essentials ALPINE SNOW Women's Script Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-essentials-womens-script-tee/691760?swatch=87",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T23:43:42.210323+00:00"
-    },
-    {
       "id": 3674,
       "title": "Under Armour Men's UA Expanse Low Trail Running Shoes (Orange Oxide / Khaki Base / Black) $40.78",
       "brand": "Under Armour",
@@ -496,17 +529,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-09T23:24:04.449325+00:00"
-    },
-    {
-      "id": 3673,
-      "title": "adidas Performance DAME X Unisex Basketball shoes",
-      "brand": "Adidas",
-      "url": "https://www.adidas.com/us/search?q=adidas+Performance+DAME+X+Unisex+Basketball+shoes",
-      "discount_pct": 60,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T23:04:39.852683+00:00"
     },
     {
       "id": 3672,
@@ -663,17 +685,6 @@
       "created_at": "2026-12-09T14:26:42.793528+00:00"
     },
     {
-      "id": 3650,
-      "title": "Nike Men's NikeCourt Lite 4 Shoes for $51 + free shipping",
-      "brand": "Nike",
-      "url": "https://www.dealnews.com/Nike-Mens-Nike-Court-Lite-4-Shoes-for-51-free-shipping/22481573.html?iref=rss-c202",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T14:26:38.269164+00:00"
-    },
-    {
       "id": 3649,
       "title": "Under Armour Men's UA Infinite Running Shoes (Halo Gray / Steel) $33.58",
       "brand": "Under Armour",
@@ -716,17 +727,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-09T08:22:00.978864+00:00"
-    },
-    {
-      "id": 3638,
-      "title": "Nike Men's Gato LV8 Shoes (3 Colors) $51.73",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20501688-nike-men-s-gato-lv8-shoes-3-colors-51-73?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T07:27:58.707404+00:00"
     },
     {
       "id": 3637,
