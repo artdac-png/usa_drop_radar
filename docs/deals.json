@@ -1,7 +1,84 @@
 {
-  "updated_at": "2026-12-11T01:58:38.241142+00:00",
+  "updated_at": "2026-12-11T12:02:45.385452+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3772,
+      "title": "PUMA Sneaker Sale bei SportSpar | mit Sneakern, Basketballschuhen und Kinder-Modellen | z.B. PUMA x LaMelo Ball MB.01234 Basketballschuhe",
+      "brand": "Puma",
+      "url": "https://www.sportspar.de/marken/puma",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T11:53:48.704111+00:00"
+    },
+    {
+      "id": 3771,
+      "title": "Nike Men's Air Max Pulse Runners in Black, sizes 6 & 12-14",
+      "brand": "Nike",
+      "url": "https://www.hotukdeals.com/deals/nike-mens-air-max-pulse-runners-5062111?utm_source=rss&utm_medium=rss&utm_campaign=group-sports-fitness&utm_content=nike-mens-air-max-pulse-runners-5062111",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T11:42:41.626003+00:00"
+    },
+    {
+      "id": 3770,
+      "title": "[Zalando] adidas Originals Campus 00s Kinder Unisex Sneaker | Core Black / White / Gum | Wildleder",
+      "brand": "Adidas",
+      "url": "https://www.mydealz.de/deals/zalando-adidas-originals-campus-00s-kinder-unisex-sneaker-core-black-white-gum-wildleder-2893478?utm_source=rss&utm_medium=rss&utm_campaign=group-sneaker&utm_content=zalando-adidas-originals-campus-00s-kinder-unisex-sneaker-core-black-white-gum-wildleder-2893478",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T10:49:21.849973+00:00"
+    },
+    {
+      "id": 3769,
+      "title": "Nike Men's Kobe Air Force 1 Shoes for $67 + free shipping",
+      "brand": "Nike",
+      "url": "https://www.dealnews.com/Nike-Mens-Kobe-Air-Force-1-Shoes-for-67-free-shipping/22489140.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T09:44:18.849211+00:00"
+    },
+    {
+      "id": 3768,
+      "title": "[CB Deal] Adidas Terrex Skychaser AX5 Gore-Tex Wanderschuhe • Cardboard • 38 1/3 - 49 1/3 | eff. 44,52€ mit Payback",
+      "brand": "Adidas",
+      "url": "https://www.idealo.de/preisvergleich/OffersOfProduct/207700370_-terrex-skychaser-ax5-gtx-cardboard-blanch-cargo-semi-impact-orange-adidas.html",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T08:27:43.677685+00:00"
+    },
+    {
+      "id": 3767,
+      "title": "Nike Women's Calm 2.0 Marbled Slides from $21.75 + Free S&H on $50+",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20506959-nike-women-s-calm-2-0-marbled-slides-3-colors-from-21-73-free-shipping-on-50-at-nike?utm_source=rss&utm_content=fp&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T04:49:14.556747+00:00"
+    },
+    {
+      "id": 3766,
+      "title": "Adidas x coca-cola samba og shoes men & women's shoes $39.00",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20513034-adidas-x-coca-cola-samba-og-shoes-men-women-s-shoes-39-00?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T03:33:22.914801+00:00"
+    },
     {
       "id": 3765,
       "title": "teamFINAL PUMA Red-PUMA White-Fast Red Men's Soccer Jersey",
@@ -122,17 +199,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-11T01:57:32.418093+00:00"
-    },
-    {
-      "id": 3754,
-      "title": "PUMA Essentials PUMA BLACK Women's Cropped Balloon Sleeve Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-essentials-womens-cropped-balloon-sleeve-hoodie/636671?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:57:26.746491+00:00"
     },
     {
       "id": 3732,
@@ -443,17 +509,6 @@
       "created_at": "2026-12-10T15:02:14.654183+00:00"
     },
     {
-      "id": 3703,
-      "title": "adidas Originals Women's Predator Sala Trainers Fuchsia/Black or Silver Metallic/Green/White £19.99 - Size 3.5-9.5",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-originals-womens-predator-sala-trainers-fuchsiablack-or-silver-metallicgreenwhite-ps1999-size-35-95-5061254?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=adidas-originals-womens-predator-sala-trainers-fuchsiablack-or-silver-metallicgreenwhite-ps1999-size-35-95-5061254",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T13:35:35.37261+00:00"
-    },
-    {
       "id": 3702,
       "title": "Calvin Klein Women's Regular Sweater",
       "brand": "Calvin Klein",
@@ -463,28 +518,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-10T11:04:59.636825+00:00"
-    },
-    {
-      "id": 3701,
-      "title": "adidas Men's Vs Pace 2.0 SHOES / Trainers (Selected Sizes)",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-mens-vs-pace-20-shoes-trainers-selected-sizes-5060927?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=adidas-mens-vs-pace-20-shoes-trainers-selected-sizes-5060927",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T08:21:43.023983+00:00"
-    },
-    {
-      "id": 3700,
-      "title": "adidas Galaxy 7 Laufschuhe Sneaker (Gr. 41 1/3 bis 48) Herrenschuhe",
-      "brand": "Adidas",
-      "url": "https://youtu.be/3njhxsA65bc?si=CXk2jAk0Xf_CwGEi",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T08:10:34.465665+00:00"
     },
     {
       "id": 3699,
@@ -641,17 +674,6 @@
       "created_at": "2026-12-09T15:20:02.17854+00:00"
     },
     {
-      "id": 3654,
-      "title": "Nike Men's LeBron TR 1 Shoes for $55 + free shipping",
-      "brand": "Nike",
-      "url": "https://www.dealnews.com/Nike-Mens-Le-Bron-TR-1-Shoes-for-55-free-shipping/22481612.html?iref=rss-c202",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T14:58:56.355736+00:00"
-    },
-    {
       "id": 3653,
       "title": "Tommy Hilfiger Men's Regatta Water Resistant Jacket for $45 + free shipping",
       "brand": "Tommy Hilfiger",
@@ -661,28 +683,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-09T14:48:12.120455+00:00"
-    },
-    {
-      "id": 3652,
-      "title": "Nike Men's Revolution 8 Utility Shoes for $54 + free shipping",
-      "brand": "Nike",
-      "url": "https://www.dealnews.com/Nike-Mens-Revolution-8-Utility-Shoes-for-54-free-shipping/22481585.html?iref=rss-c202",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T14:37:27.954639+00:00"
-    },
-    {
-      "id": 3651,
-      "title": "Nike Men's C1TY Street Shoes for $47 + free shipping w/ $50",
-      "brand": "Nike",
-      "url": "https://www.dealnews.com/Nike-Mens-C1-TY-Street-Shoes-for-47-free-shipping-w-50/22481570.html?iref=rss-c202",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T14:26:42.793528+00:00"
     },
     {
       "id": 3649,
