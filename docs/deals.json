@@ -1,17 +1,369 @@
 {
-  "updated_at": "2026-12-11T12:02:45.385452+00:00",
+  "updated_at": "2026-12-12T01:55:23.373877+00:00",
   "count": 90,
   "deals": [
     {
-      "id": 3772,
-      "title": "PUMA Sneaker Sale bei SportSpar | mit Sneakern, Basketballschuhen und Kinder-Modellen | z.B. PUMA x LaMelo Ball MB.01234 Basketballschuhe",
+      "id": 3840,
+      "title": "PUMA Essentials GREEN MOON Men's Polo Shirt",
       "brand": "Puma",
-      "url": "https://www.sportspar.de/marken/puma",
+      "url": "https://us.puma.com/us/en/pd/essentials-all-in-mens-polo-shirt/688016?swatch=30",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:55:13.828166+00:00"
+    },
+    {
+      "id": 3839,
+      "title": "PUMA Resort Essentials Team Light Blue Men's Polo Shirt",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-resort-essentials-mens-polo-shirt/686474?swatch=57",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:55:08.947762+00:00"
+    },
+    {
+      "id": 3838,
+      "title": "PUMA Training Stormy Slate Men's Woven Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/training-mens-woven-jacket/526733?swatch=62",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:55:04.585452+00:00"
+    },
+    {
+      "id": 3837,
+      "title": "Mexico KING Soccer Fanwear Varsity Green-PUMA White-Matte Puma Gold Men's Track Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/mexico-king-soccer-fanwear-mens-track-jacket/660624?swatch=10",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:54:59.260539+00:00"
+    },
+    {
+      "id": 3836,
+      "title": "PUMA x ASTON MARTIN ARAMCO F1® TEAM PUMA WHITE Men's Race Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-x-aston-martin-aramco-f1-team-mens-race-tee/637308?swatch=02",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:54:54.645518+00:00"
+    },
+    {
+      "id": 3835,
+      "title": "PUMA Polar Fleece LT BROWN Men's Hooded Fleece Insulated Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/polar-fleece-mens-hooded-fleece-insulated-jacket/943332?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:54:50.263803+00:00"
+    },
+    {
+      "id": 3834,
+      "title": "Train Puma Black-Puma White Men's 10\" Shorts",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/train-mens-10-shorts/527707?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:54:45.478335+00:00"
+    },
+    {
+      "id": 3833,
+      "title": "Basket Las Vegas PUMA Black-Feather Gray-Stormy Slate Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/basket-vegas-flagship-mens-sneakers/402650?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:54:40.591338+00:00"
+    },
+    {
+      "id": 3832,
+      "title": "PUMA Train All Day Tech GREEN TERRAIN Men's Cargo Pants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/train-all-day-tech-mens-cargo-pants/526136?swatch=75",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:54:35.977974+00:00"
+    },
+    {
+      "id": 3831,
+      "title": "VITORIA II Heat Fire-PUMA Black Men's Firm/Artificial Ground Soccer Cleats",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/vitoria-ii-mens-firm-artificial-ground-soccer-cleats/108500?swatch=04",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:54:31.65953+00:00"
+    },
+    {
+      "id": 3830,
+      "title": "C.D. Guadalajara PUMATECH PUMA Navy-PUMA Red Men's Woven Soccer Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/cd-guadalajara-pumatech-mens-woven-soccer-jacket/785817?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:54:27.221098+00:00"
+    },
+    {
+      "id": 3829,
+      "title": "PUMA Elevated Essentials RUBY SHIMMER Men's 8\" Cargo Shorts",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-elevated-essentials-mens-8-cargo-shorts/686494?swatch=96",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:54:22.804321+00:00"
+    },
+    {
+      "id": 3795,
+      "title": "UGG Boots & Slippers Deals at Zulily: Up to 42% off + free shipping",
+      "brand": "UGG",
+      "url": "https://www.dealnews.com/UGG-Boots-Slippers-Deals-at-Zulily-Up-to-42-off-free-shipping/22490194.html?iref=rss-c202",
+      "discount_pct": 42,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T01:51:41.118822+00:00"
+    },
+    {
+      "id": 3792,
+      "title": "Nike Men's Pro Dri-FIT 3/4-Length Fitness Tights (S, L, & 2XL, White/Black) $14.80 + Free Shipping",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20517846-nike-men-s-pro-dri-fit-3-4-length-fitness-tights-s-l-2xl-white-black-14-80-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
       "discount_pct": null,
       "image_url": null,
       "price": null,
       "orig_price": null,
-      "created_at": "2026-12-11T11:53:48.704111+00:00"
+      "created_at": "2026-12-12T01:51:09.102184+00:00"
+    },
+    {
+      "id": 3791,
+      "title": "Under Armour Highlight Ace 2 Volleyball Shoes (Various Sizes) $60.48",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20513946-under-armour-highlight-ace-2-volleyball-shoes-various-sizes-60-48?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T23:51:52.717633+00:00"
+    },
+    {
+      "id": 3790,
+      "title": "Lacoste Men's Zip",
+      "brand": "Lacoste",
+      "url": "https://www.lacoste.com/us/search/?q=Lacoste+Men%27s+Zip",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T23:06:16.744734+00:00"
+    },
+    {
+      "id": 3789,
+      "title": "Nike Men's Pegasus 1 G Golf Shoes (Green or Pink) $67.48 + Free Shipping",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20517678-nike-men-s-pegasus-1-g-golf-shoes-green-or-pink-67-48-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T22:46:21.763645+00:00"
+    },
+    {
+      "id": 3788,
+      "title": "NIKE Mens ZooGp Challenge 1.5 Hard Court & All Court Tennis Shoes (Blue)",
+      "brand": "Nike",
+      "url": "https://www.hotukdeals.com/deals/nike-mens-zoogp-challenge-15-hard-court-all-court-tennis-shoes-blue-5062602?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=nike-mens-zoogp-challenge-15-hard-court-all-court-tennis-shoes-blue-5062602",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T22:02:35.797415+00:00"
+    },
+    {
+      "id": 3787,
+      "title": "The North Face Epic Deals at Dick's Sporting Goods: Up to 75% off + free shipping w/ $49",
+      "brand": "The North Face",
+      "url": "https://www.dealnews.com/The-North-Face-Epic-Deals-at-Dicks-Sporting-Goods-Up-to-75-off-free-shipping-w-49/22489886.html?iref=rss-c202",
+      "discount_pct": 75,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T21:19:04.108069+00:00"
+    },
+    {
+      "id": 3786,
+      "title": "adidas men ADISTAR MLD Shoes (Grey Three / Grey / Grey Two) $52",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20514177-adidas-men-adistar-mld-shoes-grey-three-grey-grey-two-52?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T21:07:31.698017+00:00"
+    },
+    {
+      "id": 3785,
+      "title": "adidas Men's USA Denim Graphic USA Jacket $22.78 + Free Shipping on $49+",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20515752-adidas-men-s-usa-denim-graphic-usa-jacket-22-78-free-shipping-on-49?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T20:02:13.145697+00:00"
+    },
+    {
+      "id": 3784,
+      "title": "Converse Chuck Taylor All Star Trainers Cliffside Rose",
+      "brand": "Converse",
+      "url": "https://www.hotukdeals.com/deals/converse-chuck-taylor-all-star-trainers-cliffside-rose-5062527?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=converse-chuck-taylor-all-star-trainers-cliffside-rose-5062527",
+      "discount_pct": 67,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T19:51:49.155003+00:00"
+    },
+    {
+      "id": 3783,
+      "title": "adidas Essential Open Pants (M-XL, White) $16.99 + Free Shipping",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20517189-adidas-essential-open-pants-m-xl-white-16-99-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T19:07:55.538289+00:00"
+    },
+    {
+      "id": 3782,
+      "title": "adidas Men's Essentials FEELCOZY Fleece Pant XXL",
+      "brand": "Adidas",
+      "url": "https://www.hotukdeals.com/deals/adidas-mens-essentials-feelcozy-fleece-pant-5062461?utm_source=rss&utm_medium=rss&utm_campaign=group-sports-fitness&utm_content=adidas-mens-essentials-feelcozy-fleece-pant-5062461",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T18:35:39.845228+00:00"
+    },
+    {
+      "id": 3781,
+      "title": "Levi's Men's Levis Hm Polo Polo Shirt (Pack of 1)",
+      "brand": "Levi's",
+      "url": "https://www.hotukdeals.com/deals/levis-mens-levis-hm-polo-polo-shirt-pack-of-1-5062431?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=levis-mens-levis-hm-polo-polo-shirt-pack-of-1-5062431",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T17:41:07.496031+00:00"
+    },
+    {
+      "id": 3780,
+      "title": "Under Armour Men's Blitzing Baseball Hat for $8 + free shipping w/ $39",
+      "brand": "Under Armour",
+      "url": "https://www.dealnews.com/Under-Armour-Mens-Blitzing-Baseball-Hat-for-8-free-shipping-w-39/22489601.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T17:08:45.181596+00:00"
+    },
+    {
+      "id": 3779,
+      "title": "adidas Men's Crazychaos 2000 Shoes for $32 + free shipping",
+      "brand": "Adidas",
+      "url": "https://www.dealnews.com/adidas-Mens-Crazychaos-2000-Shoes-for-32-free-shipping/22489564.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T16:35:59.400943+00:00"
+    },
+    {
+      "id": 3778,
+      "title": "Converse Men's Chuck Color-Block Quarter-Zip Sweatshirt for $15 + free shipping w/ $39",
+      "brand": "Converse",
+      "url": "https://www.dealnews.com/Converse-Mens-Chuck-Color-Block-Quarter-Zip-Sweatshirt-for-15-free-shipping-w-39/22489565.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T16:35:54.449477+00:00"
+    },
+    {
+      "id": 3777,
+      "title": "adidas Men's VL Court Base Shoes for $24 + free shipping",
+      "brand": "Adidas",
+      "url": "https://www.dealnews.com/adidas-Mens-VL-Court-Base-Shoes-for-24-free-shipping/22489525.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T15:31:18.78997+00:00"
+    },
+    {
+      "id": 3776,
+      "title": "adidas Outlet Sale at eBay: Up to 60% off + extra 50% off + free shipping",
+      "brand": "Adidas",
+      "url": "https://www.dealnews.com/adidas-Outlet-Sale-at-eBay-Up-to-60-off-extra-50-off-free-shipping/22489520.html?iref=rss-c202",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T15:09:51.124088+00:00"
+    },
+    {
+      "id": 3775,
+      "title": "Nike Men's Dri-FIT NanoKnit UV Hoodie (Ice Peach) $31.78 + Free Shipping on $49+",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20514924-nike-men-s-dri-fit-nanoknit-uv-hoodie-ice-peach-31-78-free-shipping-on-49?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T14:25:30.660929+00:00"
+    },
+    {
+      "id": 3774,
+      "title": "adidas men WINTER CLUB JACKET $45 + Free S&H",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20514768-adidas-men-winter-club-jacket-45-free-s-h?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T13:31:13.362628+00:00"
+    },
+    {
+      "id": 3773,
+      "title": "Nike Holiday Deals at Fanatics: Up to an extra 60% off + shipping varies",
+      "brand": "Nike",
+      "url": "https://www.dealnews.com/Nike-Holiday-Deals-at-Fanatics-Up-to-an-extra-60-off-shipping-varies/22489412.html?iref=rss-c202",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-11T13:20:50.244648+00:00"
     },
     {
       "id": 3771,
@@ -80,127 +432,6 @@
       "created_at": "2026-12-11T03:33:22.914801+00:00"
     },
     {
-      "id": 3765,
-      "title": "teamFINAL PUMA Red-PUMA White-Fast Red Men's Soccer Jersey",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/teamfinal-mens-soccer-jersey/705737?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:58:27.416857+00:00"
-    },
-    {
-      "id": 3764,
-      "title": "King Anthem PUMA Black-PUMA Gold Men's Soccer Jacket",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/king-anthem-mens-soccer-jacket/660297?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:58:14.420404+00:00"
-    },
-    {
-      "id": 3763,
-      "title": "PUMA Fade Overload Vermillion-Amarena-Olive Green Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/fade-overload-mens-sneakers/408353?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:58:09.887055+00:00"
-    },
-    {
-      "id": 3762,
-      "title": "PUMA Speedcat Dress-Up Matte Bronze-Gum Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/speedcat-dress-up-mens-sneakers/406998?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:58:05.706905+00:00"
-    },
-    {
-      "id": 3761,
-      "title": "Evostripe PUMA BLACK Men's Shorts",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/evostripe-mens-shorts/692192?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:58:01.698288+00:00"
-    },
-    {
-      "id": 3760,
-      "title": "Clyde Las Vegas PUMA Black-Flat Dark Gray-Sugared Almond Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/clyde-las-vegas-mens-sneakers/406741?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:57:57.29431+00:00"
-    },
-    {
-      "id": 3759,
-      "title": "RS-X Hyper Prep Fall Chili Oil-Fierce Red-PUMA Black Unisex Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/rs-x-hyper-prep-fall-unisex-sneakers/405734?swatch=02",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:57:52.976977+00:00"
-    },
-    {
-      "id": 3758,
-      "title": "PUMA Elevated Essentials Earthy Green Men's Relaxed Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-elevated-essentials-mens-relaxed-tee/636714?swatch=68",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:57:47.950718+00:00"
-    },
-    {
-      "id": 3757,
-      "title": "Speedcat Metallic PUMA Silver-PUMA Black Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/speedcat-metallic-womens-sneakers/405357?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:57:41.060411+00:00"
-    },
-    {
-      "id": 3756,
-      "title": "PUMA Bari Comfort Shearling Dark Indigo-Whisper White Women's Slip-On Shoes",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/bari-comfort-shearling-womens-slip-on-shoes/390657?swatch=05",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:57:36.737678+00:00"
-    },
-    {
-      "id": 3755,
-      "title": "IndividualBLAZE Gray Sky-PUMA White-Royal Sapphire Women's Quarter-Zip Soccer Top",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/individualblaze-womens-quarter-zip-soccer-top/659906?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:57:32.418093+00:00"
-    },
-    {
       "id": 3732,
       "title": "adidas Men's Codechaos 25 Spikeless Golf Shoes (Various Sizes) $57.91",
       "brand": "Adidas",
@@ -210,17 +441,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-11T01:11:42.172283+00:00"
-    },
-    {
-      "id": 3731,
-      "title": "adidas White Thin and Light Low-Cut Socks size 11-12.5 - 6 Pairs",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-white-thin-and-light-low-cut-socks-size-11-125-6-pairs-5061738?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=adidas-white-thin-and-light-low-cut-socks-size-11-125-6-pairs-5061738",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T00:50:26.66179+00:00"
     },
     {
       "id": 3730,
@@ -254,17 +474,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-10T22:39:45.427735+00:00"
-    },
-    {
-      "id": 3727,
-      "title": "adidas men DAYREADY TRACKTOP from $15 + Free Shipping",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20509545-adidas-men-dayready-tracktop-from-15-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T22:28:51.949211+00:00"
     },
     {
       "id": 3726,
@@ -322,17 +531,6 @@
       "created_at": "2026-12-10T19:57:20.428849+00:00"
     },
     {
-      "id": 3720,
-      "title": "adidas Adilette Aqua Unisex Slides 7uk",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-adilette-aqua-unisex-slides-7uk-5061553?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=adidas-adilette-aqua-unisex-slides-7uk-5061553",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T19:57:14.791245+00:00"
-    },
-    {
       "id": 3719,
       "title": "Under Armour Women'S Sport Terry Full-Zip Light Jacket Size XS",
       "brand": "Under Armour",
@@ -388,39 +586,6 @@
       "created_at": "2026-12-10T19:02:50.419479+00:00"
     },
     {
-      "id": 3714,
-      "title": "Adidas Terrex Eastrail 3 Shoes - Size 6.5",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-terrex-eastrail-3-shoes-size-65-only-at-this-price-5061470?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=adidas-terrex-eastrail-3-shoes-size-65-only-at-this-price-5061470",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T18:19:02.034623+00:00"
-    },
-    {
-      "id": 3713,
-      "title": "Nike Air Max 90 Sneaker (Weiß/Grau/Volt) Gr.37,5-40 + 48-49 [BestSecret]",
-      "brand": "Nike",
-      "url": "https://www.decathlon.de/p/mp/nike-air-max-90/e826ad97-96e8-49d4-8427-04a515f25371/c2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T17:35:56.773505+00:00"
-    },
-    {
-      "id": 3712,
-      "title": "Nike Men's Club Knit Joggers (Sail, Size XL-3XL) $19.99 & More + Free Store Pickup at Scheels",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20509287-nike-men-s-club-knit-joggers-sail-size-xl-3xl-19-99-more-free-store-pickup-at-scheels?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T17:34:59.781775+00:00"
-    },
-    {
       "id": 3711,
       "title": "Calvin Klein Men's Solid Crewneck T-Shirt for $10 + free shipping w/ $39",
       "brand": "Calvin Klein",
@@ -430,17 +595,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-10T17:13:51.917021+00:00"
-    },
-    {
-      "id": 3710,
-      "title": "Adidas Run 60s Mens Retro Trainers With Code + Free Delivery",
-      "brand": "Adidas",
-      "url": "https://www.expresstrainers.com/page.php/delivery-info.html",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T16:51:48.602452+00:00"
     },
     {
       "id": 3709,
@@ -454,28 +608,6 @@
       "created_at": "2026-12-10T16:40:37.772306+00:00"
     },
     {
-      "id": 3708,
-      "title": "adidas Men's DAYREADY TRACKSUIT 2-Piece 3-Stripes $30 + Free Shipping",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20507502-adidas-men-s-dayready-tracksuit-2-piece-3-stripes-30-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T15:56:55.752741+00:00"
-    },
-    {
-      "id": 3707,
-      "title": "Nike Academy Therma-FIT Fußballhandschuhe (ältere Kinder)",
-      "brand": "Nike",
-      "url": "https://www.mydealz.de/deals/nike-academy-therma-fit-fussballhandschuhe-altere-kinder-2893016?utm_source=rss&utm_medium=rss&utm_campaign=group-sport&utm_content=nike-academy-therma-fit-fussballhandschuhe-altere-kinder-2893016",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T15:46:31.917757+00:00"
-    },
-    {
       "id": 3706,
       "title": "Levi's Men's Washed Cotton Hooded Military Jacket for from $46 + free shipping",
       "brand": "Levi's",
@@ -485,28 +617,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-10T15:02:44.600374+00:00"
-    },
-    {
-      "id": 3705,
-      "title": "adidas men WORKOUT ESSENTIALS BASE WOVEN SHORT $8.5 + Free Shipping",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20509614-adidas-men-workout-essentials-base-woven-short-8-5-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T15:02:23.160739+00:00"
-    },
-    {
-      "id": 3704,
-      "title": "adidas Men's Primegreen Performance Polo Shirt (Collegiate Royal, Sizes: S-2XL) $15 + Free Shipping",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20505645-adidas-men-s-primegreen-performance-polo-shirt-collegiate-royal-sizes-s-2xl-15-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T15:02:14.654183+00:00"
     },
     {
       "id": 3702,
@@ -641,17 +751,6 @@
       "created_at": "2026-12-09T19:06:14.732707+00:00"
     },
     {
-      "id": 3658,
-      "title": "Nike Women's Zenvy 7/8 Leggings (Lt Magenta) $14.97 + Free Shipping on $49",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20504622-nike-women-s-zenvy-7-8-leggings-lt-magenta-14-97-free-shipping-on-49?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T17:07:28.83529+00:00"
-    },
-    {
       "id": 3656,
       "title": "Under Armour Holiday Men's Outlet Socks Deals for from $5.98 + free shipping w/ $75",
       "brand": "Under Armour",
@@ -663,17 +762,6 @@
       "created_at": "2026-12-09T16:03:13.762165+00:00"
     },
     {
-      "id": 3655,
-      "title": "Nike Women's Air Max Excee Shoes (Various Colors & Sizes) $63.73 w/ Coupon",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20503587-nike-women-s-air-max-excee-shoes-various-colors-sizes-63-73-w-coupon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T15:20:02.17854+00:00"
-    },
-    {
       "id": 3653,
       "title": "Tommy Hilfiger Men's Regatta Water Resistant Jacket for $45 + free shipping",
       "brand": "Tommy Hilfiger",
@@ -683,28 +771,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-09T14:48:12.120455+00:00"
-    },
-    {
-      "id": 3649,
-      "title": "Under Armour Men's UA Infinite Running Shoes (Halo Gray / Steel) $33.58",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20503005-under-armour-men-s-ua-infinite-running-shoes-halo-gray-steel-33-58?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T13:22:08.365778+00:00"
-    },
-    {
-      "id": 3648,
-      "title": "Under Armour UA W Charged Surge 43027007-004 - Size 8",
-      "brand": "Under Armour",
-      "url": "https://www.hotukdeals.com/deals/ua-charged-surge-size-8-only-mens-5060234",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T12:50:07.649948+00:00"
     },
     {
       "id": 3645,
@@ -925,72 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-08T13:58:08.952978+00:00"
-    },
-    {
-      "id": 3579,
-      "title": "Sneaker Sale - New Balance 550 • Asics Sportstyle Gel-Stratus • Adidas Handball Spezial • Air Jordan 3 Retro uvm...",
-      "brand": "Jordan",
-      "url": "https://www.zalando-lounge.de/campaigns/ZZO4TAC",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-08T11:28:51.756931+00:00"
-    },
-    {
-      "id": 3567,
-      "title": "Michael Kors Women's Bryant Medium Nubuck Wallet for $34 + free shipping",
-      "brand": "Michael Kors",
-      "url": "https://www.dealnews.com/Michael-Kors-Womens-Bryant-Medium-Nubuck-Wallet-for-34-free-shipping/22473633.html?iref=rss-c202",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-08T01:31:21.433244+00:00"
-    },
-    {
-      "id": 3565,
-      "title": "Michael Kors Winter Sale: Up to 75% off + extra 30% off + free shipping",
-      "brand": "Michael Kors",
-      "url": "https://www.dealnews.com/Michael-Kors-Winter-Sale-Up-to-75-off-extra-30-off-free-shipping/22473602.html?iref=rss-c202",
-      "discount_pct": 75,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-08T01:20:35.588979+00:00"
-    },
-    {
-      "id": 3560,
-      "title": "New Balance Unisex Fresh Foam X 574 Lux",
-      "brand": "New Balance",
-      "url": "https://www.joesnewbalanceoutlet.com/search/?q=New+Balance+Unisex+Fresh+Foam+X+574+Lux",
-      "discount_pct": 65,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-07T23:03:05.161364+00:00"
-    },
-    {
-      "id": 3515,
-      "title": "Calvin Klein Men’s 3 Pack Low Rise Trunks (XL Only)",
-      "brand": "Calvin Klein",
-      "url": "https://www.hotukdeals.com/deals/calvin-klein-mens-3-pack-low-rise-trunks-xl-only-5058672",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-07T21:15:28.57699+00:00"
-    },
-    {
-      "id": 3509,
-      "title": "New Balance Women's Fresh Foam X Vongo V6 Running Shoe (Various Prices/Sizes/Colors) from $55.86 w/ Coupon - Amazon",
-      "brand": "New Balance",
-      "url": "https://slickdeals.net/f/20492799-new-balance-women-s-fresh-foam-x-vongo-v6-running-shoe-various-prices-sizes-colors-from-55-86-w-coupon-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-07T19:49:34.003459+00:00"
     }
   ]
 }
