@@ -1,7 +1,40 @@
 {
-  "updated_at": "2026-12-12T01:55:23.373877+00:00",
+  "updated_at": "2026-12-12T05:52:53.797847+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3843,
+      "title": "[BS] Mizuno Sammeldeal: Laufschuhe Wave Revolt 34,39€ + Versand • Wave Ultima 17 51,99€ • Neo Cosmo 50,39€",
+      "brand": "Mizuno",
+      "url": "https://www.bestsecret.com/new_category.htm?area=MEN_SHOES&category=men_schuhe&filterParam_labels=label_1541&shop=campaign_219445&sort_by=price_ascending",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T04:36:50.941335+00:00"
+    },
+    {
+      "id": 3842,
+      "title": "adidas Men's US '94 Graphic Woven Shorts (Royal) $10.78 + Free Shipping on $49+",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20518416-adidas-men-s-us-94-graphic-woven-shorts-royal-10-78-free-shipping-on-49?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T04:36:14.017137+00:00"
+    },
+    {
+      "id": 3841,
+      "title": "Nike Women's Court Heritage Shoes (Various Sizes) $37.48 w/ Coupon",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20519226-nike-women-s-court-heritage-shoes-various-sizes-37-48-w-coupon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T04:14:36.905164+00:00"
+    },
     {
       "id": 3840,
       "title": "PUMA Essentials GREEN MOON Men's Polo Shirt",
@@ -432,17 +465,6 @@
       "created_at": "2026-12-11T03:33:22.914801+00:00"
     },
     {
-      "id": 3732,
-      "title": "adidas Men's Codechaos 25 Spikeless Golf Shoes (Various Sizes) $57.91",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20512431-adidas-men-s-codechaos-25-spikeless-golf-shoes-various-sizes-57-91?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T01:11:42.172283+00:00"
-    },
-    {
       "id": 3730,
       "title": "[BestSecret] Nike Vomero 18 • Laufschuh • White - Midnight Navy - Green Spark • 38.5 - 49.5",
       "brand": "Nike",
@@ -518,17 +540,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-10T20:08:09.539326+00:00"
-    },
-    {
-      "id": 3721,
-      "title": "Nike Mens Downshifter 14 Cushioned Mesh Road Running Shoes - Blue",
-      "brand": "Nike",
-      "url": "https://www.hotukdeals.com/deals/nike-mens-downshifter-14-cushioned-mesh-road-running-shoes-blue-5061565?utm_source=rss&utm_medium=rss&utm_campaign=group-sports-fitness&utm_content=nike-mens-downshifter-14-cushioned-mesh-road-running-shoes-blue-5061565",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-10T19:57:20.428849+00:00"
     },
     {
       "id": 3719,
@@ -980,17 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-08T17:43:13.398178+00:00"
-    },
-    {
-      "id": 3583,
-      "title": "Old Navy Pajamas: Up to 70% Off Sale $5.47 + F/S Orders $50+",
-      "brand": "Old Navy",
-      "url": "https://slickdeals.net/f/20497290-old-navy-pajamas-up-to-70-off-sale-5-47-f-s-orders-50?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": 70,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-08T13:58:08.952978+00:00"
     }
   ]
 }
