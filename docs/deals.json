@@ -1,7 +1,95 @@
 {
-  "updated_at": "2026-12-13T00:34:20.873202+00:00",
+  "updated_at": "2026-12-13T09:41:30.896090+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3922,
+      "title": "adidas Daily Waist Pack (2 Colors) $11 + Free Shipping",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20517195-adidas-daily-waist-pack-2-colors-11-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T09:29:14.612863+00:00"
+    },
+    {
+      "id": 3921,
+      "title": "adidas 3-STRIPES WOVEN TracksuitS",
+      "brand": "Adidas",
+      "url": "https://www.hotukdeals.com/deals/adidas-3-stripes-woven-tracksuits-5063581?utm_source=rss&utm_medium=rss&utm_campaign=group-sports-fitness&utm_content=adidas-3-stripes-woven-tracksuits-5063581",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T08:56:46.149391+00:00"
+    },
+    {
+      "id": 3920,
+      "title": "[SportSpar] PUMA Speedcat OG Kinder-Ledersneaker in Rosa, Größen 28–35, für 21,94 € inkl. Versand",
+      "brand": "Puma",
+      "url": "https://www.mydealz.de/deals/sportspar-puma-speedcat-og-kinder-ledersneaker-in-rosa-grossen-28-35-fur-2194-eur-inkl-versand-2894510?utm_source=rss&utm_medium=rss&utm_campaign=group-sport&utm_content=sportspar-puma-speedcat-og-kinder-ledersneaker-in-rosa-grossen-28-35-fur-2194-eur-inkl-versand-2894510",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T08:13:35.026004+00:00"
+    },
+    {
+      "id": 3919,
+      "title": "[Zalando] Lacoste T-Clip Set 225 Herren Leder-Sneaker in Weiß/Schwarz",
+      "brand": "Lacoste",
+      "url": "https://www.mydealz.de/deals/zalando-lacoste-t-clip-set-225-herren-leder-sneaker-in-weissschwarz-2894462?utm_source=rss&utm_medium=rss&utm_campaign=group-sneaker&utm_content=zalando-lacoste-t-clip-set-225-herren-leder-sneaker-in-weissschwarz-2894462",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T06:02:52.345465+00:00"
+    },
+    {
+      "id": 3918,
+      "title": "Nike Men's & Women's SB React Leo Skate Shoes (2 Colors) $49.50 + Free S&H Orders $50+",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20518956-nike-sb-react-leo-skate-shoes-black-gum-light-brown-49-48-free-shipping-on-50?utm_source=rss&utm_content=fp&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T04:35:08.21818+00:00"
+    },
+    {
+      "id": 3917,
+      "title": "adidas men Lite Racer Adapt 7.0 Shoes $22",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20511693-adidas-men-lite-racer-adapt-7-0-shoes-22?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T04:24:23.951269+00:00"
+    },
+    {
+      "id": 3916,
+      "title": "adidas Cloudfoam Cuxxion Sock Sneakers (Various Sizes) $22.60 w/ Coupon",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20511282-adidas-cloudfoam-cuxxion-sock-sneakers-various-sizes-22-60-w-coupon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T02:45:04.55323+00:00"
+    },
+    {
+      "id": 3915,
+      "title": "adidas TERREX ANYLANDER – Wander- und Laufschuhe",
+      "brand": "Adidas",
+      "url": "https://www.adidas.de/terrex-anylander-rain.rdy-wanderschuh/IH3547.html",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:34:43.446973+00:00"
+    },
     {
       "id": 3914,
       "title": "Club 5v5 Lux PUMA Black-PUMA Black-PUMA Gold Men's Sneakers",
@@ -122,17 +210,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-13T00:33:25.786551+00:00"
-    },
-    {
-      "id": 3903,
-      "title": "Speedcat Ballet Leather PUMA White-PUMA White-PUMA Black Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/speedcat-ballet-leather-womens-sneakers/403587?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-13T00:33:21.601831+00:00"
     },
     {
       "id": 3869,
@@ -399,17 +476,6 @@
       "created_at": "2026-12-12T04:36:50.941335+00:00"
     },
     {
-      "id": 3842,
-      "title": "adidas Men's US '94 Graphic Woven Shorts (Royal) $10.78 + Free Shipping on $49+",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20518416-adidas-men-s-us-94-graphic-woven-shorts-royal-10-78-free-shipping-on-49?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T04:36:14.017137+00:00"
-    },
-    {
       "id": 3841,
       "title": "Nike Women's Court Heritage Shoes (Various Sizes) $37.48 w/ Coupon",
       "brand": "Nike",
@@ -498,28 +564,6 @@
       "created_at": "2026-12-11T21:19:04.108069+00:00"
     },
     {
-      "id": 3786,
-      "title": "adidas men ADISTAR MLD Shoes (Grey Three / Grey / Grey Two) $52",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20514177-adidas-men-adistar-mld-shoes-grey-three-grey-grey-two-52?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T21:07:31.698017+00:00"
-    },
-    {
-      "id": 3785,
-      "title": "adidas Men's USA Denim Graphic USA Jacket $22.78 + Free Shipping on $49+",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20515752-adidas-men-s-usa-denim-graphic-usa-jacket-22-78-free-shipping-on-49?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T20:02:13.145697+00:00"
-    },
-    {
       "id": 3784,
       "title": "Converse Chuck Taylor All Star Trainers Cliffside Rose",
       "brand": "Converse",
@@ -529,28 +573,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-11T19:51:49.155003+00:00"
-    },
-    {
-      "id": 3783,
-      "title": "adidas Essential Open Pants (M-XL, White) $16.99 + Free Shipping",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20517189-adidas-essential-open-pants-m-xl-white-16-99-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T19:07:55.538289+00:00"
-    },
-    {
-      "id": 3782,
-      "title": "adidas Men's Essentials FEELCOZY Fleece Pant XXL",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-mens-essentials-feelcozy-fleece-pant-5062461?utm_source=rss&utm_medium=rss&utm_campaign=group-sports-fitness&utm_content=adidas-mens-essentials-feelcozy-fleece-pant-5062461",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T18:35:39.845228+00:00"
     },
     {
       "id": 3781,
@@ -628,17 +650,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-11T09:44:18.849211+00:00"
-    },
-    {
-      "id": 3767,
-      "title": "Nike Women's Calm 2.0 Marbled Slides from $21.75 + Free S&H on $50+",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20506959-nike-women-s-calm-2-0-marbled-slides-3-colors-from-21-73-free-shipping-on-50-at-nike?utm_source=rss&utm_content=fp&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T04:49:14.556747+00:00"
     },
     {
       "id": 3726,
@@ -980,17 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-09T00:08:27.520973+00:00"
-    },
-    {
-      "id": 3629,
-      "title": "Coach Mini Skinny ID Case w/ Split Key Ring for $39 + free shipping",
-      "brand": "Coach",
-      "url": "https://www.dealnews.com/Coach-Mini-Skinny-ID-Case-w-Split-Key-Ring-for-39-free-shipping/22478074.html?iref=rss-c202",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-09T00:08:22.77146+00:00"
     }
   ]
 }
