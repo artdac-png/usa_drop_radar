@@ -1,7 +1,161 @@
 {
-  "updated_at": "2026-12-12T22:11:39.603143+00:00",
+  "updated_at": "2026-12-13T00:34:20.873202+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 3914,
+      "title": "Club 5v5 Lux PUMA Black-PUMA Black-PUMA Gold Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/club-5v5-lux-mens-sneakers/397449?swatch=02",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:34:13.660065+00:00"
+    },
+    {
+      "id": 3913,
+      "title": "PUMA F1® Mostro Miami Jasmine Flower-Ultra Blue Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/f1-mostro-miami-mens-sneakers/309312?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:34:08.357613+00:00"
+    },
+    {
+      "id": 3912,
+      "title": "PUMA Porsche Legacy Club 5v5 Lux Desert Dust-Desert Dust Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/porsche-legacy-club-5v5-lux-mens-sneakers/309279?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:34:04.008282+00:00"
+    },
+    {
+      "id": 3911,
+      "title": "Scuderia Ferrari Court Classic Street Puma Black-Puma White Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/scuderia-ferrari-court-classic-street-mens-sneakers/309145?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:33:59.15823+00:00"
+    },
+    {
+      "id": 3910,
+      "title": "PUMA SELECT Essentials NEW NAVY Men's Chino Shorts",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-select-essentials-mens-chino-shorts/629350?swatch=16",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:33:53.731332+00:00"
+    },
+    {
+      "id": 3909,
+      "title": "PUMA Leather Brown-PUMA Black Basketball",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-basketball/083557?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:33:48.249134+00:00"
+    },
+    {
+      "id": 3908,
+      "title": "PUMA CORAL Women's Half-Terry Low Crew Socks (3 Pairs)",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/womens-half-terry-low-crew-length-socks-3-pairs/942725?swatch=03",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:33:43.854628+00:00"
+    },
+    {
+      "id": 3907,
+      "title": "PUMA HER ALPINE SNOW Women's Oversized Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/her-womens-oversized-hoodie/691886?swatch=87",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:33:39.398755+00:00"
+    },
+    {
+      "id": 3906,
+      "title": "PUMA Essentials Varsity Florals PUMA BLACK Women's Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-varsity-florals-womens-hoodie/689749?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:33:34.811436+00:00"
+    },
+    {
+      "id": 3905,
+      "title": "SOFTRIDE Harli PUMA Black-PUMA White-PUMA Gold Women's Slip-On Shoes",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/softride-harli-womens-slip-on-shoes/311471?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:33:30.419238+00:00"
+    },
+    {
+      "id": 3904,
+      "title": "PUMA Speedcat Mesh Authentic Gold-Gum Unisex Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/speedcat-mesh-unisex-sneakers/404370?swatch=05",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:33:25.786551+00:00"
+    },
+    {
+      "id": 3903,
+      "title": "Speedcat Ballet Leather PUMA White-PUMA White-PUMA Black Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/speedcat-ballet-leather-womens-sneakers/403587?swatch=01",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:33:21.601831+00:00"
+    },
+    {
+      "id": 3869,
+      "title": "£20 Bonus on £80+ Spend at New Balance - First 1000 Opt Ins",
+      "brand": "New Balance",
+      "url": "https://www.hotukdeals.com/deals/ps20-bonus-on-ps80-spend-at-new-balance-first-1000-opt-ins-5063394?utm_source=rss&utm_medium=rss&utm_campaign=group-trainers&utm_content=ps20-bonus-on-ps80-spend-at-new-balance-first-1000-opt-ins-5063394",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-13T00:13:01.077886+00:00"
+    },
+    {
+      "id": 3868,
+      "title": "[CB • Zalando] Nike Air Zoom Pegasus 42 • Laufschuhe • 4 Farben • viele Größen",
+      "brand": "Nike",
+      "url": "https://www.zalando.de/nike-performance-air-zoom-pegasus-42-laufschuh-strasse-white-racer-blue-atomic-pink-black-n1242a35c-a14.html",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-12T23:39:06.196858+00:00"
+    },
     {
       "id": 3867,
       "title": "Under Armour Mens Woven Tracksuit Bottoms - Khaki",
@@ -135,17 +289,6 @@
       "created_at": "2026-12-12T12:26:01.267869+00:00"
     },
     {
-      "id": 3855,
-      "title": "Puma Nordic Jacquard Unisex Knit Grey Scarf - w/Code",
-      "brand": "Puma",
-      "url": "https://www.hotukdeals.com/deals/puma-nordic-jacquard-unisex-knit-grey-scarf-5062904?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=puma-nordic-jacquard-unisex-knit-grey-scarf-5062904",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T10:27:54.111916+00:00"
-    },
-    {
       "id": 3854,
       "title": "Adidas Adilette Aqua Slides (sizes 4-12) free delivery for members",
       "brand": "Adidas",
@@ -234,17 +377,6 @@
       "created_at": "2026-12-12T08:05:45.86501+00:00"
     },
     {
-      "id": 3846,
-      "title": "PUMA Unisex Teamgoal Activewrar Tee XXL",
-      "brand": "Puma",
-      "url": "https://www.hotukdeals.com/deals/puma-unisex-teamgoal-activewrar-tee-xxl-5062770?utm_source=rss&utm_medium=rss&utm_campaign=group-sports-fitness&utm_content=puma-unisex-teamgoal-activewrar-tee-xxl-5062770",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T07:21:54.251988+00:00"
-    },
-    {
       "id": 3845,
       "title": "Tommy Hilfiger Men's Bleecker Chino 1985, Green, Size 40W / 32 L",
       "brand": "Tommy Hilfiger",
@@ -254,17 +386,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-12T07:21:47.844927+00:00"
-    },
-    {
-      "id": 3844,
-      "title": "PUMA Damen Sneaker Socks (3 Pack)",
-      "brand": "Puma",
-      "url": "https://www.hotukdeals.com/deals/puma-damen-sneaker-socks-3-pack-5062766?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=puma-damen-sneaker-socks-3-pack-5062766",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T07:09:58.407613+00:00"
     },
     {
       "id": 3843,
@@ -298,105 +419,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-12T04:14:36.905164+00:00"
-    },
-    {
-      "id": 3840,
-      "title": "PUMA Essentials GREEN MOON Men's Polo Shirt",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/essentials-all-in-mens-polo-shirt/688016?swatch=30",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T01:55:13.828166+00:00"
-    },
-    {
-      "id": 3839,
-      "title": "PUMA Resort Essentials Team Light Blue Men's Polo Shirt",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-resort-essentials-mens-polo-shirt/686474?swatch=57",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T01:55:08.947762+00:00"
-    },
-    {
-      "id": 3838,
-      "title": "PUMA Training Stormy Slate Men's Woven Jacket",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/training-mens-woven-jacket/526733?swatch=62",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T01:55:04.585452+00:00"
-    },
-    {
-      "id": 3837,
-      "title": "Mexico KING Soccer Fanwear Varsity Green-PUMA White-Matte Puma Gold Men's Track Jacket",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/mexico-king-soccer-fanwear-mens-track-jacket/660624?swatch=10",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T01:54:59.260539+00:00"
-    },
-    {
-      "id": 3836,
-      "title": "PUMA x ASTON MARTIN ARAMCO F1® TEAM PUMA WHITE Men's Race Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-x-aston-martin-aramco-f1-team-mens-race-tee/637308?swatch=02",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T01:54:54.645518+00:00"
-    },
-    {
-      "id": 3835,
-      "title": "PUMA Polar Fleece LT BROWN Men's Hooded Fleece Insulated Jacket",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/polar-fleece-mens-hooded-fleece-insulated-jacket/943332?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T01:54:50.263803+00:00"
-    },
-    {
-      "id": 3834,
-      "title": "Train Puma Black-Puma White Men's 10\" Shorts",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/train-mens-10-shorts/527707?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T01:54:45.478335+00:00"
-    },
-    {
-      "id": 3833,
-      "title": "Basket Las Vegas PUMA Black-Feather Gray-Stormy Slate Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/basket-vegas-flagship-mens-sneakers/402650?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T01:54:40.591338+00:00"
-    },
-    {
-      "id": 3832,
-      "title": "PUMA Train All Day Tech GREEN TERRAIN Men's Cargo Pants",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/train-all-day-tech-mens-cargo-pants/526136?swatch=75",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T01:54:35.977974+00:00"
     },
     {
       "id": 3795,
@@ -617,17 +639,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-11T04:49:14.556747+00:00"
-    },
-    {
-      "id": 3730,
-      "title": "[BestSecret] Nike Vomero 18 • Laufschuh • White - Midnight Navy - Green Spark • 38.5 - 49.5",
-      "brand": "Nike",
-      "url": "https://runrepeat.com/nike-vomero-18",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-11T00:06:50.518487+00:00"
     },
     {
       "id": 3726,
@@ -980,17 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-09T00:08:22.77146+00:00"
-    },
-    {
-      "id": 3627,
-      "title": "UGG Men's Tasman Lug Sole Clog (Molasses) $63.96 + Free Shipping $89+",
-      "brand": "UGG",
-      "url": "https://slickdeals.net/f/20499147-ugg-men-s-tasman-lug-sole-clog-molasses-63-96-free-shipping-89?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-08T23:25:18.710822+00:00"
     }
   ]
 }
