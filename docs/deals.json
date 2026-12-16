@@ -1,7 +1,161 @@
 {
-  "updated_at": "2026-12-16T17:58:06.474903+00:00",
+  "updated_at": "2026-12-16T19:09:07.215498+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 4191,
+      "title": "PUMA GV Special Suede Warm White-Vapor Gray Unisex Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/gv-special-suede-unisex-sneakers/398508?swatch=06",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:09:00.638024+00:00"
+    },
+    {
+      "id": 4190,
+      "title": "PUMA Citrus LILAC CRUSH Women's Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/citrus-womens-tee/686239?swatch=07",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:08:55.548255+00:00"
+    },
+    {
+      "id": 4189,
+      "title": "Speedcat Puma White-Puma Black Men's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/speedcat-full-leather-mens-sneakers/405449?swatch=03",
+      "discount_pct": 35,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:08:50.519762+00:00"
+    },
+    {
+      "id": 4188,
+      "title": "PUMA Essentials Animal Print ALPINE SNOW Women's Straight Leg Pants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-animal-print-womens-straight-leg-pants/690333?swatch=87",
+      "discount_pct": 47,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:08:45.970597+00:00"
+    },
+    {
+      "id": 4187,
+      "title": "PUMA Essentials Double Up DARK INDIGO Women's Crew Neck Sweatshirt",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-double-up-womens-crew-neck-sweatshirt/690330?swatch=80",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:08:40.666943+00:00"
+    },
+    {
+      "id": 4186,
+      "title": "Nike Structure Plus Herren Laufschuhe Gr. 38-47,5+49,5",
+      "brand": "Nike",
+      "url": "https://www.mydealz.de/deals/nike-structure-plus-herren-laufschuhe-gr-38-475495-2896728?utm_source=rss&utm_medium=rss&utm_campaign=group-sport&utm_content=nike-structure-plus-herren-laufschuhe-gr-38-475495-2896728",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:08:39.188404+00:00"
+    },
+    {
+      "id": 4185,
+      "title": "Robust PUMA BLACK Men's Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/robust-mens-tee/689847?swatch=01",
+      "discount_pct": 52,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:08:35.467359+00:00"
+    },
+    {
+      "id": 4184,
+      "title": "Packlite PUMA BLACK Women's Long Hooded Down Coat",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/packlite-womens-long-hooded-down-coat/685235?swatch=01",
+      "discount_pct": 55,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:08:29.946265+00:00"
+    },
+    {
+      "id": 4183,
+      "title": "The North Face Outlet Deals at REI: Up to 60% off + extra 20% off 1 item for members + free shipping",
+      "brand": "The North Face",
+      "url": "https://www.dealnews.com/The-North-Face-Outlet-Deals-at-REI-Up-to-60-off-extra-20-off-1-item-for-members-free-shipping/22508902.html?iref=rss-c202",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:08:25.223304+00:00"
+    },
+    {
+      "id": 4182,
+      "title": "Palermo Cherry Blues Team Light Blue-PUMA White-Alpine Snow Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/palermo-cherry-blues-womens-sneakers/405746?swatch=01",
+      "discount_pct": 56,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:08:24.734285+00:00"
+    },
+    {
+      "id": 4181,
+      "title": "PUMA Elevated Essentials Loden Green Men's Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-elevated-essentials-mens-hoodie/695328?swatch=81",
+      "discount_pct": 59,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:08:19.116594+00:00"
+    },
+    {
+      "id": 4180,
+      "title": "Tommy Hilfiger Women's Pazon Espadrille Sandals (Navy/White Stripe)",
+      "brand": "Tommy Hilfiger",
+      "url": "https://click.linksynergy.com/link?id=DZUP/T6wZBE&offerid=1532876.3850711295728197894148510&type=15&murl=https%3A%2F%2Fwww.famousfootwear.com%2Fproduct%2Ftommy-hilfiger-womens-pazon-espadrille-1059689%2Fnavy-white-stripe-77253%3Fpartnerid%3Dlinkshare%26cvo_adid%3D1059689-77253-11.0M%26cvosrc%3Dcse.Linkshare.77253%26cvo_campaign%3DGeneral%26KPID%3D1059689-77253-11.0M%26utm_source%3Dcse%26utm_medium%3DLinkshare%26utm_campaign%3D77253",
+      "discount_pct": 63,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:08:12.296276+00:00"
+    },
+    {
+      "id": 4179,
+      "title": "PUMA Elevated Essentials Apple Spritz Men's Fleece Sweatpants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-elevated-essentials-mens-fleece-sweatpants/695327?swatch=38",
+      "discount_pct": 66,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:08:05.826307+00:00"
+    },
+    {
+      "id": 4178,
+      "title": "Nike Zoom Fly 6 verschiedenen Größen 38,,5 , 39 , 47,5 61,59 €, viele andere Größen und Schuhe ebenfalls gute Preise,",
+      "brand": "Nike",
+      "url": "https://www.mydealz.de/deals/nike-zoom-fly-6-verschiedenen-grossen-385-39-475-6159-eur-viele-andere-grossen-ebenfalls-gute-preise-2896695?utm_source=rss&utm_medium=rss&utm_campaign=group-sport&utm_content=nike-zoom-fly-6-verschiedenen-grossen-385-39-475-6159-eur-viele-andere-grossen-ebenfalls-gute-preise-2896695",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T18:00:20.215454+00:00"
+    },
     {
       "id": 4177,
       "title": "adidas Men's or Women's JUMP HOOK Shoes (Core Black / Cloud White / Warm Vanilla) $21.7",
@@ -166,116 +320,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-16T03:59:16.081512+00:00"
-    },
-    {
-      "id": 4162,
-      "title": "Individual Lightspeed Ultimate Baltic Sea Blue-PUMA Black Men's Woven Soccer Shorts",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/individual-lightspeed-ultimate-mens-woven-soccer-shorts/660759?swatch=02",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T03:59:11.58824+00:00"
-    },
-    {
-      "id": 4161,
-      "title": "Christian Pulisic USA Fanwear Elektro Blue-PUMA Red-PUMA White Men's Soccer Jersey",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/christian-pulisic-usa-fanwear-mens-soccer-jersey/660562?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T03:59:06.812555+00:00"
-    },
-    {
-      "id": 4160,
-      "title": "individualFINAL Deep Blue-PUMA White-Icy Blue Men's Soccer Shorts",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/individualfinal-mens-soccer-shorts/660428?swatch=02",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T03:59:01.855933+00:00"
-    },
-    {
-      "id": 4159,
-      "title": "F1® Italy PUMA WHITE Men's Relaxed Jersey",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/f1-italy-mens-relaxed-jersey/635739?swatch=02",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T03:58:56.763676+00:00"
-    },
-    {
-      "id": 4158,
-      "title": "PUMA CONMEBOL Copa América '24 Argentina Nitro Blue Men's Soccer Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-conmebol-copa-america-2024-argentina-mens-tee/763908?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T03:58:52.16892+00:00"
-    },
-    {
-      "id": 4157,
-      "title": "PUMA Elevated Essentials PUMA BLACK Men's Polo Shirt",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/ess-elevated-mens-polo-shirt/688844?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T03:58:47.112141+00:00"
-    },
-    {
-      "id": 4156,
-      "title": "PUMA Wardrobe Essentials Suede Pebble Path Men's Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-wardrobe-essentials-suede-mens-hoodie/687400?swatch=83",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T03:58:42.441718+00:00"
-    },
-    {
-      "id": 4155,
-      "title": "PUMA Hooptopia DARK INDIGO Men's Oversized Basketball Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/hooptopia-mens-oversized-basketball-tee/632878?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T03:58:37.127825+00:00"
-    },
-    {
-      "id": 4154,
-      "title": "C.F. Monterrey PUMATECH PUMA Navy-PUMA White Men's Polo Shirt",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/cf-monterrey-pumatech-mens-polo-shirt/785832?swatch=01",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T03:58:32.190946+00:00"
-    },
-    {
-      "id": 4153,
-      "title": "PUMA Training Favorites Dark Olive Men's Zip-Up Jacket",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/training-favorites-mens-zip-up-jacket/527705?swatch=07",
-      "discount_pct": 50,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T03:58:27.295166+00:00"
     },
     {
       "id": 4129,
@@ -762,17 +806,6 @@
       "created_at": "2026-12-14T17:45:14.98068+00:00"
     },
     {
-      "id": 4007,
-      "title": "Nike Air Max Shoes Deals: Up to 60% off + extra 25% off + free shipping w/ $50",
-      "brand": "Nike",
-      "url": "https://www.dealnews.com/Nike-Air-Max-Shoes-Deals-Up-to-60-off-extra-25-off-free-shipping-w-50/22500703.html?iref=rss-c202",
-      "discount_pct": 60,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-14T14:37:54.018159+00:00"
-    },
-    {
       "id": 4005,
       "title": "Under Armour Men's Wordmark Black Shorts - Size XS",
       "brand": "Under Armour",
@@ -826,17 +859,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-14T08:26:16.71175+00:00"
-    },
-    {
-      "id": 3997,
-      "title": "Nike Men's & Women's LeBron Witness 8 Basketball Shoes (3 Colors) from $43.50 + Free S&H on $50+",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20524311-nike-men-s-or-women-s-lebron-witness-8-basketball-shoes-3-colors-from-43-48?utm_source=rss&utm_content=fp&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-14T05:51:19.721227+00:00"
     },
     {
       "id": 3940,
@@ -969,28 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-12T19:50:51.892176+00:00"
-    },
-    {
-      "id": 3866,
-      "title": "Under Armour Women's Tech Twist T-Shirt Easy to Clean, Moisture-regulating, Quick-Drying, 33% Polyester",
-      "brand": "Under Armour",
-      "url": "https://www.hotukdeals.com/deals/under-armour-womens-tech-twist-t-shirt-easy-to-clean-moisture-regulating-quick-drying-33-polyester-5063241?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=under-armour-womens-tech-twist-t-shirt-easy-to-clean-moisture-regulating-quick-drying-33-polyester-5063241",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T18:02:03.752901+00:00"
-    },
-    {
-      "id": 3865,
-      "title": "Under Armour UA Blitzing Low Stretch Fit Cap – Men’s Lightweight, Breathable Sports Hat with Sweat-Wicking Band",
-      "brand": "Under Armour",
-      "url": "https://www.hotukdeals.com/deals/under-armour-ua-blitzing-low-stretch-fit-cap-mens-lightweight-breathable-sports-hat-with-sweat-wicking-band-5063223?utm_source=rss&utm_medium=rss&utm_campaign=group-sports-fitness&utm_content=under-armour-ua-blitzing-low-stretch-fit-cap-mens-lightweight-breathable-sports-hat-with-sweat-wicking-band-5063223",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T17:51:16.260715+00:00"
     }
   ]
 }
