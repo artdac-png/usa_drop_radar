@@ -1,7 +1,18 @@
 {
-  "updated_at": "2026-12-16T03:59:27.775174+00:00",
+  "updated_at": "2026-12-16T06:58:45.322704+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 4165,
+      "title": "[CB] New Balance 574 • Nimbus Cloud / White • 36 - 47.5",
+      "brand": "New Balance",
+      "url": "https://www.mydealz.de/deals/cb-new-balance-574-nimbus-cloud-white-36-475-2896307?utm_source=rss&utm_medium=rss&utm_campaign=group-sport&utm_content=cb-new-balance-574-nimbus-cloud-white-36-475-2896307",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T05:36:49.456036+00:00"
+    },
     {
       "id": 4164,
       "title": "PUMA Al-Hilal SFC 25/26 Home Replica Blue Intense-Blazing Blue Men's Soccer Jersey",
@@ -980,17 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-12T14:47:13.389433+00:00"
-    },
-    {
-      "id": 3858,
-      "title": "Levi's Men's Military Bomber Jacket for $38 + free shipping w/ $39",
-      "brand": "Levi's",
-      "url": "https://www.dealnews.com/Levis-Mens-Military-Bomber-Jacket-for-38-free-shipping-w-39/22493157.html?iref=rss-c202",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T14:14:52.327266+00:00"
     }
   ]
 }
