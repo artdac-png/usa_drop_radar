@@ -66,7 +66,7 @@ SERPER_INTERVAL = int(os.getenv("SERPER_INTERVAL", "43200"))
 RAKUTEN_CLIENT_ID = os.getenv("RAKUTEN_CLIENT_ID", "").strip()
 RAKUTEN_CLIENT_SECRET = os.getenv("RAKUTEN_CLIENT_SECRET", "").strip()
 RAKUTEN_SID = os.getenv("RAKUTEN_SID", "").strip()
-RAKUTEN_VERIFY_IN_GH = os.getenv("RAKUTEN_VERIFY_IN_GH", "1") == "1"
+RAKUTEN_VERIFY_IN_GH = os.getenv("RAKUTEN_VERIFY_IN_GH", "0") == "1"
 EBAY_CLIENT_ID = os.getenv("EBAY_CLIENT_ID", "").strip()
 EBAY_CLIENT_SECRET = os.getenv("EBAY_CLIENT_SECRET", "").strip()
 
@@ -3295,10 +3295,13 @@ async def scan_levis_sale() -> list[dict]:
 
 RAKUTEN_EXCLUDED_KEYWORD_BRANDS = {"Zara", "H&M", "Massimo Dutti", "Gap", "Old Navy"}  # не продаются через Rakuten
 RAKUTEN_BRAND_KEYWORDS: list[str] = list(dict.fromkeys(
-    canonical.lower() for _alias, canonical in BRAND_ALIASES if canonical not in RAKUTEN_EXCLUDED_KEYWORD_BRANDS
+    canonical.lower().replace("'", "")
+    for _alias, canonical in BRAND_ALIASES
+    if canonical not in RAKUTEN_EXCLUDED_KEYWORD_BRANDS
 ))
-RAKUTEN_PAGES_PER_CYCLE = 3
+RAKUTEN_PAGES_PER_CYCLE = 2
 RAKUTEN_PAGE_CURSOR: dict[str, int] = {}
+RAKUTEN_KW_CURSOR = 0
 RAKUTEN_SIZE_RE = re.compile(r"\s*(?:[-,]\s*\bSize:?|\bSize:)\s+([^()]+?)\s*$", re.IGNORECASE)
 RAKUTEN_SKU_SIZE_RE = re.compile(r"^(.+?)-\d{1,2}(?:\.\d)?[A-Z0-9]{0,3}$", re.IGNORECASE)
 
@@ -3328,8 +3331,26 @@ def _rakuten_collect_item(it, groups: dict[str, dict]) -> None:
     merchant = (it.findtext("merchantname") or "Rakuten US").strip()
     mid = (it.findtext("mid") or "").strip()
     link_url = (it.findtext("linkurl") or "").strip()
-    if not raw_title or not link_url or STOP_WORDS_REGEX.search(raw_title):
+    if not raw_title or not link_url:
         return
+
+    primary_cat = (it.findtext("category/primary") or "").strip()
+    secondary_cat = (it.findtext("category/secondary") or "").strip()
+
+    price_el = it.find("price")
+    sale_el = it.find("saleprice")
+    for el in (price_el, sale_el):
+        cur_attr = (el.get("currency") or "").strip().upper() if el is not None else ""
+        if cur_attr and cur_attr != "USD":
+            return
+
+    murl = parse_qs(urlparse(link_url).query).get("murl", [link_url])[0]
+    murl_slug = urlparse(murl).path.replace("-", " ").replace("/", " ")
+    if is_non_us_deal(raw_title, murl):
+        return
+    if STOP_WORDS_REGEX.search(f"{raw_title} {primary_cat} {secondary_cat} {murl_slug}"):
+        return
+
     try:
         reg_val = float((it.findtext("price") or "0").strip())
         sale_val = float((it.findtext("saleprice") or "0").strip())
@@ -3342,6 +3363,15 @@ def _rakuten_collect_item(it, groups: dict[str, dict]) -> None:
     brand = find_matched_brand(f"{merchant} {title_no_color}")
     if not brand:
         return
+
+    if brand in ZAPPOS_NO_DRESS_SHOE_BRANDS:
+        cat_hint = f"{primary_cat} {secondary_cat}".lower()
+        if (
+            any(w in cat_hint for w in ("shoe", "footwear", "sandal", "boot", "pump", "heel", "loafer", "flat"))
+            or "famous footwear" in merchant.lower()
+        ) and not ATHLETIC_SHOE_HINT_RE.search(f"{raw_title} {cat_hint} {murl_slug}"):
+            return
+
     size_m = RAKUTEN_SIZE_RE.search(raw_title)
     base_title = RAKUTEN_SIZE_RE.sub("", raw_title).strip() if size_m else raw_title
     size_label = _rakuten_size_label(size_m.group(1)) if size_m else None
@@ -3375,6 +3405,7 @@ def _rakuten_collect_item(it, groups: dict[str, dict]) -> None:
 
 async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
     """Fetch official brand coupons & discounted product catalogs via Rakuten Advertising API ($0, 0% 403)."""
+    global RAKUTEN_KW_CURSOR
     if not (RAKUTEN_CLIENT_ID and RAKUTEN_CLIENT_SECRET and RAKUTEN_SID):
         return []
     if include_products is None:
@@ -3426,14 +3457,18 @@ async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
         if not include_products:
             return deals
 
-        # 2. Official Product Search API -> search by OUR brands with a rotating page cursor
-        #    (catalogs are huge, e.g. Nike = 50 pages, and Rakuten can't sort by discount),
+        # 2. Official Product Search API -> search by OUR brands with a rotating page + keyword cursor
+        #    so every brand & advertiser (Finish Line, JD Sports, Famous Footwear, Bloomingdale's) gets scanned evenly even under 429s,
         #    then merge all size variants of one model into a single card with a size list.
         groups: dict[str, dict] = {}
         rate_limited = False
-        for kw in RAKUTEN_BRAND_KEYWORDS:
+        n_kw = len(RAKUTEN_BRAND_KEYWORDS)
+        start_kw_idx = (RAKUTEN_KW_CURSOR % n_kw) if n_kw else 0
+        for step in range(n_kw):
             if rate_limited:
                 break
+            kw_idx = (start_kw_idx + step) % n_kw
+            kw = RAKUTEN_BRAND_KEYWORDS[kw_idx]
             start_page = RAKUTEN_PAGE_CURSOR.get(kw, 1)
             next_page = start_page
             for page in range(start_page, start_page + RAKUTEN_PAGES_PER_CYCLE):
@@ -3444,7 +3479,7 @@ async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
                         timeout=aiohttp.ClientTimeout(total=25),
                     ) as pr:
                         if pr.status == 429:
-                            logger.warning("⚠️ Rakuten ProductSearch rate limit (429) — продолжим в следующем цикле")
+                            logger.warning("⚠️ Rakuten ProductSearch rate limit (429) на %s — продолжим со следующего бренда в следующем цикле", kw)
                             rate_limited = True
                             break
                         if pr.status != 200:
@@ -3467,15 +3502,15 @@ async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
                 finally:
                     await asyncio.sleep(0.7)
             RAKUTEN_PAGE_CURSOR[kw] = next_page
+            RAKUTEN_KW_CURSOR = (kw_idx + 1) % n_kw
 
         for g in groups.values():
             best = g["best"]
             if best["disc"] < MIN_DISCOUNT_PCT:
                 continue
-            sizes_sorted = sort_rakuten_sizes(g["sizes"])
-            # Pre-filter: 1-size remnants at >=70% off in stale Rakuten feeds are almost always 404/sold out
-            if len(sizes_sorted) <= 1 and best["disc"] >= 70:
+            if best["sale"] <= 2.0 or best["disc"] > 88:
                 continue
+            sizes_sorted = sort_rakuten_sizes(g["sizes"])
             did = g["deal_id"]
             if did in seen_ids:
                 continue
@@ -3493,6 +3528,9 @@ async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
                 "sizes": sizes_sorted,
                 "feed_note": "rakuten",
             })
+        if deals:
+            merchant_counts = Counter(d["store"] for d in deals)
+            logger.info("🎯 Rakuten API: найдено %d скидок по мерчантам: %s", len(deals), dict(merchant_counts))
     except Exception as e:
         logger.warning("⚠️ Rakuten API error: %s", e)
     finally:
@@ -4357,6 +4395,9 @@ def _source_name_from_deal_id(deal_id: str | None) -> str:
         ("direct:6pm:", "6pm.com"),
         ("direct:zappos:", "Zappos.com"),
         ("ebay:", "eBay US Official"),
+        ("rakuten:37731:", "Finish Line (Rakuten)"),
+        ("rakuten:43953:", "JD Sports (Rakuten)"),
+        ("rakuten:38507:", "Famous Footwear (Rakuten)"),
         ("rakuten:", "Rakuten US"),
         ("serper:", "Google Shopping US"),
         ("impact:", "Impact US"),

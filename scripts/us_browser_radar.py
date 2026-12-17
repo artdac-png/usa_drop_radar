@@ -934,8 +934,8 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                 verified_by_store[promo_key] = verified
                 save_official_promo_to_db(promo_key, verified, source="verified_cart")
 
-        # Stage 3: Rakuten Product Search -> verify each new candidate URL live in Playwright before posting
-        if os.getenv("RAKUTEN_CLIENT_ID") and os.getenv("RAKUTEN_CLIENT_SECRET") and os.getenv("RAKUTEN_SID"):
+        # Stage 3: Rakuten Product Search -> verify each new candidate URL live in Playwright before posting (only when enabled)
+        if bot_main.RAKUTEN_VERIFY_IN_GH and os.getenv("RAKUTEN_CLIENT_ID") and os.getenv("RAKUTEN_CLIENT_SECRET") and os.getenv("RAKUTEN_SID"):
             try:
                 now_utc = datetime.now(timezone.utc)
                 rot_page = ((now_utc.timetuple().tm_yday * 3 + now_utc.hour) % 8) + 2
@@ -1007,6 +1007,8 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                 )
             except Exception as e:
                 logger.warning("⚠️ Rakuten Live Verify ошибка: %s", e)
+        elif os.getenv("RAKUTEN_CLIENT_ID") and os.getenv("RAKUTEN_CLIENT_SECRET") and os.getenv("RAKUTEN_SID"):
+            logger.info("ℹ️ Rakuten публикуется напрямую основным ботом (RAKUTEN_VERIFY_IN_GH=0) — Playwright-проверка пропущена.")
 
         if proxy_ctx is not None:
             await proxy_ctx.close()
