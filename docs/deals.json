@@ -1,7 +1,62 @@
 {
-  "updated_at": "2026-12-17T15:23:48.217359+00:00",
+  "updated_at": "2026-12-17T18:26:54.730848+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 4246,
+      "title": "adidas Originals Women's Santiago Woven Shorts (Off White) $8.97 + Free S&H on $49+",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20544549-adidas-originals-women-s-santiago-woven-shorts-off-white-8-97-free-s-h-on-49?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-17T17:45:02.299588+00:00"
+    },
+    {
+      "id": 4245,
+      "title": "adidas Handball Spezial Shoes (Olive Strata/Pyrite/Gum) $44 + Free Shipping w/ adiClub (Free to Join) @ adidas",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20548560-adidas-handball-spezial-shoes-olive-strata-pyrite-gum-44-free-shipping-w-adiclub-free-to-join-adidas?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-17T17:34:04.513641+00:00"
+    },
+    {
+      "id": 4244,
+      "title": "Nike Women's Flow Dri-FIT Mid-Rise Running Shorts (Peony) $7.18 + Free Store Pick Up Or Free Shipping on $49",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20548995-nike-women-s-flow-dri-fit-mid-rise-running-shorts-peony-7-18-free-store-pick-up-or-free-shipping-on-49?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-17T17:33:59.389451+00:00"
+    },
+    {
+      "id": 4243,
+      "title": "adidas Men's Cloudfoam Cuxxion Sock Shoes (Black) $29.4",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20543694-adidas-men-s-cloudfoam-cuxxion-sock-shoes-black-29-4?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-17T17:12:16.654519+00:00"
+    },
+    {
+      "id": 4242,
+      "title": "[APP] 20€ Rabatt ab 100€ - Nike Air Max 90 • On Cloudrunner 3 • On Cloudswift 4 uvm... | eff. 74,40€ mit Shoop Sofort-Cashback",
+      "brand": "Nike",
+      "url": "https://www.shoop.de/geschenkkarte/foot_locker",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-17T15:45:30.071702+00:00"
+    },
     {
       "id": 4241,
       "title": "PUMA Dark Amethyst-AOP Men's Long Sleeve Jersey",
@@ -410,17 +465,6 @@
       "created_at": "2026-12-16T20:15:22.273057+00:00"
     },
     {
-      "id": 4192,
-      "title": "adidas Runfalcon 6 Cloudfoam Men's Running Shoes 8UK",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-runfalcon-6-cloudfoam-running-shoes-5066937?utm_source=rss&utm_medium=rss&utm_campaign=group-sports-fitness&utm_content=adidas-runfalcon-6-cloudfoam-running-shoes-5066937",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T19:53:34.62524+00:00"
-    },
-    {
       "id": 4186,
       "title": "Nike Structure Plus Herren Laufschuhe Gr. 38-47,5+49,5",
       "brand": "Nike",
@@ -463,28 +507,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-16T18:00:20.215454+00:00"
-    },
-    {
-      "id": 4177,
-      "title": "adidas Men's or Women's JUMP HOOK Shoes (Core Black / Cloud White / Warm Vanilla) $21.7",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20543595-adidas-men-s-or-women-s-jump-hook-shoes-core-black-cloud-white-warm-vanilla-21-7?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T17:37:37.792484+00:00"
-    },
-    {
-      "id": 4176,
-      "title": "adidas Unisex With Pencil Case Backpack, Black/White, One Size",
-      "brand": "Adidas",
-      "url": "https://www.hotukdeals.com/deals/adidas-unisex-with-pencil-case-backpack-blackwhite-one-size-5066814?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=adidas-unisex-with-pencil-case-backpack-blackwhite-one-size-5066814",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T17:27:14.445629+00:00"
     },
     {
       "id": 4175,
@@ -773,17 +795,6 @@
       "created_at": "2026-12-15T09:42:43.692094+00:00"
     },
     {
-      "id": 4085,
-      "title": "Reduced to Clear - Nike Structure 26 / PUMA Velocity Nitro 5 £38.50 / adidas Adizero EVO SL £60.92 / Pegasus 42 £64 / Pegasus Plus 2 £77",
-      "brand": "Nike",
-      "url": "https://www.johnlewis.com/nike-structure-26-mens-reactx-running-shoe-grey-mist-black-smok/grey-mist-black-smok/p115655294?size=9",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-15T08:26:23.938358+00:00"
-    },
-    {
       "id": 4084,
       "title": "60% Off + (Extra 10% Off / Extra 65% Off): Gap Factory Sale",
       "brand": "Gap",
@@ -804,17 +815,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-15T07:41:56.222195+00:00"
-    },
-    {
-      "id": 4082,
-      "title": "Nike Unisex React HyperSet Volleyball Shoes (White/ Gum Light Brown/ Black) $55.50 + Free S&H",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20525889-nike-react-hyperset-volleyball-shoes-white-gum-light-brown-black-55-48-free-shipping?utm_source=rss&utm_content=fp&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-15T07:30:09.022706+00:00"
     },
     {
       "id": 4081,
