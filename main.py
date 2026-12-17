@@ -1,5 +1,6 @@
 import asyncio
 import base64
+import calendar
 import email
 import html
 import imaplib
@@ -80,6 +81,8 @@ SNIPER_FILTER_ENABLED = os.getenv("SNIPER_FILTER_ENABLED", "1") == "1"
 DEAL_DEDUP_DAYS = int(os.getenv("DEAL_DEDUP_DAYS", "7"))
 MAX_DIRECT_PER_STORE = int(os.getenv("MAX_DIRECT_PER_STORE", "8"))
 MAX_DIRECT_PER_BRAND = int(os.getenv("MAX_DIRECT_PER_BRAND", "10"))
+MAX_RSS_AGE_DAYS = int(os.getenv("MAX_RSS_AGE_DAYS", "3"))
+MIN_ACCESSORY_DISCOUNT_PCT = int(os.getenv("MIN_ACCESSORY_DISCOUNT_PCT", "55"))
 
 if not all([BOT_TOKEN, SUPABASE_URL, SUPABASE_KEY]):
     raise RuntimeError("❌ Ошибка: Не заданы переменные окружения (BOT_TOKEN, SUPABASE_URL, SUPABASE_KEY)!")
@@ -178,7 +181,6 @@ BRAND_ALIASES: list[tuple[str, str]] = [
     ("joe's new balance", "New Balance"),
     ("gap", "Gap"),
     ("old navy", "Old Navy"),
-    ("reebok", "Reebok"),
 ]
 
 COMPILED_BRANDS: list[tuple[re.Pattern[str], str]] = [
@@ -187,6 +189,7 @@ COMPILED_BRANDS: list[tuple[re.Pattern[str], str]] = [
 ]
 
 EXCLUDE_STOP_WORDS = [
+    "reebok",
     "watch", "watches", "chronograph", "timepiece", "smartwatch", "quartz", "dial", "clock",
     "headphone", "headphones", "earbuds", "earphone", "headset", "speaker",
     "laptop", "tv", "television", "monitor", "phone", "smartphone", "audio",
@@ -206,7 +209,17 @@ EXCLUDE_STOP_WORDS = [
     "coffee", "coffeeware", "nespresso", "starbucks", "espresso", "tea", "boba", "pearls", "strawberry", "passion fruit", "syrup", "juice", "smoothie", "flavor", "flavored", "snack", "snacks", "grocery", "food", "candy", "chocolate",
     "mattress", "pillow", "furniture", "bedding", "blanket", "towel", "luggage", "suitcase",
     "water bottle", "bottle", "hydro flask", "tumbler", "mug", "thermos", "flask",
-    "block heel", "heel", "heels", "stiletto", "western boot", "cowboy",
+    "block heel", "heel", "heels", "stiletto", "kitten heel", "platform heel", "western boot", "cowboy",
+    "loafer", "loafers", "penny loafer", "oxford", "oxfords", "derby", "brogue", "brogues", "monk strap",
+    "dress shoe", "dress shoes", "dress boot", "dress boots", "pump", "pumps", "slingback",
+    "ballet flat", "ballet flats", "flats", "mary jane", "mule", "mules", "wedge", "wedges",
+    "espadrille", "espadrilles", "peep toe", "pointed toe", "moccasin", "moccasins",
+    "boat shoe", "boat shoes", "driving shoe", "driving shoes", "chelsea boot", "chelsea boots",
+    "knee high", "thigh high", "ankle strap", "strappy sandal", "dress sandal", "chukka",
+    "cleat", "cleats", "soccer cleat", "soccer cleats", "football cleat", "football cleats",
+    "baseball cleat", "baseball cleats", "lacrosse cleat", "track spike", "track spikes",
+    "golf shoe", "golf shoes", "spikeless golf", "bowling shoe", "cycling shoe", "turf shoe",
+    "firm ground", "artificial ground", "indoor soccer", "futsal",
     "jibbitz", "shoe charm", "charms",
     "pet", "dog", "cat", "vitamin", "supplement", "protein", "diaper", "stroller", "tire",
     "battery", "charger", "cable", "router", "camera", "lens", "drone", "guitar", "pedal",
@@ -639,11 +652,22 @@ def evaluate_sniper_deal(title: str, price_str: str, effective_discount: int | N
             return False, False
         return True, False
 
+    matched_cat = None
     max_usd, max_usd_50, sniper_usd = 65.0, 95.0, 25.0
-    for _, pat, cap, cap50, snip in CATEGORY_PRICE_RULES:
+    for cat_name, pat, cap, cap50, snip in CATEGORY_PRICE_RULES:
         if pat.search(title):
+            matched_cat = cat_name
             max_usd, max_usd_50, sniper_usd = cap, cap50, snip
             break
+
+    # Require deep discount (>=55%) for minor accessories (socks, caps, hats, beanies, belts, gloves)
+    if matched_cat == "accessories" and re.search(
+        r"\b(?:socks?|caps?|hats?|beanies?|belts?|gloves?|scarf|scarves|headband|wristband|lanyard)\b",
+        title,
+        re.IGNORECASE,
+    ):
+        if effective_discount is None or effective_discount < MIN_ACCESSORY_DISCOUNT_PCT:
+            return False, False
 
     allowed_cap = max_usd_50 if (effective_discount is not None and effective_discount >= 50) else max_usd
     if usd_val > allowed_cap:
@@ -778,7 +802,6 @@ OFFICIAL_BRAND_DOMAINS: dict[str, tuple[str, ...]] = {
     "gap": ("gap.com", "gapfactory.com"),
     "old navy": ("oldnavy.gap.com", "oldnavy.com"),
     "ugg": ("ugg.com",),
-    "reebok": ("reebok.com",),
 }
 
 
@@ -2570,7 +2593,23 @@ async def notify_tracked_users_about_promo(brand: str, promo: dict) -> None:
             logger.debug("Promo DM error for %s: %s", uid, e)
 
 
+def is_rss_entry_too_old(entry, max_age_days: int = MAX_RSS_AGE_DAYS) -> bool:
+    """Return True if an RSS/Reddit entry's published/updated timestamp is older than max_age_days."""
+    if max_age_days <= 0:
+        return False
+    ts_struct = getattr(entry, "published_parsed", None) or getattr(entry, "updated_parsed", None)
+    if not ts_struct:
+        return False
+    try:
+        pub_ts = calendar.timegm(ts_struct)
+        return (time.time() - pub_ts) > (max_age_days * 86400)
+    except Exception:
+        return False
+
+
 async def process_entry(entry, flag: str):
+    if is_rss_entry_too_old(entry):
+        return
     title = clean_text(getattr(entry, "title", ""))
     main_link = getattr(entry, "link", "")
     summary = getattr(entry, "summary", "")
@@ -2897,6 +2936,16 @@ async def scan_shopify_stores_sale() -> list[dict]:
     return deals
 
 
+ZAPPOS_NO_DRESS_SHOE_BRANDS = {
+    "Calvin Klein", "Tommy Hilfiger", "Guess", "Michael Kors", "Coach",
+    "Hugo Boss", "Levi's", "Zara", "Mango", "Massimo Dutti", "H&M", "Gap", "Old Navy",
+}
+ATHLETIC_SHOE_HINT_RE = re.compile(
+    r"\b(?:sneaker|sneakers|runner|runners|running|trainer|trainers|athletic|jogger|slide|slides)\b",
+    re.IGNORECASE,
+)
+
+
 async def scan_zappos_family_sale(base_host: str, store_name: str, id_prefix: str) -> list[dict]:
     """Scan 6pm.com or zappos.com (identical __INITIAL_STATE__.products.list format) sorted by highest % off."""
     deals: list[dict] = []
@@ -2926,12 +2975,20 @@ async def scan_zappos_family_sale(base_host: str, store_name: str, id_prefix: st
                         b_name = clean_text(it.get("brandName") or "")
                         p_name = clean_text(it.get("productName") or "")
                         full_title = f"{b_name} {p_name}".strip()
+                        rel_url = it.get("productUrl") or ""
+                        url_slug_text = rel_url.replace("-", " ").replace("/", " ")
+                        if STOP_WORDS_REGEX.search(full_title) or STOP_WORDS_REGEX.search(url_slug_text):
+                            continue
                         brand = find_matched_brand(full_title)
                         if not brand:
                             continue
+                        # Fashion brands on Zappos/6pm list dress shoes/heels/loafers under bare model names (e.g. "Obexx", "Ginelly")
+                        prod_type = (it.get("productType") or "").strip().lower()
+                        if prod_type == "shoes" and brand in ZAPPOS_NO_DRESS_SHOE_BRANDS:
+                            if not ATHLETIC_SHOE_HINT_RE.search(f"{full_title} {url_slug_text}"):
+                                continue
                         price_str = clean_text(it.get("price") or "")
                         orig_str = clean_text(it.get("originalPrice") or "")
-                        rel_url = it.get("productUrl") or ""
                         if not rel_url or not price_str:
                             continue
                         full_url = f"https://{base_host}{rel_url}" if rel_url.startswith("/") else rel_url
@@ -3446,7 +3503,6 @@ async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
 
 EBAY_OFFICIAL_SELLERS: list[tuple[str, str, str | None, int]] = [
     ("adidas_official", "eBay • Adidas Official", "Adidas", 2),
-    ("reebok_official", "eBay • Reebok Official", "Reebok", 1),
     ("official_shoebacca", "eBay • Shoebacca Official", None, 2),
     ("joesnewbalanceoutlet", "eBay • Joe's NB Outlet", "New Balance", 2),
     ("officialpumastore", "eBay • Puma Official", "Puma", 1),
@@ -4280,6 +4336,11 @@ def _source_name_from_deal_id(deal_id: str | None) -> str:
         ("direct:gapfactory:", "GapFactory.com"),
         ("direct:oldnavy:", "OldNavy.com"),
         ("direct:footlocker:", "FootLocker.com"),
+        ("direct:joesnb:", "Joe's NB Outlet"),
+        ("direct:sierra:", "Sierra.com"),
+        ("direct:steepandcheap:", "Steep & Cheap"),
+        ("direct:nordstromrack:", "Nordstrom Rack"),
+        ("direct:adidas:", "Adidas.com US"),
         ("direct:levis:", "Levi.com US"),
         ("direct:shoebacca:", "Shoebacca"),
         ("direct:dtlr:", "DTLR"),

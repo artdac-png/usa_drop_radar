@@ -49,13 +49,20 @@ NON_US_TITLE_RE = re.compile(
     re.IGNORECASE,
 )
 JUNK_TITLE_RE = re.compile(
-    r"\b(?:boba|pearls|strawberry|passion\s+fruit|floor\s+gap|fixer\s+tool|earrings?|necklace|jewelry|jordan\s+craig)\b",
+    r"\b(?:reebok|boba|pearls|strawberry|passion\s+fruit|floor\s+gap|fixer\s+tool|earrings?|necklace|jewelry|jordan\s+craig"
+    r"|loafers?|oxfords?|derby|brogues?|pumps?|slingback|heels?|stiletto|mules?|wedges?|espadrilles?|moccasins?|boat\s+shoes?"
+    r"|cleats?|futsal|golf\s+shoes?|firm\s+ground|artificial\s+ground)\b",
+    re.IGNORECASE,
+)
+ZAPPOS_DRESS_BRANDS = {"calvin klein", "tommy hilfiger", "guess", "michael kors", "coach", "hugo boss"}
+NON_DRESS_HINT_RE = re.compile(
+    r"\b(?:jacket|coat|puffer|vest|hoodie|fleece|sweatshirt|sweater|shirt|tee|polo|pants|jeans|shorts|joggers|boxer|brief|underwear|sneaker|runner|trainer|slide|bag|backpack)\b",
     re.IGNORECASE,
 )
 USD_PRICE_RE = re.compile(r"\$\d+(?:\.\d{1,2})?")
 
 
-def is_non_us(title: str, url: str) -> bool:
+def is_non_us(title: str, url: str, brand: str = "") -> bool:
     if "£" in title or "€" in title or NON_US_TITLE_RE.search(title) or JUNK_TITLE_RE.search(title):
         return True
     parsed = urlparse(url.strip())
@@ -67,6 +74,11 @@ def is_non_us(title: str, url: str) -> bool:
         return True
     if any(m in path for m in NON_US_PATHS):
         return True
+    if brand.strip().lower() == "reebok":
+        return True
+    if ("zappos.com" in host or "6pm.com" in host) and brand.strip().lower() in ZAPPOS_DRESS_BRANDS:
+        if not NON_DRESS_HINT_RE.search(f"{title} {path.replace('-', ' ')}"):
+            return True
     return False
 
 
@@ -125,7 +137,7 @@ for r in rows:
     brand = (r.get("brand") or "").strip() or "Fashion"
     if not title or not url or not url.startswith("http") or title.startswith("[DEAD]"):
         continue
-    if is_non_us(title, url):
+    if is_non_us(title, url, brand):
         continue
     key = (brand.lower(), title.lower()[:60])
     if key in seen:

@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-17T22:49:12.992300+00:00",
+  "updated_at": "2026-12-17T23:04:48.873774+00:00",
   "count": 90,
   "promos": [
     {
@@ -10,6 +10,292 @@
     }
   ],
   "deals": [
+    {
+      "id": 4398,
+      "title": "adidas Men's adicolor Oversized American Football Jersey for $21 + free shipping",
+      "brand": "Adidas",
+      "url": "https://www.dealnews.com/adidas-Mens-adicolor-Oversized-American-Football-Jersey-for-21-free-shipping/22512969.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": "https://d.dlnws.com/64599/1797547770-product-trimmed.png?h=1024&w=683",
+      "price": "$21",
+      "orig_price": null,
+      "created_at": "2026-12-17T23:02:24.976397+00:00"
+    },
+    {
+      "id": 4397,
+      "title": "Under Armour Men's UA Sonic 7 Running Shoes (Halo Gray / White / Mod Gray) $37.58",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20503020-under-armour-men-s-ua-sonic-7-running-shoes-halo-gray-white-mod-gray-37-58?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22854744.thumb",
+      "price": "$37.58",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:51:17.073057+00:00"
+    },
+    {
+      "id": 4396,
+      "title": "Under Armour Men's UA Court 96 Shoes (White) $39.18",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20503026-under-armour-men-s-ua-court-96-shoes-white-39-18?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22854732.thumb",
+      "price": "$39.18",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:51:12.521255+00:00"
+    },
+    {
+      "id": 4395,
+      "title": "Under Armour Men's UA Infinite Pro Running Shoes (White / Halo Gray / Earthen Orange) $40.78",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20503056-under-armour-men-s-ua-infinite-pro-running-shoes-white-halo-gray-earthen-orange-40-78?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22854813.thumb",
+      "price": "$40.78",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:51:07.997948+00:00"
+    },
+    {
+      "id": 4394,
+      "title": "Under Armour Men's UA Velociti SPD 5 Running Shoes (3 Colors) $44.38",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20503125-under-armour-men-s-ua-velociti-spd-5-running-shoes-3-colors-44-38?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22855068.thumb",
+      "price": "$44.38",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:51:03.506996+00:00"
+    },
+    {
+      "id": 4393,
+      "title": "Under Armour Men's UA Micro G Valsetz Tactical Boots (Black / Jet Gray) $53.74",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20503131-under-armour-men-s-ua-micro-g-valsetz-tactical-boots-black-jet-gray-53-74?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22855110.thumb",
+      "price": "$53.74",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:50:58.88709+00:00"
+    },
+    {
+      "id": 4392,
+      "title": "Under Armour Unisex UA EXPLOR Trail Shoes (Orange Oxide / Black / Capri) $58.38",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20503170-under-armour-unisex-ua-explor-trail-shoes-orange-oxide-black-capri-58-38?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22855248.thumb",
+      "price": "$58.38",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:50:54.372688+00:00"
+    },
+    {
+      "id": 4391,
+      "title": "Under Armour Men's Tech Golf Polo Shirt (Black/Graphite) $17.81 + Free Shipping w/ Prime or on $35+",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20505279-under-armour-men-s-tech-golf-polo-shirt-black-graphite-17-81-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/6/3/5/4/7/1/450x450/22861737.thumb",
+      "price": "$17.81",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:50:48.436829+00:00"
+    },
+    {
+      "id": 4390,
+      "title": "adidas men Essentials Fleece 3-Stripes Full-Zip Hoodie (Legend Ink / GK9053, size:S,M) $21.50",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20511798-adidas-men-essentials-fleece-3-stripes-full-zip-hoodie-legend-ink-gk9053-size-s-m-21-50?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/5/7/5/0/9/1/3/450x450/22880739.thumb",
+      "price": "$21.50",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:50:30.835137+00:00"
+    },
+    {
+      "id": 4389,
+      "title": "adidas Men's Adizero EVO SL Shoes $60 + Free S&H",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20514144-adidas-men-s-adizero-evo-sl-shoes-60-free-s-h?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22886109.thumb",
+      "price": "$60",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:50:25.972517+00:00"
+    },
+    {
+      "id": 4388,
+      "title": "adidas Men's Grand Court 3.0 Shoes (Various Colors) from $23.20 + Free S&H",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20536170-adidas-men-s-grand-court-3-0-shoes-various-colors-from-23-20-free-s-h?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22939611.thumb",
+      "price": "$23.20",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:50:19.441556+00:00"
+    },
+    {
+      "id": 4387,
+      "title": "adidas men Country II Shoes (4 Colors) from $28",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20536329-adidas-men-country-ii-shoes-4-colors-from-28?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22940199.thumb",
+      "price": "$28",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:50:14.327004+00:00"
+    },
+    {
+      "id": 4386,
+      "title": "adidas men Trefoil Essentials Pants (Grey Strata) $19.2 at adidas via eBay",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20538708-adidas-men-trefoil-essentials-pants-grey-strata-19-2-at-adidas-via-ebay?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22947501.thumb",
+      "price": "$19.2",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:50:08.370522+00:00"
+    },
+    {
+      "id": 4385,
+      "title": "adidas men Workout Essentials BRANDLOVE T-Shirt (2 Colors) from $11.2 at adidas via eBay",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20538933-adidas-men-workout-essentials-brandlove-t-shirt-2-colors-from-11-2-at-adidas-via-ebay?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22948329.thumb",
+      "price": "$11.2",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:50:03.636353+00:00"
+    },
+    {
+      "id": 4384,
+      "title": "Nike Men's Air Max Fire Lifestyle Sneakers (Sizes: 8-11.5, Black/ Gamma Blue) $42.50 + Free Store Pickup at Macy's or Free Shipping on $39+",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20220738-nike-men-s-air-max-fire-lifestyle-sneakers-sizes-8-11-5-black-gamma-blue-42-50-free-store-pickup-at-macy-s-or-free-shipping-on-39?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/1/5/9/4/1/5/9/450x450/22117152.thumb",
+      "price": "$42.50",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:49:57.58093+00:00"
+    },
+    {
+      "id": 4382,
+      "title": "Hoka Women's Rincon 4 Shoe (Black/White, Black/Black, Fog/Ash Grey) $62.49 + Free Shipping",
+      "brand": "Hoka",
+      "url": "https://slickdeals.net/f/19883574-hoka-women-s-rincon-4-shoe-black-white-black-black-fog-ash-grey-62-49-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/2/0/5/3/8/1/8/4/450x450/21293202.thumb",
+      "price": "$62.49",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:49:47.741598+00:00"
+    },
+    {
+      "id": 4381,
+      "title": "Nike Men's Air Force 1 '07 LV8 Sneaker (Blue/Anthracite) $59.99 + Free Shipping",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/19883589-nike-men-s-air-force-1-07-lv8-sneaker-blue-anthracite-59-99-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/2/0/5/3/8/1/8/4/450x450/21293256.thumb",
+      "price": "$59.99",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:49:42.769212+00:00"
+    },
+    {
+      "id": 4380,
+      "title": "UGG Women's Goldenstar Clog Shoes (Butter) $64.99 + Free Shipping",
+      "brand": "UGG",
+      "url": "https://slickdeals.net/f/19888101-ugg-women-s-goldenstar-clog-shoes-butter-64-99-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/1/9/1/2/6/8/2/450x450/21303672.thumb",
+      "price": "$64.99",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:49:36.859524+00:00"
+    },
+    {
+      "id": 4379,
+      "title": "Nike V5 RNR Women's Shoes with Reflective Accents",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/v5-rnr-womens-shoes-with-reflective-accents-4Lts7n/HQ7901-003",
+      "discount_pct": 36,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/a4719ad7-7b0f-4968-b79f-354ef6fb5730/W+NIKE+V5+RNR.png",
+      "price": "$59.97",
+      "orig_price": "$95",
+      "created_at": "2026-12-17T22:49:32.240577+00:00"
+    },
+    {
+      "id": 4378,
+      "title": "Nike Men's Nike Club H86 Adjustable Cap (Various, Size M/L) $9.99 + Free Shipping",
+      "brand": "Nike",
+      "url": "https://slickdeals.net/f/20321010-nike-men-s-nike-club-h86-adjustable-cap-various-size-m-l-9-99-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/0/4/6/9/4/2/0/450x450/22381416.thumb",
+      "price": "$9.99",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:49:29.678668+00:00"
+    },
+    {
+      "id": 4377,
+      "title": "NIKE SB ZOOM JANOSKI+ SLIP ON - BLACK/ WHITE",
+      "brand": "Nike",
+      "url": "https://undefeated.com/products/nike-sb-zoom-janoski-slip-on-black-white",
+      "discount_pct": 40,
+      "image_url": "https://cdn.shopify.com/s/files/1/0282/5850/files/footwear_nike_sb-zoom-janoski-slip-on_FN5893-001.view_1.jpg?v=1711470316",
+      "price": "$51.00",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-17T22:49:28.23204+00:00"
+    },
+    {
+      "id": 4376,
+      "title": "NIKE SB ZOOM JANOSKI OG+ - BLACK/ WHITE",
+      "brand": "Nike",
+      "url": "https://undefeated.com/products/nike-sb-zoom-janoski-og-black-white",
+      "discount_pct": 40,
+      "image_url": "https://cdn.shopify.com/s/files/1/0282/5850/files/footwear_nike_sb-zoom-janoski-og__FD6757-001.view_1.jpg?v=1707326418",
+      "price": "$57.00",
+      "orig_price": "$95.00",
+      "created_at": "2026-12-17T22:49:24.193711+00:00"
+    },
+    {
+      "id": 4375,
+      "title": "GAP Options (Gap, Old Navy, Banana Republic and Athleta) $50 eGift Card (Email Delivery) $40",
+      "brand": "Gap",
+      "url": "https://slickdeals.net/f/20230731-gap-options-gap-old-navy-banana-republic-and-athleta-50-egift-card-email-delivery-40?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/1/3/5/8/6/2/3/450x450/22146183.thumb",
+      "price": "$50",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:49:20.880896+00:00"
+    },
+    {
+      "id": 4374,
+      "title": "NIKE SB ZOOM TENNIS CLASSIC - HYPER PINK",
+      "brand": "Nike",
+      "url": "https://undefeated.com/products/nike-sb-zoom-tennis-classic-hyper-pink",
+      "discount_pct": 40,
+      "image_url": "https://cdn.shopify.com/s/files/1/0282/5850/files/footwear_nike_sb-zoom-tennis-classic_IQ8394-600.view_1.jpg?v=1782837020",
+      "price": "$63.00",
+      "orig_price": "$105.00",
+      "created_at": "2026-12-17T22:49:19.96233+00:00"
+    },
+    {
+      "id": 4373,
+      "title": "Old Navy Women's Vintage Crew-Neck Raglan T-Shirt (3 Colors) $2.97 + Free Store Pickup",
+      "brand": "Old Navy",
+      "url": "https://slickdeals.net/f/20235759-old-navy-women-s-vintage-crew-neck-raglan-t-shirt-3-colors-2-97-free-store-pickup?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/8/6/6/3/0/450x450/22176756.thumb",
+      "price": "$2.97",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:49:16.500476+00:00"
+    },
+    {
+      "id": 4372,
+      "title": "NIKE SB ZOOM TENNIS CLASSIC - BLACK/ WHITE",
+      "brand": "Nike",
+      "url": "https://undefeated.com/products/nike-sb-zoom-tennis-classic-black-white",
+      "discount_pct": 40,
+      "image_url": "https://cdn.shopify.com/s/files/1/0282/5850/files/footwear_nike_sb-zoom-tennis-classic_HF7386-004.view_1.jpg?v=1786643279",
+      "price": "$57.00",
+      "orig_price": "$95.00",
+      "created_at": "2026-12-17T22:49:16.02096+00:00"
+    },
     {
       "id": 4371,
       "title": "NikeCourt Slam Women's Long-Sleeve Cropped Tennis Top",
@@ -31,28 +317,6 @@
       "price": "$50",
       "orig_price": null,
       "created_at": "2026-12-17T22:49:11.132964+00:00"
-    },
-    {
-      "id": 4369,
-      "title": "Reebok Club C Revenge Vintage Men's Shoes",
-      "brand": "Reebok",
-      "url": "https://www.ebay.com/itm/880073587989",
-      "discount_pct": 41,
-      "image_url": "https://i.ebayimg.com/images/g/-qIAAeSwUdlrBXgn/s-l1600.jpg",
-      "price": "$49.99",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-17T22:49:06.528478+00:00"
-    },
-    {
-      "id": 4368,
-      "title": "Reebok Classic Leather Men's Shoes",
-      "brand": "Reebok",
-      "url": "https://www.ebay.com/itm/880146792695",
-      "discount_pct": 41,
-      "image_url": "https://i.ebayimg.com/images/g/MaUAAeSwE8JrBEIY/s-l1600.jpg",
-      "price": "$49.99",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-17T22:49:01.742972+00:00"
     },
     {
       "id": 4367,
@@ -88,17 +352,6 @@
       "created_at": "2026-12-17T22:48:53.427959+00:00"
     },
     {
-      "id": 4364,
-      "title": "Reebok Energen Lux Men's Running Shoes",
-      "brand": "Reebok",
-      "url": "https://www.ebay.com/itm/175789792931",
-      "discount_pct": 45,
-      "image_url": "https://i.ebayimg.com/images/g/M4EAAeSwpT5q~gaI/s-l1600.jpg",
-      "price": "$29.99",
-      "orig_price": "$55.00",
-      "created_at": "2026-12-17T22:48:52.724128+00:00"
-    },
-    {
       "id": 4363,
       "title": "Converse Adult Day One Court Sneakers - Black, $22.50, Target",
       "brand": "Converse",
@@ -132,28 +385,6 @@
       "created_at": "2026-12-17T22:48:38.449213+00:00"
     },
     {
-      "id": 4360,
-      "title": "Reebok Women's Phase Advantage Tennis Women's Shoes",
-      "brand": "Reebok",
-      "url": "https://www.ebay.com/itm/880142776201",
-      "discount_pct": 47,
-      "image_url": "https://i.ebayimg.com/images/g/X~UAAeSw0g5rArFI/s-l1600.jpg",
-      "price": "$44.99",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-17T22:48:37.597477+00:00"
-    },
-    {
-      "id": 4359,
-      "title": "Reebok Men's Club C Grounds UK 1.0 Men's Shoes",
-      "brand": "Reebok",
-      "url": "https://www.ebay.com/itm/178417261494",
-      "discount_pct": 47,
-      "image_url": "https://i.ebayimg.com/images/g/m2sAAeSwcuNq~J69/s-l1600.jpg",
-      "price": "$39.99",
-      "orig_price": "$75.00",
-      "created_at": "2026-12-17T22:48:36.881059+00:00"
-    },
-    {
       "id": 4358,
       "title": "Converse Men's or Women's Day One Classic Shoes (2 colors) $19.79 + Free Shipping",
       "brand": "Converse",
@@ -165,17 +396,6 @@
       "created_at": "2026-12-17T22:48:35.737135+00:00"
     },
     {
-      "id": 4357,
-      "title": "Reebok Campio XT Kilty Unisex Shoes",
-      "brand": "Reebok",
-      "url": "https://www.ebay.com/itm/880208857529",
-      "discount_pct": 47,
-      "image_url": "https://i.ebayimg.com/images/g/kU4AAeSwWmhrIVEk/s-l1600.jpg",
-      "price": "$39.99",
-      "orig_price": "$75.00",
-      "created_at": "2026-12-17T22:48:32.482645+00:00"
-    },
-    {
       "id": 4356,
       "title": "Converse Chuck Patch Sneaker Baseball Hat (Egret) $6.82 + Free Shipping w/ Prime or on $35+",
       "brand": "Converse",
@@ -185,17 +405,6 @@
       "price": "$6.82",
       "orig_price": null,
       "created_at": "2026-12-17T22:48:30.710593+00:00"
-    },
-    {
-      "id": 4355,
-      "title": "Reebok Women's Freestyle Lo Women's Shoes",
-      "brand": "Reebok",
-      "url": "https://www.ebay.com/itm/880022001738",
-      "discount_pct": 50,
-      "image_url": "https://i.ebayimg.com/images/g/uOAAAeSwJUFq9jE8/s-l1600.jpg",
-      "price": "$39.99",
-      "orig_price": "$80.00",
-      "created_at": "2026-12-17T22:48:25.503885+00:00"
     },
     {
       "id": 4354,
@@ -231,17 +440,6 @@
       "created_at": "2026-12-17T22:48:19.798244+00:00"
     },
     {
-      "id": 4351,
-      "title": "New Balance Mens 1906L Loafers",
-      "brand": "New Balance",
-      "url": "https://extrabutterny.com/products/new-balance-mens-1906l-loafers-u1906lau",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0236/4333/files/U1906LAU-1.jpg?v=1755115091",
-      "price": "$80.00",
-      "orig_price": "$160.00",
-      "created_at": "2026-12-17T22:48:16.194397+00:00"
-    },
-    {
       "id": 4350,
       "title": "Converse Chuck Taylor All Star Low Top Sneakers (Black Monochrome, Women's 8.5 / Men's 6.5) $24.64",
       "brand": "Converse",
@@ -275,17 +473,6 @@
       "created_at": "2026-12-17T22:48:09.122931+00:00"
     },
     {
-      "id": 4347,
-      "title": "Reebok Freestyle Lo Women's Shoes",
-      "brand": "Reebok",
-      "url": "https://www.ebay.com/itm/880190276895",
-      "discount_pct": 53,
-      "image_url": "https://i.ebayimg.com/images/g/8X8AAeSwGWBrGE7n/s-l1600.jpg",
-      "price": "$44.99",
-      "orig_price": "$95.00",
-      "created_at": "2026-12-17T22:48:07.211981+00:00"
-    },
-    {
       "id": 4346,
       "title": "Converse Men's or Women's SHAI 001 Lace-Up Basketball Shoes (Lime) $48 + Free Shipping on $49+",
       "brand": "Converse",
@@ -295,17 +482,6 @@
       "price": "$48",
       "orig_price": null,
       "created_at": "2026-12-17T22:48:04.251844+00:00"
-    },
-    {
-      "id": 4345,
-      "title": "Reebok Women's Cityride 2 Women's Running Shoes",
-      "brand": "Reebok",
-      "url": "https://www.ebay.com/itm/178275790352",
-      "discount_pct": 57,
-      "image_url": "https://i.ebayimg.com/images/g/zTgAAeSwI2Jq~JCO/s-l1600.jpg",
-      "price": "$29.99",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-17T22:48:02.475263+00:00"
     },
     {
       "id": 4344,
@@ -341,28 +517,6 @@
       "created_at": "2026-12-17T22:47:54.162429+00:00"
     },
     {
-      "id": 4341,
-      "title": "Reebok Women's Club C 85 Women's Shoes",
-      "brand": "Reebok",
-      "url": "https://www.ebay.com/itm/880165734078",
-      "discount_pct": 59,
-      "image_url": "https://i.ebayimg.com/images/g/dCkAAeSwoCVrDasP/s-l1600.jpg",
-      "price": "$34.99",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-17T22:47:53.704992+00:00"
-    },
-    {
-      "id": 4340,
-      "title": "Calvin Klein Noahe",
-      "brand": "Calvin Klein",
-      "url": "https://www.zappos.com/p/calvin-klein-noahe-light-natural/product/10038535/color/53275",
-      "discount_pct": 60,
-      "image_url": "https://m.media-amazon.com/images/I/61vXAf3cRqL._SX700_.jpg",
-      "price": "$31.60",
-      "orig_price": "$79.00",
-      "created_at": "2026-12-17T22:47:49.823747+00:00"
-    },
-    {
       "id": 4339,
       "title": "Saucony Men's Ride Millennium Athletic Shoe (Grey/Black/Red) $40 + Free S&H",
       "brand": "Saucony",
@@ -374,17 +528,6 @@
       "created_at": "2026-12-17T22:47:47.50752+00:00"
     },
     {
-      "id": 4338,
-      "title": "Calvin Klein Obexx",
-      "brand": "Calvin Klein",
-      "url": "https://www.zappos.com/p/calvin-klein-obexx-medium-brown-leather/product/10037634/color/11580",
-      "discount_pct": 60,
-      "image_url": "https://m.media-amazon.com/images/I/61cyjIb+FNL._SX700_.jpg",
-      "price": "$56.00",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-17T22:47:45.168393+00:00"
-    },
-    {
       "id": 4337,
       "title": "[Prime] 8-Pair Saucony Women's RunDry Low Cut Athletic Socks (Various) $8 + Free Shipping",
       "brand": "Saucony",
@@ -394,17 +537,6 @@
       "price": "$8",
       "orig_price": null,
       "created_at": "2026-12-17T22:47:41.32726+00:00"
-    },
-    {
-      "id": 4336,
-      "title": "Calvin Klein Ginelly",
-      "brand": "Calvin Klein",
-      "url": "https://www.zappos.com/p/calvin-klein-ginelly-light-blue-white/product/10043429/color/4340",
-      "discount_pct": 60,
-      "image_url": "https://m.media-amazon.com/images/I/61LMHAk7hIL._SX700_.jpg",
-      "price": "$44.80",
-      "orig_price": "$112.00",
-      "created_at": "2026-12-17T22:47:40.555131+00:00"
     },
     {
       "id": 4335,
@@ -506,39 +638,6 @@
       "created_at": "2026-12-17T22:47:16.664291+00:00"
     },
     {
-      "id": 4326,
-      "title": "Calvin Klein Edenn",
-      "brand": "Calvin Klein",
-      "url": "https://www.zappos.com/p/calvin-klein-edenn-black/product/10060908/color/3",
-      "discount_pct": 63,
-      "image_url": "https://m.media-amazon.com/images/I/61LIno5hL3L._SX700_.jpg",
-      "price": "$39.97",
-      "orig_price": "$109.00",
-      "created_at": "2026-12-17T22:47:12.682901+00:00"
-    },
-    {
-      "id": 4325,
-      "title": "PUMA Ultra 6 Pro Firm/ Artificial Ground Soccer Cleats",
-      "brand": "Puma",
-      "url": "https://www.zappos.com/p/puma-ultra-6-pro-firm-artificial-ground-soccer-cleats-white-metallic-gold-black/product/10042621/color/44096",
-      "discount_pct": 65,
-      "image_url": "https://m.media-amazon.com/images/I/617R9VL0ouL._SX700_.jpg",
-      "price": "$49.00",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-17T22:47:07.857531+00:00"
-    },
-    {
-      "id": 4324,
-      "title": "Calvin Klein Xavery",
-      "brand": "Calvin Klein",
-      "url": "https://www.zappos.com/p/calvin-klein-xavery-black/product/9985311/color/3",
-      "discount_pct": 65,
-      "image_url": "https://m.media-amazon.com/images/I/61MyHfoEc6L._SX700_.jpg",
-      "price": "$20.65",
-      "orig_price": "$59.00",
-      "created_at": "2026-12-17T22:47:02.759372+00:00"
-    },
-    {
       "id": 4323,
       "title": "Levi's Men's Washed Cotton Hooded Military Jacket (Brown Camo/Sherpa Lined, Size L) $37.96 + Free Shipping",
       "brand": "Levi's",
@@ -561,17 +660,6 @@
       "created_at": "2026-12-17T22:46:57.520797+00:00"
     },
     {
-      "id": 4321,
-      "title": "Calvin Klein Carlise",
-      "brand": "Calvin Klein",
-      "url": "https://www.zappos.com/p/calvin-klein-carlise-medium-pink-logo/product/9963168/color/1110604",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/71XSnPNrUmL._SX700_.jpg",
-      "price": "$31.20",
-      "orig_price": "$104.00",
-      "created_at": "2026-12-17T22:46:52.339533+00:00"
-    },
-    {
       "id": 4320,
       "title": "The North Face Women's Yumiori 1/4 Zip Jacket (Various) $64.98 + Free Shipping",
       "brand": "The North Face",
@@ -583,17 +671,6 @@
       "created_at": "2026-12-17T22:46:42.839577+00:00"
     },
     {
-      "id": 4319,
-      "title": "Calvin Klein Daveiro",
-      "brand": "Calvin Klein",
-      "url": "https://www.zappos.com/p/calvin-klein-daveiro-white-black-logo/product/10055730/color/23949",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/61lbgzH7lBL._SX700_.jpg",
-      "price": "$32.40",
-      "orig_price": "$108.00",
-      "created_at": "2026-12-17T22:46:39.008207+00:00"
-    },
-    {
       "id": 4318,
       "title": "Converse Run Star Trainer",
       "brand": "Converse",
@@ -603,28 +680,6 @@
       "price": "$30.00",
       "orig_price": "$100.00",
       "created_at": "2026-12-17T22:46:35.559605+00:00"
-    },
-    {
-      "id": 4314,
-      "title": "Tommy Hilfiger Dazni",
-      "brand": "Tommy Hilfiger",
-      "url": "https://www.6pm.com/p/tommy-hilfiger-dazni-medium-natural/product/9995549/color/123125",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/61W8LYqgJlL._SX700_.jpg",
-      "price": "$35.70",
-      "orig_price": "$119.00",
-      "created_at": "2026-12-17T22:46:29.177748+00:00"
-    },
-    {
-      "id": 4313,
-      "title": "Calvin Klein Mavalyn",
-      "brand": "Calvin Klein",
-      "url": "https://www.6pm.com/p/calvin-klein-mavalyn-silver-leather/product/10051376/color/3298",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/613-jiUiBRL._SX700_.jpg",
-      "price": "$35.70",
-      "orig_price": "$119.00",
-      "created_at": "2026-12-17T22:46:27.410747+00:00"
     },
     {
       "id": 4312,
@@ -858,17 +913,6 @@
       "created_at": "2026-12-17T22:45:35.077991+00:00"
     },
     {
-      "id": 4286,
-      "title": "adidas women GRAND COURT 2.0 SHOES",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/157392565949",
-      "discount_pct": 71,
-      "image_url": "https://i.ebayimg.com/images/g/nGgAAeSwxjtrJEqO/s-l1600.jpg",
-      "price": "$22.00",
-      "orig_price": "$75.00",
-      "created_at": "2026-12-17T22:45:34.070161+00:00"
-    },
-    {
       "id": 4285,
       "title": "Puma.com Up to 60% Off Extra 20% Off with code CHEER",
       "brand": "Puma",
@@ -878,17 +922,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-17T22:45:33.405469+00:00"
-    },
-    {
-      "id": 4284,
-      "title": "adidas Women's Tricot 3-Stripes Track Pants",
-      "brand": "Adidas",
-      "url": "https://shop.simon.com/search?q=adidas+Women%27s+Tricot+3-Stripes+Track+Pants",
-      "discount_pct": 64,
-      "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcR_h0MLHVMSAjctQZNUbzq-8v5A_U1N7O1mMZi8i7JOgDInq4hVkuLDgv0TSmgWARmuQLk8eoApiBKQ-WSxy-oMH6bDbhJ_MmBoJ-8ceGh-u7ZLdHstQDGNUA",
-      "price": "$16.00",
-      "orig_price": "$45",
-      "created_at": "2026-12-17T22:45:33.396423+00:00"
     },
     {
       "id": 4283,
@@ -913,59 +946,15 @@
       "created_at": "2026-12-17T22:45:29.74854+00:00"
     },
     {
-      "id": 4281,
-      "title": "adidas men FULL ZIP WOVEN TRAVEL JACKET",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960213448643",
-      "discount_pct": 72,
-      "image_url": "https://i.ebayimg.com/images/g/FqwAAeSwiOdq~j5l/s-l1600.jpg",
-      "price": "$28.00",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-17T22:45:29.174255+00:00"
-    },
-    {
-      "id": 4280,
-      "title": "adidas Men's 3-Stripes Tricot Track Top",
-      "brand": "Adidas",
-      "url": "https://www.adidas.com/us/search?q=adidas+Men%27s+3-Stripes+Tricot+Track+Top",
-      "discount_pct": 64,
-      "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcTUg7S9gs77uio-gfZt9JhUhDd30iv1_IEsfccG9XjDaeZkYZAvX8LVshpdN8qccpvPeCbXrcq_RHr59Txp51-na-lfe3qkTM0wM_J0IFaq7cbWyYh6kOMgBw",
-      "price": "$19.60",
-      "orig_price": "$55",
-      "created_at": "2026-12-17T22:45:28.735179+00:00"
-    },
-    {
-      "id": 4277,
-      "title": "adidas Men's Originals Trefoil Essentials Pants",
-      "brand": "Adidas",
-      "url": "https://shop.simon.com/search?q=adidas+Men%27s+Originals+Trefoil+Essentials+Pants",
-      "discount_pct": 65,
-      "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcQwk6O7mAuq0FclN2pG8fk0H37MYDCxN6ZjJkQGZMFK402Zi2GJfcyWyEhE68surjUO6yc5-fWP-oEXprqmB5hwTN__D5QSr29Bmt90YxnIL1BostYDr3LXDw",
-      "price": "$21.00",
-      "orig_price": "$60",
-      "created_at": "2026-12-17T22:45:22.685442+00:00"
-    },
-    {
-      "id": 4274,
-      "title": "adidas  Ny Windbreaker Mens Black Casual Athletic Outerwear IS1398-A",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407305478112",
-      "discount_pct": 78,
-      "image_url": "https://i.ebayimg.com/images/g/QXoAAeSw5X1q~JC4/s-l1600.jpg",
-      "price": "$19.95",
-      "orig_price": "$90.00",
-      "created_at": "2026-12-17T22:45:14.462034+00:00"
-    },
-    {
-      "id": 4272,
-      "title": "adidas Adizero Aruku  Mens Black Sneakers Casual Shoes JQ2110",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407300592874",
-      "discount_pct": 79,
-      "image_url": "https://i.ebayimg.com/images/g/YIQAAeSwlnJq~eqr/s-l1600.jpg",
-      "price": "$29.95",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-17T22:45:10.258417+00:00"
+      "id": 4278,
+      "title": "3-Pack PUMA Men's Athletic Fit Boxer Briefs (S, L and XL) $8.79 + Free Shipping w/ Prime or on $35+",
+      "brand": "Puma",
+      "url": "https://slickdeals.net/f/20431626-3-pack-puma-men-s-athletic-fit-boxer-briefs-s-l-and-xl-8-79-free-shipping-w-prime-or-on-35?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/6/3/5/4/7/1/450x450/22672512.thumb",
+      "price": "$8.79",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:45:23.158719+00:00"
     },
     {
       "id": 4258,
@@ -999,6 +988,17 @@
       "price": "$61.50",
       "orig_price": null,
       "created_at": "2026-12-17T22:44:19.656367+00:00"
+    },
+    {
+      "id": 4255,
+      "title": "Nike Men's Air Jordan MVP 92 Shoes (2 Colors) $59.23",
+      "brand": "Jordan",
+      "url": "https://slickdeals.net/f/20437611-nike-men-s-air-jordan-mvp-92-shoes-2-colors-59-23?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22685853.thumb",
+      "price": "$59.23",
+      "orig_price": null,
+      "created_at": "2026-12-17T22:44:15.155412+00:00"
     }
   ]
 }

@@ -145,8 +145,98 @@ TARGETS = [
     },
 ]
 
-# Optional US_PROXY_URL is kept ready for on-demand 403 retries (e.g. Rakuten Live Verify) without wasting GBs on 0-card sites
-PROXY_TARGETS: list[dict] = []
+# Protected US outlets scanned via US_PROXY_URL (images/fonts/media aborted to save proxy GBs)
+PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "25"))
+PROXY_TARGETS: list[dict] = [
+    {
+        "store": "JoesNewBalanceOutlet",
+        "prefix": "joesnb",
+        "brand_prefix": "New Balance",
+        "promo_key": "new balance",
+        "url": "https://www.joesnewbalanceoutlet.com/men/shoes/?srule=price-low-to-high",
+        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/pd/']",
+    },
+    {
+        "store": "JoesNewBalanceOutlet",
+        "prefix": "joesnb",
+        "brand_prefix": "New Balance",
+        "promo_key": "new balance",
+        "url": "https://www.joesnewbalanceoutlet.com/women/shoes/?srule=price-low-to-high",
+        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/pd/']",
+    },
+    {
+        "store": "Sierra.com",
+        "prefix": "sierra",
+        "brand_prefix": None,
+        "promo_key": "sierra",
+        "url": "https://www.sierra.com/clearance~1/shoes~d~4/",
+        "wait_selector": ".productThumbnailContainer, .productCard, a[href*='~p~']",
+    },
+    {
+        "store": "Sierra.com",
+        "prefix": "sierra",
+        "brand_prefix": None,
+        "promo_key": "sierra",
+        "url": "https://www.sierra.com/clearance~1/clothing~d~5/",
+        "wait_selector": ".productThumbnailContainer, .productCard, a[href*='~p~']",
+    },
+    {
+        "store": "SteepAndCheap",
+        "prefix": "steepandcheap",
+        "brand_prefix": None,
+        "promo_key": "steepandcheap",
+        "url": "https://www.steepandcheap.com/mens-footwear?sort=%2Bprice",
+        "wait_selector": "[data-id*='product'], [data-testid*='product'], .product-listing, article",
+    },
+    {
+        "store": "SteepAndCheap",
+        "prefix": "steepandcheap",
+        "brand_prefix": None,
+        "promo_key": "steepandcheap",
+        "url": "https://www.steepandcheap.com/mens-jackets?sort=%2Bprice",
+        "wait_selector": "[data-id*='product'], [data-testid*='product'], .product-listing, article",
+    },
+    {
+        "store": "SteepAndCheap",
+        "prefix": "steepandcheap",
+        "brand_prefix": None,
+        "promo_key": "steepandcheap",
+        "url": "https://www.steepandcheap.com/womens-footwear?sort=%2Bprice",
+        "wait_selector": "[data-id*='product'], [data-testid*='product'], .product-listing, article",
+    },
+    {
+        "store": "NordstromRack",
+        "prefix": "nordstromrack",
+        "brand_prefix": None,
+        "promo_key": "nordstromrack",
+        "url": "https://www.nordstromrack.com/clearance/Shoes/Sneakers?sort=PercentOff",
+        "wait_selector": "article, [data-element='product-module'], a[href*='/s/']",
+    },
+    {
+        "store": "NordstromRack",
+        "prefix": "nordstromrack",
+        "brand_prefix": None,
+        "promo_key": "nordstromrack",
+        "url": "https://www.nordstromrack.com/clearance/Men/Clothing?sort=PercentOff",
+        "wait_selector": "article, [data-element='product-module'], a[href*='/s/']",
+    },
+    {
+        "store": "Adidas.com",
+        "prefix": "adidas",
+        "brand_prefix": "adidas",
+        "promo_key": "adidas",
+        "url": "https://www.adidas.com/us/men-sale?sort=price-low-to-high",
+        "wait_selector": "[data-auto-id='product-card'], [data-testid*='product-card'], article",
+    },
+    {
+        "store": "Adidas.com",
+        "prefix": "adidas",
+        "brand_prefix": "adidas",
+        "promo_key": "adidas",
+        "url": "https://www.adidas.com/us/women-sale?sort=price-low-to-high",
+        "wait_selector": "[data-auto-id='product-card'], [data-testid*='product-card'], article",
+    },
+]
 
 STORE_PROMO_CONFIG = {
     "puma": {"cf": "us.puma.com", "cart": "https://us.puma.com/us/en/cart"},
@@ -226,9 +316,9 @@ EXTRACT_CARDS_JS = """
     }
     cards = Array.from(parents);
   }
-  const isProductHref = (h) => /\\/(?:pd|p|prd|product|products|itm)\\/|product\\.do\\?.*pid=/i.test(h);
+  const isProductHref = (h) => /\\/(?:pd|p|prd|product|products|itm|s)\\/|~p~|product\\.do\\?.*pid=|\\/[A-Z0-9]{6}\\.html/i.test(h);
   for (const card of cards) {
-    const a = card.querySelector("a[href*='/product/'], a[href*='/pd/'], a[href*='product.do'], a[href*='/itm/']") || card.querySelector("a[href]") || (card.tagName === "A" ? card : null);
+    const a = card.querySelector("a[href*='/product/'], a[href*='/pd/'], a[href*='~p~'], a[href*='/s/'], a[href*='product.do'], a[href*='/itm/']") || card.querySelector("a[href]") || (card.tagName === "A" ? card : null);
     if (!a) continue;
     const href = a.href;
     if (!href || seen.has(href) || href.includes("/itm/123456")) continue;
@@ -238,7 +328,13 @@ EXTRACT_CARDS_JS = """
     const prices = text.match(/\\$\\d+(?:\\.\\d{2})?/g) || [];
     if (!prices.length) continue;
     const img = card.querySelector("img");
-    const imgSrc = img ? (img.currentSrc || img.src || img.getAttribute("data-src") || img.getAttribute("data-defer-load") || "") : "";
+    let imgSrc = "";
+    if (img) {
+      const srcsetFirst = (img.getAttribute("srcset") || img.getAttribute("data-srcset") || "").split(",")[0].trim().split(" ")[0];
+      imgSrc = img.getAttribute("src") || img.getAttribute("data-src") || img.getAttribute("data-defer-load") || srcsetFirst || img.currentSrc || "";
+      if (imgSrc.startsWith("//")) imgSrc = "https:" + imgSrc;
+      if (imgSrc.startsWith("data:")) imgSrc = img.getAttribute("data-src") || srcsetFirst || "";
+    }
     const pctMatch = text.match(/(\\d{1,2})%\\s*off/i);
     seen.add(href);
     results.push({
@@ -642,7 +738,7 @@ def _is_product_sample_url(url: str) -> bool:
         return False
     if "/category/" in u or "/collections/" in u:
         return False
-    return any(tok in u for tok in ("/pd/", "/p/", "/product/", "/products/", "product.do", "/itm/"))
+    return any(tok in u for tok in ("/pd/", "/p/", "/product/", "/products/", "product.do", "/itm/", "~p~", "/s/"))
 
 
 async def _scan_target_list(
@@ -653,8 +749,12 @@ async def _scan_target_list(
     store_samples: dict[str, str],
     store_banner_promos: dict[str, dict],
     tag: str = "",
+    proxy_bytes: list[int] | None = None,
 ) -> None:
     for target in target_list:
+        if proxy_bytes is not None and (proxy_bytes[0] / (1024 * 1024)) >= PROXY_MAX_MB_PER_RUN:
+            logger.info("🛑 Достигнут лимит трафика прокси (%.1f МБ) — останавливаю прокси-сканирование.", PROXY_MAX_MB_PER_RUN)
+            break
         store = target["store"]
         url = target["url"]
         promo_key = target.get("promo_key", "")
@@ -721,7 +821,8 @@ async def _scan_target_list(
                     disc = card_promo["pct"]
 
                 clean_t = clean_card_title(c["text"], target.get("brand_prefix"))
-                if bot_main.STOP_WORDS_REGEX.search(clean_t):
+                url_slug = (c.get("url") or "").replace("-", " ").replace("/", " ")
+                if bot_main.STOP_WORDS_REGEX.search(clean_t) or bot_main.STOP_WORDS_REGEX.search(url_slug):
                     continue
                 if target.get("footwear_only") and re.search(
                     r"\b(?:jibbitz|charm|charms|sock|socks|bag|tote|backpack|pouch|hat|cap|beanie|lanyard|pack|tee|shirt|hoodie|jacket|shorts|pants|case|wallet)\b",
@@ -811,27 +912,35 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
             viewport={"width": 1366, "height": 900},
             locale="en-US",
             timezone_id="America/New_York",
+            extra_http_headers={"Accept-Language": "en-US,en;q=0.9"},
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
         )
+        await context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
         page = await context.new_page()
 
-        # Stage 1A: Open US stores + eBay Official Outlets + Sierra + Steep & Cheap (free, no proxy)
+        # Stage 1A: Open US stores (free, no proxy)
         await _scan_target_list(page, TARGETS, db_promos, found_deals, store_samples, store_banner_promos)
 
-        # Stage 1B: Protected US stores via optional US_PROXY_URL (blocks images/fonts/media to save GBs)
+        # Stage 1B: Protected US outlets via US_PROXY_URL (blocks images/fonts/media to save GBs)
         proxy_cfg = parse_proxy_config(US_PROXY_URL)
         proxy_ctx = None
         proxy_page = None
         proxy_bytes = [0]
         if proxy_cfg:
-            logger.info("🛡️ US_PROXY_URL активен — сканирую %d защищённых US-сайтов (экономия трафика включена)", len(PROXY_TARGETS))
+            logger.info(
+                "🛡️ US_PROXY_URL активен — сканирую %d защищённых US-сайтов (лимит %.0f МБ/прогон, картинки отключены)",
+                len(PROXY_TARGETS),
+                PROXY_MAX_MB_PER_RUN,
+            )
             proxy_ctx = await browser.new_context(
                 proxy=proxy_cfg,
                 viewport={"width": 1366, "height": 900},
                 locale="en-US",
                 timezone_id="America/New_York",
+                extra_http_headers={"Accept-Language": "en-US,en;q=0.9"},
                 user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
             )
+            await proxy_ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
             await proxy_ctx.route(
                 "**/*",
                 lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_(),
@@ -849,7 +958,16 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
 
             proxy_ctx.on("response", _on_proxy_resp)
             proxy_page = await proxy_ctx.new_page()
-            await _scan_target_list(proxy_page, PROXY_TARGETS, db_promos, found_deals, store_samples, store_banner_promos, tag="[PROXY] ")
+            await _scan_target_list(
+                proxy_page,
+                PROXY_TARGETS,
+                db_promos,
+                found_deals,
+                store_samples,
+                store_banner_promos,
+                tag="[PROXY] ",
+                proxy_bytes=proxy_bytes,
+            )
         else:
             logger.info("ℹ️ US_PROXY_URL не задан — защищённые сайты (%d) пропущены.", len(PROXY_TARGETS))
 

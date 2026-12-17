@@ -53,7 +53,7 @@ jobs:
 
             if systemctl list-unit-files | grep -q "^${SERVICE_NAME}.service"; then
               sudo systemctl restart "$SERVICE_NAME"
-              sudo systemctl status "$SERVICE_NAME" --no-pager -l | head -n 15
+              systemctl status "$SERVICE_NAME" --no-pager -l | head -n 15
             else
               echo "⚠️ systemd-сервис ${SERVICE_NAME}.service не найден."
               exit 1
