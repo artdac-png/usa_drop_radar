@@ -1,7 +1,51 @@
 {
-  "updated_at": "2026-12-17T18:26:54.730848+00:00",
+  "updated_at": "2026-12-17T20:46:44.203248+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 4250,
+      "title": "adidas Terrex Shoes & Clothing Deals: Up to 60% off + extra 30% off + Free shipping",
+      "brand": "Adidas",
+      "url": "https://www.dealnews.com/adidas-Terrex-Shoes-Clothing-Deals-Up-to-60-off-extra-30-off-Free-shipping/22512798.html?iref=rss-c202",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-17T20:40:05.97784+00:00"
+    },
+    {
+      "id": 4249,
+      "title": "Levi's Men's 512 Slim Taper Jeans 34W 32L",
+      "brand": "Levi's",
+      "url": "https://www.hotukdeals.com/deals/levis-mens-512-slim-taper-jeans-34w-32l-5067914?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=levis-mens-512-slim-taper-jeans-34w-32l-5067914",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-17T19:01:52.702237+00:00"
+    },
+    {
+      "id": 4248,
+      "title": "Lacoste Semi-Annual Sale: Up to 50% off + free shipping",
+      "brand": "Lacoste",
+      "url": "https://www.dealnews.com/Lacoste-Semi-Annual-Sale-Up-to-50-off-free-shipping/22512715.html?iref=rss-c202",
+      "discount_pct": 50,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-17T19:01:44.879716+00:00"
+    },
+    {
+      "id": 4247,
+      "title": "Gap Factory Relaxed Puffer Vest for $14 + free shipping",
+      "brand": "Gap",
+      "url": "https://www.dealnews.com/Gap-Factory-Relaxed-Puffer-Vest-for-14-free-shipping/22512717.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-17T19:01:39.799696+00:00"
+    },
     {
       "id": 4246,
       "title": "adidas Originals Women's Santiago Woven Shorts (Off White) $8.97 + Free S&H on $49+",
@@ -452,17 +496,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-16T20:38:36.672741+00:00"
-    },
-    {
-      "id": 4193,
-      "title": "adidas Men's ALL SZN French Terry Regular Tapered Pants (Black) $21",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20543412-adidas-men-s-all-szn-french-terry-regular-tapered-pants-black-21?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T20:15:22.273057+00:00"
     },
     {
       "id": 4186,
@@ -958,39 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-14T17:45:20.517999+00:00"
-    },
-    {
-      "id": 4012,
-      "title": "Fusion Select Strawberry, Mango & Passion Fruit Popping Boba Pearls 3-Pack for $15 + free shipping w/ Prime",
-      "brand": "Mango",
-      "url": "https://www.dealnews.com/Fusion-Select-Strawberry-Mango-Passion-Fruit-Popping-Boba-Pearls-3-Pack-for-15-free-shipping-w-Prime/22500960.html?iref=rss-c196",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-14T17:45:14.98068+00:00"
-    },
-    {
-      "id": 4005,
-      "title": "Under Armour Men's Wordmark Black Shorts - Size XS",
-      "brand": "Under Armour",
-      "url": "https://www.hotukdeals.com/deals/under-armour-mens-wordmark-black-shorts-size-xs-5064569?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=under-armour-mens-wordmark-black-shorts-size-xs-5064569",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-14T10:16:05.600883+00:00"
-    },
-    {
-      "id": 4003,
-      "title": "Under Armour Mens UA Blitzing Cap | Grey/black | Size XL-XXL",
-      "brand": "Under Armour",
-      "url": "https://www.hotukdeals.com/deals/under-armour-mens-ua-blitzing-baseball-cap-greyblack-size-xl-xxl-5064529?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=under-armour-mens-ua-blitzing-baseball-cap-greyblack-size-xl-xxl-5064529",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-14T09:32:22.892062+00:00"
     }
   ]
 }
