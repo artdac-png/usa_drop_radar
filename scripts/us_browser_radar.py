@@ -143,100 +143,29 @@ TARGETS = [
         "url": "https://www.footlocker.com/category/sale.html?sort=price-asc",
         "wait_selector": ".ProductCard, [class*='ProductCard'], article, a[href*='/product/']",
     },
+    {
+        "store": "Saucony.com",
+        "prefix": "saucony",
+        "brand_prefix": "Saucony",
+        "promo_key": "saucony",
+        "url": "https://www.saucony.com/en/mens-sale/",
+        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/en/']",
+    },
+    {
+        "store": "Saucony.com",
+        "prefix": "saucony",
+        "brand_prefix": "Saucony",
+        "promo_key": "saucony",
+        "url": "https://www.saucony.com/en/womens-sale/",
+        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/en/']",
+    },
 ]
 
-# Protected US outlets scanned via US_PROXY_URL (images/fonts/media aborted to save proxy GBs)
+# US_PROXY_URL is reserved for Rakuten Live Verify (~0.3 MB/run);
+# Joe's NB / Sierra / Adidas / Nordstrom Rack / Steep & Cheap are gated by Akamai/PerimeterX (0 cards, ~7.6 MB wasted/run)
+# and are already covered via eBay Official API, 6pm, Zappos, Slickdeals & Serper US.
 PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "25"))
-PROXY_TARGETS: list[dict] = [
-    {
-        "store": "JoesNewBalanceOutlet",
-        "prefix": "joesnb",
-        "brand_prefix": "New Balance",
-        "promo_key": "new balance",
-        "url": "https://www.joesnewbalanceoutlet.com/men/shoes/?srule=price-low-to-high",
-        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/pd/']",
-    },
-    {
-        "store": "JoesNewBalanceOutlet",
-        "prefix": "joesnb",
-        "brand_prefix": "New Balance",
-        "promo_key": "new balance",
-        "url": "https://www.joesnewbalanceoutlet.com/women/shoes/?srule=price-low-to-high",
-        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/pd/']",
-    },
-    {
-        "store": "Sierra.com",
-        "prefix": "sierra",
-        "brand_prefix": None,
-        "promo_key": "sierra",
-        "url": "https://www.sierra.com/clearance~1/shoes~d~4/",
-        "wait_selector": ".productThumbnailContainer, .productCard, a[href*='~p~']",
-    },
-    {
-        "store": "Sierra.com",
-        "prefix": "sierra",
-        "brand_prefix": None,
-        "promo_key": "sierra",
-        "url": "https://www.sierra.com/clearance~1/clothing~d~5/",
-        "wait_selector": ".productThumbnailContainer, .productCard, a[href*='~p~']",
-    },
-    {
-        "store": "SteepAndCheap",
-        "prefix": "steepandcheap",
-        "brand_prefix": None,
-        "promo_key": "steepandcheap",
-        "url": "https://www.steepandcheap.com/mens-footwear?sort=%2Bprice",
-        "wait_selector": "[data-id*='product'], [data-testid*='product'], .product-listing, article",
-    },
-    {
-        "store": "SteepAndCheap",
-        "prefix": "steepandcheap",
-        "brand_prefix": None,
-        "promo_key": "steepandcheap",
-        "url": "https://www.steepandcheap.com/mens-jackets?sort=%2Bprice",
-        "wait_selector": "[data-id*='product'], [data-testid*='product'], .product-listing, article",
-    },
-    {
-        "store": "SteepAndCheap",
-        "prefix": "steepandcheap",
-        "brand_prefix": None,
-        "promo_key": "steepandcheap",
-        "url": "https://www.steepandcheap.com/womens-footwear?sort=%2Bprice",
-        "wait_selector": "[data-id*='product'], [data-testid*='product'], .product-listing, article",
-    },
-    {
-        "store": "NordstromRack",
-        "prefix": "nordstromrack",
-        "brand_prefix": None,
-        "promo_key": "nordstromrack",
-        "url": "https://www.nordstromrack.com/clearance/Shoes/Sneakers?sort=PercentOff",
-        "wait_selector": "article, [data-element='product-module'], a[href*='/s/']",
-    },
-    {
-        "store": "NordstromRack",
-        "prefix": "nordstromrack",
-        "brand_prefix": None,
-        "promo_key": "nordstromrack",
-        "url": "https://www.nordstromrack.com/clearance/Men/Clothing?sort=PercentOff",
-        "wait_selector": "article, [data-element='product-module'], a[href*='/s/']",
-    },
-    {
-        "store": "Adidas.com",
-        "prefix": "adidas",
-        "brand_prefix": "adidas",
-        "promo_key": "adidas",
-        "url": "https://www.adidas.com/us/men-sale?sort=price-low-to-high",
-        "wait_selector": "[data-auto-id='product-card'], [data-testid*='product-card'], article",
-    },
-    {
-        "store": "Adidas.com",
-        "prefix": "adidas",
-        "brand_prefix": "adidas",
-        "promo_key": "adidas",
-        "url": "https://www.adidas.com/us/women-sale?sort=price-low-to-high",
-        "wait_selector": "[data-auto-id='product-card'], [data-testid*='product-card'], article",
-    },
-]
+PROXY_TARGETS: list[dict] = []
 
 STORE_PROMO_CONFIG = {
     "puma": {"cf": "us.puma.com", "cart": "https://us.puma.com/us/en/cart"},
@@ -244,6 +173,7 @@ STORE_PROMO_CONFIG = {
     "gap": {"cf": "gap.com", "cart": "https://www.gap.com/shopping-bag"},
     "oldnavy": {"cf": "oldnavy.com", "cart": "https://oldnavy.gap.com/shopping-bag"},
     "footlocker": {"cf": "footlocker.com", "cart": "https://www.footlocker.com/cart"},
+    "saucony": {"cf": "saucony.com", "cart": "https://www.saucony.com/en/cart"},
 }
 
 EXTRACT_CART_TOTAL_JS = """
@@ -358,6 +288,7 @@ BAD_PROMO_CODES = {
     "SEE", "TRUE", "FALSE", "SHOW", "COPY", "GET", "VIEW", "CLICK", "REVEAL", "UNLOCK",
     "NULL", "NONE", "UNDEFINED", "OFFER", "SITEWIDE", "VERIFIED", "POPULAR", "EXCLUSIVE",
     "LIMITED", "PERCENT", "CODES", "HERE",
+    "PUMA", "GAP", "OLD", "NAVY", "NIKE", "ADIDAS", "FOOT", "LOCKER", "SAUCONY", "FACTORY",
 }
 
 
@@ -429,13 +360,17 @@ def clean_card_title(raw_text: str, brand_prefix: str | None) -> str:
     clean_t = re.sub(r"\$\d+(?:\.\d{2})?.*", "", raw_text).strip(" -|•")
     if len(clean_t) < 5:
         clean_t = raw_text[:100]
-    # Remove noisy UI badges like "2 COLORS", "1 COLOR", "NEW", "BESTSELLER", "ONLINE EXCLUSIVE"
-    clean_t = re.sub(
-        r"^(?:\d+\s+colors?|new(?:\s+arrival)?|best\s*seller|online\s+exclusive|limited\s+edition|member\s+exclusive|quick\s+view|extra\s+\d+%[^|•]+)\b[\s\-|•]*",
-        "",
-        clean_t,
-        flags=re.IGNORECASE,
-    ).strip(" -|•")
+    # Remove noisy UI badges like "+9", "Selling fast", "Matching set", "2 COLORS", "NEW", "BESTSELLER"
+    for _ in range(3):
+        updated = re.sub(
+            r"^(?:\+\d+\s+|\d+\s+colors?|selling\s+fast|matching\s+set|top\s+rated|just\s+dropped|new(?:\s+arrival)?|best\s*sell(?:er|ing)|online\s+exclusive|limited\s+edition|member\s+exclusive|quick\s+view|extra\s+\d+%[^|•]+)\b[\s\-|•]*",
+            "",
+            clean_t,
+            flags=re.IGNORECASE,
+        ).strip(" -|•")
+        if updated == clean_t:
+            break
+        clean_t = updated
     if brand_prefix and brand_prefix.lower() not in clean_t.lower():
         clean_t = f"{brand_prefix} {clean_t}"
     return clean_t[:140]
@@ -672,15 +607,18 @@ async def send_telegram_deal(
                 "reply_markup": kb,
                 "disable_notification": silent,
             }
-            async with session.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto", json=payload, timeout=aiohttp.ClientTimeout(total=15)) as r:
-                if r.status == 200:
-                    return True
-                if r.status == 429:
-                    data = await r.json()
-                    wait_s = int((data.get("parameters") or {}).get("retry_after", 5)) + 1
-                    logger.info("⏳ Telegram 429 — жду %d сек...", wait_s)
-                    await asyncio.sleep(wait_s)
-                    continue
+            try:
+                async with session.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto", json=payload, timeout=aiohttp.ClientTimeout(total=20)) as r:
+                    if r.status == 200:
+                        return True
+                    if r.status == 429:
+                        data = await r.json()
+                        wait_s = int((data.get("parameters") or {}).get("retry_after", 5)) + 1
+                        logger.info("⏳ Telegram 429 — жду %d сек...", wait_s)
+                        await asyncio.sleep(wait_s)
+                        continue
+            except Exception as e:
+                logger.warning("⚠️ Telegram sendPhoto fallback to text: %s", str(e)[:80])
         payload = {
             "chat_id": CHANNEL_ID,
             "text": text[:4096],
@@ -689,16 +627,20 @@ async def send_telegram_deal(
             "disable_web_page_preview": False,
             "disable_notification": silent,
         }
-        async with session.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", json=payload, timeout=aiohttp.ClientTimeout(total=15)) as r:
-            if r.status == 200:
-                return True
-            if r.status == 429:
-                data = await r.json()
-                wait_s = int((data.get("parameters") or {}).get("retry_after", 5)) + 1
-                logger.info("⏳ Telegram 429 — жду %d сек...", wait_s)
-                await asyncio.sleep(wait_s)
-                continue
-            return False
+        try:
+            async with session.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage", json=payload, timeout=aiohttp.ClientTimeout(total=20)) as r:
+                if r.status == 200:
+                    return True
+                if r.status == 429:
+                    data = await r.json()
+                    wait_s = int((data.get("parameters") or {}).get("retry_after", 5)) + 1
+                    logger.info("⏳ Telegram 429 — жду %d сек...", wait_s)
+                    await asyncio.sleep(wait_s)
+                    continue
+                return False
+        except Exception as e:
+            logger.warning("⚠️ Telegram sendMessage error: %s", str(e)[:80])
+            await asyncio.sleep(2)
     return False
 
 

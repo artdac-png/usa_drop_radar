@@ -4335,6 +4335,7 @@ def _source_name_from_deal_id(deal_id: str | None) -> str:
         ("direct:gap:", "Gap.com US"),
         ("direct:gapfactory:", "GapFactory.com"),
         ("direct:oldnavy:", "OldNavy.com"),
+        ("direct:saucony:", "Saucony.com US"),
         ("direct:footlocker:", "FootLocker.com"),
         ("direct:joesnb:", "Joe's NB Outlet"),
         ("direct:sierra:", "Sierra.com"),
