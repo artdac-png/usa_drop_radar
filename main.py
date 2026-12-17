@@ -78,6 +78,8 @@ MIN_DISCOUNT_PCT = int(os.getenv("MIN_DISCOUNT_PCT", "35"))
 MAX_PRICE_NO_DISCOUNT_USD = float(os.getenv("MAX_PRICE_NO_DISCOUNT_USD", "95"))
 SNIPER_FILTER_ENABLED = os.getenv("SNIPER_FILTER_ENABLED", "1") == "1"
 DEAL_DEDUP_DAYS = int(os.getenv("DEAL_DEDUP_DAYS", "7"))
+MAX_DIRECT_PER_STORE = int(os.getenv("MAX_DIRECT_PER_STORE", "8"))
+MAX_DIRECT_PER_BRAND = int(os.getenv("MAX_DIRECT_PER_BRAND", "10"))
 
 if not all([BOT_TOKEN, SUPABASE_URL, SUPABASE_KEY]):
     raise RuntimeError("❌ Ошибка: Не заданы переменные окружения (BOT_TOKEN, SUPABASE_URL, SUPABASE_KEY)!")
@@ -176,6 +178,7 @@ BRAND_ALIASES: list[tuple[str, str]] = [
     ("joe's new balance", "New Balance"),
     ("gap", "Gap"),
     ("old navy", "Old Navy"),
+    ("reebok", "Reebok"),
 ]
 
 COMPILED_BRANDS: list[tuple[re.Pattern[str], str]] = [
@@ -190,6 +193,7 @@ EXCLUDE_STOP_WORDS = [
     "amplifier", "soundbar", "drive", "ssd", "gpu", "cpu",
     "perfume", "fragrance", "cologne", "eau de", "parfum", "toilette",
     "giftset", "gift set", "body wash", "shower gel", "deodorant", "shampoo", "lotion", "cream", "soap", "skincare", "beauty",
+    "earring", "earrings", "necklace", "bracelet", "jewelry", "jewellery", "jordan craig",
     "kids", "kid's", "kid", "toddler", "toddlers", "infant", "infants", "newborn", "youth",
     "baby", "babygap", "gapkids", "gap kids", "child", "children", "junior", "juniors",
     "boy", "boys", "boy's", "girl", "girls", "girl's", "teen", "teens",
@@ -197,9 +201,9 @@ EXCLUDE_STOP_WORDS = [
     "gs", "ps", "td", "preschool", "pre-school", "grade school",
     "expired", "dead deal", "sold out", "deal ended", "ended", "no longer available",
     "lokal", "in-store only", "in store only", "ymmv",
-    "keyboard", "wagon", "gaming", "computer", "mouse", "toy", "toys", "tools", "kitchen", "vacuum", "printer",
+    "keyboard", "wagon", "gaming", "computer", "mouse", "toy", "toys", "tool", "tools", "fixer", "floor", "kitchen", "vacuum", "printer",
     "controller", "nintendo", "switch", "playstation", "ps5", "ps4", "xbox", "mario", "luigi", "lego", "console",
-    "coffee", "coffeeware", "nespresso", "starbucks", "espresso", "tea", "snack", "snacks", "grocery", "food", "candy", "chocolate",
+    "coffee", "coffeeware", "nespresso", "starbucks", "espresso", "tea", "boba", "pearls", "strawberry", "passion fruit", "syrup", "juice", "smoothie", "flavor", "flavored", "snack", "snacks", "grocery", "food", "candy", "chocolate",
     "mattress", "pillow", "furniture", "bedding", "blanket", "towel", "luggage", "suitcase",
     "water bottle", "bottle", "hydro flask", "tumbler", "mug", "thermos", "flask",
     "block heel", "heel", "heels", "stiletto", "western boot", "cowboy",
@@ -214,12 +218,15 @@ STOP_WORDS_REGEX = re.compile(
     re.IGNORECASE,
 )
 
+# 100% USA RSS sources (UK and Europe feeds removed)
 STANDARD_RSS_SOURCES = [
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nike+jordan+adidas+lacoste+tommy+calvin+asics+salomon+saucony+mizuno+hoka+onrunning+levis+northface+shoebacca+macys+gap+oldnavy&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nike+jordan+adidas+puma+lacoste+tommy+calvin+asics+salomon+saucony+mizuno+hoka+onrunning+levis+northface+shoebacca+macys+gap+oldnavy&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=shoebacca&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nike&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=jordan&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=adidas&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=puma&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=new+balance&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=joes+new+balance&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=north+face&rss=1"},
@@ -227,32 +234,29 @@ STANDARD_RSS_SOURCES = [
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=asics&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=hoka&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=salomon&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=saucony&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=on+running&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=converse&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=ugg&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=calvin+klein&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=tommy+hilfiger&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=gap&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=old+navy&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=6pm&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=sierra&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nordstrom+rack&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=foot+locker&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=finish+line&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=rei&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=woot&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=ebay+adidas&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=ebay+puma&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=lacoste&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=asos&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=jd+sports&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=under+armour&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://www.dealnews.com/c196/Clothing-Accessories/?rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://www.dealnews.com/c202/Clothing-Accessories/Shoes/?rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://sneakersteal.com/feed/"},
-    {"flag": "🇬🇧 [Великобритания / GB]", "url": "https://www.hotukdeals.com/rss/tag/fashion"},
-    {"flag": "🇬🇧 [Великобритания / GB]", "url": "https://www.hotukdeals.com/rss/tag/sports-fitness"},
-    {"flag": "🇬🇧 [Великобритания / GB]", "url": "https://www.hotukdeals.com/rss/tag/trainers"},
-    {"flag": "🇩🇪 [Германия / DE]", "url": "https://www.mydealz.de/rss/gruppe/fashion"},
-    {"flag": "🇩🇪 [Германия / DE]", "url": "https://www.mydealz.de/rss/gruppe/sport"},
-    {"flag": "🇩🇪 [Германия / DE]", "url": "https://www.mydealz.de/rss/gruppe/sneaker"},
-    {"flag": "🇪🇸 [Испания / ES]", "url": "https://www.chollometro.com/rss/grupo/moda-y-accesorios"},
-    {"flag": "🇪🇸 [Испания / ES]", "url": "https://www.chollometro.com/rss/grupo/deportes"},
-    {"flag": "🇫🇷 [Франция / FR]", "url": "https://www.dealabs.com/rss/groupe/mode-et-accessoires"},
-    {"flag": "🇮🇹 [Италия / IT]", "url": "https://www.pepper.it/rss/gruppo/moda-e-accessori"},
-    {"flag": "🇵🇱 [Польша / PL]", "url": "https://www.pepper.pl/rss/grupa/moda-i-akcesoria"},
 ]
 
 REDDIT_RSS_SOURCES = [
@@ -260,8 +264,59 @@ REDDIT_RSS_SOURCES = [
     {"flag": "🇺🇸 [США / US]", "url": "https://www.reddit.com/r/frugalfemalefashion/.rss"},
     {"flag": "🇺🇸 [США / US]", "url": "https://www.reddit.com/r/SneakerDeals/.rss"},
     {"flag": "🇺🇸 [США / US]", "url": "https://www.reddit.com/r/RunningShoeGeeks/.rss"},
-    {"flag": "🇬🇧 [Великобритания / GB]", "url": "https://www.reddit.com/r/FrugalMaleFashionUK/.rss"},
 ]
+
+NON_US_TLDS: tuple[str, ...] = (
+    ".co.uk", ".uk", ".de", ".fr", ".es", ".it", ".pl", ".eu", ".nl", ".be",
+    ".at", ".ch", ".ie", ".se", ".dk", ".no", ".cz", ".pt", ".ca", ".com.au", ".au",
+)
+NON_US_DOMAINS: tuple[str, ...] = (
+    "hotukdeals.com", "mydealz.de", "chollometro.com", "dealabs.com",
+    "pepper.it", "pepper.pl", "zalando.", "idealo.", "picksport.",
+    "bestsecret.", "shoop.", "sportspar.", "aboutyou.", "snipes.",
+    "asos.com", "endclothing.com", "sportsdirect.com", "mandmdirect.",
+    "footasylum.", "size.co.uk", "schuh.co.uk", "johnlewis.com",
+    "jdsports.co.uk", "very.co.uk", "flannels.com", "houseoffraser.",
+    "debenhams.com", "breuninger.", "engelhorn.", "43einhalb.", "asphaltgold.",
+    "amazon.co.uk", "amazon.de", "amazon.fr", "amazon.es", "amazon.it", "amazon.ca",
+    "eu.puma.com", "uk.puma.com", "de.puma.com", "ca.puma.com",
+    "adidas.co.uk", "adidas.de", "adidas.ca",
+)
+NON_US_PATH_MARKERS: tuple[str, ...] = (
+    "/en-gb/", "/en_gb/", "/gb/", "/uk/", "/de-de/", "/de_de/", "/de/",
+    "/fr-fr/", "/fr_fr/", "/es-es/", "/it-it/", "/pl-pl/", "/nl-nl/",
+    "/en-eu/", "/eu/", "/en-ca/", "/en_ca/", "/fr-ca/",
+)
+NON_US_TITLE_RE = re.compile(
+    r"(?:£|€|\[\s*(?:UK|EU|DE|FR|ES|IT|PL|CA|CAN|AU|AUS|IE|NL|BE|CH|AT|CB|BS)\s*\]"
+    r"|\b(?:UK|EU|Europe|Canada|Australia)\s+only\b"
+    r"|\b(?:GBP|EUR|CAD|AUD|PLN)\b"
+    r"|\b(?:Rabatt|Versand|Gutschein|Laufschuhe?|Herrenschuhe|Damenschuhe|Größen|inkl\.|versandkostenfrei|Sofort-Cashback)\b)",
+    re.IGNORECASE,
+)
+
+
+def is_non_us_deal(title: str, url: str = "", summary: str = "") -> bool:
+    """Return True if the deal clearly targets UK, Europe, Canada, or another non-US storefront."""
+    t = title or ""
+    if "£" in t or "€" in t:
+        return True
+    if NON_US_TITLE_RE.search(t):
+        return True
+    if url:
+        parsed = urlparse(url.strip())
+        host = parsed.netloc.lower()
+        path = parsed.path.lower()
+        if any(host.endswith(tld) for tld in NON_US_TLDS):
+            return True
+        if any(dom in host for dom in NON_US_DOMAINS):
+            return True
+        if any(marker in path for marker in NON_US_PATH_MARKERS):
+            return True
+    if summary and ("$" not in t and "$" not in summary):
+        if "£" in summary or "€" in summary:
+            return True
+    return False
 
 PROMO_STOP_WORDS = {
     "CODE", "OFF", "FREE", "SHIP", "SHIPPING", "SITE", "SITEWIDE", "ONLY",
@@ -380,11 +435,36 @@ async def load_exchange_rates() -> None:
         logger.warning("⚠️ Ошибка загрузки курсов валют: %s", e)
 
 
-def parse_price_amount(price_str: str | None) -> tuple[float | None, str | None]:
-    if not price_str:
+def format_db_price(val) -> str | None:
+    """Format a price loaded from DB whether stored as TEXT ('$44.00') or NUMERIC (44.0)."""
+    if val is None:
+        return None
+    if isinstance(val, (int, float)):
+        if val <= 0:
+            return None
+        return f"${val:.2f}" if (val % 1) else f"${int(val)}"
+    s = str(val).strip()
+    if not s:
+        return None
+    if re.fullmatch(r"\d+(?:\.\d{1,2})?", s):
+        num = float(s)
+        if num <= 0:
+            return None
+        return f"${num:.2f}" if (num % 1) else f"${int(num)}"
+    return s
+
+
+def parse_price_amount(price_str: str | int | float | None) -> tuple[float | None, str | None]:
+    if price_str is None or price_str == "":
         return None, None
-    match = re.search(r"([$£€])\s*(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*([$£€])", price_str)
+    if isinstance(price_str, (int, float)):
+        return (float(price_str), "USD") if price_str > 0 else (None, None)
+    s = str(price_str).strip()
+    match = re.search(r"([$£€])\s*(\d+(?:[.,]\d{1,2})?)|(\d+(?:[.,]\d{1,2})?)\s*([$£€])", s)
     if not match:
+        if re.fullmatch(r"\d+(?:\.\d{1,2})?", s):
+            val = float(s)
+            return (val, "USD") if val > 0 else (None, None)
         return None, None
     symbol = match.group(1) if match.group(1) else match.group(4)
     amount_str = match.group(2) if match.group(1) else match.group(3)
@@ -399,33 +479,32 @@ def parse_price_amount(price_str: str | None) -> tuple[float | None, str | None]
 def compute_min_price(old_min: str | None, new_price: str | None) -> str | None:
     if not new_price or new_price == DEFAULT_PRICE_PLACEHOLDER:
         return old_min
+    new_val, new_cur = parse_price_amount(new_price)
+    if new_val is None or new_val <= 0:
+        return old_min
     if not old_min or old_min == DEFAULT_PRICE_PLACEHOLDER:
         return new_price
     old_val, old_cur = parse_price_amount(old_min)
-    new_val, new_cur = parse_price_amount(new_price)
-    if old_val is not None and new_val is not None and old_cur == new_cur:
+    if old_val is None or old_val <= 0:
+        return new_price
+    if old_cur == new_cur:
         return new_price if new_val < old_val else old_min
     return old_min
 
 
-def format_price_multi(price_str: str) -> str:
-    if not price_str or not EXCHANGE_RATES:
-        return price_str
-    amount, base = parse_price_amount(price_str)
-    if amount is None or not base or base not in EXCHANGE_RATES:
-        return price_str
+def format_price_multi(price_str: str | int | float | None) -> str:
+    formatted = format_db_price(price_str) if not isinstance(price_str, str) else price_str
+    if not formatted or not EXCHANGE_RATES:
+        return formatted or ""
+    amount, base = parse_price_amount(formatted)
+    if amount is None or amount <= 0 or not base or base not in EXCHANGE_RATES:
+        return formatted
     usd_amount = amount if base == "USD" else amount / EXCHANGE_RATES[base]
-    gbp_amount = usd_amount * EXCHANGE_RATES["GBP"]
-    eur_amount = usd_amount * EXCHANGE_RATES["EUR"]
-    uah_amount = usd_amount * EXCHANGE_RATES["UAH"]
-    parts = []
-    if base != "USD":
-        parts.append(f"${usd_amount:.2f}")
-    if base != "GBP":
-        parts.append(f"£{gbp_amount:.2f}")
-    if base != "EUR":
-        parts.append(f"€{eur_amount:.2f}")
-    return f"{price_str} (~{' / '.join(parts)} / ~{int(round(uah_amount))} грн)"
+    uah_amount = int(round(usd_amount * EXCHANGE_RATES["UAH"]))
+    uah_str = f"{uah_amount:,}".replace(",", " ")
+    if base == "USD":
+        return f"{formatted} (~{uah_str} грн)"
+    return f"{formatted} (~${usd_amount:.2f} / ~{uah_str} грн)"
 
 
 def extract_promo_code(title: str, summary: str) -> str | None:
@@ -699,6 +778,7 @@ OFFICIAL_BRAND_DOMAINS: dict[str, tuple[str, ...]] = {
     "gap": ("gap.com", "gapfactory.com"),
     "old navy": ("oldnavy.gap.com", "oldnavy.com"),
     "ugg": ("ugg.com",),
+    "reebok": ("reebok.com",),
 }
 
 
@@ -843,18 +923,28 @@ def extract_best_link(summary: str, default_link: str) -> str:
     if not summary:
         return default_link
     urls = re.findall(r'href=["\'](https?://[^"\']+)["\']', summary, re.IGNORECASE)
+    non_store_domains = (
+        "youtube.com", "youtu.be", "runrepeat.com", "imgur.com", "redd.it",
+        "instagram.com", "tiktok.com", "facebook.com", "twitter.com", "x.com",
+        "shoop.de", "topcashback.", "trustpilot.", "wikipedia.org",
+    )
     redirect_kws = ["sdtid", "buyfromdeal", "pno=", "lw/", "redirect", "out/", "checkout", "couponcabin", "bradsdeals"]
     for url in urls:
-        if any(kw in url.lower() for kw in redirect_kws):
+        u_low = url.lower()
+        if any(bad in u_low for bad in non_store_domains):
+            continue
+        if any(kw in u_low for kw in redirect_kws):
             return html.unescape(url)
-    forum_domains = [
-        "slickdeals.net", "mydealz.de", "chollometro.com", "hotukdeals.com",
-        "dealabs.com", "pepper.pl", "pepper.it", "dealnews.com",
-        "bradsdeals.com", "couponcabin.com", "reddit.com",
-    ]
+    forum_domains = (
+        "slickdeals.net", "dealnews.com", "bradsdeals.com", "couponcabin.com",
+        "reddit.com", "mydealz.de", "chollometro.com", "hotukdeals.com",
+        "dealabs.com", "pepper.pl", "pepper.it",
+    )
     for url in urls:
-        if not any(domain in url.lower() for domain in forum_domains):
-            return html.unescape(url)
+        u_low = url.lower()
+        if any(bad in u_low for bad in non_store_domains) or any(domain in u_low for domain in forum_domains):
+            continue
+        return html.unescape(url)
     return default_link
 
 
@@ -896,8 +986,6 @@ def extract_hd_image(entry, summary: str) -> str | None:
     if "slickdeals.net" in url:
         url = re.sub(r"/\d+x\d+/", "/800x800/", url)
         url = re.sub(r"_(?:thumb|small|medium)\.", ".", url)
-    elif any(domain in url for domain in ["pepper.com", "static-pepper", "hotukdeals", "mydealz", "chollometro", "dealabs"]):
-        url = re.sub(r"/re/\d+x\d+/qt/\d+/", "/", url)
     return url
 
 
@@ -1303,8 +1391,12 @@ async def fetch_product_data(url: str) -> dict:
                         price_num = price_match.group(1)
 
                 if price_num:
-                    symbol = detect_currency_symbol(page_html, url)
-                    price = f"{symbol}{price_num}"
+                    try:
+                        if float(price_num) > 0:
+                            symbol = detect_currency_symbol(page_html, url)
+                            price = f"{symbol}{price_num}"
+                    except ValueError:
+                        pass
 
                 if "nike.com" in url_lower:
                     nike_sizes, nike_in_stock = await fetch_nike_sizes(page_html, url, s)
@@ -2207,18 +2299,22 @@ async def run_deal_search(message: types.Message, query: str) -> None:
         await message.answer("⚠️ Ошибка поиска в базе.", reply_markup=get_main_keyboard())
         return
 
-    rows = res.data or []
+    rows = [
+        r for r in (res.data or [])
+        if not str(r.get("title") or "").startswith("[DEAD]")
+        and not is_non_us_deal(r.get("title") or "", r.get("url") or "")
+    ]
     if not rows:
         await message.answer(f"🔎 По запросу <code>{esc(q)}</code> пока ничего не найдено.", reply_markup=get_main_keyboard())
         return
 
-    lines = [f"🔍 <b>Последние дропы по запросу «{esc(q)}» ({len(rows)}):</b>\n"]
+    lines = [f"🔍 <b>Последние US-дропы по запросу «{esc(q)}» ({len(rows)}):</b>\n"]
     for idx, row in enumerate(rows, 1):
         title = esc(row.get("title") or "Дроп")
         brand = esc(row.get("brand") or "")
-        price = row.get("price")
+        price = format_db_price(row.get("price"))
         url = row.get("url")
-        price_part = f" — <code>{esc(price)}</code>" if price else ""
+        price_part = f" — <code>{esc(format_price_multi(price))}</code>" if price else ""
         if not url and str(row.get("deal_id") or "").startswith("http"):
             url = row["deal_id"]
         if url:
@@ -2261,11 +2357,78 @@ def normalize_deal_title(title: str) -> str:
     return re.sub(r"\s+", " ", t).strip()
 
 
+PRODUCT_QUERY_KEYS: tuple[str, ...] = ("pid", "sku", "productid", "product_id", "itemid")
+
+
 def normalize_url_for_dedup(url: str | None) -> str:
     if not url:
         return ""
     parsed = urlparse(url.strip())
-    return f"{parsed.netloc.lower()}{parsed.path.rstrip('/').lower()}"
+    base = f"{parsed.netloc.lower()}{parsed.path.rstrip('/').lower()}"
+    if parsed.query:
+        qs = parse_qs(parsed.query, keep_blank_values=False)
+        kept = []
+        for k in PRODUCT_QUERY_KEYS:
+            for qk, vals in qs.items():
+                if qk.lower() == k and vals:
+                    kept.append(f"{k}={vals[0].strip().lower()}")
+                    break
+        if kept:
+            return f"{base}?{'&'.join(kept)}"
+    return base
+
+
+def _extract_numeric_price(price_str: str | int | float | None) -> float | None:
+    amt, _ = parse_price_amount(price_str)
+    if amt is not None and amt > 0:
+        return round(amt, 2)
+    return None
+
+
+async def save_posted_deal(
+    *,
+    deal_id: str,
+    title: str,
+    brand: str,
+    url: str,
+    discount_pct: int | None = None,
+    image_url: str | None = None,
+    price: str | None = None,
+    orig_price: str | None = None,
+) -> int | None:
+    """Save deal to posted_deals, supporting both TEXT and legacy NUMERIC price columns without losing image_url/orig_price."""
+    base_payload = {
+        "deal_id": deal_id,
+        "title": title,
+        "brand": brand,
+        "url": url,
+        "discount_pct": discount_pct,
+    }
+    full_text = {
+        **base_payload,
+        "image_url": image_url,
+        "price": price,
+        "orig_price": orig_price,
+    }
+    full_num = {
+        **base_payload,
+        "image_url": image_url,
+        "price": _extract_numeric_price(price),
+        "orig_price": orig_price,
+    }
+    attempts = (full_text, full_num, base_payload, {"deal_id": deal_id, "title": title, "brand": brand, "url": url})
+    last_err: Exception | None = None
+    for payload in attempts:
+        try:
+            ins = await db_exec(lambda p=payload: supabase.table("posted_deals").insert(p).execute())
+            if ins.data:
+                return ins.data[0].get("id")
+            return None
+        except Exception as e:
+            last_err = e
+    if last_err:
+        logger.error("⚠️ Ошибка сохранения posted_deals: %s", last_err)
+    return None
 
 
 def is_similar_product(title_a: str, title_b: str) -> bool:
@@ -2322,7 +2485,7 @@ async def is_deal_already_posted(deal_id: str, title: str, brand: str = "", targ
             same_url = bool(norm_target and row.get("url") and normalize_url_for_dedup(row["url"]) == norm_target)
             same_model = bool(row.get("title") and is_similar_product(title, row["title"]))
             if same_url or same_model:
-                prev_price = row.get("price")
+                prev_price = format_db_price(row.get("price"))
                 if is_price_drop(prev_price, new_price):
                     return False, prev_price
                 remember_deal(deal_id, title)
@@ -2418,12 +2581,15 @@ async def process_entry(entry, flag: str):
     if not brand:
         return
 
+    deal_id = getattr(entry, "id", main_link)
+    target_link = extract_best_link(summary, main_link)
+
+    if is_non_us_deal(title, target_link, summary) or is_non_us_deal(title, main_link):
+        return
+
     discount_pct = extract_discount_pct(title, summary)
     fixed_disc, fixed_cur = extract_discount_fixed(title, summary)
     promo_code = extract_promo_code(title, summary)
-
-    deal_id = getattr(entry, "id", main_link)
-    target_link = extract_best_link(summary, main_link)
 
     # Register RSS promo ONLY if the deal links directly to the brand's official store (never leak 3rd-party store codes)
     is_new_promo = False
@@ -2472,45 +2638,15 @@ async def process_entry(entry, flag: str):
         pass
 
     # Insert into DB first to get row_id for deep-link "➕ Отслеживать" button
-    deal_row_id = None
-    try:
-        try:
-            ins = await db_exec(
-                lambda: supabase.table("posted_deals")
-                .insert({
-                    "deal_id": deal_id,
-                    "title": title,
-                    "brand": brand,
-                    "url": target_link,
-                    "discount_pct": effective_discount,
-                    "image_url": image_url,
-                    "price": price,
-                })
-                .execute()
-            )
-        except Exception:
-            try:
-                ins = await db_exec(
-                    lambda: supabase.table("posted_deals")
-                    .insert({
-                        "deal_id": deal_id,
-                        "title": title,
-                        "brand": brand,
-                        "url": target_link,
-                        "discount_pct": effective_discount,
-                    })
-                    .execute()
-                )
-            except Exception:
-                ins = await db_exec(
-                    lambda: supabase.table("posted_deals")
-                    .insert({"deal_id": deal_id, "title": title, "brand": brand, "url": target_link})
-                    .execute()
-                )
-        if ins.data:
-            deal_row_id = ins.data[0].get("id")
-    except Exception as e:
-        logger.error("⚠️ Ошибка сохранения posted_deals: %s", e)
+    deal_row_id = await save_posted_deal(
+        deal_id=deal_id,
+        title=title,
+        brand=brand,
+        url=target_link,
+        discount_pct=effective_discount,
+        image_url=image_url,
+        price=price,
+    )
 
     price_with_multi = format_price_multi(price)
     disc_badge = f"🔥 <b>Скидка -{effective_discount}%</b>\n" if (effective_discount and effective_discount > 0) else ""
@@ -2631,13 +2767,18 @@ SHOPIFY_SALE_STORES: list[tuple[str, str, str, str]] = [
     ("Bodega", "bodega", "https://bdgastore.com", "https://bdgastore.com/collections/sale/products.json?limit=50"),
     ("ExtraButter", "extrabutter", "https://extrabutterny.com", "https://extrabutterny.com/collections/sale/products.json?limit=50"),
     ("PackerShoes", "packer", "https://packershoes.com", "https://packershoes.com/collections/sale/products.json?limit=50"),
-    ("OnenessBoutique", "oneness", "https://www.onenessboutique.com", "https://www.onenessboutique.com/collections/sale/products.json?limit=50"),
+    ("ShopNiceKicks", "shopnicekicks", "https://shopnicekicks.com", "https://shopnicekicks.com/collections/sale/products.json?limit=50"),
+    ("ShoePalace", "shoepalace", "https://www.shoepalace.com", "https://www.shoepalace.com/collections/sale/products.json?limit=50"),
+    ("Undefeated", "undefeated", "https://undefeated.com", "https://undefeated.com/collections/sale/products.json?limit=50"),
+    ("Corporate", "corporate", "https://corporategotem.com", "https://corporategotem.com/collections/sale/products.json?limit=50"),
+    ("CRSVR", "crsvr", "https://crsvr.com", "https://crsvr.com/collections/sale/products.json?limit=50"),
 ]
 
 SIXPM_BRAND_SEARCHES = [
     "ugg", "nike", "new balance", "adidas", "asics",
     "the north face", "under armour", "calvin klein",
     "tommy hilfiger", "levis", "hoka", "salomon",
+    "saucony", "puma", "converse",
 ]
 
 
@@ -2693,7 +2834,7 @@ async def scan_nike_sale() -> list[dict]:
 
 
 async def scan_shopify_stores_sale() -> list[dict]:
-    """Scan US Shopify sneaker/fashion outlets (Shoebacca, DTLR, Sneaker Politics, Bodega, Extra Butter, Packer, Oneness)."""
+    """Scan US Shopify sneaker/fashion outlets (Shoebacca, DTLR, Sneaker Politics, Bodega, Extra Butter, Packer, ShopNiceKicks, ShoePalace, Undefeated, Corporate, CRSVR)."""
     deals: list[dict] = []
     seen_keys: set[str] = set()
     try:
@@ -2773,16 +2914,20 @@ async def scan_zappos_family_sale(base_host: str, store_name: str, id_prefix: st
                         continue
                     d = json.loads(m.group(1))
                     items = (d.get("products") or {}).get("list") or []
-                    for it in items[:15]:
+                    # Sort all returned items by actual percentOff desc since site sort param isn't always honored
+                    def _item_pct(x: dict) -> int:
+                        raw = str(x.get("percentOff") or "").replace("%", "").strip()
+                        return int(raw) if raw.isdigit() else 0
+                    items = sorted(items, key=_item_pct, reverse=True)
+                    for it in items:
+                        disc = _item_pct(it)
+                        if disc < max(MIN_DISCOUNT_PCT, 40):
+                            break
                         b_name = clean_text(it.get("brandName") or "")
                         p_name = clean_text(it.get("productName") or "")
                         full_title = f"{b_name} {p_name}".strip()
                         brand = find_matched_brand(full_title)
                         if not brand:
-                            continue
-                        pct_raw = str(it.get("percentOff") or "").replace("%", "").strip()
-                        disc = int(pct_raw) if pct_raw.isdigit() else 0
-                        if disc < 45:
                             continue
                         price_str = clean_text(it.get("price") or "")
                         orig_str = clean_text(it.get("originalPrice") or "")
@@ -2825,7 +2970,7 @@ async def publish_direct_deal(deal: dict) -> bool:
     deal_id = deal["deal_id"]
     flag = f"🇺🇸 [США / US] • {deal['store']}"
 
-    if STOP_WORDS_REGEX.search(title):
+    if STOP_WORDS_REGEX.search(title) or is_non_us_deal(title, target_link):
         return False
 
     should_post, is_sniper = evaluate_sniper_deal(title, price, disc, flag)
@@ -2848,46 +2993,16 @@ async def publish_direct_deal(deal: dict) -> bool:
         except Exception:
             pass
 
-    deal_row_id = None
-    try:
-        try:
-            ins = await db_exec(
-                lambda: supabase.table("posted_deals")
-                .insert({
-                    "deal_id": deal_id,
-                    "title": title,
-                    "brand": brand,
-                    "url": target_link,
-                    "discount_pct": disc,
-                    "image_url": image_url,
-                    "price": price,
-                    "orig_price": deal.get("orig_price"),
-                })
-                .execute()
-            )
-        except Exception:
-            try:
-                ins = await db_exec(
-                    lambda: supabase.table("posted_deals")
-                    .insert({
-                        "deal_id": deal_id,
-                        "title": title,
-                        "brand": brand,
-                        "url": target_link,
-                        "discount_pct": disc,
-                    })
-                    .execute()
-                )
-            except Exception:
-                ins = await db_exec(
-                    lambda: supabase.table("posted_deals")
-                    .insert({"deal_id": deal_id, "title": title, "brand": brand, "url": target_link})
-                    .execute()
-                )
-        if ins.data:
-            deal_row_id = ins.data[0].get("id")
-    except Exception as e:
-        logger.error("⚠️ Ошибка сохранения direct deal: %s", e)
+    deal_row_id = await save_posted_deal(
+        deal_id=deal_id,
+        title=title,
+        brand=brand,
+        url=target_link,
+        discount_pct=disc,
+        image_url=image_url,
+        price=price,
+        orig_price=deal.get("orig_price"),
+    )
 
     price_with_multi = format_price_multi(price)
     orig_part = f" (было {esc(deal['orig_price'])})" if deal.get("orig_price") else ""
@@ -2904,7 +3019,7 @@ async def publish_direct_deal(deal: dict) -> bool:
         sp = ACTIVE_STORE_PROMOS.get(store_key)
         if sp and (now_ts - sp["ts"]) < PROMO_TTL_SECONDS:
             active_p = sp
-    if not active_p and is_official_brand_url(target_link, brand):
+    if not active_p and is_official_brand_url(brand, target_link):
         bp = ACTIVE_STORE_PROMOS.get(brand.lower())
         if bp and (now_ts - bp["ts"]) < PROMO_TTL_SECONDS:
             active_p = bp
@@ -3333,6 +3448,8 @@ EBAY_OFFICIAL_SELLERS: list[tuple[str, str, str | None, int]] = [
     ("adidas_official", "eBay • Adidas Official", "Adidas", 2),
     ("reebok_official", "eBay • Reebok Official", "Reebok", 1),
     ("official_shoebacca", "eBay • Shoebacca Official", None, 2),
+    ("joesnewbalanceoutlet", "eBay • Joe's NB Outlet", "New Balance", 2),
+    ("officialpumastore", "eBay • Puma Official", "Puma", 1),
 ]
 EBAY_PAGE_CURSOR: dict[str, int] = {}
 _EBAY_TOKEN_CACHE: dict[str, object] = {"token": None, "exp": 0.0}
@@ -3428,7 +3545,7 @@ async def scan_ebay_browse_api() -> list[dict]:
                     if got_seller != seller.lower():
                         continue
                     title = (it.get("title") or "").strip()
-                    if not title or is_kids_item(title):
+                    if not title or STOP_WORDS_REGEX.search(title):
                         continue
                     if "crocs" in title.lower():
                         continue
@@ -3505,6 +3622,12 @@ async def scan_ebay_browse_api() -> list[dict]:
     return deals
 
 
+ACCESSORY_PRIORITY_RE = re.compile(
+    r"\b(?:socks?|cap|caps|hat|hats|beanie|belt|gloves?|scarf|headband|wristband|lanyard)\b",
+    re.IGNORECASE,
+)
+
+
 async def run_direct_store_radar():
     """Periodically scan official US Sale/Clearance catalogs (Nike, Levi's, Shoebacca, 6pm, Zappos, Impact, Rakuten & eBay APIs)."""
     await asyncio.sleep(45)
@@ -3521,14 +3644,25 @@ async def run_direct_store_radar():
                 scan_ebay_browse_api(),
             )
             all_direct = nike_deals + levis_deals + shopify_deals + sixpm_deals + zappos_deals + impact_deals + rakuten_deals + ebay_deals
-            # Rank by highest discount % first so the channel always gets the juiciest finds
-            all_direct.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
+            # Rank non-accessories + highest discount % first so footwear/apparel beat small accessories under caps
+            all_direct.sort(
+                key=lambda d: (0 if ACCESSORY_PRIORITY_RE.search(d.get("title") or "") else 1, d.get("discount_pct") or 0),
+                reverse=True,
+            )
             posted = 0
+            store_posted: Counter[str] = Counter()
+            brand_posted: Counter[str] = Counter()
             for d in all_direct:
-                if posted >= 500:
+                if posted >= 60:
                     break
+                st_key = (d.get("store") or "").lower()
+                br_key = (d.get("brand") or "").lower()
+                if store_posted[st_key] >= MAX_DIRECT_PER_STORE or brand_posted[br_key] >= MAX_DIRECT_PER_BRAND:
+                    continue
                 if await publish_direct_deal(d):
                     posted += 1
+                    store_posted[st_key] += 1
+                    brand_posted[br_key] += 1
             logger.info(
                 "🛍 Прямой сканер US-магазинов: проверено %d (Nike:%d, Levi's:%d, Shopify:%d, 6pm:%d, Zappos:%d, Impact:%d, Rakuten:%d, eBay:%d), опубликовано %d",
                 len(all_direct), len(nike_deals), len(levis_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), len(rakuten_deals), len(ebay_deals), posted,
@@ -3543,7 +3677,8 @@ SERPER_SHOPPING_QUERIES: list[tuple[str, str]] = [
     ("Lacoste", "lacoste official sale men women"),
     ("Adidas", "adidas official sale sneakers apparel"),
     ("New Balance", "joes new balance outlet sale shoes"),
-    ("ASOS", "asos us sale sneakers hoodie jacket"),
+    ("The North Face", "the north face official sale jacket hoodie"),
+    ("Under Armour", "under armour official outlet sale men women"),
     ("JD Sports", "jd sports us sale shoes apparel"),
 ]
 
@@ -3554,7 +3689,8 @@ SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
     "joe's new balance",
     "joes new balance",
     "new balance",
-    "asos",
+    "the north face",
+    "under armour",
     "jd sports",
     "shopsimon",
     "shop simon",
@@ -3563,6 +3699,9 @@ SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
     "finish line",
     "6pm",
     "zappos",
+    "sierra",
+    "rei",
+    "backcountry",
 )
 
 
@@ -3582,8 +3721,10 @@ def resolve_serper_link(source: str, title: str, raw_link: str) -> str:
         return f"https://www.joesnewbalanceoutlet.com/search/?q={q}"
     if "new balance" in s:
         return f"https://www.newbalance.com/search/?q={q}"
-    if "asos" in s:
-        return f"https://www.asos.com/us/search/?q={q}"
+    if "north face" in s:
+        return f"https://www.thenorthface.com/en-us/search/product?q={q}"
+    if "under armour" in s:
+        return f"https://www.underarmour.com/en-us/search/?q={q}"
     if "jd sports" in s:
         return f"https://www.jdsports.com/store/browse/search?q={q}"
     if "simon" in s:
@@ -3596,6 +3737,12 @@ def resolve_serper_link(source: str, title: str, raw_link: str) -> str:
         return f"https://www.footlocker.com/search?query={q}"
     if "finish line" in s:
         return f"https://www.finishline.com/store/browse/search?q={q}"
+    if "sierra" in s:
+        return f"https://www.sierra.com/s~{q}/"
+    if "rei" in s:
+        return f"https://www.rei.com/search?q={q}"
+    if "backcountry" in s:
+        return f"https://www.backcountry.com/Store/catalog/search.jsp?q={q}"
     if "6pm" in s:
         return f"https://www.6pm.com/search?term={q}"
     if "zappos" in s:
@@ -4127,26 +4274,34 @@ def _source_name_from_deal_id(deal_id: str | None) -> str:
         return "Другие"
     low = deal_id.lower()
     mapping = [
-        ("direct:nike:", "Nike.com (прямой)"),
-        ("direct:shoebacca:", "Shoebacca (прямой)"),
-        ("direct:dtlr:", "DTLR (прямой)"),
-        ("direct:sneakerpolitics:", "SneakerPolitics (прямой)"),
-        ("direct:bodega:", "Bodega (прямой)"),
-        ("direct:extrabutter:", "ExtraButter (прямой)"),
-        ("direct:packer:", "PackerShoes (прямой)"),
-        ("direct:oneness:", "Oneness (прямой)"),
-        ("direct:6pm:", "6pm.com (прямой)"),
-        ("direct:zappos:", "Zappos.com (прямой)"),
+        ("direct:nike:", "Nike.com"),
+        ("direct:puma:", "Puma.com US"),
+        ("direct:gap:", "Gap.com US"),
+        ("direct:gapfactory:", "GapFactory.com"),
+        ("direct:oldnavy:", "OldNavy.com"),
+        ("direct:footlocker:", "FootLocker.com"),
+        ("direct:levis:", "Levi.com US"),
+        ("direct:shoebacca:", "Shoebacca"),
+        ("direct:dtlr:", "DTLR"),
+        ("direct:sneakerpolitics:", "SneakerPolitics"),
+        ("direct:bodega:", "Bodega"),
+        ("direct:extrabutter:", "ExtraButter"),
+        ("direct:packer:", "PackerShoes"),
+        ("direct:shopnicekicks:", "ShopNiceKicks"),
+        ("direct:shoepalace:", "ShoePalace"),
+        ("direct:undefeated:", "Undefeated"),
+        ("direct:corporate:", "Corporate"),
+        ("direct:crsvr:", "CRSVR"),
+        ("direct:6pm:", "6pm.com"),
+        ("direct:zappos:", "Zappos.com"),
+        ("ebay:", "eBay US Official"),
+        ("rakuten:", "Rakuten US"),
+        ("serper:", "Google Shopping US"),
+        ("impact:", "Impact US"),
         ("slickdeals", "Slickdeals"),
         ("dealnews", "DealNews"),
         ("sneakersteal", "SneakerSteal"),
-        ("mydealz", "MyDealz (DE)"),
-        ("hotukdeals", "HotUKDeals (UK)"),
-        ("chollometro", "Chollometro (ES)"),
-        ("dealabs", "Dealabs (FR)"),
-        ("pepper.pl", "Pepper (PL)"),
-        ("pepper.it", "Pepper (IT)"),
-        ("reddit", "Reddit"),
+        ("reddit", "Reddit US"),
     ]
     for token, label in mapping:
         if token in low:
@@ -4164,7 +4319,7 @@ async def cmd_stats(message: types.Message, state: FSMContext):
     try:
         res_7d = await db_exec(
             lambda: supabase.table("posted_deals")
-            .select("brand,deal_id,created_at")
+            .select("brand,deal_id,title,url,created_at")
             .gte("created_at", since_7d)
             .limit(1000)
             .execute()
@@ -4177,10 +4332,18 @@ async def cmd_stats(message: types.Message, state: FSMContext):
         await message.answer("⚠️ Ошибка загрузки статистики.", reply_markup=get_main_keyboard())
         return
 
-    rows_7d = res_7d.data or []
+    rows_7d = [
+        r for r in (res_7d.data or [])
+        if not str(r.get("title") or "").startswith("[DEAD]")
+        and not is_non_us_deal(r.get("title") or "", r.get("url") or "")
+    ]
     rows_24h = [r for r in rows_7d if (r.get("created_at") or "") >= since_24h]
-    brand_counts = Counter((r.get("brand") or "Другие") for r in rows_7d).most_common(5)
-    source_counts = Counter(_source_name_from_deal_id(r.get("deal_id")) for r in rows_7d).most_common(5)
+    brand_counts = Counter((r.get("brand") or "Другие") for r in rows_7d).most_common(6)
+    all_source_counts = Counter(_source_name_from_deal_id(r.get("deal_id")) for r in rows_7d)
+    source_counts = all_source_counts.most_common(6)
+
+    monitored_sources = ("Slickdeals", "DealNews", "Puma.com US", "Gap.com US", "GapFactory.com", "OldNavy.com", "Nike.com", "6pm.com", "Shoebacca")
+    silent_sources = [s for s in monitored_sources if all_source_counts.get(s, 0) == 0]
 
     uptime_sec = int(time.time() - BOT_START_TS)
     up_h, up_m = divmod(uptime_sec // 60, 60)
@@ -4190,12 +4353,12 @@ async def cmd_stats(message: types.Message, state: FSMContext):
     mail_status = f"✅ {EMAIL_USER}" if (EMAIL_USER and EMAIL_PASS) else "выкл"
 
     lines = [
-        "📊 <b>Статистика USA Drop Radar</b>\n",
-        f"• Дропов за 24 часа: <b>{len(rows_24h)}</b>",
-        f"• Дропов за 7 дней: <b>{len(rows_7d)}</b>",
+        "📊 <b>Статистика USA Drop Radar (100% US)</b>\n",
+        f"• US-дропов за 24 часа: <b>{len(rows_24h)}</b>",
+        f"• US-дропов за 7 дней: <b>{len(rows_7d)}</b>",
         f"• Твоих товаров в трекере: <b>{len(res_tracked.data or [])}</b>",
         f"• Активных промокодов сегодня: <b>{active_promos_cnt}</b>",
-        f"• RSS-источников: <b>{len(STANDARD_RSS_SOURCES) + len(REDDIT_RSS_SOURCES)}</b>",
+        f"• US RSS-источников: <b>{len(STANDARD_RSS_SOURCES) + len(REDDIT_RSS_SOURCES)}</b>",
         f"• Почта: <code>{esc(mail_status)}</code>",
         f"• Канал сейчас: {quiet_status}",
         f"• Аптайм бота: <b>{up_h}ч {up_m}м</b>",
@@ -4205,9 +4368,11 @@ async def cmd_stats(message: types.Message, state: FSMContext):
         for b, c in brand_counts:
             lines.append(f"  • {esc(b)} — <b>{c}</b>")
     if source_counts:
-        lines.append("\n🌐 <b>Топ площадок (7 дней):</b>")
+        lines.append("\n🌐 <b>Топ US-площадок (7 дней):</b>")
         for s_name, c in source_counts:
             lines.append(f"  • {esc(s_name)} — <b>{c}</b>")
+    if silent_sources:
+        lines.append(f"\n⚠️ <b>0 дропов за 7д:</b> {esc(', '.join(silent_sources))}")
 
     await message.answer("\n".join(lines), reply_markup=get_main_keyboard())
 
@@ -4227,7 +4392,11 @@ async def build_daily_digest_text() -> str | None:
         logger.warning("Digest DB error: %s", e)
         return None
 
-    rows = res.data or []
+    rows = [
+        r for r in (res.data or [])
+        if not str(r.get("title") or "").startswith("[DEAD]")
+        and not is_non_us_deal(r.get("title") or "", r.get("url") or "")
+    ]
     if not rows:
         return None
 
@@ -4235,7 +4404,7 @@ async def build_daily_digest_text() -> str | None:
         pct = row.get("discount_pct")
         if not pct:
             pct = extract_discount_pct(row.get("title") or "", "") or 0
-        usd = price_to_usd(row.get("price"))
+        usd = price_to_usd(format_db_price(row.get("price")))
         price_bonus = -(usd if usd is not None else 999.0)
         return (int(pct), price_bonus)
 
@@ -4255,11 +4424,11 @@ async def build_daily_digest_text() -> str | None:
         return None
 
     today_str = datetime.now(KYIV_TZ).strftime("%d.%m.%Y")
-    lines = [f"🔥 <b>ТОП-{len(picked)} ДРОПОВ ДНЯ ({today_str})</b>\n"]
+    lines = [f"🔥 <b>ТОП-{len(picked)} US-ДРОПОВ ДНЯ ({today_str})</b>\n"]
     for idx, row in enumerate(picked, 1):
         brand = esc(row.get("brand") or "Drop")
         title = esc(row.get("title") or "Скидка")
-        price_str = row.get("price") or ""
+        price_str = format_db_price(row.get("price")) or ""
         pct = row.get("discount_pct") or extract_discount_pct(row.get("title") or "", "")
         pct_tag = f" <b>(-{pct}%)</b>" if pct else ""
         price_tag = f" — <code>{esc(format_price_multi(price_str))}</code>" if price_str else ""
@@ -4271,7 +4440,7 @@ async def build_daily_digest_text() -> str | None:
         else:
             lines.append(f"{idx}. <b>[{brand}]</b> {title}{pct_tag}{price_tag}")
 
-    lines.append("\n<i>Все актуальные скидки — выше в ленте ⬆️</i>")
+    lines.append("\n<i>Все актуальные US-скидки — выше в ленте ⬆️</i>")
     return "\n".join(lines)
 
 

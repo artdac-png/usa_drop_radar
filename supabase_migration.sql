@@ -7,10 +7,28 @@ ALTER TABLE tracked_items
   ADD COLUMN IF NOT EXISTS available_sizes JSONB DEFAULT '[]'::jsonb,
   ADD COLUMN IF NOT EXISTS target_sizes JSONB DEFAULT '[]'::jsonb;
 
--- 2. Ссылка и процент скидки в posted_deals (для /search, /stats, дайджеста дня и кнопки «➕ Отслеживать»)
+-- 2. Ссылка, скидка, фото, цены в posted_deals (для /search, /stats, дайджеста, витрины и кнопки «➕ Отслеживать»)
 ALTER TABLE posted_deals
   ADD COLUMN IF NOT EXISTS url TEXT,
-  ADD COLUMN IF NOT EXISTS discount_pct INTEGER;
+  ADD COLUMN IF NOT EXISTS discount_pct INTEGER,
+  ADD COLUMN IF NOT EXISTS image_url TEXT,
+  ADD COLUMN IF NOT EXISTS orig_price TEXT;
+
+-- Безопасно переводим posted_deals.price из numeric в TEXT (идемпотентно)
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM information_schema.columns
+    WHERE table_schema = 'public'
+      AND table_name = 'posted_deals'
+      AND column_name = 'price'
+      AND data_type <> 'text'
+  ) THEN
+    ALTER TABLE posted_deals
+      ALTER COLUMN price TYPE TEXT
+      USING CASE WHEN price IS NULL THEN NULL ELSE '$' || price::TEXT END;
+  END IF;
+END $$;
 
 -- 3. Таблица личных алертов по ключевым словам (/alert)
 CREATE TABLE IF NOT EXISTS user_alerts (

@@ -11,6 +11,7 @@ import os
 import re
 import sys
 import time
+from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import parse_qs, urlparse
@@ -35,6 +36,8 @@ CHANNEL_ID = os.getenv("CHANNEL_ID", "").strip()
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip()
 SUPABASE_KEY = os.getenv("SUPABASE_KEY", "").strip()
 US_PROXY_URL = os.getenv("US_PROXY_URL", "").strip()
+BROWSER_MAX_PER_STORE = int(os.getenv("BROWSER_MAX_PER_STORE", "8"))
+BROWSER_MAX_PER_BRAND = int(os.getenv("BROWSER_MAX_PER_BRAND", "10"))
 
 if not all([BOT_TOKEN, CHANNEL_ID, SUPABASE_URL, SUPABASE_KEY]):
     logger.warning("⚠️ Не заданы секреты BOT_TOKEN / CHANNEL_ID / SUPABASE_URL / SUPABASE_KEY. Пропускаю запуск.")
@@ -89,7 +92,7 @@ TARGETS = [
         "prefix": "gapfactory",
         "brand_prefix": "Gap Factory",
         "promo_key": "gapfactory",
-        "url": "https://www.gapfactory.com/browse/clearance/women?cid=1092772",
+        "url": "https://www.gapfactory.com/browse/category.do?cid=1092772",
         "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
     {
@@ -97,7 +100,7 @@ TARGETS = [
         "prefix": "gapfactory",
         "brand_prefix": "Gap Factory",
         "promo_key": "gapfactory",
-        "url": "https://www.gapfactory.com/browse/clearance/men?cid=1092771",
+        "url": "https://www.gapfactory.com/browse/category.do?cid=1092771",
         "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
     {
@@ -117,6 +120,22 @@ TARGETS = [
         "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
     {
+        "store": "OldNavy.com",
+        "prefix": "oldnavy",
+        "brand_prefix": "Old Navy",
+        "promo_key": "oldnavy",
+        "url": "https://oldnavy.gap.com/browse/category.do?cid=96964",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "OldNavy.com",
+        "prefix": "oldnavy",
+        "brand_prefix": "Old Navy",
+        "promo_key": "oldnavy",
+        "url": "https://oldnavy.gap.com/browse/category.do?cid=97035",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
         "store": "FootLocker.com",
         "prefix": "footlocker",
         "brand_prefix": None,
@@ -133,6 +152,7 @@ STORE_PROMO_CONFIG = {
     "puma": {"cf": "us.puma.com", "cart": "https://us.puma.com/us/en/cart"},
     "gapfactory": {"cf": "gapfactory.com", "cart": "https://www.gapfactory.com/shopping-bag"},
     "gap": {"cf": "gap.com", "cart": "https://www.gap.com/shopping-bag"},
+    "oldnavy": {"cf": "oldnavy.com", "cart": "https://oldnavy.gap.com/shopping-bag"},
     "footlocker": {"cf": "footlocker.com", "cart": "https://www.footlocker.com/cart"},
 }
 
@@ -160,10 +180,12 @@ EXTRACT_COUPONFOLLOW_JS = """
 () => {
   const codes = [];
   const seen = new Set();
-  const nodes = document.querySelectorAll("[data-clipboard-text], [data-code], .code, [class*='coupon-code' i], [class*='promo-code' i]");
+  const nodes = document.querySelectorAll("[data-clipboard-text], input[readonly][value], .coupon-code, [class*='promo-code' i]");
   for (const el of nodes) {
-    const raw = (el.getAttribute("data-clipboard-text") || el.getAttribute("data-code") || el.innerText || "").trim().toUpperCase();
-    if (/^[A-Z0-9]{4,16}$/.test(raw) && !seen.has(raw)) {
+    const attrVal = el.getAttribute("data-clipboard-text") || el.getAttribute("value") || "";
+    const txtVal = (el.innerText || "").trim();
+    const raw = (attrVal || txtVal).trim().toUpperCase();
+    if (/^[A-Z0-9]{4,16}$/.test(raw) && raw !== "TRUE" && raw !== "FALSE" && !seen.has(raw)) {
       seen.add(raw);
       codes.push(raw);
     }
@@ -204,11 +226,13 @@ EXTRACT_CARDS_JS = """
     }
     cards = Array.from(parents);
   }
+  const isProductHref = (h) => /\\/(?:pd|p|prd|product|products|itm)\\/|product\\.do\\?.*pid=/i.test(h);
   for (const card of cards) {
-    const a = card.querySelector("a[href*='/itm/']") || card.querySelector("a[href]") || (card.tagName === "A" ? card : null);
+    const a = card.querySelector("a[href*='/product/'], a[href*='/pd/'], a[href*='product.do'], a[href*='/itm/']") || card.querySelector("a[href]") || (card.tagName === "A" ? card : null);
     if (!a) continue;
     const href = a.href;
     if (!href || seen.has(href) || href.includes("/itm/123456")) continue;
+    if (/\\/category\\/|\\/collections?\\//i.test(href) && !isProductHref(href)) continue;
     const text = (card.innerText || "").replace(/\\s+/g, " ").trim();
     if (!text || text.length < 6 || text.startsWith("Shop on eBay")) continue;
     const prices = text.match(/\\$\\d+(?:\\.\\d{2})?/g) || [];
@@ -231,10 +255,13 @@ EXTRACT_CARDS_JS = """
 """
 
 BAD_PROMO_CODES = {
-    "OFF", "SALE", "CODE", "EXTRA", "SAVE", "DEAL", "FREE", "SHIP", "SHIPPING",
+    "OFF", "SALE", "CODE", "EXTRA", "SAVE", "DEAL", "DEALS", "FREE", "SHIP", "SHIPPING",
     "CART", "BAG", "NOW", "ONLY", "TODAY", "SHOP", "ONLINE", "STORE", "APPLY",
     "APPLIED", "EXCLUSIONS", "DETAILS", "TERMS", "VALID", "MORE", "ALL", "SELECT",
-    "ITEMS", "STYLES", "WITH", "PROMO", "COUPON", "DISCOUNT", "SAVINGS", "CHECKOUT",
+    "ITEMS", "STYLES", "WITH", "PROMO", "COUPON", "COUPONS", "DISCOUNT", "SAVINGS", "CHECKOUT",
+    "SEE", "TRUE", "FALSE", "SHOW", "COPY", "GET", "VIEW", "CLICK", "REVEAL", "UNLOCK",
+    "NULL", "NONE", "UNDEFINED", "OFFER", "SITEWIDE", "VERIFIED", "POPULAR", "EXCLUSIVE",
+    "LIMITED", "PERCENT", "CODES", "HERE",
 }
 
 
@@ -586,7 +613,7 @@ def is_already_posted(deal_id: str, title: str, brand: str, url: str, new_price:
         since_iso = (datetime.now(timezone.utc) - timedelta(days=bot_main.DEAL_DEDUP_DAYS)).isoformat()
         recent = (
             supabase.table("posted_deals")
-            .select("title,url")
+            .select("title,url,price")
             .eq("brand", brand)
             .gte("created_at", since_iso)
             .order("id", desc=True)
@@ -600,10 +627,22 @@ def is_already_posted(deal_id: str, title: str, brand: str, url: str, new_price:
             same_u = bool(norm_u and row.get("url") and bot_main.normalize_url_for_dedup(row["url"]) == norm_u)
             same_t = bool(row.get("title") and bot_main.is_similar_product(title, row["title"]))
             if same_u or same_t:
+                prev_price = bot_main.format_db_price(row.get("price"))
+                if bot_main.is_price_drop(prev_price, new_price):
+                    return False, prev_price
                 return True, None
     except Exception as e:
         logger.warning("is_already_posted warning: %s", e)
     return False, None
+
+
+def _is_product_sample_url(url: str) -> bool:
+    u = (url or "").lower()
+    if not u.startswith("http"):
+        return False
+    if "/category/" in u or "/collections/" in u:
+        return False
+    return any(tok in u for tok in ("/pd/", "/p/", "/product/", "/products/", "product.do", "/itm/"))
 
 
 async def _scan_target_list(
@@ -643,7 +682,10 @@ async def _scan_target_list(
                 page_promo = db_promos[promo_key]
 
             if raw_cards and promo_key and promo_key not in store_samples:
-                store_samples[promo_key] = raw_cards[0]["url"]
+                for rc in raw_cards:
+                    if _is_product_sample_url(rc.get("url", "")):
+                        store_samples[promo_key] = rc["url"]
+                        break
 
             promo_log = (
                 f" | 🎟 {page_promo['code']} (-{page_promo['pct']}%)"
@@ -842,10 +884,16 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                 logger.info("🔎 Rakuten Live Verify: стартую со страницы %d", rot_page)
                 rakuten_raw = await bot_main.scan_rakuten_api(include_products=True)
                 rakuten_raw.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
-                checked = live_cnt = dead_cnt = blocked_cnt = 0
+                checked = live_cnt = dead_cnt = blocked_cnt = skipped_host_cnt = 0
+                blocked_hosts: Counter[str] = Counter()
                 for rd in rakuten_raw:
                     if checked >= 25:
                         break
+                    murl_list = parse_qs(urlparse(rd["url"]).query).get("murl")
+                    target_host = urlparse(murl_list[0]).netloc.lower() if murl_list else urlparse(rd["url"]).netloc.lower()
+                    if target_host and blocked_hosts[target_host] >= 3:
+                        skipped_host_cnt += 1
+                        continue
                     flag = f"🇺🇸 [США / US] • {rd['store']}"
                     should_post, _ = bot_main.evaluate_sniper_deal(rd["title"], rd["price"], rd.get("discount_pct"), flag)
                     if not should_post:
@@ -891,9 +939,11 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                             pass
                     else:
                         blocked_cnt += 1
+                        if target_host:
+                            blocked_hosts[target_host] += 1
                 logger.info(
-                    "🔎 Rakuten Live Verify: всего в фиде %d | проверено %d -> ✅ живых: %d | ❌ мёртвых (404/OOS): %d | ⛔ 403/блок: %d",
-                    len(rakuten_raw), checked, live_cnt, dead_cnt, blocked_cnt,
+                    "🔎 Rakuten Live Verify: всего в фиде %d | проверено %d (пропущено по блок-хостам: %d) -> ✅ живых: %d | ❌ мёртвых (404/OOS): %d | ⛔ 403/блок: %d",
+                    len(rakuten_raw), checked, skipped_host_cnt, live_cnt, dead_cnt, blocked_cnt,
                 )
             except Exception as e:
                 logger.warning("⚠️ Rakuten Live Verify ошибка: %s", e)
@@ -930,18 +980,63 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
     return final_deals
 
 
+def save_posted_deal_sync(d: dict, disc: int | None) -> int | None:
+    """Insert into posted_deals preserving image_url/orig_price/price across both TEXT and legacy NUMERIC price columns."""
+    price_str = d.get("eval_price") or d.get("price")
+    base_payload = {
+        "deal_id": d["deal_id"],
+        "title": d["title"],
+        "brand": d["brand"],
+        "url": d["url"],
+        "discount_pct": disc,
+    }
+    attempts = (
+        {**base_payload, "image_url": d.get("image_url"), "price": price_str, "orig_price": d.get("orig_price")},
+        {**base_payload, "image_url": d.get("image_url"), "price": bot_main._extract_numeric_price(price_str), "orig_price": d.get("orig_price")},
+        base_payload,
+        {"deal_id": d["deal_id"], "title": d["title"], "brand": d["brand"]},
+    )
+    last_err: Exception | None = None
+    for payload in attempts:
+        try:
+            ins = supabase.table("posted_deals").insert(payload).execute()
+            if ins.data:
+                return ins.data[0].get("id")
+            return None
+        except Exception as e:
+            last_err = e
+    if last_err:
+        logger.warning("DB insert warning: %s", last_err)
+    return None
+
+
 async def run() -> None:
     async with aiohttp.ClientSession() as session:
         await fetch_rates(session)
         bot_username = await get_bot_username(session)
         db_promos = load_active_promos_from_db()
         deals = await scrape_store_cards(db_promos)
-        deals.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
+        # Prioritize non-accessories (shoes, outerwear, hoodies, apparel) + deepest discount % first
+        deals.sort(
+            key=lambda d: (
+                0 if bot_main.ACCESSORY_PRIORITY_RE.search(d.get("title") or "") else 1,
+                d.get("discount_pct") or 0,
+            ),
+            reverse=True,
+        )
 
         posted = 0
+        store_posted: Counter[str] = Counter()
+        brand_posted: Counter[str] = Counter()
         for d in deals:
-            if posted >= 500:
+            if posted >= 40:
                 break
+            if bot_main.is_non_us_deal(d.get("title") or "", d.get("url") or ""):
+                continue
+            st_key = (d.get("store") or "").lower()
+            br_key = (d.get("brand") or "").lower()
+            if store_posted[st_key] >= BROWSER_MAX_PER_STORE or brand_posted[br_key] >= BROWSER_MAX_PER_BRAND:
+                continue
             flag = f"🇺🇸 [США / US] • {d['store']}"
             disc = d.get("discount_pct")
             should_post, is_sniper = bot_main.evaluate_sniper_deal(d["title"], d["eval_price"], disc, flag)
@@ -951,50 +1046,7 @@ async def run() -> None:
             if already:
                 continue
 
-            row_id = None
-            try:
-                try:
-                    ins = (
-                        supabase.table("posted_deals")
-                        .insert({
-                            "deal_id": d["deal_id"],
-                            "title": d["title"],
-                            "brand": d["brand"],
-                            "url": d["url"],
-                            "discount_pct": disc,
-                            "image_url": d.get("image_url"),
-                            "price": d.get("eval_price") or d.get("price"),
-                            "orig_price": d.get("orig_price"),
-                        })
-                        .execute()
-                    )
-                except Exception:
-                    try:
-                        ins = (
-                            supabase.table("posted_deals")
-                            .insert({
-                                "deal_id": d["deal_id"],
-                                "title": d["title"],
-                                "brand": d["brand"],
-                                "url": d["url"],
-                                "discount_pct": disc,
-                            })
-                            .execute()
-                        )
-                    except Exception:
-                        ins = (
-                            supabase.table("posted_deals")
-                            .insert({
-                                "deal_id": d["deal_id"],
-                                "title": d["title"],
-                                "brand": d["brand"],
-                            })
-                            .execute()
-                        )
-                if ins.data:
-                    row_id = ins.data[0].get("id")
-            except Exception as e:
-                logger.warning("DB insert warning: %s", e)
+            row_id = save_posted_deal_sync(d, disc)
 
             price_multi = bot_main.format_price_multi(d["price"])
             orig_part = f" (было {html.escape(d['orig_price'])})" if d.get("orig_price") else ""
@@ -1048,6 +1100,8 @@ async def run() -> None:
             if await send_telegram_deal(session, post_text, d.get("image_url"), kb, silent=bot_main.is_quiet_hours()):
                 logger.info("✅ Опубликовано [%s]: %s (%s, -%s%%)", d["store"], d["title"][:60], d["eval_price"], disc or "?")
                 posted += 1
+                store_posted[st_key] += 1
+                brand_posted[br_key] += 1
                 await asyncio.sleep(3.2)
 
         logger.info("🏁 Готово: найдено %d кандидатов, опубликовано %d", len(deals), posted)
