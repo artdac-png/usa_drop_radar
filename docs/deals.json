@@ -1,7 +1,84 @@
 {
-  "updated_at": "2026-12-16T19:09:07.215498+00:00",
+  "updated_at": "2026-12-17T00:05:18.325943+00:00",
   "count": 90,
   "deals": [
+    {
+      "id": 4198,
+      "title": "[CB] Nike Air Max Alpha Trainer 6 / PRM • 6 Farben •38 - 49.5 | ab 48,98€ - 49,83€",
+      "brand": "Nike",
+      "url": "https://kartenwelt.penny.de/zalando-geschenkkarte.html",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T23:45:20.976535+00:00"
+    },
+    {
+      "id": 4197,
+      "title": "Calvin Klein Men's Monologo Fleece Sweatshirt",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/search?q=Calvin+Klein+Men%27s+Monologo+Fleece+Sweatshirt",
+      "discount_pct": 60,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T23:09:34.638429+00:00"
+    },
+    {
+      "id": 4196,
+      "title": "LFC adidas 25/26 Away Socks, Size 2-8 (90p for members)",
+      "brand": "Adidas",
+      "url": "https://www.hotukdeals.com/deals/lfc-adidas-2526-away-socks-size-2-8-90p-for-members-5067003?utm_source=rss&utm_medium=rss&utm_campaign=group-sports-fitness&utm_content=lfc-adidas-2526-away-socks-size-2-8-90p-for-members-5067003",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T21:22:59.28108+00:00"
+    },
+    {
+      "id": 4195,
+      "title": "Levi's Men's Ss Original Housemark Tee- Core Chesthit Logo T-Shirt XL",
+      "brand": "Levi's",
+      "url": "https://www.hotukdeals.com/deals/levis-mens-ss-original-housemark-tee-core-chesthit-logo-t-shirt-5066981?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=levis-mens-ss-original-housemark-tee-core-chesthit-logo-t-shirt-5066981",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T21:00:57.273763+00:00"
+    },
+    {
+      "id": 4194,
+      "title": "Salomon Men's Alphaglide GORE-TEX Trail Running Shoes, Size 12",
+      "brand": "Salomon",
+      "url": "https://www.hotukdeals.com/deals/salomon-mens-alphaglide-gore-tex-trail-running-shoes-size-12-5066961?utm_source=rss&utm_medium=rss&utm_campaign=group-sports-fitness&utm_content=salomon-mens-alphaglide-gore-tex-trail-running-shoes-size-12-5066961",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T20:38:36.672741+00:00"
+    },
+    {
+      "id": 4193,
+      "title": "adidas Men's ALL SZN French Terry Regular Tapered Pants (Black) $21",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20543412-adidas-men-s-all-szn-french-terry-regular-tapered-pants-black-21?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T20:15:22.273057+00:00"
+    },
+    {
+      "id": 4192,
+      "title": "adidas Runfalcon 6 Cloudfoam Men's Running Shoes 8UK",
+      "brand": "Adidas",
+      "url": "https://www.hotukdeals.com/deals/adidas-runfalcon-6-cloudfoam-running-shoes-5066937?utm_source=rss&utm_medium=rss&utm_campaign=group-sports-fitness&utm_content=adidas-runfalcon-6-cloudfoam-running-shoes-5066937",
+      "discount_pct": null,
+      "image_url": null,
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-16T19:53:34.62524+00:00"
+    },
     {
       "id": 4191,
       "title": "PUMA GV Special Suede Warm White-Vapor Gray Unisex Sneakers",
@@ -344,28 +421,6 @@
       "created_at": "2026-12-16T03:14:36.524911+00:00"
     },
     {
-      "id": 4127,
-      "title": "adidas Men's 3-Stripes Full-Zip Puffer Jacket Sm to XXL - Black $29.99 + Free Shipping",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20537124-adidas-men-s-3-stripes-full-zip-puffer-jacket-sm-to-xxl-black-29-99-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T03:02:29.219593+00:00"
-    },
-    {
-      "id": 4126,
-      "title": "adidas men Future Icons 3-Stripes Shorts (2 Colors) from $13.6",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20538849-adidas-men-future-icons-3-stripes-shorts-2-colors-from-13-6?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-16T02:18:09.06933+00:00"
-    },
-    {
       "id": 4125,
       "title": "Saucony Triumph 24 Men's Running Shoes (White/Tranquil, sizes 8, 10 & 11) - £67.49 at John Lewis",
       "brand": "Saucony",
@@ -397,17 +452,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-16T00:28:29.101169+00:00"
-    },
-    {
-      "id": 4122,
-      "title": "adidas men Duramo 10 Running Shoes (3 Colors) $26.4",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20536485-adidas-men-duramo-10-running-shoes-3-colors-26-4?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-15T23:11:20.562427+00:00"
     },
     {
       "id": 4121,
@@ -685,17 +729,6 @@
       "created_at": "2026-12-15T00:45:21.902216+00:00"
     },
     {
-      "id": 4026,
-      "title": "[BS] Nike Tennis Classic aus Leder Gr 35,5 bis 44,5 für 31,99€ + Versand • Shox Z 37,59€ +V • adidas Originals Busenitz Vulc 2 26,39 +V",
-      "brand": "Nike",
-      "url": "https://www.bestsecret.com/product.htm?code=40998566&colorCode=001543904",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-15T00:12:52.291091+00:00"
-    },
-    {
       "id": 4025,
       "title": "Calvin Klein Men's Cotton Stretch 3 Pack Low Rise",
       "brand": "Calvin Klein",
@@ -958,39 +991,6 @@
       "price": null,
       "orig_price": null,
       "created_at": "2026-12-13T11:05:45.715077+00:00"
-    },
-    {
-      "id": 3919,
-      "title": "[Zalando] Lacoste T-Clip Set 225 Herren Leder-Sneaker in Weiß/Schwarz",
-      "brand": "Lacoste",
-      "url": "https://www.mydealz.de/deals/zalando-lacoste-t-clip-set-225-herren-leder-sneaker-in-weissschwarz-2894462?utm_source=rss&utm_medium=rss&utm_campaign=group-sneaker&utm_content=zalando-lacoste-t-clip-set-225-herren-leder-sneaker-in-weissschwarz-2894462",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-13T06:02:52.345465+00:00"
-    },
-    {
-      "id": 3869,
-      "title": "£20 Bonus on £80+ Spend at New Balance - First 1000 Opt Ins",
-      "brand": "New Balance",
-      "url": "https://www.hotukdeals.com/deals/ps20-bonus-on-ps80-spend-at-new-balance-first-1000-opt-ins-5063394?utm_source=rss&utm_medium=rss&utm_campaign=group-trainers&utm_content=ps20-bonus-on-ps80-spend-at-new-balance-first-1000-opt-ins-5063394",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-13T00:13:01.077886+00:00"
-    },
-    {
-      "id": 3867,
-      "title": "Under Armour Mens Woven Tracksuit Bottoms - Khaki",
-      "brand": "Under Armour",
-      "url": "https://www.hotukdeals.com/deals/under-armour-mens-woven-tracksuit-bottoms-khaki-5063290?utm_source=rss&utm_medium=rss&utm_campaign=group-fashion&utm_content=under-armour-mens-woven-tracksuit-bottoms-khaki-5063290",
-      "discount_pct": null,
-      "image_url": null,
-      "price": null,
-      "orig_price": null,
-      "created_at": "2026-12-12T19:50:51.892176+00:00"
     }
   ]
 }
