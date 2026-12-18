@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-18T20:50:57.551018+00:00",
+  "updated_at": "2026-12-18T21:09:43.281370+00:00",
   "count": 90,
   "promos": [
     {
@@ -22,6 +22,182 @@
     }
   ],
   "deals": [
+    {
+      "id": 5089,
+      "title": "adidas x Coca-Cola Women's Samba OG Shoes for $27 + free shipping",
+      "brand": "Adidas",
+      "url": "https://www.dealnews.com/adidas-x-Coca-Cola-Womens-Samba-OG-Shoes-for-27-free-shipping/22516391.html?iref=rss-c202",
+      "discount_pct": null,
+      "image_url": "https://d.dlnws.com/64599/1797626699-product-trimmed.jpg?h=433&w=496",
+      "price": "$27",
+      "orig_price": null,
+      "created_at": "2026-12-18T21:03:32.991841+00:00"
+    },
+    {
+      "id": 5088,
+      "title": "PUMA  X Harry Potter Palermo Lace Up  Mens Green Sneakers Casual Shoes 40121001",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407307387481",
+      "discount_pct": 39,
+      "image_url": "https://i.ebayimg.com/images/g/GsIAAeSwTQNq~ZeJ/s-l1600.jpg",
+      "price": "$54.95",
+      "orig_price": "$90.00",
+      "created_at": "2026-12-18T20:53:09.033344+00:00"
+    },
+    {
+      "id": 5087,
+      "title": "adidas End of Year Men's Accessories Deals: Up to 60% off + extra 30% off + Free shipping",
+      "brand": "Adidas",
+      "url": "https://www.dealnews.com/adidas-End-of-Year-Mens-Accessories-Deals-Up-to-60-off-extra-30-off-Free-shipping/22516381.html?iref=rss-c202",
+      "discount_pct": 65,
+      "image_url": "https://d.dlnws.com/64599/1797625869-phnm_backpack_blue_kl2399_00_plp_standard.avif?h=766&w=766",
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-18T20:53:07.199612+00:00"
+    },
+    {
+      "id": 5086,
+      "title": "PUMA Super Liga Og Retro Lace Up  Mens Black, White Sneakers Casual Shoes 356999",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407379878526",
+      "discount_pct": 41,
+      "image_url": "https://i.ebayimg.com/images/g/0EcAAeSwf85rDhPs/s-l1600.jpg",
+      "price": "$49.95",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-18T20:53:03.452732+00:00"
+    },
+    {
+      "id": 5085,
+      "title": "adidas End of Year Sale: Up to 70% off + extra 30% off + Free shipping",
+      "brand": "Adidas",
+      "url": "https://www.dealnews.com/adidas-End-of-Year-Sale-Up-to-70-off-extra-30-off-Free-shipping/22516390.html?iref=rss-c202",
+      "discount_pct": 70,
+      "image_url": "https://d.dlnws.com/64599/1797626376-product-trimmed.jpg?h=528&w=831",
+      "price": null,
+      "orig_price": null,
+      "created_at": "2026-12-18T20:53:02.984276+00:00"
+    },
+    {
+      "id": 5084,
+      "title": "PUMA St Miler Retro Run Lace Up  Mens Beige Sneakers Casual Shoes 40266602",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407303062210",
+      "discount_pct": 46,
+      "image_url": "https://i.ebayimg.com/images/g/PHkAAeSwMmFq~zEF/s-l1600.jpg",
+      "price": "$34.95",
+      "orig_price": "$65.00",
+      "created_at": "2026-12-18T20:52:58.896186+00:00"
+    },
+    {
+      "id": 5083,
+      "title": "PUMA Easy Rider Seaside Drills Embroidered Lace Up  Womens Grey Sneakers Casual",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407307053543",
+      "discount_pct": 50,
+      "image_url": "https://i.ebayimg.com/images/g/rFcAAeSwbNJrIpw1/s-l1600.jpg",
+      "price": "$49.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-18T20:52:53.070343+00:00"
+    },
+    {
+      "id": 5082,
+      "title": "adidas Men's Terrex Anylander Rain.Rdy Hiking Shoes (Wonder Steel / Grey Three / Core Black) $52.5",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20556243-adidas-men-s-terrex-anylander-rain-rdy-hiking-shoes-wonder-steel-grey-three-core-black-52-5?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22994952.thumb",
+      "price": "$52.5",
+      "orig_price": null,
+      "created_at": "2026-12-18T20:52:44.971799+00:00"
+    },
+    {
+      "id": 5081,
+      "title": "adidas Gazelle  Mens Size 8 D Sneakers Casual Shoes BB5497",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407299261506",
+      "discount_pct": 55,
+      "image_url": "https://i.ebayimg.com/images/g/C2sAAeSw2ZxrBEQb/s-l1600.jpg",
+      "price": "$44.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-18T20:52:42.599474+00:00"
+    },
+    {
+      "id": 5080,
+      "title": "adidas women LACE OVERSIZED ARCHIVE TRACK TOP",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960296084739",
+      "discount_pct": 55,
+      "image_url": "https://i.ebayimg.com/images/g/mpIAAeSwbUJrJV4v/s-l1600.jpg",
+      "price": "$43.00",
+      "orig_price": "$95.00",
+      "created_at": "2026-12-18T20:52:32.150739+00:00"
+    },
+    {
+      "id": 5079,
+      "title": "adidas men METAL OG GRAPHIC SHORT",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960324035068",
+      "discount_pct": 55,
+      "image_url": "https://i.ebayimg.com/images/g/yhAAAeSwNpxrJEyy/s-l1600.jpg",
+      "price": "$25.00",
+      "orig_price": "$55.00",
+      "created_at": "2026-12-18T20:52:21.350911+00:00"
+    },
+    {
+      "id": 5078,
+      "title": "adidas women ANIMAL PRINT FIREBIRD TRACKPANT",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960193370361",
+      "discount_pct": 55,
+      "image_url": "https://i.ebayimg.com/images/g/P2kAAeSwtl1rEu1L/s-l1600.jpg",
+      "price": "$38.00",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-18T20:52:16.238155+00:00"
+    },
+    {
+      "id": 5077,
+      "title": "adidas women SL 72 OG Shoes",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960180506832",
+      "discount_pct": 55,
+      "image_url": "https://i.ebayimg.com/images/g/omoAAeSwE6trJV9-/s-l1600.jpg",
+      "price": "$50.00",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-18T20:52:11.021756+00:00"
+    },
+    {
+      "id": 5076,
+      "title": "adidas Nora  Mens Size 3.5 M Sneakers Casual Shoes IG5232",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407387726372",
+      "discount_pct": 56,
+      "image_url": "https://i.ebayimg.com/images/g/pjIAAeSwu8NrBrP6/s-l1600.jpg",
+      "price": "$34.95",
+      "orig_price": "$80.00",
+      "created_at": "2026-12-18T20:52:06.276962+00:00"
+    },
+    {
+      "id": 5075,
+      "title": "adidas women Team Base Tee",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/157596452243",
+      "discount_pct": 56,
+      "image_url": "https://i.ebayimg.com/images/g/8eMAAeSwIbdrEZqQ/s-l1600.jpg",
+      "price": "$11.00",
+      "orig_price": "$25.00",
+      "created_at": "2026-12-18T20:52:01.070431+00:00"
+    },
+    {
+      "id": 5074,
+      "title": "adidas women SUPERSTAR LO PRO SHOES",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960288558921",
+      "discount_pct": 56,
+      "image_url": "https://i.ebayimg.com/images/g/fVwAAeSwXgZrJV-J/s-l1600.jpg",
+      "price": "$48.00",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-18T20:51:55.74051+00:00"
+    },
     {
       "id": 5071,
       "title": "PUMA T7 Vibrant Green Women's Short Track Jacket",
@@ -120,182 +296,6 @@
       "price": "$34.99",
       "orig_price": null,
       "created_at": "2026-12-18T20:21:29.295675+00:00"
-    },
-    {
-      "id": 5062,
-      "title": "adidas Men's 3-Stripes Full-Zip Puffer Jacket Sm to XL - Black $29.99 + Free Shipping",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20555682-adidas-men-s-3-stripes-full-zip-puffer-jacket-sm-to-xl-black-29-99-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/3/7/4/7/9/3/450x450/22993455.thumb",
-      "price": "$29.99",
-      "orig_price": null,
-      "created_at": "2026-12-18T20:11:03.139325+00:00"
-    },
-    {
-      "id": 5061,
-      "title": "adidas Tokyo  Womens Red Sneakers Casual Shoes JQ0596",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407305477947",
-      "discount_pct": 39,
-      "image_url": "https://i.ebayimg.com/images/g/P0oAAeSwbNlq7I7e/s-l1600.jpg",
-      "price": "$54.95",
-      "orig_price": "$90.00",
-      "created_at": "2026-12-18T20:05:52.494733+00:00"
-    },
-    {
-      "id": 5060,
-      "title": "adidas Copa Pure 3 League Turf  Mens Blue Sneakers Athletic Shoes ID9045",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307162617",
-      "discount_pct": 41,
-      "image_url": "https://i.ebayimg.com/images/g/HcYAAeSwzepq9onN/s-l1600.jpg",
-      "price": "$49.95",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-18T20:05:45.778722+00:00"
-    },
-    {
-      "id": 5059,
-      "title": "adidas Hoops 4.0 Mid  Mens Size 7 M Sneakers Casual Shoes JQ5363",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407437587823",
-      "discount_pct": 47,
-      "image_url": "https://i.ebayimg.com/images/g/ELgAAeSwZYVrIpu9/s-l1600.jpg",
-      "price": "$39.95",
-      "orig_price": "$75.00",
-      "created_at": "2026-12-18T20:05:39.744836+00:00"
-    },
-    {
-      "id": 5058,
-      "title": "adidas women HILO Short Sleeve Volleyball Jersey",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/158299446862",
-      "discount_pct": 49,
-      "image_url": "https://i.ebayimg.com/images/g/mYYAAeSwR~lrJWPA/s-l1600.jpg",
-      "price": "$18.00",
-      "orig_price": "$35.00",
-      "created_at": "2026-12-18T20:05:34.297995+00:00"
-    },
-    {
-      "id": 5057,
-      "title": "adidas Rod Laver Lace Up  Mens White Sneakers Casual Shoes JR0987",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307216938",
-      "discount_pct": 50,
-      "image_url": "https://i.ebayimg.com/images/g/PzQAAeSwlZtq3mYL/s-l1600.jpg",
-      "price": "$44.95",
-      "orig_price": "$90.00",
-      "created_at": "2026-12-18T20:05:27.383282+00:00"
-    },
-    {
-      "id": 5056,
-      "title": "adidas Tekkira Cup  Mens White Sneakers Athletic Shoes JS4308",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307217292",
-      "discount_pct": 50,
-      "image_url": "https://i.ebayimg.com/images/g/6P0AAeSwIWlq~RO4/s-l1600.jpg",
-      "price": "$49.95",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-18T20:05:22.336517+00:00"
-    },
-    {
-      "id": 5055,
-      "title": "PUMA Pacer Future Street Abstract Lace Up  Mens White Sneakers Casual Shoes 4036",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407300582323",
-      "discount_pct": 53,
-      "image_url": "https://i.ebayimg.com/images/g/fRUAAeSwu91q7eCK/s-l1600.jpg",
-      "price": "$39.95",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-18T20:05:16.195006+00:00"
-    },
-    {
-      "id": 5054,
-      "title": "adidas  X Tron Ares Lightblaze  Mens Black Sneakers Casual Shoes JR4899",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307253012",
-      "discount_pct": 54,
-      "image_url": "https://i.ebayimg.com/images/g/xkEAAeSwe6Fq~P~L/s-l1600.jpg",
-      "price": "$54.95",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-18T20:05:10.761865+00:00"
-    },
-    {
-      "id": 5053,
-      "title": "adidas Dropset 3 Training  Mens Black Sneakers Athletic Shoes ID8630",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307141997",
-      "discount_pct": 58,
-      "image_url": "https://i.ebayimg.com/images/g/2GsAAeSwxSJq~bAH/s-l1600.jpg",
-      "price": "$54.95",
-      "orig_price": "$130.00",
-      "created_at": "2026-12-18T20:05:03.952057+00:00"
-    },
-    {
-      "id": 5052,
-      "title": "adidas Men's Workout Essentials Base T-Shirt: Collegiate Green (L) $7.20 Royal Blue or Pure Ruby (All Sizes) $11.20 & More + Free Shipping",
-      "brand": "Adidas",
-      "url": "https://slickdeals.net/f/20544609-adidas-men-s-workout-essentials-base-t-shirt-collegiate-green-l-7-20-royal-blue-or-pure-ruby-all-sizes-11-20-more-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/3/0/4/6/9/4/2/0/450x450/22963416.thumb",
-      "price": "$7.20",
-      "orig_price": null,
-      "created_at": "2026-12-18T19:29:36.71105+00:00"
-    },
-    {
-      "id": 5051,
-      "title": "adidas Intimidation  Mens Blue Sneakers Casual Shoes JP8649",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307338454",
-      "discount_pct": 54,
-      "image_url": "https://i.ebayimg.com/images/g/grwAAeSwJapq~WWz/s-l1600.jpg",
-      "price": "$59.95",
-      "orig_price": "$130.00",
-      "created_at": "2026-12-18T19:19:38.248666+00:00"
-    },
-    {
-      "id": 5050,
-      "title": "adidas Campus Adv  Mens Green Sneakers Athletic Shoes JP6018",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407300602441",
-      "discount_pct": 55,
-      "image_url": "https://i.ebayimg.com/images/g/NIAAAeSwpHVq~N-i/s-l1600.jpg",
-      "price": "$44.95",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-18T19:19:33.676224+00:00"
-    },
-    {
-      "id": 5039,
-      "title": "PUMA Mostro Velvet Dream Slip On  Womens Grey, Off White Sneakers Casual Shoes 4",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407307241597",
-      "discount_pct": 54,
-      "image_url": "https://i.ebayimg.com/images/g/i9oAAeSw4o5rAixJ/s-l1600.jpg",
-      "price": "$54.95",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-18T18:33:29.44582+00:00"
-    },
-    {
-      "id": 5038,
-      "title": "PUMA Gv Special Suede Lace Up  Mens Green Sneakers Casual Shoes 39850803",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407307092220",
-      "discount_pct": 55,
-      "image_url": "https://i.ebayimg.com/images/g/iYoAAeSwWeVq~JwV/s-l1600.jpg",
-      "price": "$49.95",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-18T18:33:24.182889+00:00"
-    },
-    {
-      "id": 5037,
-      "title": "PUMA Hypnotic Ls Rapid Lace Up  Mens Black Sneakers Casual Shoes 40187201",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407307092284",
-      "discount_pct": 56,
-      "image_url": "https://i.ebayimg.com/images/g/FnsAAeSwvrBq~PuJ/s-l1600.jpg",
-      "price": "$34.95",
-      "orig_price": "$80.00",
-      "created_at": "2026-12-18T18:33:18.16996+00:00"
     },
     {
       "id": 5025,
