@@ -143,22 +143,6 @@ TARGETS = [
         "url": "https://www.footlocker.com/category/sale.html?sort=price-asc",
         "wait_selector": ".ProductCard, [class*='ProductCard'], article, a[href*='/product/']",
     },
-    {
-        "store": "Saucony.com",
-        "prefix": "saucony",
-        "brand_prefix": "Saucony",
-        "promo_key": "saucony",
-        "url": "https://www.saucony.com/en/mens-sale/",
-        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/en/']",
-    },
-    {
-        "store": "Saucony.com",
-        "prefix": "saucony",
-        "brand_prefix": "Saucony",
-        "promo_key": "saucony",
-        "url": "https://www.saucony.com/en/womens-sale/",
-        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/en/']",
-    },
 ]
 
 # US_PROXY_URL is reserved for Rakuten Live Verify (~0.3 MB/run);
@@ -173,7 +157,6 @@ STORE_PROMO_CONFIG = {
     "gap": {"cf": "gap.com", "cart": "https://www.gap.com/shopping-bag"},
     "oldnavy": {"cf": "oldnavy.com", "cart": "https://oldnavy.gap.com/shopping-bag"},
     "footlocker": {"cf": "footlocker.com", "cart": "https://www.footlocker.com/cart"},
-    "saucony": {"cf": "saucony.com", "cart": "https://www.saucony.com/en/cart"},
 }
 
 EXTRACT_CART_TOTAL_JS = """

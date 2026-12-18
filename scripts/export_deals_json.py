@@ -49,7 +49,7 @@ NON_US_TITLE_RE = re.compile(
     re.IGNORECASE,
 )
 JUNK_TITLE_RE = re.compile(
-    r"\b(?:reebok|boba|pearls|strawberry|passion\s+fruit|floor\s+gap|fixer\s+tool|earrings?|necklace|jewelry|jordan\s+craig"
+    r"\b(?:reebok|saucony|boba|pearls|strawberry|passion\s+fruit|floor\s+gap|fixer\s+tool|earrings?|necklace|jewelry|jordan\s+craig"
     r"|loafers?|oxfords?|derby|brogues?|pumps?|slingback|heels?|stiletto|mules?|wedges?|espadrilles?|moccasins?|boat\s+shoes?"
     r"|cleats?|futsal|golf\s+shoes?|firm\s+ground|artificial\s+ground)\b",
     re.IGNORECASE,
@@ -70,11 +70,11 @@ def is_non_us(title: str, url: str, brand: str = "") -> bool:
     path = parsed.path.lower()
     if any(host.endswith(t) for t in NON_US_TLDS):
         return True
-    if any(d in host for d in NON_US_DOMAINS):
+    if any(d in host for d in NON_US_DOMAINS) or "saucony.com" in host:
         return True
     if any(m in path for m in NON_US_PATHS):
         return True
-    if brand.strip().lower() == "reebok":
+    if brand.strip().lower() in ("reebok", "saucony"):
         return True
     if ("zappos.com" in host or "6pm.com" in host) and brand.strip().lower() in ZAPPOS_DRESS_BRANDS:
         if not NON_DRESS_HINT_RE.search(f"{title} {path.replace('-', ' ')}"):

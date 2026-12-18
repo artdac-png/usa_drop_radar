@@ -166,8 +166,6 @@ BRAND_ALIASES: list[tuple[str, str]] = [
     ("asics", "Asics"),
     ("salomon", "Salomon"),
     ("solomon", "Salomon"),
-    ("saucony", "Saucony"),
-    ("soucone", "Saucony"),
     ("mizuno", "Mizuno"),
     ("hoka", "Hoka"),
     ("on running", "On Running"),
@@ -189,7 +187,7 @@ COMPILED_BRANDS: list[tuple[re.Pattern[str], str]] = [
 ]
 
 EXCLUDE_STOP_WORDS = [
-    "reebok",
+    "reebok", "saucony",
     "watch", "watches", "chronograph", "timepiece", "smartwatch", "quartz", "dial", "clock",
     "headphone", "headphones", "earbuds", "earphone", "headset", "speaker",
     "laptop", "tv", "television", "monitor", "phone", "smartphone", "audio",
@@ -234,7 +232,7 @@ STOP_WORDS_REGEX = re.compile(
 # 100% USA RSS sources (UK and Europe feeds removed)
 STANDARD_RSS_SOURCES = [
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nike+jordan+adidas+puma+lacoste+tommy+calvin+asics+salomon+saucony+mizuno+hoka+onrunning+levis+northface+shoebacca+macys+gap+oldnavy&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nike+jordan+adidas+puma+lacoste+tommy+calvin+asics+salomon+mizuno+hoka+onrunning+levis+northface+shoebacca+macys+gap+oldnavy&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=shoebacca&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nike&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=jordan&rss=1"},
@@ -247,7 +245,6 @@ STANDARD_RSS_SOURCES = [
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=asics&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=hoka&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=salomon&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=saucony&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=on+running&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=converse&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=ugg&rss=1"},
@@ -795,7 +792,6 @@ OFFICIAL_BRAND_DOMAINS: dict[str, tuple[str, ...]] = {
     "hugo boss": ("hugoboss.com",),
     "asics": ("asics.com",),
     "salomon": ("salomon.com",),
-    "saucony": ("saucony.com",),
     "hoka": ("hoka.com",),
     "on running": ("on.com", "on-running.com"),
     "the north face": ("thenorthface.com",),
@@ -2979,7 +2975,7 @@ SIXPM_BRAND_SEARCHES = [
     "ugg", "nike", "new balance", "adidas", "asics",
     "the north face", "under armour", "calvin klein",
     "tommy hilfiger", "levis", "hoka", "salomon",
-    "saucony", "puma", "converse",
+    "puma", "converse",
 ]
 
 
