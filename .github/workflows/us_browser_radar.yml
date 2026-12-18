@@ -43,8 +43,8 @@ jobs:
         if: steps.check.outputs.ready == 'true'
         uses: actions/cache@v4
         with:
-          path: ~/.cache/camoufox
-          key: camoufox-${{ runner.os }}-v1
+          path: ~/.cache/camoucat
+          key: camoucat-${{ runner.os }}-v1
 
       - name: Install dependencies, Chromium & Camoufox
         if: steps.check.outputs.ready == 'true'

@@ -1060,7 +1060,7 @@ async def _launch_camoufox_context(proxy_cfg: dict | None):
     """Launch Camoufox anti-detect Firefox (preferring virtual Xvfb display on Linux, with graceful fallback)."""
     from camoufox.async_api import AsyncCamoufox  # local import so main bot doesn't require camoufox
 
-    base_kwargs: dict = {"block_images": True, "humanize": True}
+    base_kwargs: dict = {"os": "linux", "humanize": True}
     if proxy_cfg:
         base_kwargs["proxy"] = proxy_cfg
         base_kwargs["geoip"] = True
@@ -1069,7 +1069,7 @@ async def _launch_camoufox_context(proxy_cfg: dict | None):
         try:
             cm = AsyncCamoufox(headless=mode, **base_kwargs)
             cf_browser = await cm.__aenter__()
-            logger.info("🦊 Camoufox запущен (headless=%r, proxy=%s, block_images=True)", mode, bool(proxy_cfg))
+            logger.info("🦊 Camoufox запущен (headless=%r, os='linux', proxy=%s)", mode, bool(proxy_cfg))
             return cm, cf_browser
         except Exception as e:
             logger.warning("⚠️ Camoufox headless=%r не запустился (%s) — пробую fallback...", mode, str(e)[:90])
@@ -1173,29 +1173,68 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
             stealth_page = None
             try:
                 now_utc = datetime.now(timezone.utc)
-                rot_page = ((now_utc.timetuple().tm_yday * 3 + now_utc.hour) % 8) + 2
+                rot_page = ((now_utc.timetuple().tm_yday * 5 + now_utc.hour * 3 + now_utc.minute // 10) % 16) + 1
                 for kw in getattr(bot_main, "RAKUTEN_BRAND_KEYWORDS", ()):
                     bot_main.RAKUTEN_PAGE_CURSOR[kw] = rot_page
                 logger.info("🔎 Rakuten Live Verify: стартую со страницы %d", rot_page)
                 rakuten_raw = await bot_main.scan_rakuten_api(include_products=True)
-                rakuten_ordered = _interleave_rakuten_by_merchant(rakuten_raw)
 
-                # Launch Camoufox anti-detect browser (falls back to proxy_page if unavailable)
-                try:
-                    cf_cm, cf_browser = await _launch_camoufox_context(proxy_cfg)
-                    if cf_browser is not None:
-                        stealth_page = await cf_browser.new_page()
-                        if proxy_cfg:
-                            stealth_page.on("response", _on_proxy_resp)
-                except Exception as cf_err:
-                    logger.warning("⚠️ Camoufox недоступен (%s) — использую стандартный Playwright.", str(cf_err)[:90])
-                    stealth_page = proxy_page
+                def _select_fresh_candidates(raw_items: list[dict]) -> tuple[list[dict], int, int]:
+                    ordered = _interleave_rakuten_by_merchant(raw_items)
+                    fresh: list[dict] = []
+                    sniper_skip = dup_skip = 0
+                    for rd in ordered:
+                        flag = f"🇺🇸 [США / US] • {rd['store']}"
+                        ok_sn, _ = bot_main.evaluate_sniper_deal(rd["title"], rd["price"], rd.get("discount_pct"), flag)
+                        if not ok_sn:
+                            sniper_skip += 1
+                            continue
+                        already, _ = is_already_posted(rd["deal_id"], rd["title"], rd["brand"], rd["url"], rd["price"])
+                        if already:
+                            dup_skip += 1
+                            continue
+                        fresh.append(rd)
+                        if len(fresh) >= 40:
+                            break
+                    return fresh, sniper_skip, dup_skip
+
+                rakuten_candidates, sn_skip, dp_skip = _select_fresh_candidates(rakuten_raw)
+                # If the first page slice was already exhausted, try one deeper page slice
+                if len(rakuten_candidates) < 6:
+                    alt_page = (rot_page % 16) + 3
+                    for kw in getattr(bot_main, "RAKUTEN_BRAND_KEYWORDS", ()):
+                        bot_main.RAKUTEN_PAGE_CURSOR[kw] = alt_page
+                    logger.info(
+                        "🔎 На странице %d мало новых кандидатов (%d; снайпер=%d, дубли=%d) — добираю со стр. %d",
+                        rot_page, len(rakuten_candidates), sn_skip, dp_skip, alt_page,
+                    )
+                    more_raw = await bot_main.scan_rakuten_api(include_products=True)
+                    seen_cids = {c["deal_id"] for c in rakuten_candidates}
+                    more_fresh, _, _ = _select_fresh_candidates([x for x in more_raw if x["deal_id"] not in seen_cids])
+                    rakuten_candidates.extend(more_fresh)
+
+                logger.info(
+                    "🔎 Rakuten кандидатов к проверке: %d (из %d в фиде; отфильтровано снайпером=%d, уже в БД=%d)",
+                    len(rakuten_candidates), len(rakuten_raw), sn_skip, dp_skip,
+                )
+
+                # Launch Camoufox anti-detect browser only when we actually have candidates to verify
+                if rakuten_candidates:
+                    try:
+                        cf_cm, cf_browser = await _launch_camoufox_context(proxy_cfg)
+                        if cf_browser is not None:
+                            stealth_page = await cf_browser.new_page()
+                            if proxy_cfg:
+                                stealth_page.on("response", _on_proxy_resp)
+                    except Exception as cf_err:
+                        logger.warning("⚠️ Camoufox недоступен (%s) — использую стандартный Playwright.", str(cf_err)[:90])
+                        stealth_page = proxy_page
 
                 checked = live_cnt = dead_cnt = mismatch_cnt = blocked_cnt = skipped_host_cnt = 0
                 blocked_hosts: Counter[str] = Counter()
                 host_stats: dict[str, Counter[str]] = {}
-                for rd in rakuten_ordered:
-                    if checked >= 30:
+                for rd in rakuten_candidates:
+                    if checked >= 20:
                         break
                     if proxy_cfg and (proxy_bytes[0] / (1024 * 1024)) >= PROXY_MAX_MB_PER_RUN:
                         logger.info("🛑 Достигнут лимит трафика прокси (%.1f МБ) — останавливаю проверку Rakuten.", PROXY_MAX_MB_PER_RUN)
@@ -1206,12 +1245,6 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                         skipped_host_cnt += 1
                         continue
                     flag = f"🇺🇸 [США / US] • {rd['store']}"
-                    should_post, _ = bot_main.evaluate_sniper_deal(rd["title"], rd["price"], rd.get("discount_pct"), flag)
-                    if not should_post:
-                        continue
-                    already, _ = is_already_posted(rd["deal_id"], rd["title"], rd["brand"], rd["url"], rd["price"])
-                    if already:
-                        continue
 
                     checked += 1
                     res = await verify_rakuten_url_live(page, stealth_page, rd["url"])
