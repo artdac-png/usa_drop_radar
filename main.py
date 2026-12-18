@@ -66,7 +66,7 @@ SERPER_INTERVAL = int(os.getenv("SERPER_INTERVAL", "43200"))
 RAKUTEN_CLIENT_ID = os.getenv("RAKUTEN_CLIENT_ID", "").strip()
 RAKUTEN_CLIENT_SECRET = os.getenv("RAKUTEN_CLIENT_SECRET", "").strip()
 RAKUTEN_SID = os.getenv("RAKUTEN_SID", "").strip()
-RAKUTEN_VERIFY_IN_GH = os.getenv("RAKUTEN_VERIFY_IN_GH", "0") == "1"
+RAKUTEN_VERIFY_IN_GH = os.getenv("RAKUTEN_VERIFY_IN_GH", "1") == "1"
 EBAY_CLIENT_ID = os.getenv("EBAY_CLIENT_ID", "").strip()
 EBAY_CLIENT_SECRET = os.getenv("EBAY_CLIENT_SECRET", "").strip()
 
@@ -1105,6 +1105,158 @@ def is_out_of_stock(page_html: str) -> bool:
     if re.search(r'<meta[^>]+availability[^>]+content=["\'](?:out of stock|oos|sold out)["\']', page_html, re.IGNORECASE):
         return True
     return False
+
+
+DEAD_PAGE_TITLE_RE = re.compile(
+    r"\b(?:page\s+not\s+found|404|item\s+not\s+found|product\s+not\s+found|no\s+longer\s+available|sorry\s+about\s+that)\b",
+    re.IGNORECASE,
+)
+DEAD_PAGE_BODY_MARKERS: tuple[str, ...] = (
+    "sorry about that",
+    "we couldn't find the page",
+    "we could not find the page",
+    "can't find the page",
+    "cannot find the page",
+    "page you're looking for",
+    "page you are looking for",
+    "product is no longer available",
+    "this item is no longer available",
+    "item is no longer available",
+    "this product is currently unavailable",
+    "sorry, this item is currently unavailable",
+)
+BLOCKED_PAGE_MARKERS: tuple[str, ...] = (
+    "access denied",
+    "attention required",
+    "just a moment",
+    "verify you are human",
+    "reference #",
+    "perimeterx",
+    "px-captcha",
+    "enable javascript and cookies to continue",
+)
+
+
+def extract_live_price_from_html(page_html: str, url: str) -> float | None:
+    """Extract a reliable live USD product price from JSON-LD or product meta tags."""
+    if not page_html or detect_currency_symbol(page_html, url) != "$":
+        return None
+
+    # 1. JSON-LD Product offers (prefer InStock offers)
+    instock_prices: list[float] = []
+    any_prices: list[float] = []
+    for block in re.findall(r'<script[^>]+type=["\']application/ld\+json["\'][^>]*>(.*?)</script>', page_html, re.S | re.I):
+        try:
+            parsed = json.loads(block.strip())
+        except Exception:
+            continue
+        stack = parsed if isinstance(parsed, list) else [parsed]
+        while stack:
+            node = stack.pop()
+            if isinstance(node, list):
+                stack.extend(node)
+                continue
+            if not isinstance(node, dict):
+                continue
+            if "@graph" in node and isinstance(node["@graph"], list):
+                stack.extend(node["@graph"])
+            node_type = str(node.get("@type") or "").lower()
+            if "product" not in node_type:
+                continue
+            offers = node.get("offers")
+            if not offers:
+                continue
+            offer_list = offers if isinstance(offers, list) else [offers]
+            for off in offer_list:
+                if not isinstance(off, dict):
+                    continue
+                cur = str(off.get("priceCurrency") or "USD").upper()
+                if cur and cur != "USD":
+                    continue
+                raw_p = off.get("price") or off.get("lowPrice")
+                if raw_p is None:
+                    continue
+                try:
+                    val = float(str(raw_p).replace("$", "").replace(",", "").strip())
+                except ValueError:
+                    continue
+                if 1.0 <= val <= 5000.0:
+                    avail = str(off.get("availability") or "").lower()
+                    if "instock" in avail:
+                        instock_prices.append(val)
+                    elif "outofstock" not in avail:
+                        any_prices.append(val)
+    if instock_prices:
+        return round(min(instock_prices), 2)
+    if any_prices:
+        return round(min(any_prices), 2)
+
+    # 2. Explicit OpenGraph / product price meta tags
+    for prop in ("product:price:amount", "og:price:amount"):
+        raw_meta = extract_meta_content(page_html, prop)
+        if raw_meta and re.fullmatch(r"\d+(?:\.\d{1,2})?", raw_meta.strip()):
+            val = float(raw_meta.strip())
+            if 1.0 <= val <= 5000.0:
+                return round(val, 2)
+
+    # 3. Microdata itemprop="price"
+    m_item = re.search(r'itemprop=["\']price["\'][^>]+content=["\'](\d+(?:\.\d{1,2})?)["\']', page_html, re.IGNORECASE)
+    if m_item:
+        val = float(m_item.group(1))
+        if 1.0 <= val <= 5000.0:
+            return round(val, 2)
+
+    return None
+
+
+def is_dead_product_html(page_html: str) -> bool:
+    """Return True if an HTML page clearly indicates 404, removed product, or completely out of stock."""
+    if not page_html:
+        return False
+    if is_out_of_stock(page_html):
+        return True
+    title_m = re.search(r"<title[^>]*>(.*?)</title>", page_html, re.S | re.I)
+    if title_m and DEAD_PAGE_TITLE_RE.search(html.unescape(title_m.group(1))):
+        return True
+    visible = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", page_html[:120000], flags=re.S | re.I)
+    visible = clean_text(re.sub(r"<[^>]+>", " ", visible))[:4500].lower()
+    return any(marker in visible for marker in DEAD_PAGE_BODY_MARKERS)
+
+
+async def verify_url_live_http(url: str) -> tuple[str, float | None, str | None]:
+    """
+    Lightweight zero-cost pre-publish check via curl_cffi.
+    Returns (status, live_price_usd, page_html) where status is 'live', 'dead', or 'blocked'.
+    """
+    if not url or not url.startswith("http"):
+        return "blocked", None, None
+    qs = parse_qs(urlparse(url).query)
+    real_url = qs.get("murl", [url])[0]
+    orig_path = (urlparse(real_url).path or "").strip("/")
+    try:
+        async with AsyncSession() as s:
+            resp = await s.get(real_url, impersonate="chrome", timeout=10, allow_redirects=True)
+            code = resp.status_code
+            if code in (404, 410):
+                return "dead", None, None
+            if code != 200:
+                return "blocked", None, None
+            final_url = str(resp.url or real_url)
+            final_path = (urlparse(final_url).path or "").strip("/").lower()
+            if any(tok in final_path for tok in ("404", "not-found", "page-not-found")):
+                return "dead", None, None
+            if orig_path and len(orig_path.split("/")) >= 2 and final_path in ("", "en", "us", "us/en", "en-us", "home"):
+                return "dead", None, None
+            page_html = resp.text or ""
+            head_low = page_html[:15000].lower()
+            if len(page_html) < 25000 and any(bm in head_low for bm in BLOCKED_PAGE_MARKERS):
+                return "blocked", None, None
+            if is_dead_product_html(page_html):
+                return "dead", None, None
+            live_price = extract_live_price_from_html(page_html, final_url)
+            return "live", live_price, page_html
+    except Exception:
+        return "blocked", None, None
 
 
 def detect_currency_symbol(page_html: str, url: str) -> str:
@@ -2663,18 +2815,28 @@ async def process_entry(entry, flag: str):
 
     image_url = extract_hd_image(entry, summary)
 
-    try:
-        async with AsyncSession() as s:
-            resp = await s.get(target_link, impersonate="chrome", timeout=10)
-            if resp.status_code == 200:
-                page_html = resp.text
-                if is_out_of_stock(page_html):
+    live_status, live_price, page_html = await verify_url_live_http(target_link)
+    if live_status == "dead":
+        remember_deal(deal_id, title)
+        logger.info("⏭ Пропущен мёртвый/OOS RSS-лот: [%s] %s", brand, title[:60])
+        return
+    if live_status == "live":
+        if page_html:
+            og_img = extract_page_image(page_html, target_link)
+            if og_img and not any(bw in og_img.lower() for bw in ["sale", "banner", "promo", "off"]):
+                image_url = og_img
+        if live_price and not promo_code and price != DEFAULT_PRICE_PLACEHOLDER:
+            expected_usd = price_to_usd(price)
+            if expected_usd and live_price > expected_usd * 1.25 and (live_price - expected_usd) > 2.0:
+                live_price_str = f"${live_price:.2f}"
+                ok_live, _ = evaluate_sniper_deal(title, live_price_str, effective_discount, flag)
+                if not ok_live:
+                    remember_deal(deal_id, title)
+                    logger.info("💸 Пропущен RSS-лот (цена выросла %s -> %s): %s", price, live_price_str, title[:60])
                     return
-                og_img = extract_page_image(page_html, target_link)
-                if og_img and not any(bw in og_img.lower() for bw in ["sale", "banner", "promo", "off"]):
-                    image_url = og_img
-    except Exception:
-        pass
+                price = live_price_str
+                if prev_price and not is_price_drop(prev_price, price):
+                    prev_price = None
 
     # Insert into DB first to get row_id for deep-link "➕ Отслеживать" button
     deal_row_id = await save_posted_deal(
@@ -3041,14 +3203,50 @@ async def publish_direct_deal(deal: dict) -> bool:
         return False
 
     image_url = deal.get("image_url")
-    if not image_url:
-        try:
-            async with AsyncSession() as s:
-                resp = await s.get(target_link, impersonate="chrome", timeout=10)
-                if resp.status_code == 200:
-                    image_url = extract_page_image(resp.text, target_link)
-        except Exception:
-            pass
+    if not deal.get("verified_live") and not deal.get("is_search_link"):
+        live_status, live_price, page_html = await verify_url_live_http(target_link)
+        if live_status == "dead":
+            remember_deal(deal_id, title)
+            try:
+                await db_exec(
+                    lambda: supabase.table("posted_deals").insert({
+                        "deal_id": deal_id,
+                        "title": f"[DEAD] {title[:120]}",
+                        "brand": brand,
+                    }).execute()
+                )
+            except Exception:
+                pass
+            logger.info("⏭ Пропущен мёртвый/OOS лот [%s]: %s", deal["store"], title[:60])
+            return False
+        if live_status == "blocked" and deal.get("feed_note") == "rakuten":
+            expected_usd = price_to_usd(price) or 99.0
+            if (disc or 0) >= 70 or expected_usd <= 10.0 or len(deal.get("sizes") or []) <= 1:
+                logger.info("⏭ Пропущен непроверенный подозрительный Rakuten-лот [%s]: %s (%s, -%s%%)", deal["store"], title[:55], price, disc or "?")
+                return False
+        if live_status == "live":
+            if not image_url and page_html:
+                image_url = extract_page_image(page_html, target_link)
+            if live_price:
+                expected_usd = price_to_usd(price)
+                if expected_usd and live_price > expected_usd * 1.10 and (live_price - expected_usd) > 1.0:
+                    live_price_str = f"${live_price:.2f}"
+                    orig_usd = price_to_usd(deal.get("orig_price"))
+                    if orig_usd and orig_usd > live_price:
+                        disc = int(round((orig_usd - live_price) / orig_usd * 100))
+                    else:
+                        disc = 0
+                    ok_live, _ = evaluate_sniper_deal(title, live_price_str, disc or None, flag)
+                    if not ok_live or (orig_usd and disc < MIN_DISCOUNT_PCT):
+                        remember_deal(deal_id, title)
+                        logger.info(
+                            "💸 Пропущен лот [%s] (цена на сайте выше: фид %s -> сайт %s, -%d%%): %s",
+                            deal["store"], price, live_price_str, disc, title[:55],
+                        )
+                        return False
+                    price = live_price_str
+                    if prev_price and not is_price_drop(prev_price, price):
+                        prev_price = None
 
     deal_row_id = await save_posted_deal(
         deal_id=deal_id,

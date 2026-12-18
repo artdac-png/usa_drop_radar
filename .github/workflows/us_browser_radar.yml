@@ -39,11 +39,22 @@ jobs:
         with:
           python-version: "3.12"
 
-      - name: Install dependencies & Chromium
+      - name: Cache Camoufox browser
         if: steps.check.outputs.ready == 'true'
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/camoufox
+          key: camoufox-${{ runner.os }}-v1
+
+      - name: Install dependencies, Chromium & Camoufox
+        if: steps.check.outputs.ready == 'true'
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
-          pip install -q -r requirements.txt playwright
+          sudo apt-get update -qq && sudo apt-get install -y -qq xvfb
+          pip install -q -r requirements.txt playwright "camoufox[geoip]"
           playwright install chromium
+          python -m camoufox fetch
 
       - name: Run US Browser Radar
         if: steps.check.outputs.ready == 'true'
@@ -56,6 +67,7 @@ jobs:
           RAKUTEN_CLIENT_ID: ${{ secrets.RAKUTEN_CLIENT_ID }}
           RAKUTEN_CLIENT_SECRET: ${{ secrets.RAKUTEN_CLIENT_SECRET }}
           RAKUTEN_SID: ${{ secrets.RAKUTEN_SID }}
+          RAKUTEN_VERIFY_IN_GH: "1"
         run: python scripts/us_browser_radar.py
 
       - name: Update GitHub Pages deals.json

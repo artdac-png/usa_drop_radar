@@ -800,53 +800,298 @@ async def _scan_target_list(
 
 DEAD_PAGE_MARKERS = (
     "sorry about that",
+    "we couldn't find the page",
+    "we could not find the page",
     "can't find the page",
     "cannot find the page",
     "page not found",
     "page you're looking for",
+    "page you are looking for",
+    "product is no longer available",
+    "this item is no longer available",
+    "item is no longer available",
     "no longer available",
-    "out of stock",
     "currently unavailable",
-    "sold out",
+    "this item is out of stock",
 )
 
+BLOCKED_PAGE_MARKERS = (
+    "access denied",
+    "attention required",
+    "just a moment",
+    "verify you are human",
+    "reference #",
+    "perimeterx",
+    "px-captcha",
+    "enable javascript and cookies to continue",
+    "akamai",
+    "forbidden",
+)
 
-async def _check_page_live(pg, url: str) -> str:
-    """Return 'live', 'dead', or 'blocked' for a single product URL."""
+AKAMAI_FIRST_HOSTS = (
+    "finishline.com",
+    "jdsports.com",
+    "bloomingdales.com",
+    "macys.com",
+    "famousfootwear.com",
+    "nordstrom.com",
+    "nordstromrack.com",
+)
+
+EXTRACT_LIVE_PDP_JS = """
+() => {
+  const title = (document.title || "").trim();
+  const finalUrl = window.location.href || "";
+  const bodyText = (document.body ? (document.body.innerText || "") : "").replace(/\\s+/g, " ").trim().slice(0, 6000);
+
+  // 1. JSON-LD Product offers
+  const ldInstock = [];
+  const ldAny = [];
+  let ldHasInStock = false;
+  let ldHasOutOfStock = false;
+  for (const sc of document.querySelectorAll("script[type='application/ld+json']")) {
+    try {
+      const parsed = JSON.parse(sc.textContent || "");
+      const stack = Array.isArray(parsed) ? [...parsed] : [parsed];
+      while (stack.length) {
+        const node = stack.pop();
+        if (!node || typeof node !== "object") continue;
+        if (Array.isArray(node)) { stack.push(...node); continue; }
+        if (Array.isArray(node["@graph"])) stack.push(...node["@graph"]);
+        const t = String(node["@type"] || "").toLowerCase();
+        if (!t.includes("product")) continue;
+        const offers = Array.isArray(node.offers) ? node.offers : (node.offers ? [node.offers] : []);
+        for (const off of offers) {
+          if (!off || typeof off !== "object") continue;
+          const cur = String(off.priceCurrency || "USD").toUpperCase();
+          if (cur && cur !== "USD") continue;
+          const avail = String(off.availability || "").toLowerCase();
+          if (avail.includes("instock")) ldHasInStock = true;
+          else if (avail.includes("outofstock")) ldHasOutOfStock = true;
+          const rawP = off.price ?? off.lowPrice;
+          if (rawP !== undefined && rawP !== null) {
+            const val = parseFloat(String(rawP).replace(/[^0-9.]/g, ""));
+            if (val >= 1 && val <= 5000) {
+              if (avail.includes("instock")) ldInstock.push(val);
+              else if (!avail.includes("outofstock")) ldAny.push(val);
+            }
+          }
+        }
+      }
+    } catch (e) {}
+  }
+
+  // 2. Meta price
+  let metaPrice = null;
+  for (const sel of ["meta[property='product:price:amount']", "meta[property='og:price:amount']", "meta[itemprop='price']"]) {
+    const el = document.querySelector(sel);
+    if (el) {
+      const v = parseFloat(String(el.getAttribute("content") || "").replace(/[^0-9.]/g, ""));
+      if (v >= 1 && v <= 5000) { metaPrice = v; break; }
+    }
+  }
+
+  // 3. Visible non-strikethrough PDP price elements (skip Klarna/Afterpay/free-shipping text)
+  const domPrices = [];
+  const badCtx = /klarna|afterpay|affirm|zip|sezzle|interest-free|payments?\\s+of|\\/mo|per\\s+month|free\\s+ship|orders?\\s+over|save\\s+\\$|get\\s+\\$/i;
+  const priceSelectors = [
+    "[data-testid*='price' i]",
+    "[data-test-id*='price' i]",
+    "[class*='ProductPrice' i]",
+    "[class*='product-price' i]",
+    "[class*='now-price' i]",
+    "[class*='nowPrice' i]",
+    "[class*='sale-price' i]",
+    "[class*='salePrice' i]",
+    "[class*='fullPrice' i]",
+    "[class*='current-price' i]",
+    "[class*='price-sales' i]",
+    "[itemprop='price']"
+  ].join(",");
+
+  const priceNodes = document.querySelectorAll(priceSelectors);
+  for (const el of priceNodes) {
+    if (domPrices.length >= 12) break;
+    const tag = (el.tagName || "").toLowerCase();
+    if (tag === "del" || tag === "s" || el.closest("del, s, [class*='was' i], [class*='orig' i], [class*='strike' i], [class*='compare' i]")) continue;
+    try {
+      const st = window.getComputedStyle(el);
+      if (st.display === "none" || st.visibility === "hidden") continue;
+      if ((st.textDecorationLine || st.textDecoration || "").includes("line-through")) continue;
+    } catch (e) {}
+    const txt = (el.innerText || el.getAttribute("content") || "").replace(/\\s+/g, " ").trim();
+    if (!txt || txt.length > 90 || badCtx.test(txt)) continue;
+    const matches = txt.match(/\\$(\\d+(?:\\.\\d{2})?)/g) || [];
+    for (const m of matches) {
+      const v = parseFloat(m.slice(1));
+      if (v >= 1 && v <= 5000) domPrices.push(v);
+    }
+  }
+
+  // 4. Add to Cart / Bag button presence & enabled state
+  let hasEnabledAtc = false;
+  let hasDisabledAtc = false;
+  const btns = document.querySelectorAll("button, a[role='button'], input[type='submit']");
+  for (const b of btns) {
+    const txt = (b.innerText || b.value || b.getAttribute("aria-label") || "").replace(/\\s+/g, " ").trim().toLowerCase();
+    if (!txt || txt.length > 45) continue;
+    if (/^(?:add to (?:cart|bag|basket)|buy now)$/.test(txt) || txt.includes("add to bag") || txt.includes("add to cart")) {
+      const isDis = b.disabled || b.getAttribute("aria-disabled") === "true" || /disabled|sold.?out|out.?of.?stock/i.test(b.className || "");
+      if (isDis) hasDisabledAtc = true;
+      else hasEnabledAtc = true;
+    }
+  }
+
+  return {
+    title,
+    finalUrl,
+    bodyText,
+    ldInstock,
+    ldAny,
+    ldHasInStock,
+    ldHasOutOfStock,
+    metaPrice,
+    domPrices,
+    hasEnabledAtc,
+    hasDisabledAtc,
+  };
+}
+"""
+
+
+async def _inspect_page_live(pg, url: str) -> dict:
+    """
+    Open a product URL in a Playwright/Camoufox page and return:
+      {"status": "live"|"dead"|"blocked", "live_price": float|None, "http": int, "title": str, "reason": str}
+    """
+    orig_path = (urlparse(url).path or "").strip("/")
     try:
-        resp = await pg.goto(url, wait_until="domcontentloaded", timeout=18000)
-        status = resp.status if resp else 0
-        if status in (404, 410):
-            return "dead"
-        if status == 403 or status == 0:
-            return "blocked"
-        await pg.wait_for_timeout(1500)
-        body_text = await pg.evaluate(
-            "() => (document.body ? (document.body.innerText || '') : '').slice(0, 6000).toLowerCase()"
-        )
-        if any(m in body_text for m in DEAD_PAGE_MARKERS):
-            return "dead"
-        if "$" in body_text or "add to cart" in body_text or "add to bag" in body_text:
-            return "live"
-        return "blocked"
-    except Exception:
-        return "blocked"
+        resp = await pg.goto(url, wait_until="domcontentloaded", timeout=22000)
+        http_code = resp.status if resp else 0
+        if http_code in (404, 410):
+            return {"status": "dead", "live_price": None, "http": http_code, "title": "", "reason": f"HTTP {http_code}"}
+        if http_code in (403, 429, 0):
+            return {"status": "blocked", "live_price": None, "http": http_code, "title": "", "reason": f"HTTP {http_code}"}
+
+        await pg.wait_for_timeout(2200)
+        info = await pg.evaluate(EXTRACT_LIVE_PDP_JS)
+        title = info.get("title") or ""
+        title_low = title.lower()
+        body_low = (info.get("bodyText") or "").lower()
+        final_url = info.get("finalUrl") or url
+        final_path = (urlparse(final_url).path or "").strip("/").lower()
+
+        if any(bm in title_low for bm in BLOCKED_PAGE_MARKERS) or (len(body_low) < 1200 and any(bm in body_low for bm in BLOCKED_PAGE_MARKERS)):
+            return {"status": "blocked", "live_price": None, "http": http_code, "title": title[:60], "reason": "anti-bot page"}
+
+        if any(tok in final_path for tok in ("404", "not-found", "page-not-found")):
+            return {"status": "dead", "live_price": None, "http": http_code, "title": title[:60], "reason": "redirected to 404"}
+        if orig_path and len(orig_path.split("/")) >= 2 and final_path in ("", "en", "us", "us/en", "en-us", "home"):
+            return {"status": "dead", "live_price": None, "http": http_code, "title": title[:60], "reason": "redirected to home"}
+
+        if any(m in body_low for m in DEAD_PAGE_MARKERS) or any(m in title_low for m in ("page not found", "404", "sorry about that")):
+            return {"status": "dead", "live_price": None, "http": http_code, "title": title[:60], "reason": "dead marker"}
+
+        if info.get("ldHasOutOfStock") and not info.get("ldHasInStock") and not info.get("hasEnabledAtc"):
+            return {"status": "dead", "live_price": None, "http": http_code, "title": title[:60], "reason": "schema OutOfStock"}
+
+        if info.get("hasDisabledAtc") and not info.get("hasEnabledAtc"):
+            return {"status": "dead", "live_price": None, "http": http_code, "title": title[:60], "reason": "disabled ATC"}
+
+        if ("sold out" in body_low or "out of stock" in body_low) and not info.get("hasEnabledAtc") and not info.get("ldHasInStock"):
+            return {"status": "dead", "live_price": None, "http": http_code, "title": title[:60], "reason": "OOS without ATC"}
+
+        # Pick most reliable live price: JSON-LD InStock -> meta -> JSON-LD any -> DOM non-strikethrough
+        live_price = None
+        if info.get("ldInstock"):
+            live_price = round(min(info["ldInstock"]), 2)
+        elif info.get("metaPrice"):
+            live_price = round(float(info["metaPrice"]), 2)
+        elif info.get("ldAny"):
+            live_price = round(min(info["ldAny"]), 2)
+        elif info.get("domPrices"):
+            live_price = round(min(info["domPrices"]), 2)
+
+        if live_price is not None or info.get("hasEnabledAtc") or info.get("ldHasInStock"):
+            return {"status": "live", "live_price": live_price, "http": http_code, "title": title[:60], "reason": "ok", "body_low": body_low}
+
+        return {"status": "blocked", "live_price": None, "http": http_code, "title": title[:60], "reason": "no PDP signal"}
+    except Exception as e:
+        return {"status": "blocked", "live_price": None, "http": 0, "title": "", "reason": str(e)[:60]}
 
 
-async def verify_rakuten_url_live(page, proxy_page, raw_url: str) -> str:
-    """Unwrap Rakuten murl= and verify via free Playwright first, then proxy_page if 403."""
+async def verify_rakuten_url_live(page, stealth_page, raw_url: str) -> dict:
+    """Unwrap Rakuten murl= and inspect live availability & price (Camoufox+US proxy for Akamai hosts)."""
     qs = parse_qs(urlparse(raw_url).query)
     real_url = qs.get("murl", [raw_url])[0]
-    res = await _check_page_live(page, real_url)
-    if res == "blocked" and proxy_page is not None:
-        res = await _check_page_live(proxy_page, real_url)
+    host = urlparse(real_url).netloc.lower()
+    use_stealth_first = stealth_page is not None and any(h in host for h in AKAMAI_FIRST_HOSTS)
+    if use_stealth_first:
+        return await _inspect_page_live(stealth_page, real_url)
+    res = await _inspect_page_live(page, real_url)
+    if res["status"] == "blocked" and stealth_page is not None:
+        res = await _inspect_page_live(stealth_page, real_url)
     return res
+
+
+def _interleave_rakuten_by_merchant(deals: list[dict]) -> list[dict]:
+    """Sort each merchant's deals by discount desc, then round-robin so one blocked merchant can't starve others."""
+    by_merchant: dict[str, list[dict]] = {}
+    for d in deals:
+        by_merchant.setdefault(d.get("store") or "other", []).append(d)
+    for lst in by_merchant.values():
+        lst.sort(key=lambda x: (x.get("discount_pct") or 0), reverse=True)
+    buckets = list(by_merchant.values())
+    out: list[dict] = []
+    idx = 0
+    while True:
+        added = False
+        for b in buckets:
+            if idx < len(b):
+                out.append(b[idx])
+                added = True
+        if not added:
+            break
+        idx += 1
+    return out
+
+
+async def _launch_camoufox_context(proxy_cfg: dict | None):
+    """Launch Camoufox anti-detect Firefox (preferring virtual Xvfb display on Linux, with graceful fallback)."""
+    from camoufox.async_api import AsyncCamoufox  # local import so main bot doesn't require camoufox
+
+    base_kwargs: dict = {"block_images": True, "humanize": True}
+    if proxy_cfg:
+        base_kwargs["proxy"] = proxy_cfg
+        base_kwargs["geoip"] = True
+
+    for mode in ("virtual", True):
+        try:
+            cm = AsyncCamoufox(headless=mode, **base_kwargs)
+            cf_browser = await cm.__aenter__()
+            logger.info("🦊 Camoufox запущен (headless=%r, proxy=%s, block_images=True)", mode, bool(proxy_cfg))
+            return cm, cf_browser
+        except Exception as e:
+            logger.warning("⚠️ Camoufox headless=%r не запустился (%s) — пробую fallback...", mode, str(e)[:90])
+    return None, None
 
 
 async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
     found_deals: list[dict] = []
     store_samples: dict[str, str] = {}
     store_banner_promos: dict[str, dict] = {}
+    proxy_cfg = parse_proxy_config(US_PROXY_URL)
+    proxy_bytes = [0]
+
+    def _on_proxy_resp(resp):
+        try:
+            cl = resp.headers.get("content-length")
+            if cl and cl.isdigit():
+                proxy_bytes[0] += int(cl)
+            else:
+                proxy_bytes[0] += 8192  # fallback avg chunked response size
+        except Exception:
+            pass
 
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
@@ -863,12 +1108,10 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
         # Stage 1A: Open US stores (free, no proxy)
         await _scan_target_list(page, TARGETS, db_promos, found_deals, store_samples, store_banner_promos)
 
-        # Stage 1B: Protected US outlets via US_PROXY_URL (blocks images/fonts/media to save GBs)
-        proxy_cfg = parse_proxy_config(US_PROXY_URL)
+        # Stage 1B: Protected US outlets via US_PROXY_URL (only if PROXY_TARGETS is non-empty)
         proxy_ctx = None
         proxy_page = None
-        proxy_bytes = [0]
-        if proxy_cfg:
+        if proxy_cfg and PROXY_TARGETS:
             logger.info(
                 "🛡️ US_PROXY_URL активен — сканирую %d защищённых US-сайтов (лимит %.0f МБ/прогон, картинки отключены)",
                 len(PROXY_TARGETS),
@@ -887,17 +1130,6 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                 "**/*",
                 lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_(),
             )
-
-            def _on_proxy_resp(resp):
-                try:
-                    cl = resp.headers.get("content-length")
-                    if cl and cl.isdigit():
-                        proxy_bytes[0] += int(cl)
-                    else:
-                        proxy_bytes[0] += 8192  # fallback avg chunked response size
-                except Exception:
-                    pass
-
             proxy_ctx.on("response", _on_proxy_resp)
             proxy_page = await proxy_ctx.new_page()
             await _scan_target_list(
@@ -910,8 +1142,8 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                 tag="[PROXY] ",
                 proxy_bytes=proxy_bytes,
             )
-        else:
-            logger.info("ℹ️ US_PROXY_URL не задан — защищённые сайты (%d) пропущены.", len(PROXY_TARGETS))
+        elif not proxy_cfg:
+            logger.info("ℹ️ US_PROXY_URL не задан — прокси-режим отключён.")
 
         # Stage 2: CouponFollow + real cart verification (1 test item per open store)
         verified_by_store: dict[str, dict] = {}
@@ -934,8 +1166,11 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                 verified_by_store[promo_key] = verified
                 save_official_promo_to_db(promo_key, verified, source="verified_cart")
 
-        # Stage 3: Rakuten Product Search -> verify each new candidate URL live in Playwright before posting (only when enabled)
+        # Stage 3: Rakuten Product Search -> verify live status, stock & real price via Camoufox + US_PROXY_URL before posting
         if bot_main.RAKUTEN_VERIFY_IN_GH and os.getenv("RAKUTEN_CLIENT_ID") and os.getenv("RAKUTEN_CLIENT_SECRET") and os.getenv("RAKUTEN_SID"):
+            cf_cm = None
+            cf_browser = None
+            stealth_page = None
             try:
                 now_utc = datetime.now(timezone.utc)
                 rot_page = ((now_utc.timetuple().tm_yday * 3 + now_utc.hour) % 8) + 2
@@ -943,11 +1178,27 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                     bot_main.RAKUTEN_PAGE_CURSOR[kw] = rot_page
                 logger.info("🔎 Rakuten Live Verify: стартую со страницы %d", rot_page)
                 rakuten_raw = await bot_main.scan_rakuten_api(include_products=True)
-                rakuten_raw.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
-                checked = live_cnt = dead_cnt = blocked_cnt = skipped_host_cnt = 0
+                rakuten_ordered = _interleave_rakuten_by_merchant(rakuten_raw)
+
+                # Launch Camoufox anti-detect browser (falls back to proxy_page if unavailable)
+                try:
+                    cf_cm, cf_browser = await _launch_camoufox_context(proxy_cfg)
+                    if cf_browser is not None:
+                        stealth_page = await cf_browser.new_page()
+                        if proxy_cfg:
+                            stealth_page.on("response", _on_proxy_resp)
+                except Exception as cf_err:
+                    logger.warning("⚠️ Camoufox недоступен (%s) — использую стандартный Playwright.", str(cf_err)[:90])
+                    stealth_page = proxy_page
+
+                checked = live_cnt = dead_cnt = mismatch_cnt = blocked_cnt = skipped_host_cnt = 0
                 blocked_hosts: Counter[str] = Counter()
-                for rd in rakuten_raw:
-                    if checked >= 25:
+                host_stats: dict[str, Counter[str]] = {}
+                for rd in rakuten_ordered:
+                    if checked >= 30:
+                        break
+                    if proxy_cfg and (proxy_bytes[0] / (1024 * 1024)) >= PROXY_MAX_MB_PER_RUN:
+                        logger.info("🛑 Достигнут лимит трафика прокси (%.1f МБ) — останавливаю проверку Rakuten.", PROXY_MAX_MB_PER_RUN)
                         break
                     murl_list = parse_qs(urlparse(rd["url"]).query).get("murl")
                     target_host = urlparse(murl_list[0]).netloc.lower() if murl_list else urlparse(rd["url"]).netloc.lower()
@@ -961,34 +1212,88 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                     already, _ = is_already_posted(rd["deal_id"], rd["title"], rd["brand"], rd["url"], rd["price"])
                     if already:
                         continue
+
                     checked += 1
-                    status_live = await verify_rakuten_url_live(page, proxy_page, rd["url"])
-                    if status_live == "live":
-                        live_cnt += 1
-                        cur_val = float(rd["price"].replace("$", ""))
+                    res = await verify_rakuten_url_live(page, stealth_page, rd["url"])
+                    st = res["status"]
+                    hs = host_stats.setdefault(target_host or "unknown", Counter())
+
+                    if st == "live":
+                        feed_val = float(rd["price"].replace("$", ""))
                         orig_val = float(rd["orig_price"].replace("$", "")) if rd.get("orig_price") else None
+                        live_p = res.get("live_price")
+                        final_val = feed_val
+                        final_disc = rd.get("discount_pct")
+                        suspicious = (final_disc or 0) >= 70 or feed_val <= 10.0 or len(rd.get("sizes") or []) <= 1
+
+                        # Require price confirmation when feed price looks suspiciously low
+                        if live_p is None and suspicious:
+                            body_low = res.get("body_low") or ""
+                            feed_tokens = {f"${feed_val:.2f}", f"${int(feed_val)}" if feed_val.is_integer() else f"${feed_val:.2f}"}
+                            if not any(tok in body_low for tok in feed_tokens):
+                                mismatch_cnt += 1
+                                hs["mismatch"] += 1
+                                logger.info(
+                                    "💸 Rakuten [%s] цена %s не подтвердилась на странице (%s): %s",
+                                    target_host, rd["price"], res.get("title", "")[:35], rd["title"][:50],
+                                )
+                                continue
+
+                        if live_p is not None and abs(live_p - feed_val) > 0.50:
+                            if live_p > feed_val:
+                                final_val = live_p
+                                if orig_val and orig_val > final_val:
+                                    final_disc = int(round((orig_val - final_val) / orig_val * 100))
+                                else:
+                                    final_disc = 0
+                                ok_live, _ = bot_main.evaluate_sniper_deal(rd["title"], f"${final_val:.2f}", final_disc or None, flag)
+                                if not ok_live or (orig_val and final_disc < bot_main.MIN_DISCOUNT_PCT):
+                                    mismatch_cnt += 1
+                                    hs["mismatch"] += 1
+                                    logger.info(
+                                        "💸 Rakuten [%s] цена устарела: фид %s -> сайт $%.2f (-%s%%) — пропущен: %s",
+                                        target_host, rd["price"], live_p, final_disc, rd["title"][:50],
+                                    )
+                                    try:
+                                        supabase.table("posted_deals").insert({
+                                            "deal_id": rd["deal_id"],
+                                            "title": f"[DEAD] {rd['title'][:120]}",
+                                            "brand": rd["brand"],
+                                        }).execute()
+                                    except Exception:
+                                        pass
+                                    continue
+                                logger.info(
+                                    "🔄 Rakuten [%s] скорректирована цена по сайту: %s -> $%.2f (-%s%%)",
+                                    target_host, rd["price"], final_val, final_disc,
+                                )
+
+                        live_cnt += 1
+                        hs["live"] += 1
+                        price_str = f"${final_val:.2f}"
                         found_deals.append({
                             "deal_id": rd["deal_id"],
                             "store": rd["store"],
                             "promo_key": "rakuten",
                             "brand": rd["brand"],
                             "title": rd["title"],
-                            "price": rd["price"],
-                            "cur_val": cur_val,
+                            "price": price_str,
+                            "cur_val": final_val,
                             "orig_val": orig_val,
                             "final_price": None,
-                            "eval_price": rd["price"],
+                            "eval_price": price_str,
                             "orig_price": rd.get("orig_price"),
-                            "discount_pct": rd.get("discount_pct"),
+                            "discount_pct": final_disc,
                             "promo": None,
                             "sizes": rd.get("sizes") or [],
                             "verified_live": True,
                             "url": rd["url"],
                             "image_url": rd.get("image_url"),
                         })
-                    elif status_live == "dead":
+                    elif st == "dead":
                         dead_cnt += 1
-                        # Remember dead Rakuten deal_id so we never waste time/MBs re-checking it
+                        hs["dead"] += 1
+                        logger.info("❌ Rakuten [%s] мёртвый (%s): %s", target_host, res.get("reason"), rd["title"][:50])
                         try:
                             supabase.table("posted_deals").insert({
                                 "deal_id": rd["deal_id"],
@@ -999,19 +1304,31 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
                             pass
                     else:
                         blocked_cnt += 1
+                        hs["blocked"] += 1
                         if target_host:
                             blocked_hosts[target_host] += 1
+                        logger.info("⛔ Rakuten [%s] блок (%s, HTTP %s): %s", target_host, res.get("reason"), res.get("http"), rd["title"][:45])
+
                 logger.info(
-                    "🔎 Rakuten Live Verify: всего в фиде %d | проверено %d (пропущено по блок-хостам: %d) -> ✅ живых: %d | ❌ мёртвых (404/OOS): %d | ⛔ 403/блок: %d",
-                    len(rakuten_raw), checked, skipped_host_cnt, live_cnt, dead_cnt, blocked_cnt,
+                    "🔎 Rakuten Live Verify: всего в фиде %d | проверено %d (пропущено по блок-хостам: %d) -> ✅ живых: %d | 💸 не та цена: %d | ❌ мёртвых (404/OOS): %d | ⛔ 403/блок: %d",
+                    len(rakuten_raw), checked, skipped_host_cnt, live_cnt, mismatch_cnt, dead_cnt, blocked_cnt,
                 )
+                for h_name, h_cnt in host_stats.items():
+                    logger.info("   • %s: %s", h_name, dict(h_cnt))
             except Exception as e:
                 logger.warning("⚠️ Rakuten Live Verify ошибка: %s", e)
+            finally:
+                if cf_cm is not None:
+                    try:
+                        await cf_cm.__aexit__(None, None, None)
+                    except Exception:
+                        pass
         elif os.getenv("RAKUTEN_CLIENT_ID") and os.getenv("RAKUTEN_CLIENT_SECRET") and os.getenv("RAKUTEN_SID"):
-            logger.info("ℹ️ Rakuten публикуется напрямую основным ботом (RAKUTEN_VERIFY_IN_GH=0) — Playwright-проверка пропущена.")
+            logger.info("ℹ️ Rakuten публикуется напрямую основным ботом (RAKUTEN_VERIFY_IN_GH=0) — браузерная проверка пропущена.")
 
         if proxy_ctx is not None:
             await proxy_ctx.close()
+        if proxy_cfg and proxy_bytes[0] > 0:
             mb = proxy_bytes[0] / (1024 * 1024)
             est_months = (5120.0 / (mb * 60.0)) if mb > 0.05 else 99.0
             logger.info(
@@ -1141,7 +1458,7 @@ async def run() -> None:
                     )
 
             sizes_block = f"\n{bot_main.format_sizes_block(d['sizes'])}" if d.get("sizes") else ""
-            live_note = "\n✅ <i>Проверено на сайте — товар активен</i>" if d.get("verified_live") else ""
+            live_note = "\n✅ <i>Проверено на сайте — цена и наличие актуальны</i>" if d.get("verified_live") else ""
 
             post_text = (
                 f"{drop_note}"
