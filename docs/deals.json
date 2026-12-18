@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-18T16:15:26.477945+00:00",
+  "updated_at": "2026-12-18T20:50:57.551018+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Puma",
       "code": "JOLLY",
       "pct": 30,
-      "expires_at": "2026-12-19T15:15:08.209877+00:00"
+      "expires_at": "2026-12-19T20:45:09.793075+00:00"
     },
     {
       "brand": "Saucony",
@@ -23,6 +23,347 @@
   ],
   "deals": [
     {
+      "id": 5071,
+      "title": "PUMA T7 Vibrant Green Women's Short Track Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/t7-womens-short-track-jacket/629796?swatch=40",
+      "discount_pct": 54,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/629796/40/mod01/fnd/PNA/fmt/png/T7-Women's-Short-Track-Jacket",
+      "price": "$32.19",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-18T20:50:51.472628+00:00"
+    },
+    {
+      "id": 5070,
+      "title": "PUMA Essentials Baltic Sea Blue Women's Fleece Relaxed Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-essentials-womens-fleece-relaxed-hoodie/692917?swatch=46",
+      "discount_pct": 54,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/692917/46/mod01/fnd/PNA/fmt/png/PUMA-Essentials-Women's-Fleece-Relaxed-Hoodie",
+      "price": "$23.79",
+      "orig_price": "$52.00",
+      "created_at": "2026-12-18T20:50:47.08952+00:00"
+    },
+    {
+      "id": 5069,
+      "title": "PUMA x NYC Haute Tropic Women's Oversized Joggers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-x-nyc-womens-oversized-joggers/633904?swatch=48",
+      "discount_pct": 54,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/633904/48/mod01/fnd/PNA/fmt/png/PUMA-x-NYC-Women's-Oversized-Joggers",
+      "price": "$32.19",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-18T20:50:42.568143+00:00"
+    },
+    {
+      "id": 5068,
+      "title": "PUMA Premium Essentials ALPINE SNOW Unisex Boxy Graphic Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-premium-essentials-unisex-boxy-graphic-tee/632069?swatch=87",
+      "discount_pct": 55,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/632069/87/mod01/fnd/PNA/fmt/png/PUMA-Premium-Essentials-Unisex-Boxy-Graphic-Tee",
+      "price": "$18.19",
+      "orig_price": "$40.00",
+      "created_at": "2026-12-18T20:50:37.918276+00:00"
+    },
+    {
+      "id": 5067,
+      "title": "PUMATECH Ruby Shimmer-PUMA Black Men's Pocket Tee",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/pumatech-mens-pocket-tee/629673?swatch=96",
+      "discount_pct": 55,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/629673/96/mod01/fnd/PNA/fmt/png/PUMATECH-Men's-Pocket-Tee",
+      "price": "$18.19",
+      "orig_price": "$40.00",
+      "created_at": "2026-12-18T20:50:33.745379+00:00"
+    },
+    {
+      "id": 5066,
+      "title": "PUMA McLAREN RACING Seafoam Men's T7 Coach Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/mclaren-racing-coach-t7-jacket-men/637506?swatch=05",
+      "discount_pct": 66,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/637506/05/mod01/fnd/PNA/fmt/png/McLAREN-RACING-Coach-T7-Jacket-Men",
+      "price": "$50.39",
+      "orig_price": "$150.00",
+      "created_at": "2026-12-18T20:50:23.621218+00:00"
+    },
+    {
+      "id": 5065,
+      "title": "PUMA LaFrancé Supply Green Terrain-AOP Men's Zip-Up Hoodie",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/lafrance-supply-mens-zip-up-hoodie/634639?swatch=01",
+      "discount_pct": 66,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/634639/01/mod01/fnd/PNA/fmt/png/LaFrancé-Supply-Men's-Zip-Up-Hoodie",
+      "price": "$41.99",
+      "orig_price": "$125.00",
+      "created_at": "2026-12-18T20:50:19.274072+00:00"
+    },
+    {
+      "id": 5064,
+      "title": "T7 PUMA Navy Men's Knit Shorts",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/t7-mens-knit-shorts/635505?swatch=06",
+      "discount_pct": 69,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/635505/06/mod01/fnd/PNA/fmt/png/T7-Men's-Knit-Shorts",
+      "price": "$23.09",
+      "orig_price": "$75.00",
+      "created_at": "2026-12-18T20:50:13.12718+00:00"
+    },
+    {
+      "id": 5063,
+      "title": "Lacoste Home Logo Patch 100% Cotton Pique Bath Robe (Various) $34.99",
+      "brand": "Lacoste",
+      "url": "https://slickdeals.net/f/20556264-lacoste-home-logo-patch-100-cotton-pique-bath-robe-various-34-99?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/3/2/8/0/4/4/7/450x450/22995033.thumb",
+      "price": "$34.99",
+      "orig_price": null,
+      "created_at": "2026-12-18T20:21:29.295675+00:00"
+    },
+    {
+      "id": 5062,
+      "title": "adidas Men's 3-Stripes Full-Zip Puffer Jacket Sm to XL - Black $29.99 + Free Shipping",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20555682-adidas-men-s-3-stripes-full-zip-puffer-jacket-sm-to-xl-black-29-99-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/7/4/7/9/3/450x450/22993455.thumb",
+      "price": "$29.99",
+      "orig_price": null,
+      "created_at": "2026-12-18T20:11:03.139325+00:00"
+    },
+    {
+      "id": 5061,
+      "title": "adidas Tokyo  Womens Red Sneakers Casual Shoes JQ0596",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407305477947",
+      "discount_pct": 39,
+      "image_url": "https://i.ebayimg.com/images/g/P0oAAeSwbNlq7I7e/s-l1600.jpg",
+      "price": "$54.95",
+      "orig_price": "$90.00",
+      "created_at": "2026-12-18T20:05:52.494733+00:00"
+    },
+    {
+      "id": 5060,
+      "title": "adidas Copa Pure 3 League Turf  Mens Blue Sneakers Athletic Shoes ID9045",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307162617",
+      "discount_pct": 41,
+      "image_url": "https://i.ebayimg.com/images/g/HcYAAeSwzepq9onN/s-l1600.jpg",
+      "price": "$49.95",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-18T20:05:45.778722+00:00"
+    },
+    {
+      "id": 5059,
+      "title": "adidas Hoops 4.0 Mid  Mens Size 7 M Sneakers Casual Shoes JQ5363",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407437587823",
+      "discount_pct": 47,
+      "image_url": "https://i.ebayimg.com/images/g/ELgAAeSwZYVrIpu9/s-l1600.jpg",
+      "price": "$39.95",
+      "orig_price": "$75.00",
+      "created_at": "2026-12-18T20:05:39.744836+00:00"
+    },
+    {
+      "id": 5058,
+      "title": "adidas women HILO Short Sleeve Volleyball Jersey",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/158299446862",
+      "discount_pct": 49,
+      "image_url": "https://i.ebayimg.com/images/g/mYYAAeSwR~lrJWPA/s-l1600.jpg",
+      "price": "$18.00",
+      "orig_price": "$35.00",
+      "created_at": "2026-12-18T20:05:34.297995+00:00"
+    },
+    {
+      "id": 5057,
+      "title": "adidas Rod Laver Lace Up  Mens White Sneakers Casual Shoes JR0987",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307216938",
+      "discount_pct": 50,
+      "image_url": "https://i.ebayimg.com/images/g/PzQAAeSwlZtq3mYL/s-l1600.jpg",
+      "price": "$44.95",
+      "orig_price": "$90.00",
+      "created_at": "2026-12-18T20:05:27.383282+00:00"
+    },
+    {
+      "id": 5056,
+      "title": "adidas Tekkira Cup  Mens White Sneakers Athletic Shoes JS4308",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307217292",
+      "discount_pct": 50,
+      "image_url": "https://i.ebayimg.com/images/g/6P0AAeSwIWlq~RO4/s-l1600.jpg",
+      "price": "$49.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-18T20:05:22.336517+00:00"
+    },
+    {
+      "id": 5055,
+      "title": "PUMA Pacer Future Street Abstract Lace Up  Mens White Sneakers Casual Shoes 4036",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407300582323",
+      "discount_pct": 53,
+      "image_url": "https://i.ebayimg.com/images/g/fRUAAeSwu91q7eCK/s-l1600.jpg",
+      "price": "$39.95",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-18T20:05:16.195006+00:00"
+    },
+    {
+      "id": 5054,
+      "title": "adidas  X Tron Ares Lightblaze  Mens Black Sneakers Casual Shoes JR4899",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307253012",
+      "discount_pct": 54,
+      "image_url": "https://i.ebayimg.com/images/g/xkEAAeSwe6Fq~P~L/s-l1600.jpg",
+      "price": "$54.95",
+      "orig_price": "$120.00",
+      "created_at": "2026-12-18T20:05:10.761865+00:00"
+    },
+    {
+      "id": 5053,
+      "title": "adidas Dropset 3 Training  Mens Black Sneakers Athletic Shoes ID8630",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307141997",
+      "discount_pct": 58,
+      "image_url": "https://i.ebayimg.com/images/g/2GsAAeSwxSJq~bAH/s-l1600.jpg",
+      "price": "$54.95",
+      "orig_price": "$130.00",
+      "created_at": "2026-12-18T20:05:03.952057+00:00"
+    },
+    {
+      "id": 5052,
+      "title": "adidas Men's Workout Essentials Base T-Shirt: Collegiate Green (L) $7.20 Royal Blue or Pure Ruby (All Sizes) $11.20 & More + Free Shipping",
+      "brand": "Adidas",
+      "url": "https://slickdeals.net/f/20544609-adidas-men-s-workout-essentials-base-t-shirt-collegiate-green-l-7-20-royal-blue-or-pure-ruby-all-sizes-11-20-more-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/3/0/4/6/9/4/2/0/450x450/22963416.thumb",
+      "price": "$7.20",
+      "orig_price": null,
+      "created_at": "2026-12-18T19:29:36.71105+00:00"
+    },
+    {
+      "id": 5051,
+      "title": "adidas Intimidation  Mens Blue Sneakers Casual Shoes JP8649",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307338454",
+      "discount_pct": 54,
+      "image_url": "https://i.ebayimg.com/images/g/grwAAeSwJapq~WWz/s-l1600.jpg",
+      "price": "$59.95",
+      "orig_price": "$130.00",
+      "created_at": "2026-12-18T19:19:38.248666+00:00"
+    },
+    {
+      "id": 5050,
+      "title": "adidas Campus Adv  Mens Green Sneakers Athletic Shoes JP6018",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407300602441",
+      "discount_pct": 55,
+      "image_url": "https://i.ebayimg.com/images/g/NIAAAeSwpHVq~N-i/s-l1600.jpg",
+      "price": "$44.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-18T19:19:33.676224+00:00"
+    },
+    {
+      "id": 5039,
+      "title": "PUMA Mostro Velvet Dream Slip On  Womens Grey, Off White Sneakers Casual Shoes 4",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407307241597",
+      "discount_pct": 54,
+      "image_url": "https://i.ebayimg.com/images/g/i9oAAeSw4o5rAixJ/s-l1600.jpg",
+      "price": "$54.95",
+      "orig_price": "$120.00",
+      "created_at": "2026-12-18T18:33:29.44582+00:00"
+    },
+    {
+      "id": 5038,
+      "title": "PUMA Gv Special Suede Lace Up  Mens Green Sneakers Casual Shoes 39850803",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407307092220",
+      "discount_pct": 55,
+      "image_url": "https://i.ebayimg.com/images/g/iYoAAeSwWeVq~JwV/s-l1600.jpg",
+      "price": "$49.95",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-18T18:33:24.182889+00:00"
+    },
+    {
+      "id": 5037,
+      "title": "PUMA Hypnotic Ls Rapid Lace Up  Mens Black Sneakers Casual Shoes 40187201",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407307092284",
+      "discount_pct": 56,
+      "image_url": "https://i.ebayimg.com/images/g/FnsAAeSwvrBq~PuJ/s-l1600.jpg",
+      "price": "$34.95",
+      "orig_price": "$80.00",
+      "created_at": "2026-12-18T18:33:18.16996+00:00"
+    },
+    {
+      "id": 5025,
+      "title": "UGG South Bay Sneaker Low Suede",
+      "brand": "UGG",
+      "url": "https://www.6pm.com/p/ugg-south-bay-sneaker-low-suede-mustard-seed/product/9923847/color/113272",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/71W78sQDnfL._SX700_.jpg",
+      "price": "$30.00",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-18T18:32:15.582315+00:00"
+    },
+    {
+      "id": 5023,
+      "title": "UGG Karsyn Lettuce Edge Quarter II",
+      "brand": "UGG",
+      "url": "https://www.6pm.com/p/ugg-karsyn-lettuce-edge-quarter-ii-white-orange-gerbera/product/10032132/color/1137673",
+      "discount_pct": 40,
+      "image_url": "https://m.media-amazon.com/images/I/61dZ2--J92L._SX700_.jpg",
+      "price": "$10.77",
+      "orig_price": "$18.00",
+      "created_at": "2026-12-18T17:46:48.268804+00:00"
+    },
+    {
+      "id": 5006,
+      "title": "ASICS Gel-Contend 9",
+      "brand": "Asics",
+      "url": "https://www.6pm.com/p/asics-gel-contend-9-indigo-fog-light-ube/product/9955460/color/1094943",
+      "discount_pct": 56,
+      "image_url": "https://m.media-amazon.com/images/I/71e8i7-r8cL._SX700_.jpg",
+      "price": "$40.00",
+      "orig_price": "$90.00",
+      "created_at": "2026-12-18T17:45:24.827034+00:00"
+    },
+    {
+      "id": 5005,
+      "title": "UGG Tasman II",
+      "brand": "UGG",
+      "url": "https://www.6pm.com/p/ugg-tasman-ii-rocky-oak/product/10007038/color/1110004",
+      "discount_pct": 75,
+      "image_url": "https://m.media-amazon.com/images/I/71hDnGDvZGL._AC_SR768,1024_.jpg",
+      "price": "$32.50",
+      "orig_price": "$130.00",
+      "created_at": "2026-12-18T17:45:18.131617+00:00"
+    },
+    {
+      "id": 5004,
+      "title": "Under Armour Men's Tech Golf Polo , Black/Graphite - $13.81",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20555580-under-armour-men-s-tech-golf-polo-black-graphite-13-81?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/2/3/8/5/4/6/4/0/450x450/22993257.thumb",
+      "price": "$13.81",
+      "orig_price": null,
+      "created_at": "2026-12-18T17:35:08.072303+00:00"
+    },
+    {
+      "id": 5003,
+      "title": "$50* | $50 Under Armour eGift Card + $10 Amazon eGift Card (Digital Delivery) at Amazon",
+      "brand": "Under Armour",
+      "url": "https://slickdeals.net/f/20553549-50-50-under-armour-egift-card-10-amazon-egift-card-digital-delivery-at-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
+      "discount_pct": null,
+      "image_url": "https://slickdeals.net/attachment/1/1/7/1/5/2/7/450x450/22987287.thumb",
+      "price": "$50",
+      "orig_price": null,
+      "created_at": "2026-12-18T17:14:17.311337+00:00"
+    },
+    {
       "id": 4993,
       "title": "JORDAN Hydro 5 Retro Mens Sandals (Black/University Blue/White)",
       "brand": "Jordan",
@@ -32,226 +373,6 @@
       "price": "$44.98",
       "orig_price": "$70.00",
       "created_at": "2026-12-18T16:12:57.818439+00:00"
-    },
-    {
-      "id": 4992,
-      "title": "PUMA Tifosi Grande Lace Up  Mens Black Sneakers Casual Shoes 40261602",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407307446931",
-      "discount_pct": 42,
-      "image_url": "https://i.ebayimg.com/images/g/bYcAAeSw8Z9q~gKX/s-l1600.jpg",
-      "price": "$44.95",
-      "orig_price": "$78.00",
-      "created_at": "2026-12-18T16:12:52.727008+00:00"
-    },
-    {
-      "id": 4991,
-      "title": "PUMA Caven 2.0 Buck Lace Up  Mens Size 7.5 M Sneakers Casual Shoes 39520203",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407344118311",
-      "discount_pct": 45,
-      "image_url": "https://i.ebayimg.com/images/g/ywgAAeSwqn9q7aHY/s-l1600.jpg",
-      "price": "$39.95",
-      "orig_price": "$73.00",
-      "created_at": "2026-12-18T16:12:48.218326+00:00"
-    },
-    {
-      "id": 4990,
-      "title": "PUMA Indoor Soft Lace Up  Mens Orange Sneakers Casual Shoes 40113605",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407307091896",
-      "discount_pct": 50,
-      "image_url": "https://i.ebayimg.com/images/g/TNsAAeSwuw9q97ho/s-l1600.jpg",
-      "price": "$54.95",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-18T16:12:42.947687+00:00"
-    },
-    {
-      "id": 4989,
-      "title": "PUMA Mostro Og Prime Slip On  Mens Off White Sneakers Casual Shoes 40320608",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407307208007",
-      "discount_pct": 50,
-      "image_url": "https://i.ebayimg.com/images/g/GGEAAeSwmixq~Jma/s-l1600.jpg",
-      "price": "$59.95",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-18T16:12:38.129026+00:00"
-    },
-    {
-      "id": 4988,
-      "title": "PUMA Asap Rocky X  Inhale Neoprene Lace Up  Mens White Sneakers Casual Shoes 402",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407303054841",
-      "discount_pct": 54,
-      "image_url": "https://i.ebayimg.com/images/g/Kq8AAeSwMQJq9m9F/s-l1600.jpg",
-      "price": "$54.95",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-18T16:12:33.123279+00:00"
-    },
-    {
-      "id": 4987,
-      "title": "adidas Supernova Prima 2  Womens Green Sneakers Athletic Shoes JS3556",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307252971",
-      "discount_pct": 59,
-      "image_url": "https://i.ebayimg.com/images/g/80IAAeSwEVRq9cDs/s-l1600.jpg",
-      "price": "$64.95",
-      "orig_price": "$160.00",
-      "created_at": "2026-12-18T16:12:27.868378+00:00"
-    },
-    {
-      "id": 4986,
-      "title": "adidas Superstar Ii  Mens Black Sneakers Casual Shoes JQ3182",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307375649",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/X9wAAeSwt15q7eCY/s-l1600.jpg",
-      "price": "$39.95",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-18T16:12:22.750701+00:00"
-    },
-    {
-      "id": 4985,
-      "title": "adidas women Ultimate365 Tour Engineered Long Sleeve Slim Top",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960288558844",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/BZcAAeSwVlJrIc8C/s-l1600.jpg",
-      "price": "$34.00",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-18T16:12:18.066495+00:00"
-    },
-    {
-      "id": 4984,
-      "title": "adidas women Crazyflight 6 Indoor Shoes",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960160259643",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/GBEAAeSwX39rGIvX/s-l1600.jpg",
-      "price": "$56.00",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-18T16:12:13.519619+00:00"
-    },
-    {
-      "id": 4983,
-      "title": "adidas women adi365 Iconic Running Pant",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960176458037",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/sNUAAeSwu9hq~heK/s-l1600.jpg",
-      "price": "$28.00",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-18T16:12:09.065975+00:00"
-    },
-    {
-      "id": 4982,
-      "title": "adidas men Essentials French Terry 3-Stripes Full-Zip Hoodie",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/157968142857",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/-ekAAeSwuplrGFT~/s-l1600.jpg",
-      "price": "$26.00",
-      "orig_price": "$65.00",
-      "created_at": "2026-12-18T16:12:04.488577+00:00"
-    },
-    {
-      "id": 4981,
-      "title": "adidas women Short Sleeve Polo Shirt",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960176458068",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/XcoAAeSwbvpq~iWZ/s-l1600.jpg",
-      "price": "$24.00",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-18T16:11:59.846563+00:00"
-    },
-    {
-      "id": 4980,
-      "title": "adidas women OPTIMÉ AQUA MID-WAIST BIKINI BOTTOM",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960193370372",
-      "discount_pct": 61,
-      "image_url": "https://i.ebayimg.com/images/g/VOgAAeSw6TNq~Ss~/s-l1600.jpg",
-      "price": "$11.00",
-      "orig_price": "$28.00",
-      "created_at": "2026-12-18T16:11:55.284333+00:00"
-    },
-    {
-      "id": 4979,
-      "title": "adidas women ULTIMATE365 TOUR KNIT VEST",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960288558895",
-      "discount_pct": 61,
-      "image_url": "https://i.ebayimg.com/images/g/L-kAAeSwJWJrGGQP/s-l1600.jpg",
-      "price": "$47.00",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-18T16:11:51.264257+00:00"
-    },
-    {
-      "id": 4978,
-      "title": "adidas women CARGO SKIRT",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960193370342",
-      "discount_pct": 64,
-      "image_url": "https://i.ebayimg.com/images/g/sqkAAeSwuvprGwvl/s-l1600.jpg",
-      "price": "$25.00",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-18T16:11:44.949914+00:00"
-    },
-    {
-      "id": 4977,
-      "title": "PUMA Scoot Zeros II Crystal Basketball Shoes",
-      "brand": "Puma",
-      "url": "https://www.zappos.com/p/puma-scoot-zeros-ii-crystal-basketball-shoes-peaceful-blue-bright-aqua/product/10042925/color/1127833",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/618hr1BieqL._SX700_.jpg",
-      "price": "$31.50",
-      "orig_price": "$105.00",
-      "created_at": "2026-12-18T16:11:39.589908+00:00"
-    },
-    {
-      "id": 4976,
-      "title": "adidas Znsory  Unisex Grey Casual Sandals JI1858",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407417308072",
-      "discount_pct": 55,
-      "image_url": "https://i.ebayimg.com/images/g/Z4YAAeSwMxprIpxT/s-l1600.jpg",
-      "price": "$24.95",
-      "orig_price": "$55.00",
-      "created_at": "2026-12-18T15:26:07.964221+00:00"
-    },
-    {
-      "id": 4975,
-      "title": "adidas men Tiro 26 Competition All Weather Jacket",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/158233961731",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/beAAAeSwHq1q~OT9/s-l1600.jpg",
-      "price": "$40.00",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-18T15:25:59.459631+00:00"
-    },
-    {
-      "id": 4965,
-      "title": "PUMA x HYROX Herb Garden Men's Heavyweight Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-x-hyrox-mens-heavyweight-hoodie/529235?swatch=69",
-      "discount_pct": 55,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/529235/69/mod01/fnd/PNA/fmt/png/PUMA-x-HYROX-Men's-Heavyweight-Hoodie",
-      "price": "$36.39",
-      "orig_price": "$80.00",
-      "created_at": "2026-12-18T15:19:40.372825+00:00"
-    },
-    {
-      "id": 4964,
-      "title": "Astro Play Puma Black-Puma White Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/astro-play-mens-sneakers/401439?swatch=01",
-      "discount_pct": 56,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/401439/01/sv01/fnd/PNA/fmt/png/Astro-Play-Men's-Sneakers",
-      "price": "$32.89",
-      "orig_price": "$75.00",
-      "created_at": "2026-12-18T15:19:35.034668+00:00"
     },
     {
       "id": 4963,
@@ -287,28 +408,6 @@
       "created_at": "2026-12-18T15:19:19.128841+00:00"
     },
     {
-      "id": 4960,
-      "title": "Las Vegas Graphics PUMA WHITE Men's Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/las-vegas-graphics-mens-tee/633216?swatch=02",
-      "discount_pct": 63,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/633216/02/mod01/fnd/PNA/fmt/png/Las-Vegas-Graphics-Men's-Tee",
-      "price": "$10.49",
-      "orig_price": "$28.00",
-      "created_at": "2026-12-18T15:19:14.154794+00:00"
-    },
-    {
-      "id": 4959,
-      "title": "PUMA Elevated Essentials ALPINE SNOW Men's Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/elevated-essentials-mens-tee/692054?swatch=87",
-      "discount_pct": 63,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/692054/87/mod01/fnd/PNA/fmt/png/Elevated-Essentials-Men's-Tee",
-      "price": "$11.89",
-      "orig_price": "$32.00",
-      "created_at": "2026-12-18T15:19:09.738176+00:00"
-    },
-    {
       "id": 4958,
       "title": "Gap 9\" Loose Denim Carpenter Shorts",
       "brand": "Gap",
@@ -342,17 +441,6 @@
       "created_at": "2026-12-18T15:18:56.016969+00:00"
     },
     {
-      "id": 4955,
-      "title": "PUMA House of Graphics GREEN TERRAIN Men's Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/house-of-graphics-mens-tee/632111?swatch=75",
-      "discount_pct": 65,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/632111/75/mod01/fnd/PNA/fmt/png/House-of-Graphics-Men's-Tee",
-      "price": "$10.49",
-      "orig_price": "$30.00",
-      "created_at": "2026-12-18T15:18:50.784457+00:00"
-    },
-    {
       "id": 4954,
       "title": "Old Navy Post Malone™ Ringer T-Shirt",
       "brand": "Old Navy",
@@ -362,17 +450,6 @@
       "price": "$9.97",
       "orig_price": "$29.99",
       "created_at": "2026-12-18T15:18:44.689944+00:00"
-    },
-    {
-      "id": 4953,
-      "title": "PUMA Wardrobe Essentials PUMA WHITE Women's Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-wardrobe-essentials-womens-tee/632043?swatch=02",
-      "discount_pct": 67,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/632043/02/mod01/fnd/PNA/fmt/png/PUMA-Wardrobe-Essentials-Women's-Tee",
-      "price": "$9.79",
-      "orig_price": "$30.00",
-      "created_at": "2026-12-18T15:18:37.670836+00:00"
     },
     {
       "id": 4952,
@@ -934,83 +1011,6 @@
       "price": "$44.00",
       "orig_price": "$80.00",
       "created_at": "2026-12-18T03:32:03.536628+00:00"
-    },
-    {
-      "id": 4595,
-      "title": "Nike Men's Air Monarch IV Training Shoes (Various Sizes) $36.00",
-      "brand": "Nike",
-      "url": "https://slickdeals.net/f/20550306-nike-men-s-air-monarch-iv-training-shoes-various-sizes-36-00?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/3/2/8/3/7/2/3/1/450x450/22978818.thumb",
-      "price": "$36.00",
-      "orig_price": null,
-      "created_at": "2026-12-18T02:48:46.593153+00:00"
-    },
-    {
-      "id": 4590,
-      "title": "Nike Men's Sportswear Wings of Victory Graphic T-Shirt in Summit White",
-      "brand": "Nike",
-      "url": "https://click.linksynergy.com/link?id=DZUP/T6wZBE&offerid=943383.3773110382521103874390181&type=15&murl=https%3A%2F%2Fwww.finishline.com%2Fpdp%2Fmens-nike-sportswear-wings-of-victory-graphic-t-shirt%2Fprod30146752%2FIZ3157%2F121",
-      "discount_pct": 67,
-      "image_url": "https://media.finishline.com/s/finishline/IZ3157_121?$Main$",
-      "price": "$15.00",
-      "orig_price": "$45.00",
-      "created_at": "2026-12-18T02:44:27.988311+00:00"
-    },
-    {
-      "id": 4573,
-      "title": "Hugo Boss Bannea Blouse",
-      "brand": "Hugo Boss",
-      "url": "https://click.linksynergy.com/link?id=DZUP/T6wZBE&offerid=1170371.1386712160648725494057535&type=15&murl=https%3A%2F%2Fwww.bloomingdales.com%2Fshop%2Fproduct%2Fhugo-boss-bannea-blouse%3FID%3D6068738%26PartnerID%3DLINKSHARE%26cm_mmc%3DLINKSHARE-_-n-_-n-_-n",
-      "discount_pct": 72,
-      "image_url": "https://images.bloomingdalesassets.com/is/image/BLM/products/0/optimized/16122120_fpx.tif?wid=800&qlt=100,0&layer=comp&op_sharpen=0&resMode=bilin&op_usm=0.7,1.0,0.5,0&fmt=jpeg&4msn=.jpg",
-      "price": "$83.72",
-      "orig_price": "$299.00",
-      "created_at": "2026-12-18T01:57:14.952211+00:00"
-    },
-    {
-      "id": 4566,
-      "title": "Jordan Jumpman Backpack (23L) in Black",
-      "brand": "Jordan",
-      "url": "https://click.linksynergy.com/link?id=DZUP/T6wZBE&offerid=943383.3773117999049077197821157&type=15&murl=https%3A%2F%2Fwww.finishline.com%2Fpdp%2Fjordan-jumpman-backpack-23l%2Fprod2868289%2FMA0880%2F023",
-      "discount_pct": 78,
-      "image_url": "https://media.finishline.com/s/finishline/MA0880_023?$Main$",
-      "price": "$10.00",
-      "orig_price": "$45.00",
-      "created_at": "2026-12-18T01:56:42.481589+00:00"
-    },
-    {
-      "id": 4565,
-      "title": "Calvin Klein Cotton Blend Stretch Lounge Gx Tank",
-      "brand": "Calvin Klein",
-      "url": "https://click.linksynergy.com/link?id=DZUP/T6wZBE&offerid=1170371.1386713565563531819012093&type=15&murl=https%3A%2F%2Fwww.bloomingdales.com%2Fshop%2Fproduct%2Fcalvin-klein-cotton-blend-stretch-lounge-gx-tank%3FID%3D5879722%26PartnerID%3DLINKSHARE%26cm_mmc%3DLINKSHARE-_-n-_-n-_-n",
-      "discount_pct": 40,
-      "image_url": "https://images.bloomingdalesassets.com/is/image/BLM/products/6/optimized/16178921_fpx.tif?wid=800&qlt=100,0&layer=comp&op_sharpen=0&resMode=bilin&op_usm=0.7,1.0,0.5,0&fmt=jpeg&4msn=.jpg",
-      "price": "$25.20",
-      "orig_price": "$42.00",
-      "created_at": "2026-12-18T01:10:46.087143+00:00"
-    },
-    {
-      "id": 4564,
-      "title": "Converse Chuck Taylor All Star Elements Boots",
-      "brand": "Converse",
-      "url": "https://www.6pm.com/p/converse-chuck-taylor-all-star-elements-boots-egret-egret-black/product/10045266/color/601875",
-      "discount_pct": 40,
-      "image_url": "https://m.media-amazon.com/images/I/61EUJmldvCL._SX700_.jpg",
-      "price": "$59.98",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-18T01:10:41.946819+00:00"
-    },
-    {
-      "id": 4562,
-      "title": "Nike ENGLAND AUTHENTIC GOALKEEPER",
-      "brand": "Nike",
-      "url": "https://bdgastore.com/products/nigeria-authentic-goalkeeper-copy",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0049/9112/files/Untitleddesign-2026-01-22T113424.288.jpg?v=1769110627",
-      "price": "$60.00",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-18T01:10:32.097906+00:00"
     }
   ]
 }
