@@ -87,6 +87,22 @@ MAX_DIRECT_PER_BRAND = int(os.getenv("MAX_DIRECT_PER_BRAND", "10"))
 MAX_RSS_AGE_DAYS = int(os.getenv("MAX_RSS_AGE_DAYS", "3"))
 MIN_ACCESSORY_DISCOUNT_PCT = int(os.getenv("MIN_ACCESSORY_DISCOUNT_PCT", "55"))
 STOREFRONT_URL = os.getenv("STOREFRONT_URL", "https://artdac-png.github.io/usa_drop_radar/").strip()
+TALL_RADAR_ENABLED = os.getenv("TALL_RADAR_ENABLED", "1") == "1"
+TALL_RADAR_INTERVAL = int(os.getenv("TALL_RADAR_INTERVAL", "14400"))
+TALL_SERPER_INTERVAL = int(os.getenv("TALL_SERPER_INTERVAL", "43200"))
+TALL_MAX_PRICE_USD = float(os.getenv("TALL_MAX_PRICE_USD", "50"))
+TALL_TARGET_SIZES: list[str] = ["M Tall", "L Tall"]
+TALL_BRANDS: set[str] = {
+    "Nike",
+    "Jordan",
+    "Adidas",
+    "Under Armour",
+    "Puma",
+    "New Balance",
+    "The North Face",
+    "Gap",
+    "Old Navy",
+}
 
 if not all([BOT_TOKEN, SUPABASE_URL, SUPABASE_KEY]):
     raise RuntimeError("❌ Ошибка: Не заданы переменные окружения (BOT_TOKEN, SUPABASE_URL, SUPABASE_KEY)!")
@@ -1701,13 +1717,39 @@ def parse_user_sizes_input(text: str) -> list[str]:
     return _dedupe_preserve_order(parts)[:15]
 
 
+_TALL_SIZE_PATTERNS: list[tuple[re.Pattern[str], str]] = [
+    (re.compile(r"^(?:M|MD|MED|MEDIUM)\s*(?:[-/]?\s*T|[-/\s]*TALL|\(TALL\)|[-/\s]*LONG)$", re.IGNORECASE), "M TALL"),
+    (re.compile(r"^(?:L|LG|LRG|LARGE)\s*(?:[-/]?\s*T|[-/\s]*TALL|\(TALL\)|[-/\s]*LONG)$", re.IGNORECASE), "L TALL"),
+    (re.compile(r"^(?:XL|X-?LARGE|EXTRA\s*LARGE)\s*(?:[-/]?\s*T|[-/\s]*TALL|\(TALL\)|[-/\s]*LONG)$", re.IGNORECASE), "XL TALL"),
+    (re.compile(r"^(?:2XL|XXL|2X)\s*(?:[-/]?\s*T|[-/\s]*TALL|\(TALL\)|[-/\s]*LONG)$", re.IGNORECASE), "2XL TALL"),
+    (re.compile(r"^(?:S|SM|SMALL)\s*(?:[-/]?\s*T|[-/\s]*TALL|\(TALL\)|[-/\s]*LONG)$", re.IGNORECASE), "S TALL"),
+]
+
+
+def normalize_tall_size(label: str) -> str | None:
+    """Normalize Tall apparel size labels like 'MT', 'M/T', 'M-T', 'Medium Tall', 'M (Tall)' -> 'M TALL'."""
+    cleaned = re.sub(r"\s+", " ", (label or "").strip().upper())
+    if not cleaned:
+        return None
+    for pat, canonical in _TALL_SIZE_PATTERNS:
+        if pat.match(cleaned):
+            return canonical
+    return None
+
+
 def size_matches_target(available_label: str, target: str) -> bool:
-    """Match target like '10', 'M13', 'M 13', 'W 7.5', 'M', 'XL' against labels like 'M 13 / W 14.5', 'M 6 / W 7.5', 'L'."""
+    """Match target like '10', 'M13', 'M 13', 'W 7.5', 'M', 'XL', 'M Tall' against labels like 'M 13 / W 14.5', 'MT', 'Medium Tall', 'L'."""
     avail_norm = re.sub(r"\s+", " ", available_label.strip().upper())
     targ_norm = re.sub(r"\s+", " ", target.strip().upper())
     targ_norm = re.sub(r"^([MW])\s*(\d)", r"\1 \2", targ_norm)
     if not targ_norm:
         return False
+
+    targ_tall = normalize_tall_size(targ_norm)
+    avail_tall = normalize_tall_size(avail_norm)
+    if targ_tall or avail_tall:
+        return bool(targ_tall and avail_tall and targ_tall == avail_tall)
+
     if avail_norm == targ_norm:
         return True
     segments = [re.sub(r"^([MW])\s*(\d)", r"\1 \2", seg.strip()) for seg in avail_norm.split("/")]
@@ -2053,7 +2095,12 @@ def build_tracked_item_kb(item: dict) -> InlineKeyboardMarkup:
     )
 
 
-async def add_url_to_tracker(message: types.Message, user_id: int, url: str) -> None:
+async def add_url_to_tracker(
+    message: types.Message,
+    user_id: int,
+    url: str,
+    default_target_sizes: list[str] | None = None,
+) -> None:
     try:
         existing = await db_exec(
             lambda: supabase.table("tracked_items")
@@ -2077,6 +2124,7 @@ async def add_url_to_tracker(message: types.Message, user_id: int, url: str) -> 
     in_stock = data["in_stock"]
     avail_sizes = data["available_sizes"]
     min_price = price if price != DEFAULT_PRICE_PLACEHOLDER else None
+    target_sizes_init = list(default_target_sizes) if default_target_sizes else []
 
     full_payload = {
         "user_id": user_id,
@@ -2088,7 +2136,7 @@ async def add_url_to_tracker(message: types.Message, user_id: int, url: str) -> 
         "image_url": image_url,
         "in_stock": in_stock,
         "available_sizes": avail_sizes,
-        "target_sizes": [],
+        "target_sizes": target_sizes_init,
     }
     base_payload = {
         "user_id": user_id,
@@ -2111,7 +2159,7 @@ async def add_url_to_tracker(message: types.Message, user_id: int, url: str) -> 
         saved_item.setdefault("min_price", min_price)
         saved_item.setdefault("in_stock", in_stock)
         saved_item.setdefault("available_sizes", avail_sizes)
-        saved_item.setdefault("target_sizes", [])
+        saved_item.setdefault("target_sizes", target_sizes_init)
         invalidate_tracked_items_cache()
     except Exception as e:
         logger.error("DB insert error: %s", e)
@@ -2129,6 +2177,30 @@ async def add_url_to_tracker(message: types.Message, user_id: int, url: str) -> 
         "Товар добавлен! Я буду отслеживать эту ссылку <b>и автоматически искать эту модель дешевле в других магазинах США</b>.\n"
         "Нажми <b>🔎 Где дешевле?</b> под карточкой, чтобы пробить цены прямо сейчас, или <b>👟 Размеры</b> — чтобы задать свои размеры 👇",
         reply_markup=get_main_keyboard(),
+    )
+
+
+@dp.callback_query(F.data == "tall_track")
+async def cb_tall_track(callback: types.CallbackQuery):
+    url = None
+    markup = callback.message.reply_markup if callback.message else None
+    if markup and markup.inline_keyboard:
+        for row in markup.inline_keyboard:
+            for btn in row:
+                if btn.url and btn.url.startswith("http"):
+                    url = btn.url
+                    break
+            if url:
+                break
+    if not url:
+        await callback.answer("❌ Не удалось найти ссылку товара.", show_alert=True)
+        return
+    await callback.answer("⏳ Добавляю в список с размерами M Tall, L Tall...")
+    await add_url_to_tracker(
+        callback.message,
+        callback.from_user.id,
+        url,
+        default_target_sizes=TALL_TARGET_SIZES,
     )
 
 
@@ -5996,6 +6068,736 @@ async def run_serper_shopping_radar():
         await asyncio.sleep(SERPER_INTERVAL)
 
 
+# ============================================================
+# Personal Tall Athletic Pants Radar (M Tall / L Tall, <= $50)
+# ============================================================
+
+TALL_PANTS_INCLUDE_RE = re.compile(
+    r"\b(?:sweatpants?|joggers?|track\s*pants?|fleece\s*pants?|training\s*pants?|"
+    r"athletic\s*pants?|active\s*pants?|workout\s*pants?|running\s*pants?|"
+    r"warm[- ]?up\s*pants?|lounge\s*pants?|terry\s*pants?|knit\s*pants?|"
+    r"woven\s*pants?|tapered\s*pants?|open[- ]hem\s*pants?|tricot\s*pants?|"
+    r"club\s*fleece\s*pants?|tech\s*fleece\s*pants?|cargo\s*joggers?|pants?)\b",
+    re.IGNORECASE,
+)
+
+TALL_PANTS_EXCLUDE_RE = re.compile(
+    r"\b(?:jeans?|denim|chino|chinos|khaki|khakis|dress\s*pants?|suit\s*pants?|"
+    r"slacks?|trousers?|corduroy|linen|shorts?|leggings?|tights?|capri|cropped|"
+    r"skirt|skort|hoodie|sweatshirt|jacket|vest|parka|coat|tee|t-?shirt|polo|"
+    r"shoes?|sneakers?|boots?|sandals?|slides?|socks?|boxers?|briefs?|underwear|"
+    r"women'?s?|wmns|female|ladies|maternity|petite|bra|bikini|swim|"
+    r"501|502|505|510|511|512|514|541|550|559|569)\b",
+    re.IGNORECASE,
+)
+
+TALL_M_TEXT_RE = re.compile(
+    r"(?<![A-Z0-9])(?:M\s*[-/]?\s*TALL|MEDIUM\s*TALL|MED\s*TALL|MD\s*TALL|M\s*\(TALL\)|M/T|M-T|MT|M\s*LONG)(?![A-Z0-9])",
+    re.IGNORECASE,
+)
+TALL_L_TEXT_RE = re.compile(
+    r"(?<![A-Z0-9])(?:L\s*[-/]?\s*TALL|LARGE\s*TALL|LG\s*TALL|L\s*\(TALL\)|L/T|L-T|LT|L\s*LONG)(?![A-Z0-9])",
+    re.IGNORECASE,
+)
+TALL_OTHER_ONLY_RE = re.compile(
+    r"(?<![A-Z0-9])(?:S\s*[-/]?\s*TALL|SM\s*TALL|XL\s*[-/]?\s*TALL|XLT|2XL\s*[-/]?\s*TALL|2XLT|XXL\s*[-/]?\s*TALL|XXLT|3XL\s*[-/]?\s*TALL|3XLT|4XL\s*[-/]?\s*TALL|4XLT|5XL\s*[-/]?\s*TALL|2XB|3XB|4XB)(?![A-Z0-9])",
+    re.IGNORECASE,
+)
+
+TALL_NIKE_PAGES: list[str] = [
+    "https://www.nike.com/w/mens-tall-pants-tights-2kq19znik1z7496o",
+    "https://www.nike.com/w/mens-sale-pants-tights-2kq19z3yaepznik1",
+]
+
+TALL_SERPER_QUERIES: list[tuple[str, str]] = [
+    ("Nike/Jordan Tall", 'nike OR jordan men "M tall" sweatpants OR joggers sale'),
+    ("UA/Adidas Tall", '"under armour" OR adidas men "M tall" sweatpants OR joggers sale'),
+    ("Puma/NB/TNF Tall", 'puma OR "new balance" OR "north face" men "M tall" sweatpants OR joggers'),
+    ("Gap/Old Navy Tall", 'gap OR "old navy" men "M tall" joggers OR sweatpants sale'),
+]
+
+TALL_SEEN_CACHE: dict[str, float] = {}
+_TALL_LAST_SERPER_TS: float = 0.0
+
+
+def is_tall_athletic_pants(title: str, url: str = "") -> bool:
+    """Return True if item looks like men's athletic pants / sweatpants / joggers (excluding jeans, dress pants, women's, kids)."""
+    combined = f"{title or ''} {(url or '').replace('-', ' ').replace('/', ' ')}"
+    if not title or STOP_WORDS_REGEX.search(title):
+        return False
+    if TALL_PANTS_EXCLUDE_RE.search(combined):
+        return False
+    if not TALL_PANTS_INCLUDE_RE.search(title):
+        return False
+    # Reject listings that explicitly state only S/XL/2XL/3XL Tall without M Tall or L Tall
+    if TALL_OTHER_ONLY_RE.search(title) and not (TALL_M_TEXT_RE.search(title) or TALL_L_TEXT_RE.search(title)):
+        return False
+    return True
+
+
+def extract_tall_sizes_from_text(text: str) -> list[str]:
+    """Extract canonical M Tall / L Tall mentions from a title or size string."""
+    if not text:
+        return []
+    found: list[str] = []
+    if TALL_M_TEXT_RE.search(text):
+        found.append("M Tall")
+    if TALL_L_TEXT_RE.search(text):
+        found.append("L Tall")
+    return found
+
+
+def find_active_promo_for_tall(brand: str, store: str = "", promo_override: dict | None = None) -> dict | None:
+    """Find best active promo code/discount for a Tall deal from override or ACTIVE_STORE_PROMOS."""
+    if promo_override and (promo_override.get("pct") or promo_override.get("fixed")):
+        return promo_override
+    now_ts = time.time()
+    candidates: list[str] = []
+    if store:
+        st_slug = re.sub(r"[^a-z0-9]+", "", store.lower().split("•")[0].split("(")[0].replace(".com", ""))
+        if st_slug:
+            candidates.append(st_slug)
+        candidates.append(store.lower().strip())
+    if brand:
+        candidates.append(brand.lower().strip())
+        br_slug = brand_to_slug(brand)
+        if br_slug:
+            candidates.append(br_slug)
+    best: dict | None = None
+    best_pct = 0
+    for key in candidates:
+        p = ACTIVE_STORE_PROMOS.get(key)
+        if not p:
+            continue
+        if (now_ts - float(p.get("ts") or 0)) >= PROMO_TTL_SECONDS:
+            continue
+        pct = int(p.get("pct") or 0)
+        if pct > best_pct or (best is None and p.get("fixed")):
+            best = p
+            best_pct = pct
+    return best
+
+
+def compute_tall_effective_price(
+    base_usd: float,
+    brand: str,
+    store: str = "",
+    promo_override: dict | None = None,
+) -> tuple[float, dict | None]:
+    """Apply active store/brand promo to base USD price and return (effective_usd, applied_promo)."""
+    promo = find_active_promo_for_tall(brand, store, promo_override)
+    if not promo:
+        return round(base_usd, 2), None
+    eff = base_usd
+    if promo.get("pct"):
+        pct = int(promo["pct"])
+        if 5 <= pct <= 75:
+            eff = round(base_usd * (1.0 - pct / 100.0), 2)
+            return eff, promo
+    if promo.get("fixed") and (promo.get("fixed_cur") or "USD").upper() == "USD":
+        fixed = float(promo["fixed"])
+        if 0 < fixed < base_usd:
+            eff = round(base_usd - fixed, 2)
+            return eff, promo
+    return round(base_usd, 2), None
+
+
+async def is_tall_deal_seen(deal_key: str, eff_price: float) -> bool:
+    """Check in-memory + optional Supabase personal_tall_deals dedup (re-notify if price dropped >=10% or >=$3)."""
+    prev_mem = TALL_SEEN_CACHE.get(deal_key)
+    if prev_mem is not None:
+        if eff_price <= prev_mem - 3.0 or (prev_mem > 0 and eff_price <= prev_mem * 0.90):
+            return False
+        return True
+    try:
+        since_iso = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat()
+        res = await db_exec(
+            lambda: supabase.table("personal_tall_deals")
+            .select("price_usd")
+            .eq("deal_key", deal_key)
+            .gte("created_at", since_iso)
+            .limit(1)
+            .execute()
+        )
+        if res.data:
+            prev_db = float(res.data[0].get("price_usd") or 0)
+            TALL_SEEN_CACHE[deal_key] = prev_db
+            if prev_db > 0 and (eff_price <= prev_db - 3.0 or eff_price <= prev_db * 0.90):
+                return False
+            return True
+    except Exception:
+        pass
+    return False
+
+
+async def mark_tall_deal_seen(deal_key: str, brand: str, title: str, url: str, eff_price: float) -> None:
+    TALL_SEEN_CACHE[deal_key] = eff_price
+    try:
+        await db_exec(
+            lambda: supabase.table("personal_tall_deals")
+            .upsert(
+                {
+                    "deal_key": deal_key,
+                    "brand": brand,
+                    "title": title[:160],
+                    "url": url,
+                    "price_usd": eff_price,
+                    "created_at": datetime.now(timezone.utc).isoformat(),
+                },
+                on_conflict="deal_key",
+            )
+            .execute()
+        )
+    except Exception:
+        pass
+
+
+async def scan_tall_nike_pants() -> list[dict]:
+    """Scan Nike US Men's Tall & Sale pants walls and verify real in-stock M Tall / L Tall sizes via Nike API."""
+    candidates: list[dict] = []
+    seen_urls: set[str] = set()
+    try:
+        async with AsyncSession() as s:
+            for page_url in TALL_NIKE_PAGES:
+                try:
+                    r = await s.get(page_url, impersonate="chrome", timeout=15)
+                    if r.status_code != 200:
+                        continue
+                    m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S)
+                    if not m:
+                        continue
+                    data = json.loads(m.group(1))
+                    groups = (
+                        data.get("props", {})
+                        .get("pageProps", {})
+                        .get("initialState", {})
+                        .get("Wall", {})
+                        .get("productGroupings", [])
+                    )
+                    for g in groups:
+                        for p in g.get("products") or []:
+                            pr = p.get("prices") or {}
+                            cur = pr.get("currentPrice")
+                            init = pr.get("initialPrice")
+                            disc = int(pr.get("discountPercentage") or 0)
+                            if not cur:
+                                continue
+                            cur_f = float(cur)
+                            pdp = (p.get("pdpUrl") or {}).get("url") or ""
+                            if not pdp or pdp in seen_urls:
+                                continue
+                            copy = p.get("copy") or {}
+                            title = clean_text(f"{copy.get('title') or ''} {copy.get('subTitle') or ''}")
+                            if not is_tall_athletic_pants(title, pdp):
+                                continue
+                            brand = "Jordan" if "jordan" in title.lower() else "Nike"
+                            eff_usd, promo = compute_tall_effective_price(cur_f, brand, "Nike.com")
+                            if eff_usd > TALL_MAX_PRICE_USD:
+                                continue
+                            seen_urls.add(pdp)
+                            imgs = p.get("colorwayImages") or p.get("images") or {}
+                            img_url = imgs.get("squarishURL") or imgs.get("portraitURL")
+                            candidates.append({
+                                "deal_key": f"tall:nike:{normalize_url_for_dedup(pdp)}",
+                                "store": "Nike.com",
+                                "brand": brand,
+                                "title": title,
+                                "base_usd": cur_f,
+                                "eff_usd": eff_usd,
+                                "orig_usd": float(init) if init and float(init) > cur_f else None,
+                                "discount_pct": disc or None,
+                                "promo": promo,
+                                "url": pdp,
+                                "image_url": img_url,
+                                "confirmed_sizes": [],
+                            })
+                except Exception as e:
+                    logger.debug("Tall Nike wall error (%s): %s", page_url, e)
+                await asyncio.sleep(0.8)
+
+            # Verify real in-stock M Tall / L Tall on cheapest candidates first
+            candidates.sort(key=lambda x: x["eff_usd"])
+            verified: list[dict] = []
+            for cand in candidates[:18]:
+                try:
+                    pdp_resp = await s.get(cand["url"], impersonate="chrome", timeout=12)
+                    if pdp_resp.status_code != 200:
+                        continue
+                    avail_sizes, _in_stock = await fetch_nike_sizes(pdp_resp.text, cand["url"], s)
+                    matched = match_target_sizes(avail_sizes, TALL_TARGET_SIZES)
+                    if matched:
+                        cand["confirmed_sizes"] = matched
+                        verified.append(cand)
+                except Exception as e:
+                    logger.debug("Tall Nike PDP verify error (%s): %s", cand["url"], e)
+                await asyncio.sleep(0.35)
+            return verified
+    except Exception as e:
+        logger.warning("⚠️ Tall Nike scan error: %s", e)
+        return []
+
+
+async def scan_tall_ebay_pants() -> list[dict]:
+    """Scan eBay Official US Outlet sellers for Men's Tall athletic pants (M Tall / L Tall) <= $50."""
+    if not (EBAY_CLIENT_ID and EBAY_CLIENT_SECRET):
+        return []
+    deals: list[dict] = []
+    seen_ids: set[str] = set()
+    sess = http_session or aiohttp.ClientSession()
+    close_after = http_session is None
+    try:
+        token = await _get_ebay_oauth_token(sess)
+        if not token:
+            return []
+        headers = {
+            "Authorization": f"Bearer {token}",
+            "X-EBAY-C-MARKETPLACE-ID": "EBAY_US",
+            "X-EBAY-C-ENDUSERCTX": "contextualLocation=country=US,zip=19720",
+        }
+        sellers_csv = "|".join(s[0] for s in EBAY_OFFICIAL_SELLERS)
+        seller_meta = {s[0].lower(): (s[1], s[2]) for s in EBAY_OFFICIAL_SELLERS}
+        for q_term in ("tall pants", "tall joggers", "tall sweatpants"):
+            params = {
+                "q": q_term,
+                "category_ids": "1059",
+                "filter": f"sellers:{{{sellers_csv}}},buyingOptions:{{FIXED_PRICE}},conditions:{{NEW}},price:[..65],priceCurrency:USD",
+                "sort": "price",
+                "limit": "50",
+            }
+            try:
+                async with sess.get(
+                    "https://api.ebay.com/buy/browse/v1/item_summary/search",
+                    params=params,
+                    headers=headers,
+                    timeout=aiohttp.ClientTimeout(total=20),
+                ) as resp:
+                    if resp.status != 200:
+                        continue
+                    data = await resp.json()
+            except Exception as e:
+                logger.debug("Tall eBay query error (%s): %s", q_term, e)
+                continue
+
+            for it in data.get("itemSummaries") or []:
+                got_seller = ((it.get("seller") or {}).get("username") or "").strip().lower()
+                if got_seller not in seller_meta:
+                    continue
+                store_label, default_brand = seller_meta[got_seller]
+                title = (it.get("title") or "").strip()
+                if not is_tall_athletic_pants(title):
+                    continue
+                brand = default_brand or find_matched_brand(title)
+                if not brand or brand not in TALL_BRANDS:
+                    continue
+
+                price_obj = it.get("price") or {}
+                if (price_obj.get("currency") or "USD").upper() != "USD":
+                    continue
+                try:
+                    sale_val = float(price_obj.get("value") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if sale_val <= 3.0:
+                    continue
+
+                eff_usd, promo = compute_tall_effective_price(sale_val, brand, store_label)
+                if eff_usd > TALL_MAX_PRICE_USD:
+                    continue
+
+                # Must mention tall or M Tall / L Tall in title
+                found_sizes = extract_tall_sizes_from_text(title)
+                if not found_sizes and not re.search(r"\btall\b", title, re.IGNORECASE):
+                    continue
+
+                raw_url = (it.get("itemWebUrl") or "").strip()
+                if not raw_url:
+                    continue
+                clean_url = raw_url.split("?", 1)[0]
+                item_id = str(it.get("legacyItemId") or it.get("itemId") or clean_url).strip()
+                dkey = f"tall:ebay:{item_id}"
+                if dkey in seen_ids:
+                    continue
+                seen_ids.add(dkey)
+
+                mp = it.get("marketingPrice") or {}
+                orig_val = None
+                try:
+                    if (mp.get("originalPrice") or {}).get("value"):
+                        orig_val = float(mp["originalPrice"]["value"])
+                except (TypeError, ValueError):
+                    orig_val = None
+                disc = None
+                if orig_val and orig_val > eff_usd:
+                    disc = int(round((orig_val - eff_usd) / orig_val * 100))
+
+                img = ((it.get("image") or {}).get("imageUrl") or "").strip()
+                if img:
+                    img = re.sub(r"/s-l\d+\.(jpg|jpeg|png|webp)$", r"/s-l1600.\1", img, flags=re.I)
+
+                deals.append({
+                    "deal_key": dkey,
+                    "store": store_label,
+                    "brand": brand,
+                    "title": title[:140],
+                    "base_usd": sale_val,
+                    "eff_usd": eff_usd,
+                    "orig_usd": orig_val if (orig_val and orig_val > sale_val) else None,
+                    "discount_pct": disc,
+                    "promo": promo,
+                    "url": clean_url,
+                    "image_url": img or None,
+                    "confirmed_sizes": found_sizes,
+                })
+            await asyncio.sleep(0.3)
+    finally:
+        if close_after:
+            await sess.close()
+    return deals
+
+
+async def scan_tall_rakuten_pants() -> list[dict]:
+    """Scan Rakuten US feed for Men's Tall athletic pants with M Tall / L Tall sizes <= $50."""
+    if not (RAKUTEN_CLIENT_ID and RAKUTEN_CLIENT_SECRET and RAKUTEN_SID):
+        return []
+    deals: list[dict] = []
+    sess = http_session or aiohttp.ClientSession()
+    close_after = http_session is None
+    try:
+        token = await _get_rakuten_oauth_token(sess)
+        if not token:
+            return []
+        headers = {"Authorization": f"Bearer {token}", "Accept": "application/xml"}
+        groups: dict[str, dict] = {}
+        for kw in ("men tall sweatpants", "men tall joggers", "men tall fleece pants", "men tall track pants"):
+            params = {"keyword": kw, "max": "50", "pagenumber": "1", "sort": "retailprice", "sorttype": "asc"}
+            try:
+                async with sess.get(
+                    "https://api.linksynergy.com/productsearch/1.0",
+                    params=params,
+                    headers=headers,
+                    timeout=aiohttp.ClientTimeout(total=20),
+                ) as resp:
+                    if resp.status != 200:
+                        continue
+                    xml_text = await resp.text()
+                root = ET.fromstring(xml_text)
+                for it in root.findall(".//item"):
+                    _rakuten_collect_item(it, groups)
+            except Exception as e:
+                logger.debug("Tall Rakuten query error (%s): %s", kw, e)
+            await asyncio.sleep(0.3)
+
+        for _gkey, g in groups.items():
+            brand = g.get("brand")
+            if not brand or brand not in TALL_BRANDS:
+                continue
+            title = g.get("title") or ""
+            if not is_tall_athletic_pants(title):
+                continue
+            sizes_sorted = sort_rakuten_sizes(g.get("sizes") or set())
+            matched = match_target_sizes(sizes_sorted, TALL_TARGET_SIZES)
+            if not matched:
+                matched = extract_tall_sizes_from_text(title)
+            if not matched and not re.search(r"\btall\b", title, re.IGNORECASE):
+                continue
+            best = g["best"]
+            sale_val = float(best["sale"])
+            store_label = f"{g['merchant']} (Rakuten)"
+            eff_usd, promo = compute_tall_effective_price(sale_val, brand, store_label)
+            if eff_usd > TALL_MAX_PRICE_USD:
+                continue
+            reg_val = float(best["reg"]) if best.get("reg") and float(best["reg"]) > sale_val else None
+            disc = int(round((reg_val - eff_usd) / reg_val * 100)) if reg_val else None
+            deals.append({
+                "deal_key": f"tall:rakuten:{g['mid']}:{normalize_url_for_dedup(best['url'])}",
+                "store": store_label,
+                "brand": brand,
+                "title": title[:140],
+                "base_usd": sale_val,
+                "eff_usd": eff_usd,
+                "orig_usd": reg_val,
+                "discount_pct": disc,
+                "promo": promo,
+                "url": best["url"],
+                "image_url": best.get("img") or None,
+                "confirmed_sizes": matched,
+            })
+    finally:
+        if close_after:
+            await sess.close()
+    return deals
+
+
+async def scan_tall_serper_pants() -> list[dict]:
+    """Query Google Shopping US via Serper.dev for M Tall / L Tall athletic pants across our brands <= $50."""
+    if not SERPER_API_KEY:
+        return []
+    deals: list[dict] = []
+    seen_keys: set[str] = set()
+    headers = {"X-API-KEY": SERPER_API_KEY, "Content-Type": "application/json"}
+    sess = http_session or aiohttp.ClientSession()
+    close_after = http_session is None
+    try:
+        for label, query in TALL_SERPER_QUERIES:
+            try:
+                payload = {"q": query, "gl": "us", "hl": "en"}
+                async with sess.post(
+                    "https://google.serper.dev/shopping",
+                    json=payload,
+                    headers=headers,
+                    timeout=aiohttp.ClientTimeout(total=25),
+                ) as r:
+                    if r.status != 200:
+                        logger.warning("⚠️ Tall Serper (%s): HTTP %s", label, r.status)
+                        continue
+                    data = await r.json()
+            except Exception as e:
+                logger.warning("⚠️ Tall Serper (%s) error: %s", label, e)
+                continue
+
+            for it in data.get("shopping") or []:
+                title = (it.get("title") or "").strip()
+                price_raw = (it.get("price") or "").strip()
+                link = (it.get("link") or "").strip()
+                source = (it.get("source") or "Google Shopping US").strip()
+                if not title or not price_raw or not link:
+                    continue
+                src_low = source.lower()
+                if not any(ok in src_low for ok in CROSS_SEARCH_ALLOWED_SOURCES):
+                    continue
+                if not is_tall_athletic_pants(title, link):
+                    continue
+                brand = find_matched_brand(title) or find_matched_brand(source)
+                if not brand or brand not in TALL_BRANDS:
+                    continue
+
+                found_sizes = extract_tall_sizes_from_text(title)
+                if not found_sizes and not re.search(r"\btall\b", title, re.IGNORECASE):
+                    continue
+
+                m_p = re.search(r"\$\d+(?:\.\d{2})?", price_raw)
+                if not m_p:
+                    continue
+                base_usd = float(m_p.group(0).replace("$", ""))
+                if base_usd <= 3.0:
+                    continue
+                eff_usd, promo = compute_tall_effective_price(base_usd, brand, source)
+                if eff_usd > TALL_MAX_PRICE_USD:
+                    continue
+
+                orig_usd = None
+                orig_raw = (it.get("originalPrice") or "").strip()
+                if orig_raw:
+                    m_o = re.search(r"\$\d+(?:\.\d{2})?", orig_raw)
+                    if m_o:
+                        ov = float(m_o.group(0).replace("$", ""))
+                        if ov > base_usd:
+                            orig_usd = ov
+                disc = int(round((orig_usd - eff_usd) / orig_usd * 100)) if (orig_usd and orig_usd > eff_usd) else None
+
+                resolved_url = resolve_serper_link(source, title, link)
+                is_search_link = not (link and "google.com/search" not in link.lower())
+                dkey = f"tall:serper:{normalize_url_for_dedup(f'{source}:{title.lower()[:70]}')}"
+                if dkey in seen_keys:
+                    continue
+                seen_keys.add(dkey)
+
+                deals.append({
+                    "deal_key": dkey,
+                    "store": source,
+                    "brand": brand,
+                    "title": title[:140],
+                    "base_usd": base_usd,
+                    "eff_usd": eff_usd,
+                    "orig_usd": orig_usd,
+                    "discount_pct": disc,
+                    "promo": promo,
+                    "url": resolved_url,
+                    "is_search_link": is_search_link,
+                    "image_url": (it.get("imageUrl") or "").strip() or None,
+                    "confirmed_sizes": found_sizes,
+                })
+            await asyncio.sleep(0.8)
+    finally:
+        if close_after:
+            await sess.close()
+    return deals
+
+
+def build_tall_dm_message(deal: dict) -> tuple[str, InlineKeyboardMarkup]:
+    brand = deal.get("brand") or "Sport"
+    title = deal.get("title") or "Tall Pants"
+    store = deal.get("store") or "US Store"
+    base_usd = float(deal.get("base_usd") or 0)
+    eff_usd = float(deal.get("eff_usd") or base_usd)
+    orig_usd = deal.get("orig_usd")
+    disc = deal.get("discount_pct")
+    promo = deal.get("promo")
+    confirmed = deal.get("confirmed_sizes") or []
+
+    has_m_tall = any(normalize_tall_size(s) == "M TALL" for s in confirmed)
+    header = "🔥 <b>M TALL В НАЛИЧИИ — СПОРТИВНЫЕ ШТАНЫ</b>" if has_m_tall else "📏 <b>TALL-ШТАНЫ (M Tall / L Tall)</b>"
+
+    eff_str = f"${eff_usd:.2f}" if (eff_usd % 1) else f"${int(eff_usd)}"
+    base_str = f"${base_usd:.2f}" if (base_usd % 1) else f"${int(base_usd)}"
+    price_line = f"💵 <b>Цена:</b> {esc(format_price_multi(eff_str))}"
+    if promo and eff_usd < base_usd - 0.01:
+        code = promo.get("code")
+        pct = promo.get("pct")
+        if code:
+            pct_txt = f" (-{pct}%)" if pct else ""
+            price_line = (
+                f"💵 <b>На сайте:</b> <s>{esc(base_str)}</s>\n"
+                f"🎟 <b>С кодом <code>{esc(code)}</code>{pct_txt}:</b> <b>{esc(format_price_multi(eff_str))}</b>"
+            )
+        elif pct:
+            price_line = (
+                f"💵 <b>На сайте:</b> <s>{esc(base_str)}</s>\n"
+                f"🏷 <b>В корзине (-{pct}%):</b> <b>{esc(format_price_multi(eff_str))}</b>"
+            )
+    if orig_usd and orig_usd > eff_usd:
+        orig_str = f"${orig_usd:.2f}" if (orig_usd % 1) else f"${int(orig_usd)}"
+        disc_calc = disc or int(round((orig_usd - eff_usd) / orig_usd * 100))
+        price_line += f" (было <s>{esc(orig_str)}</s>, <b>-{disc_calc}%</b>)"
+    elif disc:
+        price_line += f" (<b>-{disc}%</b>)"
+
+    size_line = (
+        f"✅ <b>Размеры:</b> {', '.join(esc(s) for s in confirmed)}"
+        if confirmed
+        else "📏 <b>Размер:</b> Tall (проверь M Tall / L Tall на странице)"
+    )
+
+    text = (
+        f"{header}\n\n"
+        f"🏷 <b>{esc(brand)}</b> — {esc(title)}\n"
+        f"🏪 <b>Магазин:</b> {esc(store)}\n"
+        f"{price_line}\n"
+        f"{size_line}"
+    )
+
+    url = deal.get("url") or ""
+    btn_open_txt = "🔎 Найти модель на сайте" if deal.get("is_search_link") else "🛒 Открыть на сайте"
+    buttons = [[InlineKeyboardButton(text=btn_open_txt, url=url)]]
+    if not deal.get("is_search_link"):
+        buttons.append([InlineKeyboardButton(text="➕ Отслеживать (M Tall, L Tall)", callback_data="tall_track")])
+    return text, InlineKeyboardMarkup(inline_keyboard=buttons)
+
+
+async def run_tall_pants_scan(
+    target_user_id: int,
+    force_serper: bool = False,
+    max_send: int = 12,
+) -> tuple[int, int]:
+    """Run all personal Tall athletic pants scanners, sort cheapest M Tall first, and DM new hits <= $50."""
+    global _TALL_LAST_SERPER_TS
+    now_ts = time.time()
+    use_serper = bool(SERPER_API_KEY and (force_serper or (now_ts - _TALL_LAST_SERPER_TS) >= TALL_SERPER_INTERVAL))
+    if use_serper:
+        _TALL_LAST_SERPER_TS = now_ts
+
+    tasks = [
+        scan_tall_nike_pants(),
+        scan_tall_ebay_pants(),
+        scan_tall_rakuten_pants(),
+    ]
+    if use_serper:
+        tasks.append(scan_tall_serper_pants())
+    results = await asyncio.gather(*tasks, return_exceptions=True)
+
+    all_deals: list[dict] = []
+    for res in results:
+        if isinstance(res, list):
+            all_deals.extend(res)
+
+    # Deduplicate within this run by normalized URL / title
+    unique_deals: list[dict] = []
+    local_seen: set[str] = set()
+    for d in all_deals:
+        if float(d.get("eff_usd") or 999) > TALL_MAX_PRICE_USD:
+            continue
+        u_key = normalize_url_for_dedup(d.get("url") or "") or d.get("deal_key") or ""
+        t_key = f"{(d.get('brand') or '').lower()}:{(d.get('title') or '').lower()[:55]}"
+        if u_key in local_seen or t_key in local_seen:
+            continue
+        local_seen.add(u_key)
+        local_seen.add(t_key)
+        unique_deals.append(d)
+
+    # Rank: 1) Confirmed M Tall, 2) Any confirmed Tall size, 3) Cheapest effective USD price
+    def _rank_key(d: dict):
+        sizes = d.get("confirmed_sizes") or []
+        has_m = 0 if any(normalize_tall_size(s) == "M TALL" for s in sizes) else 1
+        has_any = 0 if sizes else 1
+        return (has_m, has_any, float(d.get("eff_usd") or 999))
+
+    unique_deals.sort(key=_rank_key)
+
+    sent = 0
+    for d in unique_deals:
+        if sent >= max_send:
+            break
+        dkey = d.get("deal_key") or f"tall:{normalize_url_for_dedup(d.get('url') or '')}"
+        eff_usd = float(d.get("eff_usd") or 0)
+        if await is_tall_deal_seen(dkey, eff_usd):
+            continue
+        text, kb = build_tall_dm_message(d)
+        try:
+            await send_photo_or_text(
+                target_user_id,
+                text,
+                image_url=d.get("image_url"),
+                reply_markup=kb,
+                disable_web_page_preview=False,
+            )
+            await mark_tall_deal_seen(dkey, d.get("brand") or "", d.get("title") or "", d.get("url") or "", eff_usd)
+            sent += 1
+            await asyncio.sleep(0.5)
+        except Exception as e:
+            logger.warning("⚠️ Tall DM send error: %s", e)
+
+    return len(unique_deals), sent
+
+
+@dp.message(Command("tall"))
+async def cmd_tall_scan(message: types.Message):
+    if ADMIN_USER_ID and message.from_user and message.from_user.id != ADMIN_USER_ID:
+        return
+    uid = message.from_user.id if message.from_user else ADMIN_USER_ID
+    if not uid:
+        return
+    status = await message.answer(
+        f"📏 Ищу спортивные штаны <b>M Tall / L Tall</b> до <b>${int(TALL_MAX_PRICE_USD)}</b> (с учётом активных промокодов) по Nike, Jordan, Adidas, UA, Puma, NB, TNF, Gap, Old Navy..."
+    )
+    found, sent = await run_tall_pants_scan(uid, force_serper=True, max_send=15)
+    try:
+        await status.delete()
+    except Exception:
+        pass
+    if sent == 0:
+        await message.answer(
+            f"📏 Проверка завершена (просмотрено подходящих: {found}). Новых позиций до ${int(TALL_MAX_PRICE_USD)}, которых я ещё не присылал, сейчас нет."
+        )
+    else:
+        await message.answer(
+            f"✅ Отправил <b>{sent}</b> новых Tall-находок (до ${int(TALL_MAX_PRICE_USD)} с учётом промокодов). Нажимай <b>➕ Отслеживать (M Tall, L Tall)</b> под теми, что понравились!"
+        )
+
+
+async def run_personal_tall_radar():
+    """Periodically scan for personal M Tall / L Tall athletic pants <= $50 and DM ADMIN_USER_ID."""
+    if not (TALL_RADAR_ENABLED and ADMIN_USER_ID):
+        return
+    await asyncio.sleep(150)
+    while True:
+        try:
+            found, sent = await run_tall_pants_scan(ADMIN_USER_ID, force_serper=False, max_send=10)
+            logger.info("📏 Personal Tall Radar: найдено %d до $%.0f, отправлено в ЛС %d", found, TALL_MAX_PRICE_USD, sent)
+        except Exception as e:
+            logger.error("⚠️ Ошибка Personal Tall Radar: %s", e)
+        await asyncio.sleep(TALL_RADAR_INTERVAL)
+
+
 async def run_radar_reddit():
     while True:
         try:
@@ -6673,6 +7475,10 @@ async def main():
     if EMAIL_USER and EMAIL_PASS:
         tasks.append(asyncio.create_task(run_email_watcher()))
         logger.info("📩 Мониторинг почты включён (%s @ %s)", EMAIL_USER, IMAP_HOST)
+
+    if TALL_RADAR_ENABLED and ADMIN_USER_ID:
+        tasks.append(asyncio.create_task(run_personal_tall_radar()))
+        logger.info("📏 Личный Tall-радар (M Tall / L Tall, <= $%.0f) включён для user_id=%d", TALL_MAX_PRICE_USD, ADMIN_USER_ID)
 
     logger.info("🚀 Бот запущен!")
     try:

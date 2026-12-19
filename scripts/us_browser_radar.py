@@ -39,6 +39,8 @@ SUPABASE_KEY = os.getenv("SUPABASE_KEY", "").strip()
 US_PROXY_URL = os.getenv("US_PROXY_URL", "").strip()
 BROWSER_MAX_PER_STORE = int(os.getenv("BROWSER_MAX_PER_STORE", "8"))
 BROWSER_MAX_PER_BRAND = int(os.getenv("BROWSER_MAX_PER_BRAND", "10"))
+ADMIN_USER_ID = int(os.getenv("ADMIN_USER_ID", "0") or "0")
+TALL_MAX_PRICE_USD = float(os.getenv("TALL_MAX_PRICE_USD", "50"))
 
 if not all([BOT_TOKEN, CHANNEL_ID, SUPABASE_URL, SUPABASE_KEY]):
     logger.warning("⚠️ Не заданы секреты BOT_TOKEN / CHANNEL_ID / SUPABASE_URL / SUPABASE_KEY. Пропускаю запуск.")
@@ -143,6 +145,34 @@ TARGETS = [
         "promo_key": "footlocker",
         "url": "https://www.footlocker.com/category/sale.html?sort=price-asc",
         "wait_selector": ".ProductCard, [class*='ProductCard'], article, a[href*='/product/']",
+    },
+]
+
+# Personal Men's Tall athletic pants targets (DM only to ADMIN_USER_ID, never posted to public channel)
+TALL_BROWSER_TARGETS = [
+    {
+        "store": "Gap.com",
+        "prefix": "tall_gap",
+        "brand_prefix": "Gap",
+        "promo_key": "gap",
+        "url": "https://www.gap.com/browse/search.do?searchText=tall+joggers+sweatpants&department=75",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "GapFactory.com",
+        "prefix": "tall_gapfactory",
+        "brand_prefix": "Gap Factory",
+        "promo_key": "gapfactory",
+        "url": "https://www.gapfactory.com/browse/search.do?searchText=tall+joggers+sweatpants&department=75",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "OldNavy.com",
+        "prefix": "tall_oldnavy",
+        "brand_prefix": "Old Navy",
+        "promo_key": "oldnavy",
+        "url": "https://oldnavy.gap.com/browse/search.do?searchText=tall+joggers+sweatpants&department=75",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
 ]
 
@@ -619,11 +649,13 @@ async def send_telegram_deal(
     image_url: str | None,
     kb: dict,
     silent: bool,
+    chat_id: str | int | None = None,
 ) -> bool:
+    target_chat = chat_id if chat_id is not None else CHANNEL_ID
     for _ in range(2):
         if image_url and image_url.startswith("http"):
             payload = {
-                "chat_id": CHANNEL_ID,
+                "chat_id": target_chat,
                 "photo": image_url,
                 "caption": text[:1024],
                 "parse_mode": "HTML",
@@ -670,7 +702,7 @@ async def send_telegram_deal(
                                 img_name = "deal.png" if "png" in ct else ("deal.webp" if "webp" in ct else "deal.jpg")
                     if img_bytes:
                         form = aiohttp.FormData()
-                        form.add_field("chat_id", str(CHANNEL_ID))
+                        form.add_field("chat_id", str(target_chat))
                         form.add_field("caption", text[:1024])
                         form.add_field("parse_mode", "HTML")
                         form.add_field("reply_markup", json.dumps(kb))
@@ -690,7 +722,7 @@ async def send_telegram_deal(
                 except Exception as e:
                     logger.warning("⚠️ Telegram sendPhoto multipart fallback error (%s): %s", image_url[:80], str(e)[:80])
         payload = {
-            "chat_id": CHANNEL_ID,
+            "chat_id": target_chat,
             "text": text[:4096],
             "parse_mode": "HTML",
             "reply_markup": kb,
@@ -1147,8 +1179,9 @@ async def _launch_camoufox_context(proxy_cfg: dict | None):
     return None, None
 
 
-async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
+async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | None = None) -> list[dict]:
     found_deals: list[dict] = []
+    tall_raw: list[dict] = []
     store_samples: dict[str, str] = {}
     store_banner_promos: dict[str, dict] = {}
     proxy_cfg = parse_proxy_config(US_PROXY_URL)
@@ -1178,6 +1211,10 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
 
         # Stage 1A: Open US stores (free, no proxy)
         await _scan_target_list(page, TARGETS, db_promos, found_deals, store_samples, store_banner_promos)
+
+        # Stage 1A-Tall: Personal Men's Tall athletic pants (Gap, Gap Factory, Old Navy) -> DM only
+        if tall_out is not None and ADMIN_USER_ID > 0:
+            await _scan_target_list(page, TALL_BROWSER_TARGETS, db_promos, tall_raw, store_samples, store_banner_promos, tag="[TALL] ")
 
         # Stage 1B: Protected US outlets via US_PROXY_URL (only if PROXY_TARGETS is non-empty)
         proxy_ctx = None
@@ -1460,7 +1497,67 @@ async def scrape_store_cards(db_promos: dict[str, dict]) -> list[dict]:
             continue
         final_deals.append(d)
 
+    if tall_out is not None and tall_raw:
+        for d in tall_raw:
+            vp = verified_by_store.get(d.get("promo_key", ""))
+            if vp:
+                d["promo"] = vp
+                final_val = round(d["cur_val"] * (1.0 - vp["pct"] / 100.0), 2)
+                d["final_price"] = f"${final_val:.2f}"
+                d["eval_price"] = d["final_price"]
+                if d.get("orig_val") and d["orig_val"] > final_val:
+                    d["discount_pct"] = int(round((d["orig_val"] - final_val) / d["orig_val"] * 100))
+                elif not d.get("discount_pct") or vp["pct"] > d["discount_pct"]:
+                    d["discount_pct"] = vp["pct"]
+            eff_usd = float((d.get("eval_price") or d.get("price") or "$999").replace("$", ""))
+            if eff_usd > TALL_MAX_PRICE_USD:
+                continue
+            if not bot_main.is_tall_athletic_pants(d.get("title") or "", d.get("url") or ""):
+                continue
+            d["eff_usd"] = eff_usd
+            tall_out.append(d)
+
     return final_deals
+
+
+def is_tall_browser_seen(deal_key: str, eff_usd: float) -> bool:
+    try:
+        since_iso = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat()
+        rows = (
+            supabase.table("personal_tall_deals")
+            .select("price_usd")
+            .eq("deal_key", deal_key)
+            .gte("created_at", since_iso)
+            .limit(1)
+            .execute()
+            .data
+            or []
+        )
+        if rows:
+            prev_db = float(rows[0].get("price_usd") or 0)
+            if prev_db > 0 and (eff_usd <= prev_db - 3.0 or eff_usd <= prev_db * 0.90):
+                return False
+            return True
+    except Exception:
+        pass
+    return False
+
+
+def mark_tall_browser_seen(deal_key: str, brand: str, title: str, url: str, eff_usd: float) -> None:
+    try:
+        supabase.table("personal_tall_deals").upsert(
+            {
+                "deal_key": deal_key,
+                "brand": brand,
+                "title": title[:160],
+                "url": url,
+                "price_usd": eff_usd,
+                "created_at": datetime.now(timezone.utc).isoformat(),
+            },
+            on_conflict="deal_key",
+        ).execute()
+    except Exception:
+        pass
 
 
 def save_posted_deal_sync(d: dict, disc: int | None) -> int | None:
@@ -1498,7 +1595,8 @@ async def run() -> None:
         await fetch_rates(session)
         bot_username = await get_bot_username(session)
         db_promos = load_active_promos_from_db()
-        deals = await scrape_store_cards(db_promos)
+        tall_deals: list[dict] = []
+        deals = await scrape_store_cards(db_promos, tall_out=tall_deals)
         # Prioritize non-accessories (shoes, outerwear, hoodies, apparel) + deepest discount % first
         deals.sort(
             key=lambda d: (
@@ -1586,6 +1684,64 @@ async def run() -> None:
                 store_posted[st_key] += 1
                 brand_posted[br_key] += 1
                 await asyncio.sleep(3.2)
+
+        # Send personal Tall athletic pants (Gap / Gap Factory / Old Navy) directly to ADMIN_USER_ID DM
+        tall_sent = 0
+        if ADMIN_USER_ID > 0 and tall_deals:
+            tall_deals.sort(key=lambda x: float(x.get("eff_usd") or 999))
+            seen_tall_urls: set[str] = set()
+            for td in tall_deals:
+                if tall_sent >= 8:
+                    break
+                norm_u = bot_main.normalize_url_for_dedup(td.get("url") or "")
+                if not norm_u or norm_u in seen_tall_urls:
+                    continue
+                seen_tall_urls.add(norm_u)
+                dkey = f"tall:{td['promo_key']}:{norm_u}"
+                eff_usd = float(td["eff_usd"])
+                if is_tall_browser_seen(dkey, eff_usd):
+                    continue
+                p = td.get("promo")
+                eff_str = td.get("eval_price") or td.get("price")
+                base_str = td.get("price")
+                if p and td.get("final_price") and p.get("pct"):
+                    if p.get("code"):
+                        price_block = (
+                            f"💵 <b>На сайте:</b> <s>{html.escape(base_str)}</s>\n"
+                            f"🎟 <b>С кодом <code>{html.escape(p['code'])}</code> (-{p['pct']}%):</b> "
+                            f"<b>{html.escape(bot_main.format_price_multi(eff_str))}</b>"
+                        )
+                    else:
+                        price_block = (
+                            f"💵 <b>На сайте:</b> <s>{html.escape(base_str)}</s>\n"
+                            f"🏷 <b>В корзине (-{p['pct']}%):</b> "
+                            f"<b>{html.escape(bot_main.format_price_multi(eff_str))}</b>"
+                        )
+                else:
+                    price_block = f"💵 <b>Цена:</b> <b>{html.escape(bot_main.format_price_multi(eff_str))}</b>"
+                if td.get("orig_price"):
+                    disc_t = td.get("discount_pct")
+                    disc_s = f", <b>-{disc_t}%</b>" if disc_t else ""
+                    price_block += f" (было <s>{html.escape(td['orig_price'])}</s>{disc_s})"
+
+                dm_text = (
+                    f"📏 <b>TALL-ШТАНЫ (M Tall / L Tall)</b>\n\n"
+                    f"🏷 <b>{html.escape(td['brand'])}</b> — {html.escape(td['title'])}\n"
+                    f"🏪 <b>Магазин:</b> {html.escape(td['store'])}\n"
+                    f"{price_block}\n"
+                    f"📏 <b>Размер:</b> Tall (выбери M Tall / L Tall на странице)"
+                )
+                dm_kb = {
+                    "inline_keyboard": [
+                        [{"text": "🛒 Открыть на сайте", "url": td["url"]}],
+                        [{"text": "➕ Отслеживать (M Tall, L Tall)", "callback_data": "tall_track"}],
+                    ]
+                }
+                if await send_telegram_deal(session, dm_text, td.get("image_url"), dm_kb, silent=bot_main.is_quiet_hours(), chat_id=ADMIN_USER_ID):
+                    mark_tall_browser_seen(dkey, td["brand"], td["title"], td["url"], eff_usd)
+                    tall_sent += 1
+                    await asyncio.sleep(1.0)
+            logger.info("📏 Tall Browser Radar (Gap/Old Navy): найдено %d до $%.0f, отправлено в ЛС %d", len(tall_deals), TALL_MAX_PRICE_USD, tall_sent)
 
         logger.info("🏁 Готово: найдено %d кандидатов, опубликовано %d", len(deals), posted)
 

@@ -60,3 +60,12 @@ CREATE TABLE IF NOT EXISTS tracked_alt_alerts (
   notified_at TIMESTAMPTZ DEFAULT NOW()
 );
 
+-- 6. Таблица дедупликации личного Tall-радара (M Tall / L Tall спортивные штаны <= $50)
+CREATE TABLE IF NOT EXISTS personal_tall_deals (
+  deal_key TEXT PRIMARY KEY,
+  brand TEXT,
+  title TEXT,
+  url TEXT,
+  price_usd DOUBLE PRECISION,
+  created_at TIMESTAMPTZ DEFAULT NOW()
+);
