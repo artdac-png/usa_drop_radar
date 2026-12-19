@@ -6105,27 +6105,35 @@ TALL_OTHER_ONLY_RE = re.compile(
 )
 
 TALL_NIKE_PAGES: list[str] = [
-    "https://www.nike.com/w/mens-tall-pants-tights-2kq19znik1z7496o",
+    "https://www.nike.com/w/mens-big-tall-pants-and-tights-2kq19zau499znik1",
+    "https://www.nike.com/w/mens-big-tall-joggers-sweatpants-aepf0zau499znik1",
     "https://www.nike.com/w/mens-sale-pants-tights-2kq19z3yaepznik1",
 ]
 
 TALL_SERPER_QUERIES: list[tuple[str, str]] = [
-    ("Nike/Jordan Tall", 'nike OR jordan men "M tall" sweatpants OR joggers sale'),
-    ("UA/Adidas Tall", '"under armour" OR adidas men "M tall" sweatpants OR joggers sale'),
-    ("Puma/NB/TNF Tall", 'puma OR "new balance" OR "north face" men "M tall" sweatpants OR joggers'),
-    ("Gap/Old Navy Tall", 'gap OR "old navy" men "M tall" joggers OR sweatpants sale'),
+    ("Under Armour Tall", "under armour men tall sweatpants joggers"),
+    ("Adidas Tall", "adidas men tall track pants joggers"),
+    ("Nike/Jordan Tall", "nike jordan men tall joggers sweatpants"),
+    ("Gap/Old Navy Tall", "gap old navy men tall joggers sweatpants"),
+    ("Puma/NB/TNF Tall", "puma new balance north face men tall joggers sweatpants"),
 ]
 
 TALL_SEEN_CACHE: dict[str, float] = {}
 _TALL_LAST_SERPER_TS: float = 0.0
 
+TALL_URL_GENDER_EXCLUDE_RE = re.compile(
+    r"\b(?:women|womens|wmns|female|ladies|maternity|petite|kids|boys|girls|youth|toddler|baby)\b",
+    re.IGNORECASE,
+)
+
 
 def is_tall_athletic_pants(title: str, url: str = "") -> bool:
     """Return True if item looks like men's athletic pants / sweatpants / joggers (excluding jeans, dress pants, women's, kids)."""
-    combined = f"{title or ''} {(url or '').replace('-', ' ').replace('/', ' ')}"
     if not title or STOP_WORDS_REGEX.search(title):
         return False
-    if TALL_PANTS_EXCLUDE_RE.search(combined):
+    if TALL_PANTS_EXCLUDE_RE.search(title):
+        return False
+    if url and TALL_URL_GENDER_EXCLUDE_RE.search(url.replace("-", " ").replace("/", " ")):
         return False
     if not TALL_PANTS_INCLUDE_RE.search(title):
         return False
@@ -6263,6 +6271,9 @@ async def scan_tall_nike_pants() -> list[dict]:
                     r = await s.get(page_url, impersonate="chrome", timeout=15)
                     if r.status_code != 200:
                         continue
+                    page_promo = extract_page_promo(r.text)
+                    if page_promo and page_promo.get("code"):
+                        register_store_promo("Nike", page_promo["code"], pct=page_promo.get("pct"), source="nike.com")
                     m = re.search(r'<script id="__NEXT_DATA__"[^>]*>(.*?)</script>', r.text, re.S)
                     if not m:
                         continue
@@ -6291,7 +6302,9 @@ async def scan_tall_nike_pants() -> list[dict]:
                             if not is_tall_athletic_pants(title, pdp):
                                 continue
                             brand = "Jordan" if "jordan" in title.lower() else "Nike"
-                            eff_usd, promo = compute_tall_effective_price(cur_f, brand, "Nike.com")
+                            eff_usd, promo = compute_tall_effective_price(
+                                cur_f, brand, "Nike.com", promo_override=page_promo
+                            )
                             if eff_usd > TALL_MAX_PRICE_USD:
                                 continue
                             seen_urls.add(pdp)

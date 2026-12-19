@@ -151,19 +151,11 @@ TARGETS = [
 # Personal Men's Tall athletic pants targets (DM only to ADMIN_USER_ID, never posted to public channel)
 TALL_BROWSER_TARGETS = [
     {
-        "store": "Gap.com",
-        "prefix": "tall_gap",
-        "brand_prefix": "Gap",
-        "promo_key": "gap",
-        "url": "https://www.gap.com/browse/search.do?searchText=tall+joggers+sweatpants&department=75",
-        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
-    },
-    {
-        "store": "GapFactory.com",
-        "prefix": "tall_gapfactory",
-        "brand_prefix": "Gap Factory",
-        "promo_key": "gapfactory",
-        "url": "https://www.gapfactory.com/browse/search.do?searchText=tall+joggers+sweatpants&department=75",
+        "store": "OldNavy.com",
+        "prefix": "tall_oldnavy",
+        "brand_prefix": "Old Navy",
+        "promo_key": "oldnavy",
+        "url": "https://oldnavy.gap.com/shop/mens-tall-jogger-pants",
         "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
     {
@@ -171,7 +163,31 @@ TALL_BROWSER_TARGETS = [
         "prefix": "tall_oldnavy",
         "brand_prefix": "Old Navy",
         "promo_key": "oldnavy",
-        "url": "https://oldnavy.gap.com/browse/search.do?searchText=tall+joggers+sweatpants&department=75",
+        "url": "https://oldnavy.gap.com/shop/mens-tall-sweatpants-0aaz11c",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "Gap.com",
+        "prefix": "tall_gap",
+        "brand_prefix": "Gap",
+        "promo_key": "gap",
+        "url": "https://www.gap.com/browse/men/tall-shop/pants?cid=1026756&style=1026780",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "GapFactory.com",
+        "prefix": "tall_gapfactory",
+        "brand_prefix": "Gap Factory",
+        "promo_key": "gapfactory",
+        "url": "https://www.gapfactory.com/shop/tall-jogger-1aaz03a",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "GapFactory.com",
+        "prefix": "tall_gapfactory",
+        "brand_prefix": "Gap Factory",
+        "promo_key": "gapfactory",
+        "url": "https://www.gapfactory.com/browse/men/pants/joggers-and-sweats?cid=1041793&style=1089179",
         "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
 ]
