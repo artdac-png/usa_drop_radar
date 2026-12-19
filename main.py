@@ -75,6 +75,8 @@ RADAR_STANDARD_INTERVAL = int(os.getenv("RADAR_STANDARD_INTERVAL", "600"))
 RADAR_REDDIT_INTERVAL = int(os.getenv("RADAR_REDDIT_INTERVAL", "900"))
 DIRECT_RADAR_INTERVAL = int(os.getenv("DIRECT_RADAR_INTERVAL", "2700"))
 TRACKER_INTERVAL = int(os.getenv("TRACKER_INTERVAL", "10800"))
+CROSS_SEARCH_INTERVAL = int(os.getenv("CROSS_SEARCH_INTERVAL", "21600"))
+CROSS_SEARCH_SERPER_TTL = int(os.getenv("CROSS_SEARCH_SERPER_TTL", "86400"))
 EMAIL_CHECK_INTERVAL = int(os.getenv("EMAIL_CHECK_INTERVAL", "600"))
 MIN_DISCOUNT_PCT = int(os.getenv("MIN_DISCOUNT_PCT", "35"))
 MAX_PRICE_NO_DISCOUNT_USD = float(os.getenv("MAX_PRICE_NO_DISCOUNT_USD", "95"))
@@ -111,6 +113,10 @@ RECENT_TITLES_SET: set[str] = set()
 PROMO_TTL_SECONDS = 86400
 ACTIVE_STORE_PROMOS: dict[str, dict] = {}
 NOTIFIED_PROMOS: set[tuple[int, str, str]] = set()
+_TRACKED_ITEMS_CACHE: dict[str, object] = {"ts": 0.0, "items": []}
+NOTIFIED_TRACKED_ALTS: dict[tuple[int, int, str], tuple[float, float]] = {}
+_LAST_SERPER_ITEM_TS: dict[int, float] = {}
+_RAKUTEN_TOKEN_CACHE: dict[str, object] = {"token": None, "exp": 0.0}
 PENDING_EMAIL_PROMOS: dict[str, dict] = {}
 EMAIL_PROMO_SEQ = 0
 BOT_START_TS = time.time()
@@ -1047,17 +1053,45 @@ def extract_hd_image(entry, summary: str) -> str | None:
 
 def extract_title_from_url(url: str) -> str:
     parsed = urlparse(url)
+    host = parsed.netloc.lower()
     path_parts = [p for p in parsed.path.strip("/").split("/") if p]
     ignore_words = {
         "en_us", "us", "en", "clothing", "men", "women", "apparel",
-        "mens-outerwear", "outerwear", "pants", "shoes", "p", "uk", "dp", "product", "products",
+        "mens-outerwear", "outerwear", "pants", "shoes", "p", "t", "uk", "dp", "product", "products",
     }
+    sku_like_re = re.compile(
+        r"^(?:\d+|[A-Za-z]{1,3}\d{3,}[A-Za-z0-9]*|[A-Za-z0-9]{5,}-\d{2,4}|[A-Za-z0-9]{6,10})$"
+    )
     for part in reversed(path_parts):
         cleaned_part = re.sub(r"\.html?$", "", part, flags=re.IGNORECASE)
-        if re.search(r"\d", cleaned_part) and len(cleaned_part) < 20:
+        if not cleaned_part or cleaned_part.lower() in ignore_words:
             continue
-        if len(cleaned_part) > 3 and cleaned_part.lower() not in ignore_words and not cleaned_part.isdigit():
-            return cleaned_part.replace("-", " ").replace("_", " ").title()
+        # Skip bare SKU/ID segments (no hyphenated words, or SKU patterns like CD6404-100 / A85660006 / B75806)
+        if sku_like_re.fullmatch(cleaned_part) and sum(ch.isdigit() for ch in cleaned_part) >= 3:
+            continue
+        if len(cleaned_part) <= 3 or not re.search(r"[A-Za-z]{2,}", cleaned_part):
+            continue
+        # Strip Nike random mixed-case hash tail (e.g. p-6000-shoes-XkgpKW -> p-6000-shoes)
+        if "nike.com" in host:
+            m_tail = re.search(r"-([A-Za-z0-9]{5,8})$", cleaned_part)
+            if m_tail:
+                tail = m_tail.group(1)
+                if any(c.isupper() for c in tail) and any(c.islower() for c in tail):
+                    cleaned_part = cleaned_part[:m_tail.start()]
+        # Preserve hyphenated model codes like p-6000 or xt-6 while turning other hyphens into spaces
+        tokens = re.split(r"[_]+", cleaned_part)
+        words: list[str] = []
+        for chunk in tokens:
+            chunk = re.sub(r"\b([A-Za-z]{1,2})-(\d{1,4})\b", r"\1__HYPH__\2", chunk)
+            for w in chunk.split("-"):
+                if not w:
+                    continue
+                if "__HYPH__" in w:
+                    words.append(w.replace("__HYPH__", "-").upper())
+                else:
+                    words.append(w.title())
+        if words:
+            return " ".join(words)
     return "Брендовая вещь"
 
 
@@ -2012,6 +2046,9 @@ def build_tracked_item_kb(item: dict) -> InlineKeyboardMarkup:
                 InlineKeyboardButton(text="👟 Размеры", callback_data=f"sz_{item['id']}"),
                 InlineKeyboardButton(text="❌ Удалить", callback_data=f"del_{item['id']}"),
             ],
+            [
+                InlineKeyboardButton(text="🔎 Где дешевле? (другие магазины)", callback_data=f"alt_{item['id']}"),
+            ],
         ]
     )
 
@@ -2075,6 +2112,7 @@ async def add_url_to_tracker(message: types.Message, user_id: int, url: str) -> 
         saved_item.setdefault("in_stock", in_stock)
         saved_item.setdefault("available_sizes", avail_sizes)
         saved_item.setdefault("target_sizes", [])
+        invalidate_tracked_items_cache()
     except Exception as e:
         logger.error("DB insert error: %s", e)
         await message.answer("⚠️ Ошибка БД при сохранении.", reply_markup=get_main_keyboard())
@@ -2088,7 +2126,8 @@ async def add_url_to_tracker(message: types.Message, user_id: int, url: str) -> 
     caption = "✅ <b>Сохранено!</b>\n\n" + format_tracked_item_card(saved_item, page_promo=data.get("page_promo"))
     await send_photo_or_text(message.chat.id, caption, image_url=image_url, reply_markup=build_tracked_item_kb(saved_item))
     await message.answer(
-        "Товар добавлен! Можешь нажать <b>👟 Размеры</b> под карточкой, чтобы задать приоритетные размеры для себя 👇",
+        "Товар добавлен! Я буду отслеживать эту ссылку <b>и автоматически искать эту модель дешевле в других магазинах США</b>.\n"
+        "Нажми <b>🔎 Где дешевле?</b> под карточкой, чтобы пробить цены прямо сейчас, или <b>👟 Размеры</b> — чтобы задать свои размеры 👇",
         reply_markup=get_main_keyboard(),
     )
 
@@ -2143,8 +2182,8 @@ async def cmd_help(message: types.Message, state: FSMContext):
         "📖 <b>Команды бота:</b>\n\n"
         "• /brands или <b>🏷 Бренды</b> — разбивка последних скидок по маркам (можно сразу: <code>/brands levis</code>)\n"
         "• /brandmenu — предпросмотр навигатора по брендам для канала (или <code>/brandmenu post</code> чтобы запостить и закрепить)\n"
-        "• /track или <b>➕ Добавить ссылку</b> — добавить товар для отслеживания\n"
-        "• /list или <b>📋 Мой список</b> — твои товары (цена, промокод, минимум, размеры)\n"
+        "• /track или <b>➕ Добавить ссылку</b> — добавить товар для отслеживания (+ авто-поиск этой модели в других магазинах США)\n"
+        "• /list или <b>📋 Мой список</b> — твои товары (цена, промокод, минимум, размеры, кнопка <b>🔎 Где дешевле?</b>)\n"
         "• /checkall или <b>🔄 Проверить всё</b> — проверить все товары сразу\n"
         "• /promo — сегодняшние промокоды (можно задать вручную: <code>/promo nike BFRIDAY 25</code>)\n"
         "• /checkmail — проверить новые письма с промокодами на почте\n"
@@ -2379,6 +2418,7 @@ async def delete_tracked_item(callback: types.CallbackQuery):
     if not res.data:
         await callback.answer("❌ Товар не найден или нет прав.", show_alert=True)
         return
+    invalidate_tracked_items_cache()
     await callback.answer("Удалено!")
     try:
         await callback.message.delete()
@@ -2511,6 +2551,8 @@ async def evaluate_and_notify_item(item: dict, notify_if_unchanged: bool = False
 
     if update_fields:
         await safe_update_tracked_item(item["id"], update_fields)
+        if "last_price" in update_fields:
+            invalidate_tracked_items_cache()
 
     if notify_if_unchanged and not notified:
         if new_price == DEFAULT_PRICE_PLACEHOLDER and not new_sizes:
@@ -2564,6 +2606,49 @@ async def manual_check_item(callback: types.CallbackQuery):
         return
 
     await evaluate_and_notify_item(res.data[0], notify_if_unchanged=True, chat_id=callback.from_user.id)
+
+
+@dp.callback_query(F.data.startswith("alt_"))
+async def search_cheaper_alternatives_cb(callback: types.CallbackQuery):
+    item_id = callback.data.split("_", 1)[1]
+    await callback.answer("🔎 Ищу в других магазинах США...")
+    try:
+        res = await db_exec(
+            lambda: supabase.table("tracked_items")
+            .select("*")
+            .eq("id", item_id)
+            .eq("user_id", callback.from_user.id)
+            .execute()
+        )
+    except Exception as e:
+        logger.error("DB alt search error: %s", e)
+        return
+
+    if not res.data:
+        await callback.message.answer("❌ Товар не найден.")
+        return
+
+    item = res.data[0]
+    info = extract_tracked_model_info(item)
+    query_label = info["search_query"] or clean_text(item.get("title") or "товар")
+    status_msg = await callback.message.answer(
+        f"⏳ Ищу <b>{esc(query_label)}</b> в других магазинах США "
+        "(Google Shopping, eBay US, 6pm, Zappos, Rakuten, база скидок)..."
+    )
+
+    try:
+        alts = await search_tracked_item_alternatives(item, use_serper=True)
+    except Exception as e:
+        logger.warning("Cross-store manual search error: %s", e)
+        alts = []
+
+    try:
+        await status_msg.delete()
+    except Exception:
+        pass
+
+    text, kb = format_cross_store_results(item, info, alts)
+    await callback.message.answer(text, disable_web_page_preview=True, reply_markup=kb)
 
 
 @dp.message(F.text == "🔄 Проверить всё")
@@ -3070,6 +3155,884 @@ async def run_deal_search(message: types.Message, query: str) -> None:
     await message.answer("\n".join(lines), disable_web_page_preview=True, reply_markup=get_main_keyboard())
 
 
+# --- Cross-Store Model Hunt for Tracked Items ---
+
+MODEL_FILLER_WORDS = {
+    "men", "mens", "women", "womens", "unisex", "adult", "official", "us", "usa",
+    "online", "store", "shop", "shoes", "shoe", "sneakers", "sneaker", "footwear",
+    "clothing", "apparel", "originals", "original", "sale", "clearance", "new",
+    "with", "and", "the", "for", "in", "by", "of", "on", "at", "to", "a", "an",
+    "style", "color", "size", "sizes", "edition", "collection", "series", "classic",
+    "athletic", "running", "lifestyle", "casual", "training", "walking", "sport", "sports",
+    "se", "qs", "prm", "premium", "essential", "essentials", "ltd", "limited", "lx", "sp", "nrg",
+}
+
+MODEL_COLOR_WORDS = {
+    "black", "white", "gray", "grey", "silver", "gold", "red", "blue", "navy", "green",
+    "olive", "brown", "tan", "beige", "cream", "sail", "ivory", "pink", "purple", "orange",
+    "yellow", "volt", "crimson", "metallic", "platinum", "pewter", "anthracite", "obsidian",
+    "charcoal", "khaki", "indigo", "medium", "dark", "light", "wash", "multi", "multicolor",
+    "triple", "iron", "bone", "coconut", "milk", "photon", "dust", "smoke", "wolf", "summit",
+    "alabaster", "bicoastal", "flat", "pure", "pale", "bright", "deep", "vivid", "core",
+}
+
+GENERIC_GARMENT_WORDS = {
+    "vest", "jacket", "coat", "parka", "puffer", "windbreaker", "anorak", "bomber",
+    "shell", "outerwear", "trucker", "sherpa", "hoodie", "hoodies", "sweatshirt",
+    "sweater", "pullover", "crewneck", "cardigan", "fleece", "shirt", "shirts",
+    "tshirt", "tee", "tees", "top", "tops", "polo", "henley", "thermal", "tank",
+    "jeans", "denim", "pants", "chinos", "trousers", "joggers", "sweatpants", "shorts",
+    "leggings", "tracksuit", "boots", "boot", "slides", "slide", "sandals", "sandal",
+    "runners", "runner", "trainers", "trainer", "bag", "backpack", "tote", "crossbody",
+    "hat", "cap", "beanie", "socks", "belt", "gloves", "scarf", "long", "sleeve", "short",
+    "relaxed", "slim", "straight", "loose", "fit", "button", "up", "zip", "quarter", "half", "full",
+}
+
+CROSS_EXCLUDE_RE = re.compile(
+    r"\b(?:used|pre-?owned|worn|refurbished|defect|damaged|box\s+only|empty\s+box|no\s+box"
+    r"|shoelaces?|laces\s+only|insole|insoles|replacement|replica|dupe|faux|inspired)\b",
+    re.IGNORECASE,
+)
+
+
+def invalidate_tracked_items_cache() -> None:
+    _TRACKED_ITEMS_CACHE["ts"] = 0.0
+
+
+def extract_item_sku(url: str, title: str = "") -> str | None:
+    """Extract canonical product SKU/style-color code from product URL or title."""
+    u = url or ""
+    t = title or ""
+    # 1. Nike / Jordan style-color (e.g. CD6404-100, BV1021-001, 554724-074)
+    for src in (u, t):
+        m = re.search(r"(?:^|[/\s(=,:_-])((?:[A-Z]{1,2}\d{4,5}|\d{6})-\d{3})(?:$|[/\s),.?&])", src, re.IGNORECASE)
+        if m:
+            return m.group(1).upper()
+    # 2. The North Face (NF0A...)
+    for src in (u, t):
+        m = re.search(r"\b(NF0A[A-Z0-9]{4,8})\b", src, re.IGNORECASE)
+        if m:
+            return m.group(1).upper()
+    # 3. Levi's /p/<SKU>
+    m_levi = re.search(r"levi\.com/[^?]+/p/([A-Z0-9]{8,10})\b", u, re.IGNORECASE)
+    if m_levi:
+        return m_levi.group(1).upper()
+    # 4. Adidas /<SKU>.html (6 chars like B75806, IH1234, JI0123)
+    m_ad = re.search(r"adidas\.[^/]+/[^?]+/([A-Z]{1,2}\d{4,5})\.html", u, re.IGNORECASE)
+    if m_ad:
+        return m_ad.group(1).upper()
+    # 5. Asics (e.g. 1201A789-100 or 1201A789)
+    for src in (u, t):
+        m = re.search(r"\b(\d{4}[A-Z]\d{3}(?:-\d{3})?)\b", src, re.IGNORECASE)
+        if m:
+            return m.group(1).upper()
+    # 6. New Balance style code (e.g. M990GL6, U9060ECA, MR530SG)
+    if "newbalance" in u.lower() or "new balance" in t.lower():
+        for src in (u, t):
+            m = re.search(r"\b([A-Z]{1,3}\d{3,4}[A-Z]{1,3}\d?[A-Z]?)\b", src)
+            if m:
+                return m.group(1).upper()
+    return None
+
+
+def extract_tracked_model_info(item: dict) -> dict:
+    """Derive a clean cross-store search query, model tokens, and SKU from a tracked_items record."""
+    url = (item.get("url") or "").strip()
+    raw_title = clean_text(item.get("title") or "")
+    raw_brand = clean_text(item.get("brand") or "")
+    if not raw_title or raw_title.lower() == "брендовая вещь" or re.search(r"[а-яё]", raw_title, re.IGNORECASE):
+        url_title = extract_title_from_url(url)
+        if url_title and url_title.lower() != "брендовая вещь":
+            raw_title = url_title
+
+    brand = find_matched_brand(raw_brand) or find_matched_brand(raw_title) or find_matched_brand(url) or raw_brand
+    if brand.lower() in ("брендовая вещь", "одежда", "товар", "fashion"):
+        brand = ""
+
+    sku = extract_item_sku(url, raw_title)
+    sku_compact = re.sub(r"[^a-z0-9]", "", sku.lower()) if sku else ""
+
+    # Clean store suffixes like ". Nike.com", "| Levi's US", "| adidas US"
+    t = raw_title
+    t = re.sub(r"\.\s*[A-Za-z0-9-]+\.(?:com|us|net|org)\b.*$", "", t, flags=re.IGNORECASE)
+    t = re.split(r"\s*[|•—–]\s*", t, maxsplit=1)[0].strip()
+    # Strip trailing " - Color" suffix when left part still looks like a model name
+    if " - " in t:
+        left, _right = t.split(" - ", 1)
+        if len(left.strip()) >= 5:
+            t = left.strip()
+    t = re.sub(r"\([^)]*\)|\[[^\]]*\]", " ", t)
+    # Remove apostrophe possessives like Men's -> Mens, Levi's -> Levis
+    t_clean = re.sub(r"['’]s\b", "s", t, flags=re.IGNORECASE)
+    t_clean = re.sub(r"['’]", "", t_clean)
+
+    # Extract tokens keeping hyphenated model codes like P-6000, XT-6, Gel-Kayano
+    raw_tokens = re.findall(r"[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*", t_clean)
+    brand_words = set(re.findall(r"[a-z0-9]+", re.sub(r"['’]s\b|['’]", "", brand.lower())))
+    brand_words.add(brand_to_slug(brand))
+
+    # Drop SKU token itself from model words so we match ALL colorways (Option 1)
+    non_brand: list[str] = []
+    for tok in raw_tokens:
+        low = tok.lower()
+        comp = re.sub(r"[^a-z0-9]", "", low)
+        if not comp:
+            continue
+        if sku_compact and comp == sku_compact:
+            continue
+        if low in brand_words or comp in brand_words:
+            continue
+        if low in MODEL_FILLER_WORDS:
+            continue
+        if low not in non_brand:
+            non_brand.append(low)
+
+    # Remove colorway words ONLY if at least one non-color model token remains
+    without_colors = [w for w in non_brand if w not in MODEL_COLOR_WORDS]
+    core_tokens = without_colors if without_colors else non_brand
+    core_tokens = core_tokens[:6]
+
+    digit_tokens = [w for w in core_tokens if any(ch.isdigit() for ch in w)]
+    distinctive_tokens = [w for w in core_tokens if w not in GENERIC_GARMENT_WORDS]
+
+    # Build clean human-readable search query (e.g. "Nike P-6000", "Adidas Samba OG")
+    q_parts: list[str] = []
+    if brand:
+        q_parts.append(brand)
+    for tok in core_tokens[:4]:
+        if any(ch.isdigit() for ch in tok) and "-" in tok:
+            q_parts.append(tok.upper())
+        elif len(tok) <= 2 and tok.isalpha():
+            q_parts.append(tok.upper())
+        else:
+            q_parts.append(tok.title() if tok.isalpha() else tok.upper())
+    search_query = " ".join(q_parts).strip()
+
+    tracked_usd = price_to_usd(item.get("last_price"))
+    host = urlparse(url).netloc.lower() if url else ""
+
+    return {
+        "brand": brand,
+        "sku": sku,
+        "sku_compact": sku_compact,
+        "search_query": search_query,
+        "core_tokens": core_tokens,
+        "distinctive_tokens": distinctive_tokens,
+        "digit_tokens": digit_tokens,
+        "norm_url": normalize_url_for_dedup(url),
+        "tracked_usd": tracked_usd,
+        "host": host,
+    }
+
+
+def _token_matches_text(tok: str, text_low: str, text_norm: str, text_compact: str) -> bool:
+    if any(ch.isdigit() for ch in tok):
+        if "-" in tok:
+            parts = [p for p in tok.split("-") if p]
+            if parts:
+                pat = r"(?<![a-z0-9])" + r"[\s-]*".join(re.escape(p) for p in parts) + r"(?![a-z0-9])"
+                if re.search(pat, text_low):
+                    return True
+        comp = re.sub(r"[^a-z0-9]", "", tok)
+        if re.search(rf"(?<![a-z0-9]){re.escape(tok)}(?![a-z0-9])", text_low):
+            return True
+        if len(comp) >= 4 and re.search(rf"(?<![a-z0-9]){re.escape(comp)}(?![a-z0-9])", text_norm):
+            return True
+        return False
+    return bool(re.search(rf"\b{re.escape(tok)}s?\b", text_norm))
+
+
+def match_candidate_to_tracked_item(
+    cand_title: str,
+    cand_url: str,
+    item_info: dict,
+    cand_sku: str | None = None,
+) -> tuple[bool, bool]:
+    """Return (is_match, is_exact_sku) for a candidate listing vs a tracked item (any colorway + exact SKU badge)."""
+    if not cand_title or not cand_url:
+        return False, False
+    if STOP_WORDS_REGEX.search(cand_title) or CROSS_EXCLUDE_RE.search(cand_title):
+        return False, False
+    if is_non_us_deal(cand_title, cand_url):
+        return False, False
+
+    cand_norm_url = normalize_url_for_dedup(cand_url)
+    if cand_norm_url and item_info.get("norm_url") and cand_norm_url == item_info["norm_url"]:
+        return False, False
+
+    text_low = clean_text(cand_title).lower()
+    text_norm = re.sub(r"[^a-z0-9\s]", " ", text_low)
+    text_compact = re.sub(r"[^a-z0-9]", "", text_low)
+    url_compact = re.sub(r"[^a-z0-9]", "", cand_url.lower())
+    sku_field_compact = re.sub(r"[^a-z0-9]", "", (cand_sku or "").lower())
+
+    sku_compact = item_info.get("sku_compact") or ""
+    is_exact_sku = bool(
+        len(sku_compact) >= 6
+        and (sku_compact in text_compact or sku_compact in url_compact or (sku_field_compact and sku_compact in sku_field_compact))
+    )
+    if is_exact_sku:
+        return True, True
+
+    # Brand check
+    brand = item_info.get("brand") or ""
+    if brand:
+        cand_brand = find_matched_brand(cand_title)
+        b_slug = brand_to_slug(brand)
+        brand_ok = (
+            (cand_brand and cand_brand.lower() == brand.lower())
+            or (b_slug and (b_slug in text_compact or b_slug in url_compact))
+            or (brand.lower() == "jordan" and cand_brand == "Nike" and "jordan" in text_low)
+            or (brand.lower() == "nike" and cand_brand == "Jordan" and "nike" in text_low)
+        )
+        if not brand_ok:
+            return False, False
+
+    core_tokens: list[str] = item_info.get("core_tokens") or []
+    digit_tokens: list[str] = item_info.get("digit_tokens") or []
+    distinctive: list[str] = item_info.get("distinctive_tokens") or []
+    if not core_tokens:
+        return False, False
+
+    # Every numeric model token (e.g. p-6000, 990v6, 501, 90) MUST match
+    for dt in digit_tokens:
+        if not _token_matches_text(dt, text_low, text_norm, text_compact):
+            return False, False
+
+    if distinctive:
+        dist_hits = sum(1 for tok in distinctive if _token_matches_text(tok, text_low, text_norm, text_compact))
+        if len(distinctive) == 1:
+            tok = distinctive[0]
+            if dist_hits < 1:
+                return False, False
+            # Guard against short single non-digit word like "pro" or "air"
+            if not any(ch.isdigit() for ch in tok) and len(tok) < 5:
+                core_hits = sum(1 for c in core_tokens if _token_matches_text(c, text_low, text_norm, text_compact))
+                if core_hits < 2:
+                    return False, False
+            return True, False
+        if len(distinctive) == 2:
+            return (dist_hits == 2), False
+        return (dist_hits >= max(2, len(distinctive) - 1)), False
+
+    # No distinctive tokens (only garment nouns like "fleece hoodie"): require >=2 tokens and all matched
+    if len(core_tokens) < 2:
+        return False, False
+    core_hits = sum(1 for c in core_tokens if _token_matches_text(c, text_low, text_norm, text_compact))
+    return (core_hits == len(core_tokens)), False
+
+
+async def get_cached_tracked_items() -> list[dict]:
+    now = time.time()
+    if now - float(_TRACKED_ITEMS_CACHE.get("ts") or 0.0) < 300:
+        return list(_TRACKED_ITEMS_CACHE.get("items") or [])
+    try:
+        res = await db_exec(lambda: supabase.table("tracked_items").select("*").execute())
+        rows = res.data or []
+        enriched: list[dict] = []
+        for row in rows:
+            copy = dict(row)
+            copy["_model_info"] = extract_tracked_model_info(copy)
+            enriched.append(copy)
+        _TRACKED_ITEMS_CACHE["items"] = enriched
+        _TRACKED_ITEMS_CACHE["ts"] = now
+        return enriched
+    except Exception as e:
+        logger.debug("tracked_items cache load error: %s", e)
+        return list(_TRACKED_ITEMS_CACHE.get("items") or [])
+
+
+def _is_plausible_alt_price(cand_usd: float | None, tracked_usd: float | None) -> bool:
+    if cand_usd is None or cand_usd < 8.0 or cand_usd > 2500.0:
+        return False
+    if tracked_usd and tracked_usd >= 40.0 and cand_usd < tracked_usd * 0.25:
+        return False
+    return True
+
+
+def _should_notify_alt(user_id: int, item_id: int, norm_url: str, cand_usd: float) -> bool:
+    key = (int(user_id), int(item_id), norm_url)
+    prev = NOTIFIED_TRACKED_ALTS.get(key)
+    now = time.time()
+    if prev is None:
+        return True
+    prev_usd, prev_ts = prev
+    if cand_usd <= prev_usd - 1.0:
+        return True
+    if (now - prev_ts) > 7 * 86400:
+        return True
+    return False
+
+
+def _record_notified_alt(user_id: int, item_id: int, norm_url: str, cand_usd: float) -> None:
+    if len(NOTIFIED_TRACKED_ALTS) > 5000:
+        oldest_keys = sorted(NOTIFIED_TRACKED_ALTS.items(), key=lambda kv: kv[1][1])[:1000]
+        for k, _ in oldest_keys:
+            NOTIFIED_TRACKED_ALTS.pop(k, None)
+    NOTIFIED_TRACKED_ALTS[(int(user_id), int(item_id), norm_url)] = (cand_usd, time.time())
+
+
+async def send_tracked_alt_alert(item: dict, item_info: dict, alt: dict) -> bool:
+    user_id = item.get("user_id")
+    item_id = item.get("id")
+    alt_url = (alt.get("url") or "").strip()
+    cand_usd = alt.get("price_usd")
+    if not user_id or not item_id or not alt_url or cand_usd is None:
+        return False
+
+    norm_u = normalize_url_for_dedup(alt_url) or alt_url[:120]
+    if not _should_notify_alt(user_id, item_id, norm_u, cand_usd):
+        return False
+
+    tracked_usd = item_info.get("tracked_usd")
+    is_exact = bool(alt.get("exact_sku"))
+    header = "🎯 <b>ТОЧНЫЙ SKU ДЕШЕВЛЕ В ДРУГОМ МАГАЗИНЕ!</b>" if is_exact else "🎯 <b>НАШЁЛ ТВОЮ МОДЕЛЬ ДЕШЕВЛЕ!</b>"
+
+    tracked_price_str = item.get("last_price") or DEFAULT_PRICE_PLACEHOLDER
+    price_str = alt.get("price") or f"${cand_usd:.2f}"
+    orig_part = f" (было {esc(alt['orig_price'])})" if alt.get("orig_price") else ""
+    save_line = ""
+    if tracked_usd and tracked_usd > cand_usd:
+        diff = tracked_usd - cand_usd
+        save_pct = int(round(diff / tracked_usd * 100))
+        save_line = f"\n💰 <b>Экономия:</b> -${diff:.2f} (-{save_pct}%)"
+
+    store_name = alt.get("store") or "US Store"
+    msg = (
+        f"{header}\n\n"
+        f"📌 <b>Отслеживаешь:</b> {esc(item_info['search_query'] or item.get('title'))} "
+        f"(сейчас <code>{esc(tracked_price_str)}</code>)\n"
+        f"🏪 <b>Найдено в:</b> {esc(store_name)}\n"
+        f"📦 <b>Товар:</b> {esc((alt.get('title') or '')[:120])}\n"
+        f"💳 <b>Цена:</b> <code>{esc(format_price_multi(price_str))}</code>{orig_part}"
+        f"{save_line}"
+    )
+
+    kb = InlineKeyboardMarkup(
+        inline_keyboard=[
+            [InlineKeyboardButton(text=f"🛒 Купить ({store_name[:22]})", url=alt_url)],
+            [InlineKeyboardButton(text="📌 Моя отслеживаемая ссылка", url=item["url"])],
+        ]
+    )
+    try:
+        await send_photo_or_text(
+            user_id,
+            msg,
+            image_url=alt.get("image_url") or item.get("image_url"),
+            reply_markup=kb,
+            disable_web_page_preview=False,
+            disable_notification=is_quiet_hours(),
+        )
+        _record_notified_alt(user_id, item_id, norm_u, cand_usd)
+        return True
+    except Exception as e:
+        logger.debug("Tracked alt alert error (uid=%s): %s", user_id, e)
+        return False
+
+
+async def notify_tracked_item_matches(
+    title: str,
+    brand: str,
+    price: str,
+    url: str,
+    store: str,
+    image_url: str | None = None,
+    orig_price: str | None = None,
+    discount_pct: int | None = None,
+) -> None:
+    """Passively match any radar deal (even if skipped by channel sniper) against all users' tracked_items."""
+    cand_usd = price_to_usd(price)
+    if cand_usd is None or cand_usd < 8.0:
+        return
+    tracked_items = await get_cached_tracked_items()
+    if not tracked_items:
+        return
+
+    for item in tracked_items:
+        info = item.get("_model_info") or extract_tracked_model_info(item)
+        matched, is_exact = match_candidate_to_tracked_item(title, url, info)
+        if not matched:
+            continue
+        tracked_usd = info.get("tracked_usd")
+        if not _is_plausible_alt_price(cand_usd, tracked_usd):
+            continue
+        if tracked_usd is not None and cand_usd >= tracked_usd - 0.99:
+            continue
+        alt = {
+            "store": store,
+            "title": title,
+            "price": price,
+            "price_usd": cand_usd,
+            "orig_price": orig_price,
+            "discount_pct": discount_pct,
+            "url": url,
+            "image_url": image_url,
+            "exact_sku": is_exact,
+        }
+        await send_tracked_alt_alert(item, info, alt)
+
+
+async def _search_posted_deals_for_item(item_info: dict) -> list[dict]:
+    brand = item_info.get("brand") or ""
+    if not brand:
+        return []
+    since_iso = (datetime.now(timezone.utc) - timedelta(days=14)).isoformat()
+    try:
+        res = await db_exec(
+            lambda: supabase.table("posted_deals")
+            .select("title,brand,url,price,orig_price,discount_pct,image_url")
+            .ilike("brand", brand)
+            .gte("created_at", since_iso)
+            .not_.is_("url", "null")
+            .order("id", desc=True)
+            .limit(120)
+            .execute()
+        )
+    except Exception:
+        return []
+
+    hits: list[dict] = []
+    for row in res.data or []:
+        t = clean_text(row.get("title") or "")
+        u = (row.get("url") or "").strip()
+        if not t or t.startswith("[DEAD]") or not u.startswith("http"):
+            continue
+        matched, is_exact = match_candidate_to_tracked_item(t, u, item_info)
+        if not matched:
+            continue
+        p_str = format_db_price(row.get("price"))
+        p_usd = price_to_usd(p_str)
+        if not _is_plausible_alt_price(p_usd, item_info.get("tracked_usd")):
+            continue
+        host = urlparse(u).netloc.lower().replace("www.", "")
+        hits.append({
+            "store": host or "Радар скидок",
+            "title": t,
+            "price": p_str or f"${p_usd:.2f}",
+            "price_usd": p_usd,
+            "orig_price": format_db_price(row.get("orig_price")),
+            "discount_pct": row.get("discount_pct"),
+            "url": u,
+            "image_url": row.get("image_url"),
+            "exact_sku": is_exact,
+        })
+    return hits
+
+
+async def _search_zappos_family_for_item(base_host: str, store_name: str, item_info: dict) -> list[dict]:
+    query = item_info.get("search_query") or ""
+    if len(query) < 3:
+        return []
+    search_url = f"https://{base_host}/search?term={quote_plus(query)}&s=price/asc/"
+    hits: list[dict] = []
+    try:
+        async with AsyncSession() as s:
+            r = await s.get(search_url, impersonate="chrome", timeout=15)
+            if r.status_code != 200:
+                return []
+            m = re.search(r"window\.__INITIAL_STATE__\s*=\s*(\{.*?\});?\s*</script>", r.text, re.S)
+            if not m:
+                return []
+            d = json.loads(m.group(1))
+            items = (d.get("products") or {}).get("list") or []
+            for it in items[:30]:
+                b_name = clean_text(it.get("brandName") or "")
+                p_name = clean_text(it.get("productName") or "")
+                full_title = f"{b_name} {p_name}".strip()
+                rel_url = it.get("productUrl") or ""
+                if not full_title or not rel_url:
+                    continue
+                full_url = f"https://{base_host}{rel_url}" if rel_url.startswith("/") else rel_url
+                matched, is_exact = match_candidate_to_tracked_item(full_title, full_url, item_info)
+                if not matched:
+                    continue
+                price_str = clean_text(it.get("price") or "")
+                p_usd = price_to_usd(price_str)
+                if not _is_plausible_alt_price(p_usd, item_info.get("tracked_usd")):
+                    continue
+                orig_str = clean_text(it.get("originalPrice") or "") or None
+                img_url = it.get("thumbnailImageUrl")
+                if not img_url and it.get("imageId"):
+                    img_url = f"https://m.media-amazon.com/images/I/{it['imageId']}._AC_SR736,920_.jpg"
+                hits.append({
+                    "store": store_name,
+                    "title": full_title,
+                    "price": price_str or f"${p_usd:.2f}",
+                    "price_usd": p_usd,
+                    "orig_price": orig_str,
+                    "discount_pct": None,
+                    "url": full_url,
+                    "image_url": img_url,
+                    "exact_sku": is_exact,
+                })
+    except Exception as e:
+        logger.debug("Cross-search %s error (%s): %s", store_name, query, e)
+    return hits
+
+
+async def _search_ebay_for_item(item_info: dict, sess: aiohttp.ClientSession) -> list[dict]:
+    query = item_info.get("search_query") or ""
+    if not (EBAY_CLIENT_ID and EBAY_CLIENT_SECRET) or len(query) < 3:
+        return []
+    token = await _get_ebay_oauth_token(sess)
+    if not token:
+        return []
+    official_sellers = {s[0].lower() for s in EBAY_OFFICIAL_SELLERS}
+    headers = {
+        "Authorization": f"Bearer {token}",
+        "X-EBAY-C-MARKETPLACE-ID": "EBAY_US",
+        "X-EBAY-C-ENDUSERCTX": "contextualLocation=country=US,zip=19720",
+    }
+    params = {
+        "q": query,
+        "category_ids": "11450",
+        "filter": "buyingOptions:{FIXED_PRICE},conditions:{NEW},itemLocationCountry:US,price:[10..600],priceCurrency:USD",
+        "sort": "price",
+        "limit": "40",
+    }
+    hits: list[dict] = []
+    try:
+        async with sess.get(
+            "https://api.ebay.com/buy/browse/v1/item_summary/search",
+            params=params,
+            headers=headers,
+            timeout=aiohttp.ClientTimeout(total=15),
+        ) as resp:
+            if resp.status != 200:
+                return []
+            data = await resp.json()
+        for it in data.get("itemSummaries") or []:
+            seller_obj = it.get("seller") or {}
+            seller_name = (seller_obj.get("username") or "").strip()
+            is_official = seller_name.lower() in official_sellers
+            try:
+                fb_pct = float(seller_obj.get("feedbackPercentage") or 0)
+                fb_score = int(seller_obj.get("feedbackScore") or 0)
+            except (TypeError, ValueError):
+                fb_pct, fb_score = 0.0, 0
+            if not is_official and (fb_pct < 98.0 or fb_score < 50):
+                continue
+
+            title = clean_text(it.get("title") or "")
+            raw_url = (it.get("itemWebUrl") or "").strip().split("?", 1)[0]
+            if not title or not raw_url:
+                continue
+            matched, is_exact = match_candidate_to_tracked_item(title, raw_url, item_info)
+            if not matched:
+                continue
+
+            price_obj = it.get("price") or {}
+            if (price_obj.get("currency") or "USD").upper() != "USD":
+                continue
+            try:
+                sale_val = float(price_obj.get("value") or 0)
+            except (TypeError, ValueError):
+                continue
+            if not _is_plausible_alt_price(sale_val, item_info.get("tracked_usd")):
+                continue
+
+            orig_str = None
+            mp = it.get("marketingPrice") or {}
+            try:
+                if (mp.get("originalPrice") or {}).get("value"):
+                    ov = float(mp["originalPrice"]["value"])
+                    if ov > sale_val:
+                        orig_str = f"${ov:.2f}"
+            except (TypeError, ValueError):
+                pass
+            img = ((it.get("image") or {}).get("imageUrl") or "").strip() or None
+            if img:
+                img = re.sub(r"/s-l\d+\.(jpg|jpeg|png|webp)$", r"/s-l1600.\1", img, flags=re.I)
+            store_label = f"eBay • {seller_name}" if is_official else "eBay US (New)"
+            hits.append({
+                "store": store_label,
+                "title": title,
+                "price": f"${sale_val:.2f}",
+                "price_usd": sale_val,
+                "orig_price": orig_str,
+                "discount_pct": None,
+                "url": raw_url,
+                "image_url": img,
+                "exact_sku": is_exact,
+            })
+    except Exception as e:
+        logger.debug("Cross-search eBay error (%s): %s", query, e)
+    return hits
+
+
+async def _search_rakuten_for_item(item_info: dict, sess: aiohttp.ClientSession) -> list[dict]:
+    query = item_info.get("search_query") or ""
+    if not (RAKUTEN_CLIENT_ID and RAKUTEN_CLIENT_SECRET and RAKUTEN_SID) or len(query) < 3:
+        return []
+    token = await _get_rakuten_oauth_token(sess)
+    if not token:
+        return []
+    hits: list[dict] = []
+    try:
+        async with sess.get(
+            f"https://api.linksynergy.com/productsearch/1.0?keyword={quote_plus(query)}&max=50&pagenumber=1",
+            headers={"Authorization": f"Bearer {token}"},
+            timeout=aiohttp.ClientTimeout(total=15),
+        ) as pr:
+            if pr.status != 200:
+                return []
+            root = ET.fromstring(await pr.text())
+
+        best_by_key: dict[tuple[str, str], dict] = {}
+        for it in root.findall(".//item"):
+            raw_title = clean_text(it.findtext("productname") or "")
+            merchant = clean_text(it.findtext("merchantname") or "Rakuten US")
+            link_url = (it.findtext("linkurl") or "").strip()
+            if not raw_title or not link_url:
+                continue
+            price_el = it.find("price")
+            sale_el = it.find("saleprice")
+            cur_ok = True
+            for el in (price_el, sale_el):
+                cur_attr = (el.get("currency") or "").strip().upper() if el is not None else ""
+                if cur_attr and cur_attr != "USD":
+                    cur_ok = False
+            if not cur_ok:
+                continue
+
+            murl = parse_qs(urlparse(link_url).query).get("murl", [link_url])[0]
+            sku_xml = (it.findtext("sku") or "").strip()
+            base_title = RAKUTEN_SIZE_RE.sub("", raw_title).strip()
+            matched, is_exact = match_candidate_to_tracked_item(base_title, murl, item_info, cand_sku=sku_xml)
+            if not matched:
+                continue
+
+            try:
+                reg_val = float((it.findtext("price") or "0").strip())
+                sale_val = float((it.findtext("saleprice") or "0").strip())
+            except ValueError:
+                continue
+            eff_val = sale_val if (sale_val > 0 and (reg_val <= 0 or sale_val <= reg_val)) else reg_val
+            if not _is_plausible_alt_price(eff_val, item_info.get("tracked_usd")):
+                continue
+            orig_str = f"${reg_val:.2f}" if (reg_val > eff_val) else None
+            gkey = (merchant.lower(), base_title.lower()[:55])
+            prev = best_by_key.get(gkey)
+            if prev is None or eff_val < prev["price_usd"]:
+                best_by_key[gkey] = {
+                    "store": merchant,
+                    "title": base_title,
+                    "price": f"${eff_val:.2f}",
+                    "price_usd": eff_val,
+                    "orig_price": orig_str,
+                    "discount_pct": None,
+                    "url": link_url,
+                    "image_url": (it.findtext("imageurl") or "").strip() or None,
+                    "exact_sku": is_exact,
+                }
+        hits = list(best_by_key.values())
+    except Exception as e:
+        logger.debug("Cross-search Rakuten error (%s): %s", query, e)
+    return hits
+
+
+async def _search_serper_for_item(item_info: dict, sess: aiohttp.ClientSession) -> list[dict]:
+    query = item_info.get("search_query") or ""
+    if not SERPER_API_KEY or len(query) < 3:
+        return []
+    hits: list[dict] = []
+    try:
+        async with sess.post(
+            "https://google.serper.dev/shopping",
+            json={"q": query, "gl": "us", "hl": "en"},
+            headers={"X-API-KEY": SERPER_API_KEY, "Content-Type": "application/json"},
+            timeout=aiohttp.ClientTimeout(total=18),
+        ) as r:
+            if r.status != 200:
+                return []
+            data = await r.json()
+        for it in data.get("shopping") or []:
+            title = clean_text(it.get("title") or "")
+            price_raw = (it.get("price") or "").strip()
+            link = (it.get("link") or "").strip()
+            source = clean_text(it.get("source") or "")
+            if not title or not price_raw or not link or not source:
+                continue
+            src_low = source.lower()
+            if not any(ok in src_low for ok in CROSS_SEARCH_ALLOWED_SOURCES):
+                continue
+            resolved_url = resolve_serper_link(source, title, link)
+            matched, is_exact = match_candidate_to_tracked_item(title, resolved_url, item_info)
+            if not matched:
+                continue
+            m_p = re.search(r"\$\d+(?:\.\d{2})?", price_raw)
+            if not m_p:
+                continue
+            p_str = m_p.group(0)
+            p_usd = price_to_usd(p_str)
+            if not _is_plausible_alt_price(p_usd, item_info.get("tracked_usd")):
+                continue
+            orig_str = None
+            orig_raw = (it.get("originalPrice") or "").strip()
+            if orig_raw:
+                m_o = re.search(r"\$\d+(?:\.\d{2})?", orig_raw)
+                if m_o:
+                    ov = price_to_usd(m_o.group(0))
+                    if ov and ov > p_usd:
+                        orig_str = m_o.group(0)
+            hits.append({
+                "store": source,
+                "title": title,
+                "price": p_str,
+                "price_usd": p_usd,
+                "orig_price": orig_str,
+                "discount_pct": None,
+                "url": resolved_url,
+                "image_url": (it.get("imageUrl") or "").strip() or None,
+                "exact_sku": is_exact,
+            })
+    except Exception as e:
+        logger.debug("Cross-search Serper error (%s): %s", query, e)
+    return hits
+
+
+async def search_tracked_item_alternatives(item: dict, use_serper: bool = True) -> list[dict]:
+    """Search multiple US stores concurrently for the same model as a tracked item."""
+    info = extract_tracked_model_info(item)
+    if not info.get("search_query") or (not info.get("core_tokens") and not info.get("sku_compact")):
+        return []
+
+    sess = http_session or aiohttp.ClientSession()
+    close_after = http_session is None
+    try:
+        tasks = [
+            _search_posted_deals_for_item(info),
+            _search_zappos_family_for_item("www.6pm.com", "6pm.com", info),
+            _search_zappos_family_for_item("www.zappos.com", "Zappos.com", info),
+            _search_ebay_for_item(info, sess),
+            _search_rakuten_for_item(info, sess),
+        ]
+        if use_serper and SERPER_API_KEY:
+            tasks.append(_search_serper_for_item(info, sess))
+        batches = await asyncio.gather(*tasks, return_exceptions=True)
+    finally:
+        if close_after:
+            await sess.close()
+
+    merged: list[dict] = []
+    seen_keys: set[tuple[str, str]] = set()
+    for batch in batches:
+        if isinstance(batch, Exception) or not batch:
+            continue
+        for alt in batch:
+            store_k = (alt.get("store") or "").lower().strip()
+            norm_u = normalize_url_for_dedup(alt.get("url") or "")
+            t_k = (alt.get("title") or "").lower()[:50]
+            k_url = (store_k, norm_u) if norm_u else None
+            k_title = (store_k, t_k)
+            if (k_url and k_url in seen_keys) or k_title in seen_keys:
+                continue
+            if k_url:
+                seen_keys.add(k_url)
+            seen_keys.add(k_title)
+            merged.append(alt)
+
+    merged.sort(key=lambda x: (x["price_usd"], 0 if x.get("exact_sku") else 1))
+    return merged
+
+
+def format_cross_store_results(item: dict, info: dict, alts: list[dict]) -> tuple[str, InlineKeyboardMarkup]:
+    query_label = info.get("search_query") or clean_text(item.get("title") or "Товар")
+    tracked_usd = info.get("tracked_usd")
+    tracked_price_str = item.get("last_price") or DEFAULT_PRICE_PLACEHOLDER
+    sku_note = f" | SKU: <code>{esc(info['sku'])}</code>" if info.get("sku") else ""
+
+    kb = InlineKeyboardMarkup(
+        inline_keyboard=[
+            [InlineKeyboardButton(text="📌 Открыть мою ссылку", url=item["url"])],
+            [InlineKeyboardButton(text="🔄 Искать ещё раз", callback_data=f"alt_{item['id']}")],
+        ]
+    )
+
+    if not alts:
+        text = (
+            f"🔎 <b>Поиск по другим магазинам США:</b> {esc(query_label)}\n"
+            f"📌 Твоя цена: <code>{esc(format_price_multi(tracked_price_str))}</code>{sku_note}\n\n"
+            "Пока не нашёл подходящих предложений этой модели в других проверенных US-магазинах.\n"
+            "<i>Я продолжу автоматически искать её в фоне и сразу напишу, если появится дешевле!</i>"
+        )
+        return text, kb
+
+    cheaper = [a for a in alts if tracked_usd is not None and a["price_usd"] < tracked_usd - 0.99]
+    lines = [
+        f"🔎 <b>Поиск модели по магазинам США:</b> {esc(query_label)}",
+        f"📌 Твоя цена: <code>{esc(format_price_multi(tracked_price_str))}</code>{sku_note}",
+    ]
+    if cheaper:
+        lines.append(f"🔥 <b>Найдено дешевле: {len(cheaper)}</b> (показаны лучшие варианты, любые расцветки):\n")
+    else:
+        lines.append("ℹ️ Дешевле твоей текущей цены сейчас не найдено, вот лучшие цены по другим US-магазинам:\n")
+
+    for idx, alt in enumerate(alts[:8], 1):
+        p_multi = format_price_multi(alt["price"])
+        orig_part = f" (было {esc(alt['orig_price'])})" if alt.get("orig_price") else ""
+        badges: list[str] = []
+        if alt.get("exact_sku"):
+            badges.append("🎯 точный SKU")
+        if tracked_usd and alt["price_usd"] < tracked_usd - 0.99:
+            diff = tracked_usd - alt["price_usd"]
+            pct = int(round(diff / tracked_usd * 100))
+            badges.append(f"🔥 дешевле на ${diff:.2f} (-{pct}%)")
+        badge_str = f" · {' · '.join(badges)}" if badges else ""
+        lines.append(
+            f"{idx}. <b>[{esc(alt['store'])}]</b> "
+            f"<a href=\"{html.escape(alt['url'])}\">{esc(alt['title'][:85])}</a>\n"
+            f"   💳 <code>{esc(p_multi)}</code>{orig_part}{badge_str}"
+        )
+
+    return "\n".join(lines), kb
+
+
+async def run_tracked_cross_store_hunt():
+    """Periodically hunt for cheaper offers of every tracked item across other US retailers."""
+    await asyncio.sleep(180)
+    while True:
+        try:
+            items = await get_cached_tracked_items()
+            if items:
+                logger.info("🎯 Авто-охота по другим US-магазинам для %d отслеживаемых товаров...", len(items))
+                now = time.time()
+                alerts_sent = 0
+                for item in items:
+                    item_id = item.get("id")
+                    info = item.get("_model_info") or extract_tracked_model_info(item)
+                    if not info.get("search_query"):
+                        continue
+                    allow_serper = bool(
+                        SERPER_API_KEY
+                        and item_id is not None
+                        and (now - float(_LAST_SERPER_ITEM_TS.get(item_id, 0.0))) >= CROSS_SEARCH_SERPER_TTL
+                    )
+                    try:
+                        alts = await search_tracked_item_alternatives(item, use_serper=allow_serper)
+                        if allow_serper and item_id is not None:
+                            _LAST_SERPER_ITEM_TS[item_id] = time.time()
+                        tracked_usd = info.get("tracked_usd")
+                        sent_for_item = 0
+                        for alt in alts:
+                            if sent_for_item >= 2:
+                                break
+                            if tracked_usd is not None and alt["price_usd"] >= tracked_usd - 0.99:
+                                continue
+                            if await send_tracked_alt_alert(item, info, alt):
+                                sent_for_item += 1
+                                alerts_sent += 1
+                                await asyncio.sleep(1.5)
+                    except Exception as e:
+                        logger.warning("⚠️ Ошибка кросс-поиска для товара %s: %s", item_id, e)
+                    await asyncio.sleep(2)
+                if alerts_sent:
+                    logger.info("🎯 Авто-охота по трекеру: отправлено %d уведомлений о более низких ценах", alerts_sent)
+        except Exception as e:
+            logger.error("⚠️ Ошибка цикла авто-охоты по трекеру: %s", e)
+        await asyncio.sleep(CROSS_SEARCH_INTERVAL)
+
+
 # --- Background Loops ---
 
 async def check_personal_tracker():
@@ -3378,12 +4341,22 @@ async def process_entry(entry, flag: str):
 
     compare_pct = extract_discount_from_compare_price(title, summary, price)
     effective_discount = max([p for p in (discount_pct, compare_pct) if p is not None], default=None)
+    image_url = extract_hd_image(entry, summary)
+
+    rss_store = urlparse(target_link).netloc.lower().replace("www.", "") or "RSS US"
+    await notify_tracked_item_matches(
+        title=title,
+        brand=brand,
+        price=price,
+        url=target_link,
+        store=rss_store,
+        image_url=image_url,
+        discount_pct=effective_discount,
+    )
 
     should_post, is_sniper = evaluate_sniper_deal(title, price, effective_discount, flag)
     if not should_post:
         return
-
-    image_url = extract_hd_image(entry, summary)
 
     live_status, live_price, page_html = await verify_url_live_http(target_link)
     if live_status == "dead":
@@ -4187,6 +5160,35 @@ def _rakuten_collect_item(it, groups: dict[str, dict]) -> None:
         }
 
 
+async def _get_rakuten_oauth_token(sess: aiohttp.ClientSession) -> str | None:
+    if not (RAKUTEN_CLIENT_ID and RAKUTEN_CLIENT_SECRET and RAKUTEN_SID):
+        return None
+    now = time.time()
+    if _RAKUTEN_TOKEN_CACHE.get("token") and now < float(_RAKUTEN_TOKEN_CACHE.get("exp") or 0):
+        return _RAKUTEN_TOKEN_CACHE["token"]
+    basic = base64.b64encode(f"{RAKUTEN_CLIENT_ID}:{RAKUTEN_CLIENT_SECRET}".encode()).decode()
+    try:
+        async with sess.post(
+            "https://api.linksynergy.com/token",
+            data={"scope": RAKUTEN_SID},
+            headers={"Authorization": f"Basic {basic}", "Content-Type": "application/x-www-form-urlencoded"},
+            timeout=aiohttp.ClientTimeout(total=15),
+        ) as tr:
+            if tr.status != 200:
+                logger.warning("⚠️ Rakuten token HTTP %s", tr.status)
+                return None
+            data = await tr.json()
+            token = data.get("access_token")
+            ttl = int(data.get("expires_in") or 3600)
+            if token:
+                _RAKUTEN_TOKEN_CACHE["token"] = token
+                _RAKUTEN_TOKEN_CACHE["exp"] = now + max(180, ttl - 120)
+            return token
+    except Exception as e:
+        logger.warning("⚠️ Rakuten OAuth error: %s", e)
+        return None
+
+
 async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
     """Fetch official brand coupons & discounted product catalogs via Rakuten Advertising API ($0, 0% 403)."""
     global RAKUTEN_KW_CURSOR
@@ -4199,19 +5201,9 @@ async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
     sess = http_session or aiohttp.ClientSession()
     close_after = http_session is None
     try:
-        basic = base64.b64encode(f"{RAKUTEN_CLIENT_ID}:{RAKUTEN_CLIENT_SECRET}".encode()).decode()
-        async with sess.post(
-            "https://api.linksynergy.com/token",
-            data={"scope": RAKUTEN_SID},
-            headers={"Authorization": f"Basic {basic}", "Content-Type": "application/x-www-form-urlencoded"},
-            timeout=aiohttp.ClientTimeout(total=15),
-        ) as tr:
-            if tr.status != 200:
-                logger.warning("⚠️ Rakuten token HTTP %s", tr.status)
-                return deals
-            token = (await tr.json()).get("access_token")
-            if not token:
-                return deals
+        token = await _get_rakuten_oauth_token(sess)
+        if not token:
+            return deals
 
         headers = {"Authorization": f"Bearer {token}"}
 
@@ -4527,6 +5519,17 @@ async def run_direct_store_radar():
                 key=lambda d: (0 if ACCESSORY_PRIORITY_RE.search(d.get("title") or "") else 1, d.get("discount_pct") or 0),
                 reverse=True,
             )
+            for d in all_direct:
+                await notify_tracked_item_matches(
+                    title=d.get("title") or "",
+                    brand=d.get("brand") or "",
+                    price=d.get("price") or "",
+                    url=d.get("url") or "",
+                    store=d.get("store") or "US Store",
+                    image_url=d.get("image_url"),
+                    orig_price=d.get("orig_price"),
+                    discount_pct=d.get("discount_pct"),
+                )
             posted = 0
             store_posted: Counter[str] = Counter()
             brand_posted: Counter[str] = Counter()
@@ -4582,6 +5585,35 @@ SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
     "backcountry",
 )
 
+CROSS_SEARCH_ALLOWED_SOURCES: tuple[str, ...] = SERPER_ALLOWED_SOURCES + (
+    "nike",
+    "puma",
+    "levi",
+    "gap",
+    "old navy",
+    "asics",
+    "hoka",
+    "salomon",
+    "converse",
+    "ugg",
+    "tommy hilfiger",
+    "shoebacca",
+    "hibbett",
+    "champs",
+    "dick's",
+    "dicks sporting",
+    "dsw",
+    "famous footwear",
+    "bloomingdale",
+    "saks off 5th",
+    "macy",
+    "kohl",
+    "urban outfitters",
+    "j.crew",
+    "jcrew",
+    "amazon",
+)
+
 
 def resolve_serper_link(source: str, title: str, raw_link: str) -> str:
     """Google Shopping US overlay links (?ibp=oshop) fail from Ukraine IP; map them to direct store search URLs."""
@@ -4589,6 +5621,12 @@ def resolve_serper_link(source: str, title: str, raw_link: str) -> str:
         return raw_link
     q = quote_plus(title[:90])
     s = (source or "").lower()
+    if "nike" in s:
+        return f"https://www.nike.com/w?q={q}"
+    if "puma" in s:
+        return f"https://us.puma.com/us/en/search?q={q}"
+    if "levi" in s:
+        return f"https://www.levi.com/US/en_US/search/{q}"
     if "adidas" in s:
         return f"https://www.adidas.com/us/search?q={q}"
     if "calvin klein" in s:
@@ -4613,8 +5651,20 @@ def resolve_serper_link(source: str, title: str, raw_link: str) -> str:
         return f"https://www.nordstrom.com/sr?keyword={q}"
     if "foot locker" in s:
         return f"https://www.footlocker.com/search?query={q}"
+    if "champs" in s:
+        return f"https://www.champssports.com/search?query={q}"
     if "finish line" in s:
         return f"https://www.finishline.com/store/browse/search?q={q}"
+    if "hibbett" in s:
+        return f"https://www.hibbett.com/search?q={q}"
+    if "dick" in s:
+        return f"https://www.dickssportinggoods.com/search/SearchDisplay?searchTerm={q}"
+    if "dsw" in s:
+        return f"https://www.dsw.com/search?q={q}"
+    if "famous footwear" in s:
+        return f"https://www.famousfootwear.com/search?q={q}"
+    if "shoebacca" in s:
+        return f"https://www.shoebacca.com/search?q={q}"
     if "sierra" in s:
         return f"https://www.sierra.com/s~{q}/"
     if "rei" in s:
@@ -4625,6 +5675,16 @@ def resolve_serper_link(source: str, title: str, raw_link: str) -> str:
         return f"https://www.6pm.com/search?term={q}"
     if "zappos" in s:
         return f"https://www.zappos.com/search?term={q}"
+    if "asics" in s:
+        return f"https://www.asics.com/us/en-us/search/?q={q}"
+    if "hoka" in s:
+        return f"https://www.hoka.com/en/us/search?q={q}"
+    if "salomon" in s:
+        return f"https://www.salomon.com/en-us/shop/catalogsearch/result/?q={q}"
+    if "converse" in s:
+        return f"https://www.converse.com/shop/search?q={q}"
+    if "ugg" in s:
+        return f"https://www.ugg.com/search?q={q}"
     return f"https://www.google.com/search?q={quote_plus(f'{source} {title[:80]}')}"
 
 
@@ -4731,6 +5791,17 @@ async def run_serper_shopping_radar():
         try:
             deals = await scan_serper_shopping()
             deals.sort(key=lambda d: (d.get("discount_pct") or 0), reverse=True)
+            for d in deals:
+                await notify_tracked_item_matches(
+                    title=d.get("title") or "",
+                    brand=d.get("brand") or "",
+                    price=d.get("price") or "",
+                    url=d.get("url") or "",
+                    store=d.get("store") or "Google Shopping US",
+                    image_url=d.get("image_url"),
+                    orig_price=d.get("orig_price"),
+                    discount_pct=d.get("discount_pct"),
+                )
             posted = 0
             for d in deals:
                 if posted >= 500:
@@ -5403,6 +6474,7 @@ async def main():
 
     tasks = [
         asyncio.create_task(check_personal_tracker()),
+        asyncio.create_task(run_tracked_cross_store_hunt()),
         asyncio.create_task(update_rates_loop()),
     ]
     if CHANNEL_ID:
