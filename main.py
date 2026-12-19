@@ -31,6 +31,7 @@ from aiogram.filters import Command
 from aiogram.fsm.context import FSMContext
 from aiogram.fsm.state import State, StatesGroup
 from aiogram.types import (
+    BufferedInputFile,
     InlineKeyboardButton,
     InlineKeyboardMarkup,
     KeyboardButton,
@@ -1031,6 +1032,124 @@ def extract_levis_image(url: str) -> str | None:
     return None
 
 
+def _normalize_levis_scene7_url(raw_url: str) -> str | None:
+    if not raw_url:
+        return None
+    u = re.sub(r"\\u002f|\\/", "/", raw_url, flags=re.IGNORECASE)
+    u = html.unescape(u).strip()
+    if u.startswith("//"):
+        u = "https:" + u
+    elif u.startswith("http://"):
+        u = "https://" + u[len("http://"):]
+    base = u.split("?", 1)[0]
+    if not re.fullmatch(r"https://lsco(?:global)?\.scene7\.com/is/image/[^\s<>\"']+", base, re.IGNORECASE):
+        return None
+    if "-swatch" in base.lower():
+        return None
+    return f"{base}?fmt=jpeg&qlt=85&wid=800&hei=1000"
+
+
+def _extract_levis_image_from_body(body: str, start: int, end: int, sku: str) -> str | None:
+    if not body or not sku:
+        return None
+    window = body[max(0, start - 1500): min(len(body), end + 2500)]
+    window = re.sub(r"\\u002f|\\/", "/", window, flags=re.IGNORECASE)
+    sku_low = sku.lower()
+    dashed_low = f"{sku[:5]}-{sku[5:]}".lower() if len(sku) >= 9 else ""
+    matches = re.findall(
+        r'https?://lsco(?:global)?\.scene7\.com/is/image/[^"\'\\\s<>]+',
+        window,
+        re.IGNORECASE,
+    )
+    for raw in matches:
+        base_low = raw.split("?", 1)[0].lower()
+        if "swatch" in base_low:
+            continue
+        if sku_low in base_low or (dashed_low and dashed_low in base_low):
+            norm = _normalize_levis_scene7_url(raw)
+            if norm:
+                return norm
+    return None
+
+
+def _levis_image_candidates(sku: str, product_url: str = "") -> list[str]:
+    u = (product_url or "").lower()
+    is_women = "/women/" in u or "/womens-" in u
+    is_men = (not is_women) and ("/men/" in u or "/mens-" in u)
+    is_bottom = bool(re.search(r"/(?:jeans|pants|shorts|skirts|bottoms|chinos|trousers|overalls)(?:/|$|-)", u))
+    is_acc = bool(re.search(r"/(?:accessories|belts|hats|bags)(?:/|$|-)", u))
+
+    if is_women:
+        first = "WA" if is_acc else ("WB" if is_bottom else "WT")
+        base_order = (first, "WT", "WB", "WA", "MT", "MB", "MA")
+    elif is_men:
+        first = "MA" if is_acc else ("MB" if is_bottom else "MT")
+        base_order = (first, "MT", "MB", "MA", "WT", "WB", "WA")
+    else:
+        first = "MB" if is_bottom else "MT"
+        base_order = (first, "MT", "WT", "MB", "WB", "MA", "WA")
+
+    candidates: list[str] = []
+    if len(sku) >= 9:
+        dashed = f"{sku[:5]}-{sku[5:]}"
+        for prefix in dict.fromkeys(base_order):
+            candidates.append(
+                f"https://lscoglobal.scene7.com/is/image/lscoglobal/{prefix}_{dashed}_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000"
+            )
+
+    candidates.extend([
+        f"https://lsco.scene7.com/is/image/lsco/{sku}-front-pdp?wid=800&hei=800&fmt=jpeg&qlt=85",
+        f"https://lsco.scene7.com/is/image/lsco/{sku}-front-pdp-lse?wid=800&hei=800&fmt=jpeg&qlt=85",
+        f"https://lsco.scene7.com/is/image/lsco/{sku}-front-pdp-ld?wid=800&hei=800&fmt=jpeg&qlt=85",
+    ])
+    return candidates
+
+
+async def resolve_levis_image(
+    sku: str,
+    product_url: str = "",
+    sess: aiohttp.ClientSession | None = None,
+) -> str | None:
+    if not sku:
+        return None
+    candidates = _levis_image_candidates(sku, product_url)
+    if not candidates:
+        return None
+
+    client = sess or http_session
+    close_after = client is None
+    if client is None:
+        client = aiohttp.ClientSession()
+
+    async def _head_ok(img_url: str) -> str | None:
+        try:
+            async with client.head(
+                img_url,
+                headers={"User-Agent": "Mozilla/5.0"},
+                timeout=aiohttp.ClientTimeout(total=4),
+                allow_redirects=True,
+            ) as resp:
+                ct = (resp.headers.get("Content-Type") or "").lower()
+                if resp.status == 200 and ct.startswith("image/"):
+                    return img_url
+        except Exception:
+            pass
+        return None
+
+    try:
+        hit = await _head_ok(candidates[0])
+        if hit:
+            return hit
+        results = await asyncio.gather(*(_head_ok(u) for u in candidates[1:]))
+        for res in results:
+            if res:
+                return res
+    finally:
+        if close_after:
+            await client.close()
+    return None
+
+
 def extract_tnf_image(url: str) -> str | None:
     sku_match = re.search(r"(NF0A[A-Za-z0-9]+)", url, re.IGNORECASE)
     if not sku_match:
@@ -1508,9 +1627,7 @@ async def fetch_product_data(url: str) -> dict:
     price = DEFAULT_PRICE_PLACEHOLDER
     url_lower = url.lower()
     image_url: str | None = None
-    if "levi.com" in url_lower:
-        image_url = extract_levis_image(url)
-    elif "thenorthface.com" in url_lower:
+    if "thenorthface.com" in url_lower:
         image_url = extract_tnf_image(url)
     parsed_title: str | None = None
     parsed_brand: str | None = None
@@ -1623,6 +1740,11 @@ async def fetch_product_data(url: str) -> dict:
         if not ("levi.com" in url_lower or "thenorthface.com" in url_lower):
             image_url = None
 
+    if not image_url and "levi.com" in url_lower:
+        sku_m = re.search(r"/p/([A-Za-z0-9]+)", url)
+        if sku_m:
+            image_url = await resolve_levis_image(sku_m.group(1), url)
+
     return {
         "price": price,
         "image_url": image_url,
@@ -1632,6 +1754,50 @@ async def fetch_product_data(url: str) -> dict:
         "available_sizes": available_sizes,
         "page_promo": page_promo,
     }
+
+
+async def _download_image_bytes(image_url: str) -> tuple[bytes, str] | None:
+    """Download an image with browser-like headers as a fallback when Telegram rejects fetching the URL directly."""
+    parsed = urlparse(image_url)
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": "image/jpeg,image/png,image/webp,image/*;q=0.8",
+    }
+    if parsed.scheme and parsed.netloc:
+        headers["Referer"] = f"{parsed.scheme}://{parsed.netloc}/"
+
+    def _validate(status: int, content_type: str, data: bytes) -> tuple[bytes, str] | None:
+        ct = (content_type or "").lower().split(";")[0].strip()
+        if status != 200 or not ct.startswith("image/") or "svg" in ct:
+            return None
+        if not (1024 <= len(data) <= 9_500_000):
+            return None
+        filename = "deal.png" if "png" in ct else ("deal.webp" if "webp" in ct else "deal.jpg")
+        return data, filename
+
+    if http_session:
+        try:
+            async with http_session.get(
+                image_url,
+                headers=headers,
+                timeout=aiohttp.ClientTimeout(total=12),
+            ) as resp:
+                raw = await resp.read()
+                res = _validate(resp.status, resp.headers.get("Content-Type", ""), raw)
+                if res:
+                    return res
+        except Exception as e:
+            logger.debug("aiohttp image download failed (%s): %s", image_url, e)
+
+    try:
+        async with AsyncSession() as s:
+            resp = await s.get(image_url, impersonate="chrome", headers=headers, timeout=12)
+            res = _validate(resp.status_code, resp.headers.get("content-type", ""), resp.content)
+            if res:
+                return res
+    except Exception as e:
+        logger.debug("curl_cffi image download failed (%s): %s", image_url, e)
+    return None
 
 
 async def send_photo_or_text(
@@ -1654,7 +1820,21 @@ async def send_photo_or_text(
             )
             return True
         except Exception as e:
-            logger.debug("Фото не отправилось (%s), шлю текстом: %s", image_url, e)
+            logger.warning("⚠️ send_photo по URL не сработал (%s): %s", image_url, e)
+            downloaded = await _download_image_bytes(image_url)
+            if downloaded:
+                img_bytes, filename = downloaded
+                try:
+                    await bot.send_photo(
+                        chat_id=chat_id,
+                        photo=BufferedInputFile(img_bytes, filename=filename),
+                        caption=caption,
+                        reply_markup=reply_markup,
+                        disable_notification=disable_notification,
+                    )
+                    return True
+                except Exception as e2:
+                    logger.warning("⚠️ send_photo байтами не сработал (%s): %s", image_url, e2)
 
     safe_text = text if len(text) <= 4096 else text[:4092] + "..."
     await bot.send_message(
@@ -3451,7 +3631,9 @@ async def scan_levis_sale() -> list[dict]:
                 if 5 <= pct <= 75 and not code.isdigit():
                     register_store_promo("Levi's", code, pct=pct, source="сайт магазина")
 
-            for name, rel_url, sku, reg_s, val_s in pat.findall(body):
+            pending_images: list[tuple[dict, str]] = []
+            for m in pat.finditer(body):
+                name, rel_url, sku, reg_s, val_s = m.groups()
                 if sku in seen_skus:
                     continue
                 seen_skus.add(sku)
@@ -3469,8 +3651,8 @@ async def scan_levis_sale() -> list[dict]:
                     continue
                 full_title = name if "levi" in name.lower() else f"Levi's {name}"
                 full_url = f"https://www.levi.com/US/en_US{rel_url}" if not rel_url.startswith("/US/") else f"https://www.levi.com{rel_url}"
-                img_url = f"https://lsco.scene7.com/is/image/lsco/{sku}-front-pdp?$grid_desktop_full$"
-                deals.append({
+                img_url = _extract_levis_image_from_body(body, m.start(), m.end(), sku)
+                deal_dict = {
                     "deal_id": f"direct:levis:{sku}",
                     "store": "Levi.com",
                     "brand": "Levi's",
@@ -3480,7 +3662,19 @@ async def scan_levis_sale() -> list[dict]:
                     "discount_pct": disc,
                     "url": full_url,
                     "image_url": img_url,
-                })
+                }
+                deals.append(deal_dict)
+                if img_url is None:
+                    pending_images.append((deal_dict, sku))
+
+            if pending_images:
+                sem = asyncio.Semaphore(8)
+
+                async def _fill_img(d: dict, item_sku: str) -> None:
+                    async with sem:
+                        d["image_url"] = await resolve_levis_image(item_sku, d["url"], sess=sess)
+
+                await asyncio.gather(*(_fill_img(d, item_sku) for d, item_sku in pending_images))
     finally:
         if close_after:
             await sess.close()

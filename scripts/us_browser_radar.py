@@ -6,6 +6,7 @@ applies the same brand + category sniper + 7-day dedup rules, and posts top deal
 """
 import asyncio
 import html
+import json
 import logging
 import os
 import re
@@ -235,18 +236,57 @@ EXTRACT_CARDS_JS = """
     if (!a) continue;
     const href = a.href;
     if (!href || seen.has(href) || href.includes("/itm/123456")) continue;
+    if (/Error_Page|rrec=true/i.test(href)) continue;
     if (/\\/category\\/|\\/collections?\\//i.test(href) && !isProductHref(href)) continue;
     const text = (card.innerText || "").replace(/\\s+/g, " ").trim();
     if (!text || text.length < 6 || text.startsWith("Shop on eBay")) continue;
     const prices = text.match(/\\$\\d+(?:\\.\\d{2})?/g) || [];
     if (!prices.length) continue;
+    const isGoodImg = (u) => {
+      if (!u) return false;
+      const s = String(u).trim();
+      if (!s) return false;
+      const low = s.toLowerCase();
+      if (low.startsWith("data:") || low.includes(".svg") || low.includes("spacer") || low.includes("blank.gif") || low.includes("placeholder") || low.includes("1x1")) return false;
+      return true;
+    };
+    const firstFromSrcset = (val) => {
+      if (!val) return "";
+      return String(val).split(",")[0].trim().split(/\\s+/)[0] || "";
+    };
     const img = card.querySelector("img");
     let imgSrc = "";
+    const imgCandidates = [];
     if (img) {
-      const srcsetFirst = (img.getAttribute("srcset") || img.getAttribute("data-srcset") || "").split(",")[0].trim().split(" ")[0];
-      imgSrc = img.getAttribute("src") || img.getAttribute("data-src") || img.getAttribute("data-defer-load") || srcsetFirst || img.currentSrc || "";
-      if (imgSrc.startsWith("//")) imgSrc = "https:" + imgSrc;
-      if (imgSrc.startsWith("data:")) imgSrc = img.getAttribute("data-src") || srcsetFirst || "";
+      imgCandidates.push(
+        img.getAttribute("src"),
+        img.getAttribute("data-src"),
+        img.getAttribute("data-lazy"),
+        img.getAttribute("data-defer-load"),
+        firstFromSrcset(img.getAttribute("srcset")),
+        firstFromSrcset(img.getAttribute("data-srcset")),
+        img.currentSrc
+      );
+    }
+    const sources = card.querySelectorAll("picture source[srcset], picture source[data-srcset]");
+    for (const srcEl of sources) {
+      imgCandidates.push(
+        firstFromSrcset(srcEl.getAttribute("srcset")),
+        firstFromSrcset(srcEl.getAttribute("data-srcset"))
+      );
+    }
+    for (const cand of imgCandidates) {
+      if (isGoodImg(cand)) {
+        imgSrc = String(cand).trim();
+        break;
+      }
+    }
+    if (imgSrc.startsWith("//")) {
+      imgSrc = "https:" + imgSrc;
+    } else if (imgSrc.startsWith("/")) {
+      try {
+        imgSrc = new URL(imgSrc, window.location.origin).href;
+      } catch (e) {}
     }
     const pctMatch = text.match(/(\\d{1,2})%\\s*off/i);
     seen.add(href);
@@ -590,6 +630,7 @@ async def send_telegram_deal(
                 "reply_markup": kb,
                 "disable_notification": silent,
             }
+            need_byte_fallback = False
             try:
                 async with session.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto", json=payload, timeout=aiohttp.ClientTimeout(total=20)) as r:
                     if r.status == 200:
@@ -600,8 +641,54 @@ async def send_telegram_deal(
                         logger.info("⏳ Telegram 429 — жду %d сек...", wait_s)
                         await asyncio.sleep(wait_s)
                         continue
+                    err_txt = (await r.text())[:200]
+                    logger.warning("⚠️ Telegram sendPhoto HTTP %s (%s): %s", r.status, image_url[:80], err_txt)
+                    need_byte_fallback = True
             except Exception as e:
-                logger.warning("⚠️ Telegram sendPhoto fallback to text: %s", str(e)[:80])
+                logger.warning("⚠️ Telegram sendPhoto fallback (%s): %s", image_url[:80], str(e)[:80])
+                need_byte_fallback = True
+
+            if need_byte_fallback:
+                try:
+                    parsed = urlparse(image_url)
+                    dl_headers = {
+                        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                        "Accept": "image/jpeg,image/png,image/webp,image/*;q=0.8",
+                    }
+                    if parsed.scheme and parsed.netloc:
+                        dl_headers["Referer"] = f"{parsed.scheme}://{parsed.netloc}/"
+                    img_bytes = None
+                    img_ct = "image/jpeg"
+                    img_name = "deal.jpg"
+                    async with session.get(image_url, headers=dl_headers, timeout=aiohttp.ClientTimeout(total=12)) as img_resp:
+                        ct = (img_resp.headers.get("Content-Type") or "").lower().split(";")[0].strip()
+                        if img_resp.status == 200 and ct.startswith("image/") and "svg" not in ct:
+                            raw = await img_resp.read()
+                            if 1024 <= len(raw) <= 9_500_000:
+                                img_bytes = raw
+                                img_ct = ct
+                                img_name = "deal.png" if "png" in ct else ("deal.webp" if "webp" in ct else "deal.jpg")
+                    if img_bytes:
+                        form = aiohttp.FormData()
+                        form.add_field("chat_id", str(CHANNEL_ID))
+                        form.add_field("caption", text[:1024])
+                        form.add_field("parse_mode", "HTML")
+                        form.add_field("reply_markup", json.dumps(kb))
+                        form.add_field("disable_notification", "true" if silent else "false")
+                        form.add_field("photo", img_bytes, filename=img_name, content_type=img_ct)
+                        async with session.post(f"https://api.telegram.org/bot{BOT_TOKEN}/sendPhoto", data=form, timeout=aiohttp.ClientTimeout(total=25)) as up_r:
+                            if up_r.status == 200:
+                                return True
+                            if up_r.status == 429:
+                                data = await up_r.json()
+                                wait_s = int((data.get("parameters") or {}).get("retry_after", 5)) + 1
+                                logger.info("⏳ Telegram 429 — жду %d сек...", wait_s)
+                                await asyncio.sleep(wait_s)
+                                continue
+                            up_err = (await up_r.text())[:200]
+                            logger.warning("⚠️ Telegram sendPhoto multipart HTTP %s (%s): %s", up_r.status, image_url[:80], up_err)
+                except Exception as e:
+                    logger.warning("⚠️ Telegram sendPhoto multipart fallback error (%s): %s", image_url[:80], str(e)[:80])
         payload = {
             "chat_id": CHANNEL_ID,
             "text": text[:4096],
@@ -691,8 +778,9 @@ async def _scan_target_list(
             except Exception:
                 await page.wait_for_timeout(3000)
             try:
-                await page.evaluate("window.scrollTo(0, 1200)")
-                await page.wait_for_timeout(1500)
+                for scroll_y in (800, 1800, 3000):
+                    await page.evaluate(f"window.scrollTo(0, {scroll_y})")
+                    await page.wait_for_timeout(600)
             except Exception:
                 pass
 
