@@ -366,10 +366,29 @@
       });
     }
 
+    function brandSlug(s) {
+      return String(s || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+    }
+
+    function updateBrandUrl(brand) {
+      try {
+        const url = new URL(window.location.href);
+        if (brand && brand !== 'All') {
+          url.searchParams.set('brand', brand);
+        } else {
+          url.searchParams.delete('brand');
+        }
+        window.history.replaceState({}, '', url.pathname + url.search + url.hash);
+      } catch (e) {}
+    }
+
     function renderPills() {
       const counts = {};
       allDeals.forEach(d => { counts[d.brand] = (counts[d.brand] || 0) + 1; });
       const topBrands = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, 12).map(x => x[0]);
+      if (activeBrand !== 'All' && counts[activeBrand] && !topBrands.includes(activeBrand)) {
+        topBrands.unshift(activeBrand);
+      }
       const pills = ['All', ...topBrands];
       const box = document.getElementById('pills');
       box.innerHTML = pills.map(b =>
@@ -378,6 +397,7 @@
       box.querySelectorAll('.pill').forEach(btn => {
         btn.addEventListener('click', () => {
           activeBrand = btn.dataset.brand;
+          updateBrandUrl(activeBrand);
           renderPills();
           renderDeals();
         });
@@ -448,6 +468,16 @@
           document.getElementById('updated-at').textContent = 'Updated: ' + new Date(data.updated_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
         }
         renderPromos(data.promos || []);
+        const reqBrand = new URLSearchParams(window.location.search).get('brand');
+        if (reqBrand) {
+          const reqSlug = brandSlug(reqBrand);
+          const matchDeal = allDeals.find(d => brandSlug(d.brand) === reqSlug);
+          if (matchDeal) {
+            activeBrand = matchDeal.brand;
+          } else {
+            document.getElementById('search').value = reqBrand;
+          }
+        }
         renderPills();
         renderDeals();
       })

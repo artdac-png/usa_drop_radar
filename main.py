@@ -84,6 +84,7 @@ MAX_DIRECT_PER_STORE = int(os.getenv("MAX_DIRECT_PER_STORE", "8"))
 MAX_DIRECT_PER_BRAND = int(os.getenv("MAX_DIRECT_PER_BRAND", "10"))
 MAX_RSS_AGE_DAYS = int(os.getenv("MAX_RSS_AGE_DAYS", "3"))
 MIN_ACCESSORY_DISCOUNT_PCT = int(os.getenv("MIN_ACCESSORY_DISCOUNT_PCT", "55"))
+STOREFRONT_URL = os.getenv("STOREFRONT_URL", "https://artdac-png.github.io/usa_drop_radar/").strip()
 
 if not all([BOT_TOKEN, SUPABASE_URL, SUPABASE_KEY]):
     raise RuntimeError("❌ Ошибка: Не заданы переменные окружения (BOT_TOKEN, SUPABASE_URL, SUPABASE_KEY)!")
@@ -340,6 +341,7 @@ MENU_BUTTONS = {
     "📋 Мой список",
     "🔄 Проверить всё",
     "🔔 Алерты",
+    "🏷 Бренды",
     "🔍 Поиск",
     "💱 Курсы валют",
     "ℹ️ Помощь",
@@ -399,6 +401,40 @@ def esc(text: str | None) -> str:
 def brand_to_hashtag(brand: str) -> str:
     cleaned = re.sub(r"[^A-Za-z0-9]", "", brand.upper())
     return f"#{cleaned}" if cleaned else "#DROP"
+
+
+def brand_to_slug(brand: str) -> str:
+    return re.sub(r"[^a-z0-9]", "", (brand or "").lower())
+
+
+CANONICAL_BRANDS: list[str] = list(dict.fromkeys(canonical for _alias, canonical in BRAND_ALIASES))
+BRAND_SLUG_MAP: dict[str, str] = {}
+for _alias, _canonical in BRAND_ALIASES:
+    _c_slug = brand_to_slug(_canonical)
+    if _c_slug:
+        BRAND_SLUG_MAP[_c_slug] = _canonical
+    _a_slug = brand_to_slug(_alias)
+    if _a_slug:
+        BRAND_SLUG_MAP[_a_slug] = _canonical
+
+
+def resolve_brand_slug(raw: str) -> str | None:
+    slug = brand_to_slug(raw)
+    if not slug:
+        return None
+    if slug in BRAND_SLUG_MAP:
+        return BRAND_SLUG_MAP[slug]
+    raw_low = (raw or "").strip().lower()
+    for canonical in CANONICAL_BRANDS:
+        if canonical.lower() == raw_low:
+            return canonical
+    return None
+
+
+def storefront_brand_url(brand: str | None = None) -> str:
+    if not brand:
+        return STOREFRONT_URL
+    return f"{STOREFRONT_URL.rstrip('/')}/?brand={quote_plus(brand)}"
 
 
 def find_matched_brand(text: str | None) -> str | None:
@@ -1852,7 +1888,8 @@ def get_main_keyboard() -> ReplyKeyboardMarkup:
         keyboard=[
             [KeyboardButton(text="➕ Добавить ссылку"), KeyboardButton(text="📋 Мой список")],
             [KeyboardButton(text="🔄 Проверить всё"), KeyboardButton(text="🔔 Алерты")],
-            [KeyboardButton(text="🔍 Поиск"), KeyboardButton(text="💱 Курсы валют"), KeyboardButton(text="ℹ️ Помощь")],
+            [KeyboardButton(text="🏷 Бренды"), KeyboardButton(text="🔍 Поиск")],
+            [KeyboardButton(text="💱 Курсы валют"), KeyboardButton(text="ℹ️ Помощь")],
         ],
         resize_keyboard=True,
     )
@@ -2024,6 +2061,22 @@ async def cmd_start(message: types.Message, state: FSMContext):
         await message.answer("⚠️ Не удалось найти ссылку для этого дропа.", reply_markup=get_main_keyboard())
         return
 
+    if len(args) == 2 and args[1].startswith("brand_"):
+        slug = args[1].split("_", 1)[1].strip().lower()
+        brand_name = resolve_brand_slug(slug)
+        if brand_name:
+            deals = await fetch_brand_deals(brand_name)
+            text, kb = format_brand_deals_page(brand_name, deals, page=0)
+            await message.answer(text, disable_web_page_preview=True, reply_markup=kb)
+            return
+        brand_counts = await fetch_recent_brand_counts()
+        if brand_counts:
+            await message.answer(
+                "🏷 <b>Выбери бренд</b> — покажу последние US-скидки:",
+                reply_markup=build_brands_grid_kb(brand_counts),
+            )
+            return
+
     await message.answer(
         "👋 <b>Привет! Я USA Drop Radar.</b>\n\n"
         "• Автоматически мониторю скидки и промокоды на брендовую одежду и обувь.\n"
@@ -2040,6 +2093,8 @@ async def cmd_help(message: types.Message, state: FSMContext):
     await state.clear()
     await message.answer(
         "📖 <b>Команды бота:</b>\n\n"
+        "• /brands или <b>🏷 Бренды</b> — разбивка последних скидок по маркам (можно сразу: <code>/brands levis</code>)\n"
+        "• /brandmenu — предпросмотр навигатора по брендам для канала (или <code>/brandmenu post</code> чтобы запостить и закрепить)\n"
         "• /track или <b>➕ Добавить ссылку</b> — добавить товар для отслеживания\n"
         "• /list или <b>📋 Мой список</b> — твои товары (цена, промокод, минимум, размеры)\n"
         "• /checkall или <b>🔄 Проверить всё</b> — проверить все товары сразу\n"
@@ -2606,6 +2661,297 @@ async def delete_user_alert(callback: types.CallbackQuery):
     except Exception as e:
         logger.error("DB delete alert error: %s", e)
         await callback.answer("⚠️ Ошибка удаления.", show_alert=True)
+
+
+# --- Browse Deals by Brand (/brands & /brandmenu) ---
+
+BRAND_DEALS_PAGE_SIZE = 10
+CHANNEL_NAV_BRANDS = [
+    "Nike", "Jordan", "Adidas", "Puma", "New Balance", "Levi's",
+    "Gap", "Old Navy", "Calvin Klein", "Tommy Hilfiger", "Lacoste", "Under Armour",
+    "The North Face", "Asics", "Hoka", "Salomon", "Converse", "UGG",
+]
+
+
+async def fetch_recent_brand_counts(days: int = 14) -> list[tuple[str, int]]:
+    since_iso = (datetime.now(timezone.utc) - timedelta(days=days)).isoformat()
+    try:
+        res = await db_exec(
+            lambda: supabase.table("posted_deals")
+            .select("brand,title,url")
+            .gte("created_at", since_iso)
+            .not_.is_("url", "null")
+            .order("id", desc=True)
+            .limit(600)
+            .execute()
+        )
+    except Exception as e:
+        logger.error("DB brand counts error: %s", e)
+        return []
+
+    seen: set[tuple[str, str]] = set()
+    counts: Counter[str] = Counter()
+    for r in res.data or []:
+        brand = clean_text(r.get("brand") or "")
+        title = clean_text(r.get("title") or "")
+        url = (r.get("url") or "").strip()
+        if not brand or not title or title.startswith("[DEAD]") or not url.startswith("http"):
+            continue
+        if is_non_us_deal(title, url):
+            continue
+        key = (brand.lower(), title.lower()[:55])
+        if key in seen:
+            continue
+        seen.add(key)
+        counts[brand] += 1
+
+    return sorted(counts.items(), key=lambda x: (-x[1], x[0]))
+
+
+async def fetch_brand_deals(brand_name: str, limit: int = 40) -> list[dict]:
+    try:
+        res = await db_exec(
+            lambda: supabase.table("posted_deals")
+            .select("*")
+            .ilike("brand", brand_name)
+            .not_.is_("url", "null")
+            .order("id", desc=True)
+            .limit(120)
+            .execute()
+        )
+    except Exception as e:
+        logger.error("DB fetch_brand_deals error (%s): %s", brand_name, e)
+        return []
+
+    deals: list[dict] = []
+    seen_urls: set[str] = set()
+    seen_titles: set[str] = set()
+    for r in res.data or []:
+        title = clean_text(r.get("title") or "")
+        url = (r.get("url") or "").strip()
+        if not title or title.startswith("[DEAD]") or not url.startswith("http"):
+            continue
+        if is_non_us_deal(title, url):
+            continue
+        norm_u = normalize_url_for_dedup(url)
+        t_key = title.lower()[:55]
+        if (norm_u and norm_u in seen_urls) or t_key in seen_titles:
+            continue
+        if norm_u:
+            seen_urls.add(norm_u)
+        seen_titles.add(t_key)
+        deals.append(r)
+        if len(deals) >= limit:
+            break
+    return deals
+
+
+def build_brands_grid_kb(brand_counts: list[tuple[str, int]]) -> InlineKeyboardMarkup:
+    rows: list[list[InlineKeyboardButton]] = []
+    buf: list[InlineKeyboardButton] = []
+    for brand, cnt in brand_counts[:24]:
+        slug = brand_to_slug(brand)
+        if not slug:
+            continue
+        buf.append(InlineKeyboardButton(text=f"{brand} ({cnt})", callback_data=f"br_{slug}_0"))
+        if len(buf) == 2:
+            rows.append(buf)
+            buf = []
+    if buf:
+        rows.append(buf)
+    rows.append([InlineKeyboardButton(text="🌐 Витрина со всеми скидками", url=STOREFRONT_URL)])
+    return InlineKeyboardMarkup(inline_keyboard=rows)
+
+
+def format_brand_deals_page(brand_name: str, deals: list[dict], page: int = 0) -> tuple[str, InlineKeyboardMarkup]:
+    slug = brand_to_slug(brand_name) or "all"
+    if not deals:
+        kb = InlineKeyboardMarkup(
+            inline_keyboard=[
+                [InlineKeyboardButton(text=f"🌐 {brand_name} на витрине", url=storefront_brand_url(brand_name))],
+                [InlineKeyboardButton(text="← Все бренды", callback_data="br_list")],
+            ]
+        )
+        return f"📭 По бренду <b>{esc(brand_name)}</b> пока нет свежих US-скидок.", kb
+
+    total_pages = max(1, (len(deals) + BRAND_DEALS_PAGE_SIZE - 1) // BRAND_DEALS_PAGE_SIZE)
+    page = max(0, min(page, total_pages - 1))
+    start = page * BRAND_DEALS_PAGE_SIZE
+    slice_deals = deals[start: start + BRAND_DEALS_PAGE_SIZE]
+
+    lines = [
+        f"🏷 <b>{esc(brand_name)} — последние US-скидки</b> (стр. {page + 1}/{total_pages}, всего {len(deals)})"
+    ]
+    promo = ACTIVE_STORE_PROMOS.get(brand_name.lower())
+    if promo and (time.time() - promo["ts"]) < PROMO_TTL_SECONDS:
+        pct_part = f" (-{promo['pct']}%)" if promo.get("pct") else ""
+        lines.append(f"🎟 <b>Промокод:</b> <code>{esc(promo['code'])}</code>{pct_part}")
+    lines.append("")
+
+    for offset, row in enumerate(slice_deals, 1):
+        idx = start + offset
+        title = clean_text(row.get("title") or "Дроп")[:95]
+        url = (row.get("url") or "").strip()
+        price = format_db_price(row.get("price"))
+        orig = format_db_price(row.get("orig_price"))
+        disc = row.get("discount_pct")
+        created_raw = row.get("created_at")
+
+        meta_parts: list[str] = []
+        if price:
+            p_txt = format_price_multi(price)
+            if orig and orig != price:
+                p_txt += f" (было {orig})"
+            meta_parts.append(p_txt)
+        if disc and isinstance(disc, (int, float)) and disc >= 5:
+            meta_parts.append(f"🔥 -{int(disc)}%")
+        if created_raw:
+            try:
+                dt = datetime.fromisoformat(str(created_raw).replace("Z", "+00:00")).astimezone(KYIV_TZ)
+                meta_parts.append(dt.strftime("%d.%m"))
+            except Exception:
+                pass
+
+        lines.append(f"{idx}. <a href=\"{html.escape(url)}\">{esc(title)}</a>")
+        if meta_parts:
+            lines.append(f"   {' · '.join(esc(p) for p in meta_parts)}")
+
+    kb_rows: list[list[InlineKeyboardButton]] = []
+    if total_pages > 1:
+        nav_row: list[InlineKeyboardButton] = []
+        if page > 0:
+            nav_row.append(InlineKeyboardButton(text="⬅️ Назад", callback_data=f"br_{slug}_{page - 1}"))
+        if page + 1 < total_pages:
+            nav_row.append(InlineKeyboardButton(text="➡️ Ещё", callback_data=f"br_{slug}_{page + 1}"))
+        if nav_row:
+            kb_rows.append(nav_row)
+    kb_rows.append([
+        InlineKeyboardButton(text=f"🌐 {brand_name} с фото", url=storefront_brand_url(brand_name)),
+        InlineKeyboardButton(text="🔄 Обновить", callback_data=f"br_{slug}_{page}"),
+    ])
+    kb_rows.append([InlineKeyboardButton(text="← Все бренды", callback_data="br_list")])
+    return "\n".join(lines), InlineKeyboardMarkup(inline_keyboard=kb_rows)
+
+
+@dp.message(F.text == "🏷 Бренды")
+@dp.message(Command("brands"))
+async def cmd_brands(message: types.Message, state: FSMContext):
+    await state.clear()
+    parts = (message.text or "").split(maxsplit=1)
+    if (message.text or "").startswith("/brands") and len(parts) == 2 and parts[1].strip():
+        arg = parts[1].strip()
+        brand_name = resolve_brand_slug(arg) or clean_text(arg)
+        deals = await fetch_brand_deals(brand_name)
+        text, kb = format_brand_deals_page(brand_name, deals, page=0)
+        await message.answer(text, disable_web_page_preview=True, reply_markup=kb)
+        return
+
+    brand_counts = await fetch_recent_brand_counts()
+    if not brand_counts:
+        kb = InlineKeyboardMarkup(
+            inline_keyboard=[[InlineKeyboardButton(text="🌐 Открыть витрину", url=STOREFRONT_URL)]]
+        )
+        await message.answer("📭 Свежих брендовых скидок пока нет. Попробуй позже или открой витрину:", reply_markup=kb)
+        return
+    await message.answer(
+        "🏷 <b>Выбери бренд</b> — покажу последние US-скидки со ссылками:",
+        reply_markup=build_brands_grid_kb(brand_counts),
+    )
+
+
+@dp.callback_query(F.data == "br_list")
+async def cb_brands_list(callback: types.CallbackQuery):
+    brand_counts = await fetch_recent_brand_counts()
+    if not brand_counts:
+        await callback.answer("Пока нет свежих скидок.", show_alert=False)
+        return
+    kb = build_brands_grid_kb(brand_counts)
+    text = "🏷 <b>Выбери бренд</b> — покажу последние US-скидки со ссылками:"
+    try:
+        await callback.message.edit_text(text, reply_markup=kb)
+    except Exception as e:
+        if "message is not modified" not in str(e).lower():
+            await callback.message.answer(text, reply_markup=kb)
+    await callback.answer()
+
+
+@dp.callback_query(F.data.startswith("br_"))
+async def cb_brand_page(callback: types.CallbackQuery):
+    parts = (callback.data or "").split("_")
+    if len(parts) != 3:
+        await callback.answer("Некорректный запрос.", show_alert=False)
+        return
+    slug = parts[1]
+    try:
+        page = int(parts[2])
+    except ValueError:
+        page = 0
+    brand_name = resolve_brand_slug(slug) or slug.title()
+    deals = await fetch_brand_deals(brand_name)
+    text, kb = format_brand_deals_page(brand_name, deals, page=page)
+    try:
+        await callback.message.edit_text(text, disable_web_page_preview=True, reply_markup=kb)
+    except Exception as e:
+        if "message is not modified" not in str(e).lower():
+            logger.debug("cb_brand_page edit error: %s", e)
+            await callback.message.answer(text, disable_web_page_preview=True, reply_markup=kb)
+    await callback.answer()
+
+
+@dp.message(Command("brandmenu"))
+async def cmd_brandmenu(message: types.Message, state: FSMContext):
+    await state.clear()
+    recent_counts = await fetch_recent_brand_counts(days=30)
+    ordered_brands: list[str] = []
+    seen_slugs: set[str] = set()
+    for b, _cnt in recent_counts:
+        sl = brand_to_slug(b)
+        if sl and sl not in seen_slugs:
+            seen_slugs.add(sl)
+            ordered_brands.append(b)
+    for b in CHANNEL_NAV_BRANDS:
+        sl = brand_to_slug(b)
+        if sl and sl not in seen_slugs:
+            seen_slugs.add(sl)
+            ordered_brands.append(b)
+    ordered_brands = ordered_brands[:18]
+
+    rows: list[list[InlineKeyboardButton]] = []
+    buf: list[InlineKeyboardButton] = []
+    for b in ordered_brands:
+        slug = brand_to_slug(b)
+        btn_url = f"https://t.me/{BOT_USERNAME}?start=brand_{slug}" if BOT_USERNAME else storefront_brand_url(b)
+        buf.append(InlineKeyboardButton(text=b, url=btn_url))
+        if len(buf) == 3:
+            rows.append(buf)
+            buf = []
+    if buf:
+        rows.append(buf)
+    rows.append([InlineKeyboardButton(text="🌐 Открыть витрину всех скидок с фото", url=STOREFRONT_URL)])
+    kb = InlineKeyboardMarkup(inline_keyboard=rows)
+
+    menu_text = (
+        "🧭 <b>НАВИГАТОР ПО БРЕНДАМ | ArtDrop Radar</b>\n\n"
+        "Нажми на нужный бренд — откроются <b>последние актуальные US-скидки</b> "
+        "с ценами, процентом скидки и ссылками 👇"
+    )
+    parts = (message.text or "").split()
+    if len(parts) >= 2 and parts[1].lower() == "post" and CHANNEL_ID:
+        if ADMIN_USER_ID and message.from_user and message.from_user.id != ADMIN_USER_ID:
+            await message.answer("⛔ Команда публикации в канал доступна только админу.", reply_markup=get_main_keyboard())
+            return
+        await bot.send_message(CHANNEL_ID, menu_text, disable_web_page_preview=True, reply_markup=kb)
+        await message.answer(
+            "📌 Навигатор по брендам опубликован в канал! Закрепи это сообщение вверху канала.",
+            reply_markup=get_main_keyboard(),
+        )
+        return
+
+    await message.answer(
+        menu_text + "\n\n<i>Чтобы опубликовать этот навигатор в канал (и закрепить его), напиши:</i> <code>/brandmenu post</code>",
+        disable_web_page_preview=True,
+        reply_markup=kb,
+    )
 
 
 # --- Search Posted Deals (/search) ---
