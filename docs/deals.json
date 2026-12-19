@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-19T17:38:22.020403+00:00",
+  "updated_at": "2026-12-19T20:03:20.671922+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Puma",
       "code": "JOLLY",
       "pct": 30,
-      "expires_at": "2026-12-20T16:03:21.931416+00:00"
+      "expires_at": "2026-12-20T19:56:51.630744+00:00"
     },
     {
       "brand": "Nike",
@@ -22,6 +22,490 @@
     }
   ],
   "deals": [
+    {
+      "id": 5550,
+      "title": "Puma Mb World.01 Basketball Shoes (Black/Blue/Green)",
+      "brand": "Puma",
+      "url": "https://click.linksynergy.com/link?id=DZUP/T6wZBE&offerid=1532876.385078693223852271627494&type=15&murl=https%3A%2F%2Fwww.famousfootwear.com%2Fproduct%2Fpuma-mb-world-01-basketball-shoe-1059998%2Fblack-blue-green-78571%3Fpartnerid%3Dlinkshare%26cvo_adid%3D1059998-78571-9.5M%26cvosrc%3Dcse.Linkshare.78571%26cvo_campaign%3DGeneral%26KPID%3D1059998-78571-9.5M%26utm_source%3Dcse%26utm_medium%3DLinkshare%26utm_campaign%3D78571",
+      "discount_pct": 41,
+      "image_url": "https://www.famousfootwear.com/blob/product-images/20000/78/57/1/78571_pair_feed1000.jpg",
+      "price": "$55.98",
+      "orig_price": "$94.99",
+      "created_at": "2026-12-19T20:02:57.310845+00:00"
+    },
+    {
+      "id": 5549,
+      "title": "Cloudspun Ultra Soft PUMA BLACK Women's High-Waist, Full Length Training Tights",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/cloudspun-ultra-soft-womens-high-waist-full-length-training-tights/527452?swatch=01",
+      "discount_pct": 44,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/527452/01/mod01/fnd/PNA/fmt/png/Cloudspun-Ultra-Soft-Women's-High-Waist,-Full-Length-Training-Tights",
+      "price": "$33.59",
+      "orig_price": "$60.00",
+      "created_at": "2026-12-19T20:02:52.679373+00:00"
+    },
+    {
+      "id": 5548,
+      "title": "Easy Rider Mix Puma White-Puma Black Unisex Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/easy-rider-mix-unisex-sneakers/399025?swatch=01",
+      "discount_pct": 50,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/399025/01/sv01/fnd/PNA/fmt/png/Easy-Rider-Mix-Unisex-Sneakers",
+      "price": "$47.59",
+      "orig_price": "$95.00",
+      "created_at": "2026-12-19T20:02:48.25747+00:00"
+    },
+    {
+      "id": 5547,
+      "title": "King Indoor PUMA Black-Warm White Unisex Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/king-indoor-unisex-sneakers/401683?swatch=01",
+      "discount_pct": 50,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/401683/01/sv01/fnd/PNA/fmt/png/King-Indoor-Unisex-Sneakers",
+      "price": "$62.29",
+      "orig_price": "$125.00",
+      "created_at": "2026-12-19T20:02:42.593652+00:00"
+    },
+    {
+      "id": 5546,
+      "title": "Speedcat Ballet Mixed Feel PUMA Black-Cashew Brown-Light Lavender Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/speedcat-ballet-mixed-feel-womens-sneakers/407851?swatch=01",
+      "discount_pct": 50,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/407851/01/sv01/fnd/PNA/fmt/png/Speedcat-Ballet-Mixed-Feel-Women's-Sneakers",
+      "price": "$49.69",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-19T20:02:37.90857+00:00"
+    },
+    {
+      "id": 5545,
+      "title": "PUMA Speedcat Venus Pearl Pink Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/speedcat-venus-womens-sneakers/406249?swatch=02",
+      "discount_pct": 50,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/406249/02/sv01/fnd/PNA/fmt/png/Speedcat-Venus-Women's-Sneakers",
+      "price": "$55.29",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-19T20:02:33.402283+00:00"
+    },
+    {
+      "id": 5544,
+      "title": "Carina 3.0 PUMA White-PUMA Gold-PUMA Black Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/carina-30-womens-sneakers/400365?swatch=09",
+      "discount_pct": 55,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/400365/09/sv01/fnd/PNA/fmt/png/Carina-3.0-Women's-Sneakers",
+      "price": "$32.89",
+      "orig_price": "$73.00",
+      "created_at": "2026-12-19T20:02:28.278796+00:00"
+    },
+    {
+      "id": 5543,
+      "title": "Old Navy Varsity Corduroy Bomber Jacket",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=907463002&vid=1&pcid=97035&cid=97035",
+      "discount_pct": 61,
+      "image_url": "https://content.gapinc.com/b/0062/634/589/cn62634589.png?width=585",
+      "price": "$38.99",
+      "orig_price": "$99.99",
+      "created_at": "2026-12-19T20:02:21.037124+00:00"
+    },
+    {
+      "id": 5542,
+      "title": "Old Navy Rocky™ T-Shirt",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=909961002&vid=1&pcid=97035&cid=97035",
+      "discount_pct": 65,
+      "image_url": "https://content.gapinc.com/b/0062/831/002/cn62831002.png?width=585",
+      "price": "$6.99",
+      "orig_price": "$19.99",
+      "created_at": "2026-12-19T20:02:13.245973+00:00"
+    },
+    {
+      "id": 5541,
+      "title": "Old Navy Long-Sleeve Button-Front Pointelle Top",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=908492002&vid=1&pcid=96964&cid=96964",
+      "discount_pct": 65,
+      "image_url": "https://content.gapinc.com/b/0062/830/410/cn62830410.png?width=585",
+      "price": "$10.49",
+      "orig_price": "$29.99",
+      "created_at": "2026-12-19T20:02:07.598777+00:00"
+    },
+    {
+      "id": 5540,
+      "title": "Old Navy High-Waisted PowerChill Fold-Over Bootcut Leggings",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=861722032&vid=1&pcid=96964&cid=96964",
+      "discount_pct": 66,
+      "image_url": "https://content.gapinc.com/b/0061/769/117/cn61769117.png?width=585",
+      "price": "$11.97",
+      "orig_price": "$34.99",
+      "created_at": "2026-12-19T20:02:02.419515+00:00"
+    },
+    {
+      "id": 5539,
+      "title": "Old Navy High-Waisted SoComfy Wide-Leg Sweatpants",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=777363042&vid=1&pcid=96964&cid=96964",
+      "discount_pct": 66,
+      "image_url": "https://content.gapinc.com/b/0059/395/198/cn59395198.png?width=585",
+      "price": "$12.49",
+      "orig_price": "$36.99",
+      "created_at": "2026-12-19T20:01:58.022317+00:00"
+    },
+    {
+      "id": 5538,
+      "title": "K-Moda Mesh PUMA Black-Warm White-Gum Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/k-moda-mesh-womens-sneakers/405756?swatch=03",
+      "discount_pct": 66,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/405756/03/sv01/fnd/PNA/fmt/png/K-Moda-Mesh-Women's-Sneakers",
+      "price": "$24.49",
+      "orig_price": "$73.00",
+      "created_at": "2026-12-19T20:01:53.131159+00:00"
+    },
+    {
+      "id": 5537,
+      "title": "Old Navy CloudMotion Tank Top",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=859204262&vid=1&pcid=96964&cid=96964",
+      "discount_pct": 68,
+      "image_url": "https://content.gapinc.com/b/0061/610/463/cn61610463.png?width=585",
+      "price": "$5.47",
+      "orig_price": "$16.99",
+      "created_at": "2026-12-19T20:01:43.656867+00:00"
+    },
+    {
+      "id": 5536,
+      "title": "Gap Linen-Blend Maxi Slip Skirt",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=894387042&vid=1&pcid=65179&cid=65179",
+      "discount_pct": 69,
+      "image_url": "https://content.gapinc.com/b/0061/860/912/cn61860912.png?width=585",
+      "price": "$24.97",
+      "orig_price": "$79.95",
+      "created_at": "2026-12-19T20:01:38.375134+00:00"
+    },
+    {
+      "id": 5535,
+      "title": "Gap 100% Cotton Crochet Sweater Pants",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=886529032&vid=1&pcid=65179&cid=65179",
+      "discount_pct": 69,
+      "image_url": "https://content.gapinc.com/b/0062/053/034/cn62053034.png?width=585",
+      "price": "$24.97",
+      "orig_price": "$79.95",
+      "created_at": "2026-12-19T20:01:33.480089+00:00"
+    },
+    {
+      "id": 5534,
+      "title": "Carina Mia Denim Sargasso Sea-Faded Denim-PUMA White Women's Platform Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/carina-mia-denim-womens-platform-sneakers/405752?swatch=01",
+      "discount_pct": 69,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/405752/01/sv01/fnd/PNA/fmt/png/Carina-Mia-Denim-Women's-Platform-Sneakers",
+      "price": "$30.79",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-19T20:01:28.305683+00:00"
+    },
+    {
+      "id": 5533,
+      "title": "Old Navy Snug Long-Sleeve Ribbed T-Shirt",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=909486022&vid=1&pcid=96964&cid=96964",
+      "discount_pct": 70,
+      "image_url": "https://content.gapinc.com/b/0063/308/772/cn63308772.png?width=585",
+      "price": "$5.97",
+      "orig_price": "$19.99",
+      "created_at": "2026-12-19T20:01:20.503439+00:00"
+    },
+    {
+      "id": 5532,
+      "title": "Gap Linen-Cotton Wide-Leg Pants",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=877629042&vid=1&pcid=65179&cid=65179",
+      "discount_pct": 70,
+      "image_url": "https://content.gapinc.com/b/0062/022/993/cn62022993.png?width=585",
+      "price": "$29.97",
+      "orig_price": "$99.95",
+      "created_at": "2026-12-19T20:01:14.515733+00:00"
+    },
+    {
+      "id": 5531,
+      "title": "Gap Vegan Suede T-Strap Sandals",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=877145012&vid=1&pcid=65179&cid=65179",
+      "discount_pct": 70,
+      "image_url": "https://content.gapinc.com/b/0061/807/463/cn61807463.png?width=585",
+      "price": "$14.97",
+      "orig_price": "$49.95",
+      "created_at": "2026-12-19T20:01:08.586541+00:00"
+    },
+    {
+      "id": 5530,
+      "title": "Gap 4\" Mid Rise Linen-Blend Shorts",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=866115012&vid=1&pcid=65179&cid=65179",
+      "discount_pct": 70,
+      "image_url": "https://content.gapinc.com/b/0060/969/157/cn60969157.png?width=585",
+      "price": "$14.97",
+      "orig_price": "$49.95",
+      "created_at": "2026-12-19T20:01:02.118804+00:00"
+    },
+    {
+      "id": 5529,
+      "title": "Gap Linen-Blend Cami",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=880832022&vid=1&pcid=65179&cid=65179",
+      "discount_pct": 71,
+      "image_url": "https://content.gapinc.com/b/0060/959/984/cn60959984.png?width=585",
+      "price": "$19.97",
+      "orig_price": "$69.95",
+      "created_at": "2026-12-19T20:00:53.977288+00:00"
+    },
+    {
+      "id": 5528,
+      "title": "Gap High Rise Twisted-Seam '90s Slim Straight Jeans",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=863906002&vid=1&pcid=65179&cid=65179",
+      "discount_pct": 72,
+      "image_url": "https://content.gapinc.com/b/0061/248/738/cn61248738.png?width=585",
+      "price": "$24.97",
+      "orig_price": "$89.95",
+      "created_at": "2026-12-19T20:00:48.157368+00:00"
+    },
+    {
+      "id": 5527,
+      "title": "Old Navy EveryWear Long-Sleeve Graphic T-Shirt",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=900676002&vid=1&pcid=96964&cid=96964",
+      "discount_pct": 76,
+      "image_url": "https://content.gapinc.com/b/0062/798/734/cn62798734.png?width=585",
+      "price": "$5.97",
+      "orig_price": "$24.99",
+      "created_at": "2026-12-19T20:00:39.965537+00:00"
+    },
+    {
+      "id": 5526,
+      "title": "Gap Puffer Shirt Jacket",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=455069002&vid=1&pcid=65179&cid=65179",
+      "discount_pct": 80,
+      "image_url": "https://content.gapinc.com/b/0029/488/887/cn29488887.png?width=585",
+      "price": "$24.97",
+      "orig_price": "$128.00",
+      "created_at": "2026-12-19T20:00:33.391766+00:00"
+    },
+    {
+      "id": 5525,
+      "title": "adidas men WORKOUT ESSENTIALS FEELREADY T-SHIRT",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/157887708105",
+      "discount_pct": 44,
+      "image_url": "https://i.ebayimg.com/images/g/zEAAAeSwxOBrIY5~/s-l1600.jpg",
+      "price": "$14.00",
+      "orig_price": "$25.00",
+      "created_at": "2026-12-19T19:29:22.197688+00:00"
+    },
+    {
+      "id": 5524,
+      "title": "adidas men Long Sleeve Fresh Tee",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960324036315",
+      "discount_pct": 44,
+      "image_url": "https://i.ebayimg.com/images/g/ycwAAeSwBLFrJEy5/s-l1600.jpg",
+      "price": "$14.00",
+      "orig_price": "$25.00",
+      "created_at": "2026-12-19T19:29:17.409316+00:00"
+    },
+    {
+      "id": 5523,
+      "title": "adidas women Terrex Agravic Speed 2 Trail Running Shoes",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960176458145",
+      "discount_pct": 53,
+      "image_url": "https://i.ebayimg.com/images/g/TVwAAeSwG5trFZIK/s-l1600.jpg",
+      "price": "$78.00",
+      "orig_price": "$165.00",
+      "created_at": "2026-12-19T19:28:48.999259+00:00"
+    },
+    {
+      "id": 5522,
+      "title": "The North Face Men's Adventure Sunrise Hike Hoodie",
+      "brand": "The North Face",
+      "url": "https://www.backcountry.com/Store/catalog/search.jsp?q=The+North+Face+Men%27s+Adventure+Sunrise+Hike+Hoodie",
+      "discount_pct": 58,
+      "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRR4ys3wVAhHaIfe1kv0OhhSJRRJcxq52XPx10xc9X3lM5dUMyAj7UfZnhvIIcwwT9JYO72bGUj21O562iVSc8r4Ya6-7FJ5f4gXkMKWTQ7YW2-tL6fQWHMEQ",
+      "price": "$29.19",
+      "orig_price": "$70",
+      "created_at": "2026-12-19T19:28:41.683466+00:00"
+    },
+    {
+      "id": 5521,
+      "title": "adidas VL Court 3.0",
+      "brand": "Adidas",
+      "url": "https://www.6pm.com/p/adidas-vl-court-3-0-off-white-off-white-trace-brown/product/9917813/color/1133841",
+      "discount_pct": 60,
+      "image_url": "https://m.media-amazon.com/images/I/71cA1FnihRL._SX700_.jpg",
+      "price": "$34.00",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-19T19:28:28.450618+00:00"
+    },
+    {
+      "id": 5520,
+      "title": "adidas Supernova Rise Running  Mens Black Sneakers Athletic Shoes IG5844",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407444268753",
+      "discount_pct": 68,
+      "image_url": "https://i.ebayimg.com/images/g/iHYAAeSwQ51rJrYh/s-l1600.jpg",
+      "price": "$44.95",
+      "orig_price": "$140.00",
+      "created_at": "2026-12-19T19:28:13.391537+00:00"
+    },
+    {
+      "id": 5519,
+      "title": "Converse Chuck Taylor All Star Peached Canvas Low Top",
+      "brand": "Converse",
+      "url": "https://www.6pm.com/p/converse-chuck-taylor-all-star-peached-canvas-low-top-dried-earth-egret-black/product/10042820/color/1122757",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/71DVCIN4sLL._SX700_.jpg",
+      "price": "$19.50",
+      "orig_price": "$65.00",
+      "created_at": "2026-12-19T19:28:05.896328+00:00"
+    },
+    {
+      "id": 5518,
+      "title": "adidas Duramo 10  Womens Blue Sneakers Athletic Shoes HQ4131",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307241205",
+      "discount_pct": 43,
+      "image_url": "https://i.ebayimg.com/images/g/3tkAAeSwb5prGWIj/s-l1600.jpg",
+      "price": "$39.95",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-19T19:23:57.674258+00:00"
+    },
+    {
+      "id": 5517,
+      "title": "adidas Superstar Messi  Mens Blue, Off White Sneakers Casual Shoes JQ1256",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307284769",
+      "discount_pct": 46,
+      "image_url": "https://i.ebayimg.com/images/g/oSUAAeSwV7Vq91-f/s-l1600.jpg",
+      "price": "$59.95",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-19T19:23:52.524881+00:00"
+    },
+    {
+      "id": 5516,
+      "title": "PUMA  X Alex Toussaint Foreverrun Nitro 2 Running  Mens White Sneakers Athletic",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407307284509",
+      "discount_pct": 50,
+      "image_url": "https://i.ebayimg.com/images/g/O3QAAeSwjoRq~WYD/s-l1600.jpg",
+      "price": "$74.95",
+      "orig_price": "$150.00",
+      "created_at": "2026-12-19T19:23:46.569149+00:00"
+    },
+    {
+      "id": 5515,
+      "title": "ASICS GT-1000 14",
+      "brand": "Asics",
+      "url": "https://www.6pm.com/p/asics-gt-1000-14-black-lilac-hint/product/10023716/color/148645",
+      "discount_pct": 50,
+      "image_url": "https://m.media-amazon.com/images/I/71B8A3YdgVL._SX700_.jpg",
+      "price": "$54.97",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-19T19:23:40.722588+00:00"
+    },
+    {
+      "id": 5514,
+      "title": "PUMA Stewie 3 Lace Em Up Basketball  Womens Purple Sneakers Athletic Shoes 31134",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407307091311",
+      "discount_pct": 54,
+      "image_url": "https://i.ebayimg.com/images/g/IC8AAeSwctlrButu/s-l1600.jpg",
+      "price": "$54.95",
+      "orig_price": "$120.00",
+      "created_at": "2026-12-19T19:23:34.133221+00:00"
+    },
+    {
+      "id": 5513,
+      "title": "New Balance 577 Perforated Walking  Womens Black Sneakers Athletic Shoes WW577VK",
+      "brand": "New Balance",
+      "url": "https://www.ebay.com/itm/407299269056",
+      "discount_pct": 56,
+      "image_url": "https://i.ebayimg.com/images/g/1GUAAeSwVpZq-iX2/s-l1600.jpg",
+      "price": "$34.97",
+      "orig_price": "$79.99",
+      "created_at": "2026-12-19T19:23:25.048135+00:00"
+    },
+    {
+      "id": 5512,
+      "title": "PUMA  X Carrots Suede Xl Lace Up  Mens Orange Sneakers Casual Shoes 39880001",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407303054799",
+      "discount_pct": 58,
+      "image_url": "https://i.ebayimg.com/images/g/sa4AAeSws8Rq9xhI/s-l1600.jpg",
+      "price": "$39.95",
+      "orig_price": "$95.00",
+      "created_at": "2026-12-19T19:23:19.735768+00:00"
+    },
+    {
+      "id": 5509,
+      "title": "adidas Run Falcon 5",
+      "brand": "Adidas",
+      "url": "https://www.6pm.com/p/adidas-run-falcon-5-black-white-black/product/9953677/color/11196",
+      "discount_pct": 54,
+      "image_url": "https://m.media-amazon.com/images/I/71SfyU46v2L._SX700_.jpg",
+      "price": "$30.00",
+      "orig_price": "$65.00",
+      "created_at": "2026-12-19T18:37:26.358691+00:00"
+    },
+    {
+      "id": 5505,
+      "title": "adidas Supernova Ease  Womens White Sneakers Athletic Shoes IH0798",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307163782",
+      "discount_pct": 65,
+      "image_url": "https://i.ebayimg.com/images/g/ZmQAAeSwfRpq~iia/s-l1600.jpg",
+      "price": "$34.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-19T18:37:03.015002+00:00"
+    },
+    {
+      "id": 5504,
+      "title": "adidas Gazelle Indoor  Womens Green Sneakers Casual Shoes JQ0192",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407305478440",
+      "discount_pct": 67,
+      "image_url": "https://i.ebayimg.com/images/g/79wAAeSwmzJq~lBK/s-l1600.jpg",
+      "price": "$39.95",
+      "orig_price": "$120.00",
+      "created_at": "2026-12-19T18:36:58.628209+00:00"
+    },
+    {
+      "id": 5501,
+      "title": "adidas  By Stella Mccartney Ultraboost Ultra Boost Speed Running Shoe Mens Size",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407441469424",
+      "discount_pct": 80,
+      "image_url": "https://i.ebayimg.com/images/g/gCoAAeSwHOprJQOt/s-l1600.jpg",
+      "price": "$54.95",
+      "orig_price": "$280.00",
+      "created_at": "2026-12-19T18:36:40.154784+00:00"
+    },
+    {
+      "id": 5500,
+      "title": "adidas Tekkira Cup  Mens Grey Sneakers Athletic Shoes JQ8906",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307284270",
+      "discount_pct": 55,
+      "image_url": "https://i.ebayimg.com/images/g/7dsAAeSw6zhq~2JP/s-l1600.jpg",
+      "price": "$44.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-19T17:51:09.839183+00:00"
+    },
     {
       "id": 5489,
       "title": "Levi's 311 Shaping Capris",
@@ -45,94 +529,6 @@
       "created_at": "2026-12-19T17:04:28.659469+00:00"
     },
     {
-      "id": 5487,
-      "title": "adidas men Tyshawn II Shoes",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960027673208",
-      "discount_pct": 59,
-      "image_url": "https://i.ebayimg.com/images/g/kHAAAeSwFbBrJWJV/s-l1600.jpg",
-      "price": "$41.00",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-19T17:04:23.676562+00:00"
-    },
-    {
-      "id": 5486,
-      "title": "adidas men ADIDAS Z.N.E. FULL ZIP Track Top",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960288558781",
-      "discount_pct": 59,
-      "image_url": "https://i.ebayimg.com/images/g/nUcAAeSwxjtrJEqz/s-l1600.jpg",
-      "price": "$45.00",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-19T17:04:19.565593+00:00"
-    },
-    {
-      "id": 5485,
-      "title": "PUMA XCell Ayro Running  Mens White Sneakers Athletic Shoes 31164805",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407307200827",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/nmEAAeSwbDpq~7JR/s-l1600.jpg",
-      "price": "$29.95",
-      "orig_price": "$75.00",
-      "created_at": "2026-12-19T17:04:14.446143+00:00"
-    },
-    {
-      "id": 5484,
-      "title": "adidas men Train Essentials Feelready Training Tee",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/157299757552",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/qCgAAeSwQFtrJV9r/s-l1600.jpg",
-      "price": "$12.00",
-      "orig_price": "$30.00",
-      "created_at": "2026-12-19T17:04:08.376234+00:00"
-    },
-    {
-      "id": 5483,
-      "title": "adidas Supernova Rise 2 Running  Mens Black, Yellow Sneakers Athletic Shoes JR93",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307216979",
-      "discount_pct": 61,
-      "image_url": "https://i.ebayimg.com/images/g/rg0AAeSwFbBq~JDE/s-l1600.jpg",
-      "price": "$54.95",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-19T17:04:01.719349+00:00"
-    },
-    {
-      "id": 5482,
-      "title": "adidas Supernova Prima 2  Womens Blue Sneakers Athletic Shoes JS3555",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307284185",
-      "discount_pct": 63,
-      "image_url": "https://i.ebayimg.com/images/g/RrQAAeSwio5q~JAZ/s-l1600.jpg",
-      "price": "$59.95",
-      "orig_price": "$160.00",
-      "created_at": "2026-12-19T17:03:55.819297+00:00"
-    },
-    {
-      "id": 5481,
-      "title": "adidas Megaride  Mens Yellow Sneakers Casual Shoes IG6584-A",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307150528",
-      "discount_pct": 65,
-      "image_url": "https://i.ebayimg.com/images/g/b1YAAeSwHQZrBpc-/s-l1600.jpg",
-      "price": "$59.95",
-      "orig_price": "$170.00",
-      "created_at": "2026-12-19T17:03:50.032771+00:00"
-    },
-    {
-      "id": 5480,
-      "title": "adidas Megaride O1  Womens Black Sneakers Casual Shoes JQ2293",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307252923",
-      "discount_pct": 68,
-      "image_url": "https://i.ebayimg.com/images/g/-KYAAeSw~TFq~QEo/s-l1600.jpg",
-      "price": "$44.95",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-19T17:03:43.302677+00:00"
-    },
-    {
       "id": 5479,
       "title": "HOKA Skyward X",
       "brand": "Hoka",
@@ -142,160 +538,6 @@
       "price": "$67.50",
       "orig_price": "$225.00",
       "created_at": "2026-12-19T17:03:36.928578+00:00"
-    },
-    {
-      "id": 5478,
-      "title": "adidas Adizero Aruku  Mens Silver Sneakers Casual Shoes JS3713",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407300593219",
-      "discount_pct": 71,
-      "image_url": "https://i.ebayimg.com/images/g/3oMAAeSwIWlq~JDf/s-l1600.jpg",
-      "price": "$39.95",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-19T17:03:31.46641+00:00"
-    },
-    {
-      "id": 5477,
-      "title": "adidas  Moonrubber By Avavav  Womens Black Sneakers Casual Shoes JI1494",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407444268984",
-      "discount_pct": 73,
-      "image_url": "https://i.ebayimg.com/images/g/jeoAAeSw-89rJrYn/s-l1600.jpg",
-      "price": "$94.95",
-      "orig_price": "$350.00",
-      "created_at": "2026-12-19T17:03:25.99677+00:00"
-    },
-    {
-      "id": 5476,
-      "title": "adidas  Yeezy Knit Rnr Mens Grey Sneakers Casual Shoes IG7831",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407377205433",
-      "discount_pct": 76,
-      "image_url": "https://i.ebayimg.com/images/g/bAMAAeSwq3xq~Ki5/s-l1600.jpg",
-      "price": "$49.95",
-      "orig_price": "$210.00",
-      "created_at": "2026-12-19T17:03:19.435249+00:00"
-    },
-    {
-      "id": 5475,
-      "title": "adidas Men's 3-Stripes Tricot Tapered Track Pants",
-      "brand": "Adidas",
-      "url": "https://shop.simon.com/search?q=adidas+Men%27s+3-Stripes+Tricot+Tapered+Track+Pants",
-      "discount_pct": 69,
-      "image_url": "https://encrypted-tbn1.gstatic.com/shopping?q=tbn:ANd9GcT5nvBJ74Z19OPM16duyCiasC7pYR1ZEm0gBsOFME6tvnZ1ABz7A6RmyNMsyZH_-5pm440Kpu6aOz0pu7MmkBa7ULK1DGTslNxFWhqINIFDQZnnk7y7fRP1",
-      "price": "$14.00",
-      "orig_price": "$45",
-      "created_at": "2026-12-19T16:11:18.122184+00:00"
-    },
-    {
-      "id": 5474,
-      "title": "Adidas Technochaos 2000 Sneakers (Iron Grey/Black)",
-      "brand": "Adidas",
-      "url": "https://click.linksynergy.com/link?id=DZUP/T6wZBE&offerid=1532876.3850716581751507218377316&type=15&murl=https%3A%2F%2Fwww.famousfootwear.com%2Fproduct%2Fadidas-technochaos-2000-sneaker-1059096%2Firon-grey-black-73424%3Fpartnerid%3Dlinkshare%26cvo_adid%3D1059096-73424-7.0M%26cvosrc%3Dcse.Linkshare.73424%26cvo_campaign%3DGeneral%26KPID%3D1059096-73424-7.0M%26utm_source%3Dcse%26utm_medium%3DLinkshare%26utm_campaign%3D73424",
-      "discount_pct": 38,
-      "image_url": "https://www.famousfootwear.com/blob/product-images/20000/73/42/4/73424_pair_feed1000.jpg",
-      "price": "$49.98",
-      "orig_price": "$79.99",
-      "created_at": "2026-12-19T16:09:00.238849+00:00"
-    },
-    {
-      "id": 5473,
-      "title": "Puma Women's Replicatch Ballet Sneakers (White/Black)",
-      "brand": "Puma",
-      "url": "https://click.linksynergy.com/link?id=DZUP/T6wZBE&offerid=1532876.385074174070286365919990&type=15&murl=https%3A%2F%2Fwww.famousfootwear.com%2Fproduct%2Fpuma-womens-replicatch-ballet-sneaker-1060440%2Fwhite-black-96753%3Fpartnerid%3Dlinkshare%26cvo_adid%3D1060440-96753-7.5M%26cvosrc%3Dcse.Linkshare.96753%26cvo_campaign%3DGeneral%26KPID%3D1060440-96753-7.5M%26utm_source%3Dcse%26utm_medium%3DLinkshare%26utm_campaign%3D96753",
-      "discount_pct": 40,
-      "image_url": "https://www.famousfootwear.com/blob/product-images/20000/96/75/3/96753_pair_feed1000.jpg",
-      "price": "$41.99",
-      "orig_price": "$69.99",
-      "created_at": "2026-12-19T16:08:55.56415+00:00"
-    },
-    {
-      "id": 5472,
-      "title": "Borussia Dortmund PUMA White-Faster Yellow Men's Soccer Tee",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/borussia-dortmund-mens-soccer-tee/786350?swatch=09",
-      "discount_pct": 42,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/786350/09/mod01/fnd/PNA/fmt/png/Borussia-Dortmund-Men's-Soccer-Tee",
-      "price": "$17.49",
-      "orig_price": "$30.00",
-      "created_at": "2026-12-19T16:08:51.10041+00:00"
-    },
-    {
-      "id": 5471,
-      "title": "PUMA Essentials Misty Pink Heather Women's Ribbed Wide Leg Pants",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-essentials-womens-ribbed-wide-leg-pants/636667?swatch=49",
-      "discount_pct": 42,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/636667/49/mod01/fnd/PNA/fmt/png/PUMA-Essentials-Women's-Ribbed-Wide-Leg-Pants",
-      "price": "$34.99",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-19T16:08:46.816864+00:00"
-    },
-    {
-      "id": 5470,
-      "title": "Essentials PUMA BLACK Women's Script Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/essentials-womens-script-hoodie/694136?swatch=01",
-      "discount_pct": 42,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/694136/01/mod01/fnd/PNA/fmt/png/Essentials-Women's-Script-Hoodie",
-      "price": "$34.99",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-19T16:08:42.535706+00:00"
-    },
-    {
-      "id": 5469,
-      "title": "Suede Printed Pink Lilac-PUMA Red Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/suede-printed-mens-sneakers/409147?swatch=01",
-      "discount_pct": 50,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/409147/01/sv01/fnd/PNA/fmt/png/Suede-Printed-Men's-Sneakers",
-      "price": "$60.19",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-19T16:08:36.157533+00:00"
-    },
-    {
-      "id": 5468,
-      "title": "PUMA Suede Patch Chestnut Brown Men's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/suede-patch-mens-sneakers/408459?swatch=01",
-      "discount_pct": 50,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/408459/01/sv01/fnd/PNA/fmt/png/Suede-Patch-Men's-Sneakers",
-      "price": "$60.19",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-19T16:08:31.48578+00:00"
-    },
-    {
-      "id": 5467,
-      "title": "Club II Era Vapor Gray-PUMA Black-Gum Unisex Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/club-ii-era-unisex-sneakers/400717?swatch=10",
-      "discount_pct": 50,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/400717/10/sv01/fnd/PNA/fmt/png/Club-II-Era-Unisex-Sneakers",
-      "price": "$36.39",
-      "orig_price": "$73.00",
-      "created_at": "2026-12-19T16:08:26.24547+00:00"
-    },
-    {
-      "id": 5466,
-      "title": "PUMA Park Luna Suede Canvas-Alpine Snow Women's Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/park-luna-suede-womens-sneakers/402510?swatch=01",
-      "discount_pct": 52,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/402510/01/sv01/fnd/PNA/fmt/png/Park-Luna-Suede-Women's-Sneakers",
-      "price": "$37.09",
-      "orig_price": "$78.00",
-      "created_at": "2026-12-19T16:08:21.689335+00:00"
-    },
-    {
-      "id": 5465,
-      "title": "PUMA Manchester City ftblCulture Green Terrain-Sea Glass Men's Relaxed Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/manchester-city-ftblculture-mens-relaxed-hoodie/785882?swatch=09",
-      "discount_pct": 54,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/785882/09/mod01/fnd/PNA/fmt/png/Manchester-City-ftblCulture-Men's-Relaxed-Hoodie",
-      "price": "$32.19",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-19T16:08:17.362391+00:00"
     },
     {
       "id": 5464,
@@ -340,50 +582,6 @@
       "price": "$7.99",
       "orig_price": "$19.99",
       "created_at": "2026-12-19T16:07:55.715197+00:00"
-    },
-    {
-      "id": 5460,
-      "title": "Old Navy Disney© Jack Skellington T-Shirt",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=909959002&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 60,
-      "image_url": "https://content.gapinc.com/b/0063/106/893/cn63106893.png?width=585",
-      "price": "$7.99",
-      "orig_price": "$19.99",
-      "created_at": "2026-12-19T16:07:51.380549+00:00"
-    },
-    {
-      "id": 5459,
-      "title": "Old Navy Dynamic Fleece 4.0 Shorts -- 8-inch inseam",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=508724262&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 60,
-      "image_url": "https://content.gapinc.com/b/0063/114/147/cn63114147.png?width=585",
-      "price": "$13.99",
-      "orig_price": "$34.99",
-      "created_at": "2026-12-19T16:07:46.980237+00:00"
-    },
-    {
-      "id": 5458,
-      "title": "Old Navy Collared Fleece Quarter-Zip Pullover",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=906155012&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 62,
-      "image_url": "https://content.gapinc.com/b/0064/459/687/cn64459687.png?width=585",
-      "price": "$18.97",
-      "orig_price": "$49.99",
-      "created_at": "2026-12-19T16:07:40.258555+00:00"
-    },
-    {
-      "id": 5457,
-      "title": "Old Navy CloudMotion Polo",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=900749012&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 63,
-      "image_url": "https://content.gapinc.com/b/0062/727/770/cn62727770.png?width=585",
-      "price": "$10.97",
-      "orig_price": "$29.99",
-      "created_at": "2026-12-19T16:07:34.882313+00:00"
     },
     {
       "id": 5453,
@@ -441,17 +639,6 @@
       "created_at": "2026-12-19T15:33:26.951404+00:00"
     },
     {
-      "id": 5428,
-      "title": "PUMA Neutron Training  Mens Black Sneakers Athletic Shoes 31016901",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407300574518",
-      "discount_pct": 50,
-      "image_url": "https://i.ebayimg.com/images/g/jrEAAeSwEvlq~Ky-/s-l1600.jpg",
-      "price": "$39.95",
-      "orig_price": "$80.00",
-      "created_at": "2026-12-19T14:48:42.619094+00:00"
-    },
-    {
       "id": 5425,
       "title": "Lacoste Corduroy",
       "brand": "Lacoste",
@@ -485,17 +672,6 @@
       "created_at": "2026-12-19T14:35:29.492577+00:00"
     },
     {
-      "id": 5417,
-      "title": "Puma Women's Maxima Pro Running Shoes (Beige/Black)",
-      "brand": "Puma",
-      "url": "https://click.linksynergy.com/link?id=DZUP/T6wZBE&offerid=1532876.385071564985622250952802&type=15&murl=https%3A%2F%2Fwww.famousfootwear.com%2Fproduct%2Fpuma-womens-maxima-pro-running-shoe-1059307%2Fbeige-black-76525%3Fpartnerid%3Dlinkshare%26cvo_adid%3D1059307-76525-5.5M%26cvosrc%3Dcse.Linkshare.76525%26cvo_campaign%3DGeneral%26KPID%3D1059307-76525-5.5M%26utm_source%3Dcse%26utm_medium%3DLinkshare%26utm_campaign%3D76525",
-      "discount_pct": 38,
-      "image_url": "https://www.famousfootwear.com/blob/product-images/20000/76/52/5/76525_pair_feed1000.jpg",
-      "price": "$55.98",
-      "orig_price": "$89.99",
-      "created_at": "2026-12-19T14:35:24.509096+00:00"
-    },
-    {
       "id": 5415,
       "title": "Gap Cotton Gauze Easy Barrel Pants",
       "brand": "Gap",
@@ -527,72 +703,6 @@
       "price": "$14.99",
       "orig_price": "$29.95",
       "created_at": "2026-12-19T14:35:04.543478+00:00"
-    },
-    {
-      "id": 5412,
-      "title": "Gap V-Neck Button-Front Mini Dress",
-      "brand": "Gap",
-      "url": "https://www.gap.com/browse/product.do?pid=912645022&vid=1&pcid=65179&cid=65179",
-      "discount_pct": 50,
-      "image_url": "https://content.gapinc.com/b/0063/318/283/cn63318283.png?width=585",
-      "price": "$44.99",
-      "orig_price": "$89.95",
-      "created_at": "2026-12-19T14:35:00.20903+00:00"
-    },
-    {
-      "id": 5405,
-      "title": "Old Navy Sports Illustrated™ T-Shirt",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=880979002&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 63,
-      "image_url": "https://content.gapinc.com/b/0061/553/602/cn61553602.png?width=585",
-      "price": "$7.47",
-      "orig_price": "$19.99",
-      "created_at": "2026-12-19T14:34:26.754714+00:00"
-    },
-    {
-      "id": 5404,
-      "title": "Old Navy Short-Sleeve Sweater Shirt",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=895883022&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 65,
-      "image_url": "https://content.gapinc.com/b/0062/585/628/cn62585628.png?width=585",
-      "price": "$17.47",
-      "orig_price": "$49.99",
-      "created_at": "2026-12-19T14:34:21.413198+00:00"
-    },
-    {
-      "id": 5403,
-      "title": "Old Navy KPop Demon Hunters™ T-Shirt",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=896506002&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 65,
-      "image_url": "https://content.gapinc.com/b/0064/354/004/cn64354004.png?width=585",
-      "price": "$6.97",
-      "orig_price": "$19.99",
-      "created_at": "2026-12-19T14:34:16.33439+00:00"
-    },
-    {
-      "id": 5401,
-      "title": "Old Navy StretchTech Woven Workout Shorts -- 7-inch inseam",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=611556272&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 67,
-      "image_url": "https://content.gapinc.com/b/0062/520/516/cn62520516.png?width=585",
-      "price": "$9.97",
-      "orig_price": "$29.99",
-      "created_at": "2026-12-19T14:34:04.794052+00:00"
-    },
-    {
-      "id": 5396,
-      "title": "Gap Low Rise Long & Lean Jeans",
-      "brand": "Gap",
-      "url": "https://www.gap.com/browse/product.do?pid=866139002&vid=1&pcid=65179&cid=65179",
-      "discount_pct": 70,
-      "image_url": "https://content.gapinc.com/b/0061/816/332/cn61816332.png?width=585",
-      "price": "$29.97",
-      "orig_price": "$99.95",
-      "created_at": "2026-12-19T14:33:38.1357+00:00"
     },
     {
       "id": 5374,
@@ -901,116 +1011,6 @@
       "price": "$34.99",
       "orig_price": null,
       "created_at": "2026-12-18T20:21:29.295675+00:00"
-    },
-    {
-      "id": 5025,
-      "title": "UGG South Bay Sneaker Low Suede",
-      "brand": "UGG",
-      "url": "https://www.6pm.com/p/ugg-south-bay-sneaker-low-suede-mustard-seed/product/9923847/color/113272",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/71W78sQDnfL._SX700_.jpg",
-      "price": "$30.00",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-18T18:32:15.582315+00:00"
-    },
-    {
-      "id": 5023,
-      "title": "UGG Karsyn Lettuce Edge Quarter II",
-      "brand": "UGG",
-      "url": "https://www.6pm.com/p/ugg-karsyn-lettuce-edge-quarter-ii-white-orange-gerbera/product/10032132/color/1137673",
-      "discount_pct": 40,
-      "image_url": "https://m.media-amazon.com/images/I/61dZ2--J92L._SX700_.jpg",
-      "price": "$10.77",
-      "orig_price": "$18.00",
-      "created_at": "2026-12-18T17:46:48.268804+00:00"
-    },
-    {
-      "id": 5006,
-      "title": "ASICS Gel-Contend 9",
-      "brand": "Asics",
-      "url": "https://www.6pm.com/p/asics-gel-contend-9-indigo-fog-light-ube/product/9955460/color/1094943",
-      "discount_pct": 56,
-      "image_url": "https://m.media-amazon.com/images/I/71e8i7-r8cL._SX700_.jpg",
-      "price": "$40.00",
-      "orig_price": "$90.00",
-      "created_at": "2026-12-18T17:45:24.827034+00:00"
-    },
-    {
-      "id": 5005,
-      "title": "UGG Tasman II",
-      "brand": "UGG",
-      "url": "https://www.6pm.com/p/ugg-tasman-ii-rocky-oak/product/10007038/color/1110004",
-      "discount_pct": 75,
-      "image_url": "https://m.media-amazon.com/images/I/71hDnGDvZGL._AC_SR768,1024_.jpg",
-      "price": "$32.50",
-      "orig_price": "$130.00",
-      "created_at": "2026-12-18T17:45:18.131617+00:00"
-    },
-    {
-      "id": 5004,
-      "title": "Under Armour Men's Tech Golf Polo , Black/Graphite - $13.81",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20555580-under-armour-men-s-tech-golf-polo-black-graphite-13-81?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/2/3/8/5/4/6/4/0/450x450/22993257.thumb",
-      "price": "$13.81",
-      "orig_price": null,
-      "created_at": "2026-12-18T17:35:08.072303+00:00"
-    },
-    {
-      "id": 5003,
-      "title": "$50* | $50 Under Armour eGift Card + $10 Amazon eGift Card (Digital Delivery) at Amazon",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20553549-50-50-under-armour-egift-card-10-amazon-egift-card-digital-delivery-at-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/1/1/7/1/5/2/7/450x450/22987287.thumb",
-      "price": "$50",
-      "orig_price": null,
-      "created_at": "2026-12-18T17:14:17.311337+00:00"
-    },
-    {
-      "id": 4993,
-      "title": "JORDAN Hydro 5 Retro Mens Sandals (Black/University Blue/White)",
-      "brand": "Jordan",
-      "url": "https://www.shoepalace.com/products/jordan-555501-004-hydro-5-retro-mens-sandals-black-university-blue-white",
-      "discount_pct": 36,
-      "image_url": "https://cdn.shopify.com/s/files/1/0852/3376/files/726977ae0c3fe5b8833f05f1598f1e90.jpg?v=1782929706",
-      "price": "$44.98",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-18T16:12:57.818439+00:00"
-    },
-    {
-      "id": 4958,
-      "title": "Gap 9\" Loose Denim Carpenter Shorts",
-      "brand": "Gap",
-      "url": "https://www.gap.com/browse/product.do?pid=898962002&vid=1&pcid=65289&cid=65289",
-      "discount_pct": 64,
-      "image_url": "https://content.gapinc.com/b/0062/204/749/cn62204749.png?width=585",
-      "price": "$24.97",
-      "orig_price": "$69.95",
-      "created_at": "2026-12-18T15:19:04.851724+00:00"
-    },
-    {
-      "id": 4948,
-      "title": "Lacoste Home Men's 100% Cotton Pique Robe for $35 + free shipping w/ $39",
-      "brand": "Lacoste",
-      "url": "https://www.dealnews.com/Lacoste-Home-Mens-100-Cotton-Pique-Robe-for-35-free-shipping-w-39/22515924.html?iref=rss-c202",
-      "discount_pct": 65,
-      "image_url": "https://d.dlnws.com/64599/1797604951-product-trimmed.jpg?h=721&w=516",
-      "price": "$35",
-      "orig_price": null,
-      "created_at": "2026-12-18T14:59:13.284131+00:00"
-    },
-    {
-      "id": 4947,
-      "title": "$12.50 | Under Armour Men's Tech 2.0 Short-Sleeve T-Shirt at Amazon",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20553324-12-50-under-armour-men-s-tech-2-0-short-sleeve-t-shirt-at-amazon?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/1/1/7/1/5/2/7/450x450/22986567.thumb",
-      "price": "$12.50",
-      "orig_price": null,
-      "created_at": "2026-12-18T14:48:46.901473+00:00"
     }
   ]
 }
