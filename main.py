@@ -6140,8 +6140,6 @@ TALL_NIKE_PAGES: list[str] = [
 TALL_SERPER_QUERIES: list[tuple[str, str]] = [
     ("Under Armour Tall", "under armour men tall sweatpants joggers"),
     ("Adidas Tall", "adidas men tall track pants joggers"),
-    ("Nike/Jordan Tall", "nike jordan men tall joggers sweatpants"),
-    ("Gap/Old Navy Tall", "gap old navy men tall joggers sweatpants"),
     ("Puma/NB/TNF Tall", "puma new balance north face men tall joggers sweatpants"),
 ]
 
