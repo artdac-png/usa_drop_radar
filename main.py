@@ -6640,9 +6640,11 @@ async def scan_tall_serper_pants() -> list[dict]:
                             orig_usd = ov
                 disc = int(round((orig_usd - eff_usd) / orig_usd * 100)) if (orig_usd and orig_usd > eff_usd) else None
 
-                resolved_url = resolve_serper_link(source, title, link)
                 is_search_link = not (link and "google.com/search" not in link.lower())
-                dkey = f"tall:serper:{normalize_url_for_dedup(f'{source}:{title.lower()[:70]}')}"
+                if is_search_link:
+                    continue
+                resolved_url = link
+                dkey = f"tall:serper:{normalize_url_for_dedup(resolved_url)}"
                 if dkey in seen_keys:
                     continue
                 seen_keys.add(dkey)
