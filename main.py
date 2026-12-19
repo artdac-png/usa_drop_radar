@@ -3677,7 +3677,8 @@ async def _search_ebay_for_item(item_info: dict, sess: aiohttp.ClientSession) ->
     token = await _get_ebay_oauth_token(sess)
     if not token:
         return []
-    official_sellers = {s[0].lower() for s in EBAY_OFFICIAL_SELLERS}
+    official_sellers = {s[0].lower(): s[1] for s in EBAY_OFFICIAL_SELLERS}
+    sellers_filter = "|".join(official_sellers.keys())
     headers = {
         "Authorization": f"Bearer {token}",
         "X-EBAY-C-MARKETPLACE-ID": "EBAY_US",
@@ -3686,7 +3687,7 @@ async def _search_ebay_for_item(item_info: dict, sess: aiohttp.ClientSession) ->
     params = {
         "q": query,
         "category_ids": "11450",
-        "filter": "buyingOptions:{FIXED_PRICE},conditions:{NEW},itemLocationCountry:US,price:[10..600],priceCurrency:USD",
+        "filter": f"sellers:{{{sellers_filter}}},buyingOptions:{{FIXED_PRICE}},conditions:{{NEW}},itemLocationCountry:US,price:[10..600],priceCurrency:USD",
         "sort": "price",
         "limit": "40",
     }
@@ -3703,14 +3704,9 @@ async def _search_ebay_for_item(item_info: dict, sess: aiohttp.ClientSession) ->
             data = await resp.json()
         for it in data.get("itemSummaries") or []:
             seller_obj = it.get("seller") or {}
-            seller_name = (seller_obj.get("username") or "").strip()
-            is_official = seller_name.lower() in official_sellers
-            try:
-                fb_pct = float(seller_obj.get("feedbackPercentage") or 0)
-                fb_score = int(seller_obj.get("feedbackScore") or 0)
-            except (TypeError, ValueError):
-                fb_pct, fb_score = 0.0, 0
-            if not is_official and (fb_pct < 98.0 or fb_score < 50):
+            seller_name = (seller_obj.get("username") or "").strip().lower()
+            store_label = official_sellers.get(seller_name)
+            if not store_label:
                 continue
 
             title = clean_text(it.get("title") or "")
@@ -3743,7 +3739,6 @@ async def _search_ebay_for_item(item_info: dict, sess: aiohttp.ClientSession) ->
             img = ((it.get("image") or {}).get("imageUrl") or "").strip() or None
             if img:
                 img = re.sub(r"/s-l\d+\.(jpg|jpeg|png|webp)$", r"/s-l1600.\1", img, flags=re.I)
-            store_label = f"eBay • {seller_name}" if is_official else "eBay US (New)"
             hits.append({
                 "store": store_label,
                 "title": title,
