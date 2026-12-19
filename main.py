@@ -1068,6 +1068,12 @@ def extract_levis_image(url: str) -> str | None:
     return None
 
 
+LEVIS_SWATCH_RE = re.compile(
+    r"(?:swatch|color[-_]?chip|fabric|thumb|icon|badge|(?:^|[_/-])(?:sw|cs|sw\d+)(?:[_/-]|$))",
+    re.IGNORECASE,
+)
+
+
 def _normalize_levis_scene7_url(raw_url: str) -> str | None:
     if not raw_url:
         return None
@@ -1080,7 +1086,7 @@ def _normalize_levis_scene7_url(raw_url: str) -> str | None:
     base = u.split("?", 1)[0]
     if not re.fullmatch(r"https://lsco(?:global)?\.scene7\.com/is/image/[^\s<>\"']+", base, re.IGNORECASE):
         return None
-    if "-swatch" in base.lower():
+    if LEVIS_SWATCH_RE.search(base):
         return None
     return f"{base}?fmt=jpeg&qlt=85&wid=800&hei=1000"
 
@@ -1097,15 +1103,55 @@ def _extract_levis_image_from_body(body: str, start: int, end: int, sku: str) ->
         window,
         re.IGNORECASE,
     )
-    for raw in matches:
+
+    def _rank(base_low: str) -> int:
+        if any(tok in base_low for tok in ("_glo_cm_da", "_glo_cm_fv", "-front-pdp")):
+            return 0
+        if any(tok in base_low for tok in ("_glo_cm_d1", "_glo_cm_sv", "-dynamic1-pdp", "-alt1-pdp", "-side-pdp")):
+            return 1
+        return 2
+
+    ranked: list[tuple[int, int, str]] = []
+    for idx, raw in enumerate(matches):
         base_low = raw.split("?", 1)[0].lower()
-        if "swatch" in base_low:
+        if LEVIS_SWATCH_RE.search(base_low):
             continue
         if sku_low in base_low or (dashed_low and dashed_low in base_low):
             norm = _normalize_levis_scene7_url(raw)
             if norm:
-                return norm
-    return None
+                ranked.append((_rank(base_low), idx, norm))
+
+    if not ranked:
+        return None
+    ranked.sort(key=lambda t: (t[0], t[1]))
+    return ranked[0][2]
+
+
+async def _is_valid_scene7_product_image(img_url: str, client: aiohttp.ClientSession) -> bool:
+    if not img_url:
+        return False
+    base = img_url.split("?", 1)[0]
+    if LEVIS_SWATCH_RE.search(base):
+        return False
+    try:
+        async with client.get(
+            f"{base}?req=props,json",
+            headers={"User-Agent": "Mozilla/5.0"},
+            timeout=aiohttp.ClientTimeout(total=4),
+            allow_redirects=True,
+        ) as resp:
+            if resp.status != 200:
+                return False
+            txt = await resp.text()
+            if "s7jsonResponse" not in txt or "s7jsonError" in txt:
+                return False
+            wm = re.search(r'"image\.width":"(\d+)"', txt)
+            hm = re.search(r'"image\.height":"(\d+)"', txt)
+            if not wm or not hm:
+                return False
+            return int(wm.group(1)) >= 400 and int(hm.group(1)) >= 400
+    except Exception:
+        return False
 
 
 def _levis_image_candidates(sku: str, product_url: str = "") -> list[str]:
@@ -1132,6 +1178,9 @@ def _levis_image_candidates(sku: str, product_url: str = "") -> list[str]:
             candidates.append(
                 f"https://lscoglobal.scene7.com/is/image/lscoglobal/{prefix}_{dashed}_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000"
             )
+        candidates.append(
+            f"https://lscoglobal.scene7.com/is/image/lscoglobal/{first}_{dashed}_GLO_CM_FV?fmt=jpeg&qlt=85&wid=800&hei=1000"
+        )
 
     candidates.extend([
         f"https://lsco.scene7.com/is/image/lsco/{sku}-front-pdp?wid=800&hei=800&fmt=jpeg&qlt=85",
@@ -1157,26 +1206,16 @@ async def resolve_levis_image(
     if client is None:
         client = aiohttp.ClientSession()
 
-    async def _head_ok(img_url: str) -> str | None:
-        try:
-            async with client.head(
-                img_url,
-                headers={"User-Agent": "Mozilla/5.0"},
-                timeout=aiohttp.ClientTimeout(total=4),
-                allow_redirects=True,
-            ) as resp:
-                ct = (resp.headers.get("Content-Type") or "").lower()
-                if resp.status == 200 and ct.startswith("image/"):
-                    return img_url
-        except Exception:
-            pass
+    async def _check_ok(img_url: str) -> str | None:
+        if await _is_valid_scene7_product_image(img_url, client):
+            return img_url
         return None
 
     try:
-        hit = await _head_ok(candidates[0])
+        hit = await _check_ok(candidates[0])
         if hit:
             return hit
-        results = await asyncio.gather(*(_head_ok(u) for u in candidates[1:]))
+        results = await asyncio.gather(*(_check_ok(u) for u in candidates[1:]))
         for res in results:
             if res:
                 return res
@@ -1776,10 +1815,19 @@ async def fetch_product_data(url: str) -> dict:
         if not ("levi.com" in url_lower or "thenorthface.com" in url_lower):
             image_url = None
 
-    if not image_url and "levi.com" in url_lower:
-        sku_m = re.search(r"/p/([A-Za-z0-9]+)", url)
-        if sku_m:
-            image_url = await resolve_levis_image(sku_m.group(1), url)
+    if "levi.com" in url_lower:
+        if image_url and "scene7.com/is/image/" in image_url.lower():
+            if http_session:
+                if not await _is_valid_scene7_product_image(image_url, http_session):
+                    image_url = None
+            else:
+                async with aiohttp.ClientSession() as _s:
+                    if not await _is_valid_scene7_product_image(image_url, _s):
+                        image_url = None
+        if not image_url:
+            sku_m = re.search(r"/p/([A-Za-z0-9]+)", url)
+            if sku_m:
+                image_url = await resolve_levis_image(sku_m.group(1), url)
 
     return {
         "price": price,
@@ -4010,14 +4058,16 @@ async def scan_levis_sale() -> list[dict]:
                     "image_url": img_url,
                 }
                 deals.append(deal_dict)
-                if img_url is None:
-                    pending_images.append((deal_dict, sku))
+                pending_images.append((deal_dict, sku))
 
             if pending_images:
                 sem = asyncio.Semaphore(8)
 
                 async def _fill_img(d: dict, item_sku: str) -> None:
                     async with sem:
+                        cur_img = d.get("image_url")
+                        if cur_img and await _is_valid_scene7_product_image(cur_img, sess):
+                            return
                         d["image_url"] = await resolve_levis_image(item_sku, d["url"], sess=sess)
 
                 await asyncio.gather(*(_fill_img(d, item_sku) for d, item_sku in pending_images))
