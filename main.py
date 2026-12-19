@@ -3470,6 +3470,25 @@ def match_candidate_to_tracked_item(
     if not core_tokens:
         return False, False
 
+    # Reject garment-type mismatches (e.g. tracked "Puffer Jacket" must never match a "Vest", "Pants" != "Shorts")
+    garment_groups: tuple[tuple[str, set[str]], ...] = (
+        ("vest", {"vest", "vests", "gilet"}),
+        ("jacket", {"jacket", "jackets", "coat", "coats", "parka", "parkas", "windbreaker", "anorak", "bomber"}),
+        ("hoodie", {"hoodie", "hoodies", "sweatshirt", "sweatshirts", "crewneck", "pullover", "sweater", "cardigan"}),
+        ("tee", {"tee", "tees", "tshirt", "shirt", "shirts", "polo", "henley", "tank"}),
+        ("shorts", {"shorts"}),
+        ("pants", {"pants", "pant", "joggers", "jogger", "sweatpants", "jeans", "chinos", "trousers", "leggings", "tights"}),
+        ("shoes", {"shoe", "shoes", "sneaker", "sneakers", "boot", "boots", "slide", "slides", "sandal", "sandals"}),
+        ("bag", {"bag", "bags", "backpack", "backpacks", "tote", "duffel", "duffle", "crossbody"}),
+        ("hat", {"hat", "hats", "cap", "caps", "beanie", "beanies"}),
+    )
+    tracked_token_set = set(core_tokens)
+    cand_word_set = set(text_norm.split())
+    tracked_groups = {g for g, words in garment_groups if tracked_token_set & words}
+    cand_groups = {g for g, words in garment_groups if cand_word_set & words}
+    if tracked_groups and cand_groups and not (tracked_groups & cand_groups):
+        return False, False
+
     # Every numeric model token (e.g. p-6000, 990v6, 501, 90) MUST match
     for dt in digit_tokens:
         if not _token_matches_text(dt, text_low, text_norm, text_compact):
