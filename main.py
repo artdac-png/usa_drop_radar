@@ -6100,7 +6100,7 @@ async def run_serper_shopping_radar():
 TALL_PANTS_INCLUDE_RE = re.compile(
     r"\b(?:sweatpants?|joggers?|track\s*pants?|fleece\s*pants?|training\s*pants?|"
     r"athletic\s*pants?|active\s*pants?|workout\s*pants?|running\s*pants?|"
-    r"warm[- ]?up\s*pants?|lounge\s*pants?|terry\s*pants?|knit\s*pants?|"
+    r"warm[- ]?up\s*pants?|terry\s*pants?|knit\s*pants?|"
     r"woven\s*pants?|tapered\s*pants?|open[- ]hem\s*pants?|tricot\s*pants?|"
     r"club\s*fleece\s*pants?|tech\s*fleece\s*pants?|cargo\s*joggers?|pants?)\b",
     re.IGNORECASE,
@@ -6109,6 +6109,8 @@ TALL_PANTS_INCLUDE_RE = re.compile(
 TALL_PANTS_EXCLUDE_RE = re.compile(
     r"\b(?:jeans?|denim|chino|chinos|khaki|khakis|dress\s*pants?|suit\s*pants?|"
     r"slacks?|trousers?|corduroy|linen|shorts?|leggings?|tights?|capri|cropped|"
+    r"pajamas?|pyjamas?|pjs?|sleep|sleepwear|lounge|loungewear|flannel|plaid|"
+    r"jammies|poplin|gingham|christmas|holiday|santa|grinch|snoopy|peanuts|disney|"
     r"skirt|skort|hoodie|sweatshirt|jacket|vest|parka|coat|tee|t-?shirt|polo|"
     r"shoes?|sneakers?|boots?|sandals?|slides?|socks?|boxers?|briefs?|underwear|"
     r"women'?s?|wmns|female|ladies|maternity|petite|bra|bikini|swim|"
