@@ -50,3 +50,13 @@ CREATE TABLE IF NOT EXISTS active_promos (
   expires_at TIMESTAMPTZ NOT NULL,
   updated_at TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- 5. Таблица отправленных кросс-магазинных уведомлений по трекеру (переживают перезапуск бота и не дублируют карточки)
+CREATE TABLE IF NOT EXISTS tracked_alt_alerts (
+  dedup_key TEXT PRIMARY KEY,
+  user_id BIGINT NOT NULL,
+  item_id BIGINT,
+  price_usd DOUBLE PRECISION NOT NULL,
+  notified_at TIMESTAMPTZ DEFAULT NOW()
+);
+

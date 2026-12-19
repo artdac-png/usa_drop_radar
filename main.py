@@ -114,7 +114,7 @@ PROMO_TTL_SECONDS = 86400
 ACTIVE_STORE_PROMOS: dict[str, dict] = {}
 NOTIFIED_PROMOS: set[tuple[int, str, str]] = set()
 _TRACKED_ITEMS_CACHE: dict[str, object] = {"ts": 0.0, "items": []}
-NOTIFIED_TRACKED_ALTS: dict[tuple[int, int, str], tuple[float, float]] = {}
+NOTIFIED_TRACKED_ALTS: dict[tuple[int, str], tuple[float, float]] = {}
 _LAST_SERPER_ITEM_TS: dict[int, float] = {}
 _RAKUTEN_TOKEN_CACHE: dict[str, object] = {"token": None, "exp": 0.0}
 PENDING_EMAIL_PROMOS: dict[str, dict] = {}
@@ -3372,6 +3372,10 @@ def match_candidate_to_tracked_item(
         and (sku_compact in text_compact or sku_compact in url_compact or (sku_field_compact and sku_compact in sku_field_compact))
     )
     if is_exact_sku:
+        cand_host = urlparse(cand_url).netloc.lower().removeprefix("www.")
+        tracked_host = (item_info.get("host") or "").lower().removeprefix("www.")
+        if cand_host and tracked_host and cand_host == tracked_host:
+            return False, False
         return True, True
 
     # Brand check
@@ -3450,26 +3454,189 @@ def _is_plausible_alt_price(cand_usd: float | None, tracked_usd: float | None) -
     return True
 
 
-def _should_notify_alt(user_id: int, item_id: int, norm_url: str, cand_usd: float) -> bool:
-    key = (int(user_id), int(item_id), norm_url)
-    prev = NOTIFIED_TRACKED_ALTS.get(key)
-    now = time.time()
-    if prev is None:
+ALT_ALERT_TTL_SECONDS = 7 * 86400
+_SEARCH_URL_PATH_RE = re.compile(r"/(?:search|sr|w|find|browse/search)(?:/|$)", re.IGNORECASE)
+_SEARCH_URL_QUERY_KEYS = {"q", "query", "keyword", "term", "searchterm", "k", "s"}
+_ALT_SIZE_GENDER_RE = re.compile(
+    r"\b(?:sz|size|us|eu|uk)\s*\d+(?:\.\d)?\b"
+    r"|\b(?:men|mens|women|womens|unisex|adult|youth|kids|kid|boys|boy|girls|girl)\b"
+    r"|\b(?:xxs|xs|xxl|xxxl|2xl|3xl|4xl)\b",
+    re.IGNORECASE,
+)
+
+
+def _is_generic_search_url(url: str | None) -> bool:
+    if not url:
         return True
-    prev_usd, prev_ts = prev
-    if cand_usd <= prev_usd - 1.0:
+    parsed = urlparse(url.strip())
+    if _SEARCH_URL_PATH_RE.search(parsed.path or ""):
         return True
-    if (now - prev_ts) > 7 * 86400:
-        return True
+    if parsed.query:
+        qs_keys = {k.lower() for k in parse_qs(parsed.query, keep_blank_values=False)}
+        if qs_keys & _SEARCH_URL_QUERY_KEYS:
+            return True
     return False
 
 
-def _record_notified_alt(user_id: int, item_id: int, norm_url: str, cand_usd: float) -> None:
-    if len(NOTIFIED_TRACKED_ALTS) > 5000:
-        oldest_keys = sorted(NOTIFIED_TRACKED_ALTS.items(), key=lambda kv: kv[1][1])[:1000]
+def _canonical_alt_store(store: str | None, url: str | None = None) -> str:
+    raw_store = clean_text(store or "")
+    host = ""
+    if url:
+        parsed = urlparse(url.strip())
+        if parsed.query:
+            murl_vals = parse_qs(parsed.query, keep_blank_values=False).get("murl")
+            if murl_vals and murl_vals[0].strip().lower().startswith("http"):
+                parsed = urlparse(murl_vals[0].strip())
+        host = parsed.netloc.lower().removeprefix("www.")
+    if "ebay" in raw_store.lower() or host.endswith("ebay.com"):
+        return "ebay"
+    if " • " in raw_store:
+        parts = [p.strip() for p in raw_store.split(" • ") if p.strip()]
+        if parts:
+            raw_store = parts[-1] if parts[0].startswith(("🇺🇸", "[")) else parts[0]
+    cleaned = raw_store.lower().removeprefix("www.")
+    cleaned = re.sub(r"\.(?:com|us|net|org|co\.uk)$", "", cleaned)
+    cleaned = re.sub(r"[^a-z0-9]+", "", cleaned)
+    if cleaned:
+        return cleaned[:40]
+    if host:
+        host_clean = re.sub(r"\.(?:com|us|net|org|co\.uk)$", "", host)
+        host_clean = re.sub(r"[^a-z0-9]+", "", host_clean)
+        if host_clean:
+            return host_clean[:40]
+    return "store"
+
+
+def _canonical_alt_title(title: str | None) -> str:
+    raw = _ALT_SIZE_GENDER_RE.sub(" ", clean_text(title or ""))
+    norm = normalize_deal_title(raw)
+    if not norm:
+        return ""
+    norm = _ALT_SIZE_GENDER_RE.sub(" ", norm)
+    tokens = sorted({tok for tok in norm.split() if len(tok) > 1 or tok.isdigit()})
+    return " ".join(tokens)[:80]
+
+
+def _build_alt_dedup_keys(item_id: int, alt: dict) -> list[str]:
+    alt_url = (alt.get("url") or "").strip()
+    title = alt.get("title") or ""
+    canon_store = _canonical_alt_store(alt.get("store"), alt_url)
+    canon_title = _canonical_alt_title(title)
+    norm_u = normalize_url_for_dedup(alt_url)
+    cand_sku = extract_item_sku(alt_url, title)
+    is_exact = bool(alt.get("exact_sku"))
+
+    keys: list[str] = []
+    if norm_u and not _is_generic_search_url(alt_url):
+        keys.append(f"url:{norm_u[:160]}")
+    if cand_sku:
+        keys.append(f"sku:{canon_store}:{cand_sku.lower()}")
+    if canon_title:
+        keys.append(f"prod:{canon_store}:{canon_title}")
+    if is_exact:
+        keys.append(f"item_store_sku:{int(item_id)}:{canon_store}")
+        keys.append(f"item_best_sku:{int(item_id)}")
+    else:
+        keys.append(f"item_store:{int(item_id)}:{canon_store}")
+        keys.append(f"item_best:{int(item_id)}")
+    return keys
+
+
+async def load_notified_tracked_alts_from_db() -> None:
+    """Load recent cross-store tracked alerts from Supabase so restarts never re-send duplicate cards."""
+    try:
+        since_iso = (datetime.now(timezone.utc) - timedelta(seconds=ALT_ALERT_TTL_SECONDS)).isoformat()
+        res = await db_exec(
+            lambda: supabase.table("tracked_alt_alerts")
+            .select("dedup_key,user_id,price_usd,notified_at")
+            .gte("notified_at", since_iso)
+            .limit(5000)
+            .execute()
+        )
+        loaded = 0
+        for row in res.data or []:
+            dkey = str(row.get("dedup_key") or "")
+            uid = row.get("user_id")
+            price_val = row.get("price_usd")
+            if not dkey or uid is None or price_val is None:
+                continue
+            prefix = f"{int(uid)}|"
+            raw_key = dkey[len(prefix):] if dkey.startswith(prefix) else dkey
+            ts = time.time()
+            try:
+                ts = datetime.fromisoformat(str(row["notified_at"]).replace("Z", "+00:00")).timestamp()
+            except Exception:
+                pass
+            NOTIFIED_TRACKED_ALTS[(int(uid), raw_key)] = (float(price_val), ts)
+            loaded += 1
+        if loaded:
+            logger.info("🎯 Загружено %d ключей дедупликации кросс-поиска из Supabase.", loaded)
+    except Exception as e:
+        logger.debug("tracked_alt_alerts load skipped (table may not exist yet): %s", e)
+
+
+def _schedule_tracked_alt_persist(user_id: int, item_id: int, keys: list[str], cand_usd: float, ts: float) -> None:
+    async def _save():
+        try:
+            now_iso = datetime.fromtimestamp(ts, tz=timezone.utc).isoformat()
+            rows = [
+                {
+                    "dedup_key": f"{int(user_id)}|{k}",
+                    "user_id": int(user_id),
+                    "item_id": int(item_id),
+                    "price_usd": float(cand_usd),
+                    "notified_at": now_iso,
+                }
+                for k in keys
+            ]
+            if rows:
+                await db_exec(
+                    lambda: supabase.table("tracked_alt_alerts")
+                    .upsert(rows, on_conflict="dedup_key")
+                    .execute()
+                )
+        except Exception as e:
+            logger.debug("tracked_alt_alerts save skipped: %s", e)
+
+    try:
+        loop = asyncio.get_running_loop()
+        loop.create_task(_save())
+    except RuntimeError:
+        pass
+
+
+def _should_notify_alt(user_id: int, item_id: int, alt: dict, cand_usd: float) -> bool:
+    keys = _build_alt_dedup_keys(item_id, alt)
+    now = time.time()
+    uid = int(user_id)
+    for k in keys:
+        prev = NOTIFIED_TRACKED_ALTS.get((uid, k))
+        if prev is None:
+            continue
+        prev_usd, prev_ts = prev
+        if (now - prev_ts) > ALT_ALERT_TTL_SECONDS:
+            continue
+        if cand_usd > prev_usd - 1.0:
+            return False
+    return True
+
+
+def _record_notified_alt(user_id: int, item_id: int, alt: dict, cand_usd: float) -> None:
+    uid = int(user_id)
+    now = time.time()
+    keys = _build_alt_dedup_keys(item_id, alt)
+    if alt.get("exact_sku"):
+        best_non_exact = f"item_best:{int(item_id)}"
+        prev_best = NOTIFIED_TRACKED_ALTS.get((uid, best_non_exact))
+        if prev_best is None or cand_usd < prev_best[0]:
+            keys.append(best_non_exact)
+    if len(NOTIFIED_TRACKED_ALTS) > 10000:
+        oldest_keys = sorted(NOTIFIED_TRACKED_ALTS.items(), key=lambda kv: kv[1][1])[:2000]
         for k, _ in oldest_keys:
             NOTIFIED_TRACKED_ALTS.pop(k, None)
-    NOTIFIED_TRACKED_ALTS[(int(user_id), int(item_id), norm_url)] = (cand_usd, time.time())
+    for k in keys:
+        NOTIFIED_TRACKED_ALTS[(uid, k)] = (float(cand_usd), now)
+    _schedule_tracked_alt_persist(uid, int(item_id), keys, float(cand_usd), now)
 
 
 async def send_tracked_alt_alert(item: dict, item_info: dict, alt: dict) -> bool:
@@ -3480,8 +3647,7 @@ async def send_tracked_alt_alert(item: dict, item_info: dict, alt: dict) -> bool
     if not user_id or not item_id or not alt_url or cand_usd is None:
         return False
 
-    norm_u = normalize_url_for_dedup(alt_url) or alt_url[:120]
-    if not _should_notify_alt(user_id, item_id, norm_u, cand_usd):
+    if not _should_notify_alt(user_id, item_id, alt, cand_usd):
         return False
 
     tracked_usd = item_info.get("tracked_usd")
@@ -3523,7 +3689,7 @@ async def send_tracked_alt_alert(item: dict, item_info: dict, alt: dict) -> bool
             disable_web_page_preview=False,
             disable_notification=is_quiet_hours(),
         )
-        _record_notified_alt(user_id, item_id, norm_u, cand_usd)
+        _record_notified_alt(user_id, item_id, alt, cand_usd)
         return True
     except Exception as e:
         logger.debug("Tracked alt alert error (uid=%s): %s", user_id, e)
@@ -3909,25 +4075,39 @@ async def search_tracked_item_alternatives(item: dict, use_serper: bool = True) 
         if close_after:
             await sess.close()
 
-    merged: list[dict] = []
-    seen_keys: set[tuple[str, str]] = set()
+    raw_alts: list[dict] = []
     for batch in batches:
         if isinstance(batch, Exception) or not batch:
             continue
-        for alt in batch:
-            store_k = (alt.get("store") or "").lower().strip()
-            norm_u = normalize_url_for_dedup(alt.get("url") or "")
-            t_k = (alt.get("title") or "").lower()[:50]
-            k_url = (store_k, norm_u) if norm_u else None
-            k_title = (store_k, t_k)
-            if (k_url and k_url in seen_keys) or k_title in seen_keys:
-                continue
-            if k_url:
-                seen_keys.add(k_url)
-            seen_keys.add(k_title)
-            merged.append(alt)
+        raw_alts.extend(batch)
 
-    merged.sort(key=lambda x: (x["price_usd"], 0 if x.get("exact_sku") else 1))
+    raw_alts.sort(key=lambda x: (x["price_usd"], 0 if x.get("exact_sku") else 1))
+
+    merged: list[dict] = []
+    seen_keys: set[str] = set()
+    for alt in raw_alts:
+        alt_url = (alt.get("url") or "").strip()
+        title = alt.get("title") or ""
+        store_k = _canonical_alt_store(alt.get("store"), alt_url)
+        norm_u = normalize_url_for_dedup(alt_url)
+        cand_sku = extract_item_sku(alt_url, title)
+        canon_title = _canonical_alt_title(title)
+
+        cand_keys: list[str] = []
+        if norm_u and not _is_generic_search_url(alt_url):
+            cand_keys.append(f"url:{norm_u}")
+        if cand_sku:
+            cand_keys.append(f"sku:{store_k}:{cand_sku.lower()}")
+        if canon_title:
+            cand_keys.append(f"prod:{store_k}:{canon_title}")
+        else:
+            cand_keys.append(f"title:{store_k}:{title.lower()[:50]}")
+
+        if any(k in seen_keys for k in cand_keys):
+            continue
+        seen_keys.update(cand_keys)
+        merged.append(alt)
+
     return merged
 
 
@@ -4066,8 +4246,15 @@ PRODUCT_QUERY_KEYS: tuple[str, ...] = ("pid", "sku", "productid", "product_id", 
 def normalize_url_for_dedup(url: str | None) -> str:
     if not url:
         return ""
-    parsed = urlparse(url.strip())
-    base = f"{parsed.netloc.lower()}{parsed.path.rstrip('/').lower()}"
+    raw = url.strip()
+    parsed = urlparse(raw)
+    if parsed.query:
+        qs_init = parse_qs(parsed.query, keep_blank_values=False)
+        murl_vals = qs_init.get("murl")
+        if murl_vals and murl_vals[0].strip().lower().startswith("http"):
+            parsed = urlparse(murl_vals[0].strip())
+    netloc = parsed.netloc.lower().removeprefix("www.")
+    base = f"{netloc}{parsed.path.rstrip('/').lower()}"
     if parsed.query:
         qs = parse_qs(parsed.query, keep_blank_values=False)
         kept = []
@@ -6464,6 +6651,7 @@ async def main():
 
     await load_exchange_rates()
     await load_active_promos_from_db()
+    await load_notified_tracked_alts_from_db()
     await fetch_nike_active_promo()
     web_runner = await start_web_server()
 
