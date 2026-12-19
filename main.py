@@ -5939,6 +5939,12 @@ def resolve_serper_link(source: str, title: str, raw_link: str) -> str:
         return f"https://www.converse.com/shop/search?q={q}"
     if "ugg" in s:
         return f"https://www.ugg.com/search?q={q}"
+    if "gap factory" in s:
+        return f"https://www.gapfactory.com/browse/search.do?searchText={q}"
+    if "old navy" in s:
+        return f"https://oldnavy.gap.com/browse/search.do?searchText={q}"
+    if "gap" in s:
+        return f"https://www.gap.com/browse/search.do?searchText={q}"
     return f"https://www.google.com/search?q={quote_plus(f'{source} {title[:80]}')}"
 
 
@@ -6568,15 +6574,19 @@ async def scan_tall_serper_pants() -> list[dict]:
                 logger.warning("⚠️ Tall Serper (%s) error: %s", label, e)
                 continue
 
+            tall_allowed = CROSS_SEARCH_ALLOWED_SOURCES + (
+                "jcpenney", "j.c. penney", "dxl", "academy", "scheels", "target", "finishline",
+            )
             for it in data.get("shopping") or []:
                 title = (it.get("title") or "").strip()
                 price_raw = (it.get("price") or "").strip()
                 link = (it.get("link") or "").strip()
                 source = (it.get("source") or "Google Shopping US").strip()
+                snippet = (it.get("snippet") or "").strip()
                 if not title or not price_raw or not link:
                     continue
                 src_low = source.lower()
-                if not any(ok in src_low for ok in CROSS_SEARCH_ALLOWED_SOURCES):
+                if not any(ok in src_low for ok in tall_allowed):
                     continue
                 if not is_tall_athletic_pants(title, link):
                     continue
@@ -6584,8 +6594,9 @@ async def scan_tall_serper_pants() -> list[dict]:
                 if not brand or brand not in TALL_BRANDS:
                     continue
 
-                found_sizes = extract_tall_sizes_from_text(title)
-                if not found_sizes and not re.search(r"\btall\b", title, re.IGNORECASE):
+                tall_haystack = f"{title} {link.replace('-', ' ')} {snippet}"
+                found_sizes = extract_tall_sizes_from_text(tall_haystack)
+                if not found_sizes and not re.search(r"\btall\b", tall_haystack, re.IGNORECASE):
                     continue
 
                 m_p = re.search(r"\$\d+(?:\.\d{2})?", price_raw)
@@ -6701,7 +6712,7 @@ async def run_tall_pants_scan(
     target_user_id: int,
     force_serper: bool = False,
     max_send: int = 12,
-) -> tuple[int, int]:
+) -> tuple[int, int, dict[str, int]]:
     """Run all personal Tall athletic pants scanners, sort cheapest M Tall first, and DM new hits <= $50."""
     global _TALL_LAST_SERPER_TS
     now_ts = time.time()
@@ -6709,19 +6720,26 @@ async def run_tall_pants_scan(
     if use_serper:
         _TALL_LAST_SERPER_TS = now_ts
 
+    task_names = ["Nike", "eBay", "Rakuten"]
     tasks = [
         scan_tall_nike_pants(),
         scan_tall_ebay_pants(),
         scan_tall_rakuten_pants(),
     ]
     if use_serper:
+        task_names.append("Serper")
         tasks.append(scan_tall_serper_pants())
     results = await asyncio.gather(*tasks, return_exceptions=True)
 
     all_deals: list[dict] = []
-    for res in results:
+    source_stats: dict[str, int] = {}
+    for name, res in zip(task_names, results):
         if isinstance(res, list):
+            source_stats[name] = len(res)
             all_deals.extend(res)
+        else:
+            source_stats[name] = 0
+            logger.warning("⚠️ Tall scanner [%s] error: %s", name, res)
 
     # Deduplicate within this run by normalized URL / title
     unique_deals: list[dict] = []
@@ -6769,7 +6787,7 @@ async def run_tall_pants_scan(
         except Exception as e:
             logger.warning("⚠️ Tall DM send error: %s", e)
 
-    return len(unique_deals), sent
+    return len(unique_deals), sent, source_stats
 
 
 @dp.message(Command("tall"))
@@ -6782,18 +6800,19 @@ async def cmd_tall_scan(message: types.Message):
     status = await message.answer(
         f"📏 Ищу спортивные штаны <b>M Tall / L Tall</b> до <b>${int(TALL_MAX_PRICE_USD)}</b> (с учётом активных промокодов) по Nike, Jordan, Adidas, UA, Puma, NB, TNF, Gap, Old Navy..."
     )
-    found, sent = await run_tall_pants_scan(uid, force_serper=True, max_send=15)
+    found, sent, stats = await run_tall_pants_scan(uid, force_serper=True, max_send=15)
     try:
         await status.delete()
     except Exception:
         pass
+    stats_str = " | ".join(f"{k}: {v}" for k, v in stats.items())
     if sent == 0:
         await message.answer(
-            f"📏 Проверка завершена (просмотрено подходящих: {found}). Новых позиций до ${int(TALL_MAX_PRICE_USD)}, которых я ещё не присылал, сейчас нет."
+            f"📏 Проверка завершена (всего: {found} — {stats_str}). Новых позиций до ${int(TALL_MAX_PRICE_USD)}, которых я ещё не присылал, сейчас нет."
         )
     else:
         await message.answer(
-            f"✅ Отправил <b>{sent}</b> новых Tall-находок (до ${int(TALL_MAX_PRICE_USD)} с учётом промокодов). Нажимай <b>➕ Отслеживать (M Tall, L Tall)</b> под теми, что понравились!"
+            f"✅ Отправил <b>{sent}</b> новых Tall-находок (до ${int(TALL_MAX_PRICE_USD)} с учётом промокодов; {stats_str}). Нажимай <b>➕ Отслеживать (M Tall, L Tall)</b> под теми, что понравились!"
         )
 
 
@@ -6804,8 +6823,8 @@ async def run_personal_tall_radar():
     await asyncio.sleep(150)
     while True:
         try:
-            found, sent = await run_tall_pants_scan(ADMIN_USER_ID, force_serper=False, max_send=10)
-            logger.info("📏 Personal Tall Radar: найдено %d до $%.0f, отправлено в ЛС %d", found, TALL_MAX_PRICE_USD, sent)
+            found, sent, stats = await run_tall_pants_scan(ADMIN_USER_ID, force_serper=False, max_send=10)
+            logger.info("📏 Personal Tall Radar: найдено %d (%s) до $%.0f, отправлено в ЛС %d", found, stats, TALL_MAX_PRICE_USD, sent)
         except Exception as e:
             logger.error("⚠️ Ошибка Personal Tall Radar: %s", e)
         await asyncio.sleep(TALL_RADAR_INTERVAL)
