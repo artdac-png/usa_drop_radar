@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-20T21:59:25.086375+00:00",
+  "updated_at": "2026-12-20T22:24:27.144961+00:00",
   "count": 90,
   "promos": [
     {
@@ -34,6 +34,402 @@
     }
   ],
   "deals": [
+    {
+      "id": 5936,
+      "title": "Crocs Crocs Classic 2.0 Sandals",
+      "brand": "Crocs",
+      "url": "https://www.6pm.com/p/crocs-crocs-classic-2-0-sandals-dragon-fruit/product/9929309/color/144507",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/71CKTnWxl0L._SX700_.jpg",
+      "price": "$11.98",
+      "orig_price": "$39.95",
+      "created_at": "2026-12-20T22:14:24.289884+00:00"
+    },
+    {
+      "id": 5935,
+      "title": "adidas Y-3 Barricade 13 Tennis Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/barricade-13-y-3-tennis-shoes-jp9843",
+      "discount_pct": 70,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JP9843_1l.jpg?v=1796343247",
+      "price": "$64.95",
+      "orig_price": "$220.00",
+      "created_at": "2026-12-20T22:14:19.821741+00:00"
+    },
+    {
+      "id": 5934,
+      "title": "adidas Y-3 Avacourt 2 Tennis Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/avacourt-2-y-3-tennis-shoes-jh5764",
+      "discount_pct": 70,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JH5764_1l.jpg?v=1796494429",
+      "price": "$59.95",
+      "orig_price": "$200.00",
+      "created_at": "2026-12-20T22:14:16.033491+00:00"
+    },
+    {
+      "id": 5933,
+      "title": "DKNY Lantern Silky Stretch Poplin Dress (purple)",
+      "brand": "DKNY",
+      "url": "https://shop.simon.com/products/dkny-lantern-silky-stretch-poplin-dress",
+      "discount_pct": 75,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/cdd1dcc976114f5380609e18cb711302.jpg?v=1786732857",
+      "price": "$39.99",
+      "orig_price": "$159.00",
+      "created_at": "2026-12-20T22:14:10.841245+00:00"
+    },
+    {
+      "id": 5932,
+      "title": "DKNY V-Neck Twist Sleeve Top (blue)",
+      "brand": "DKNY",
+      "url": "https://shop.simon.com/products/dkny-v-neck-twist-sleeve-top-1",
+      "discount_pct": 77,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/9880673bfcb1406eaf6f1048da168677.jpg?v=1776718176",
+      "price": "$17.98",
+      "orig_price": "$79.00",
+      "created_at": "2026-12-20T22:14:06.024768+00:00"
+    },
+    {
+      "id": 5931,
+      "title": "DKNY Stripe Pleated Wide Leg Linen-Blend Pant (blue)",
+      "brand": "DKNY",
+      "url": "https://shop.simon.com/products/dkny-stripe-pleated-wide-leg-linen-blend-pant-2",
+      "discount_pct": 80,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/e6aaebff8d204f72a8ce57a85954657d.jpg?v=1786741242",
+      "price": "$19.99",
+      "orig_price": "$99.00",
+      "created_at": "2026-12-20T22:14:01.693886+00:00"
+    },
+    {
+      "id": 5930,
+      "title": "Armani Exchange All Over Logo Polo",
+      "brand": "Armani Exchange",
+      "url": "https://www.zappos.com/p/armani-exchange-all-over-logo-polo-wind-chime-sloped-pa/product/10008487/color/1110690",
+      "discount_pct": 55,
+      "image_url": "https://m.media-amazon.com/images/I/81UFz4OTXSL._SX700_.jpg",
+      "price": "$31.50",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-20T22:13:55.931736+00:00"
+    },
+    {
+      "id": 5929,
+      "title": "Armani Exchange Ombre Logo Tee",
+      "brand": "Armani Exchange",
+      "url": "https://www.zappos.com/p/armani-exchange-ombre-logo-tee-chimera/product/10060030/color/1112684",
+      "discount_pct": 55,
+      "image_url": "https://m.media-amazon.com/images/I/71KPyMJUikL._SX700_.jpg",
+      "price": "$29.25",
+      "orig_price": "$65.00",
+      "created_at": "2026-12-20T22:13:47.538255+00:00"
+    },
+    {
+      "id": 5928,
+      "title": "Nike Academy Women's Dri-FIT Soccer Top",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/academy-womens-dri-fit-soccer-top-fzgT0f/HM0815-100",
+      "discount_pct": 56,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/fe512019-f242-4660-af12-70d536ad31d2/W+NK+DF+ACD25+TOP+SS+BR.png",
+      "price": "$14.23",
+      "orig_price": "$32",
+      "created_at": "2026-12-20T22:13:40.745229+00:00"
+    },
+    {
+      "id": 5927,
+      "title": "Nike Sportswear Chill Knit Women's Cropped T-Shirt (Plus Size)",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/sportswear-chill-knit-womens-cropped-t-shirt-plus-size-LB6hMrPZ/FZ2479-461",
+      "discount_pct": 56,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/4415d479-1c50-48ef-870b-88d985ecae20/W+NSW+NK+CHLL+KNT+MD+CRP.png",
+      "price": "$14.23",
+      "orig_price": "$32",
+      "created_at": "2026-12-20T22:13:34.404828+00:00"
+    },
+    {
+      "id": 5926,
+      "title": "Nike Mercurial Lite Soccer Shin Guards",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/mercurial-lite-soccer-shin-guards-H6BD9S/DV1771-852",
+      "discount_pct": 57,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e74b6397-95ec-4e86-bb74-e9eb88dd1c7f/NK+MERC+LITE+NOCSAE.png",
+      "price": "$11.23",
+      "orig_price": "$26",
+      "created_at": "2026-12-20T22:13:17.390087+00:00"
+    },
+    {
+      "id": 5925,
+      "title": "Nike Air Max 270 Men's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/air-max-270-mens-shoes-KkLcGR/AV7892-100",
+      "discount_pct": 59,
+      "image_url": "https://static.nike.com/a/images/t_default/fyucd434demo48pnpf9a/AIR+MAX+270.png",
+      "price": "$70.48",
+      "orig_price": "$170",
+      "created_at": "2026-12-20T22:13:09.672593+00:00"
+    },
+    {
+      "id": 5924,
+      "title": "DKNY Sheer Plaid Sweater (black)",
+      "brand": "DKNY",
+      "url": "https://shop.simon.com/products/dkny-sheer-plaid-sweater",
+      "discount_pct": 70,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/324e506803b54f47a424aa7086696508.jpg?v=1758319962",
+      "price": "$29.98",
+      "orig_price": "$99.00",
+      "created_at": "2026-12-20T22:13:00.487173+00:00"
+    },
+    {
+      "id": 5923,
+      "title": "DKNY Striped Sweaterdress (black)",
+      "brand": "DKNY",
+      "url": "https://shop.simon.com/products/dkny-striped-sweaterdress",
+      "discount_pct": 71,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/b17e15bb0f404cc591dc5892d277128d.jpg?v=1786731228",
+      "price": "$42.98",
+      "orig_price": "$149.00",
+      "created_at": "2026-12-20T22:12:53.514332+00:00"
+    },
+    {
+      "id": 5922,
+      "title": "Nike P-6000 Men's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/p-6000-mens-shoes-nX3hJMZg/IX7928-486",
+      "discount_pct": 47,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3a976b10-4d13-4b60-8b5a-6581f6b0ee99/NIKE+P-6000.png",
+      "price": "$61.48",
+      "orig_price": "$115",
+      "created_at": "2026-12-20T22:12:42.754803+00:00"
+    },
+    {
+      "id": 5921,
+      "title": "Marc Jacobs The Everyday Top Zip Wallet (sky blue black)",
+      "brand": "Marc Jacobs",
+      "url": "https://shop.simon.com/products/the-everyday-top-zip-wallet",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/739e68c2948b4707b5ada9f5812ce817.jpg?v=1782155500",
+      "price": "$64.00",
+      "orig_price": "$128.00",
+      "created_at": "2026-12-20T22:12:35.082097+00:00"
+    },
+    {
+      "id": 5920,
+      "title": "Michael Kors Basso Quilted Puffer Jacket (amazon green heather grey)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/basso-quilted-puffer-jacket",
+      "discount_pct": 72,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/558e00448a474b3fb7a3171ed2f25383.jpg?v=1795194860",
+      "price": "$79.20",
+      "orig_price": "$278.00",
+      "created_at": "2026-12-20T22:12:26.821369+00:00"
+    },
+    {
+      "id": 5919,
+      "title": "Dr. Martens 1460 PASCAL (pink)",
+      "brand": "Dr. Martens",
+      "url": "https://shop.simon.com/products/1460-pascal",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/c993079d6edd43e99def4427d2924eda.jpg?v=1775246429",
+      "price": "$84.99",
+      "orig_price": "$170.00",
+      "created_at": "2026-12-20T22:11:36.237024+00:00"
+    },
+    {
+      "id": 5918,
+      "title": "Women's Levi's Premium Premium 501 Crop Jeans",
+      "brand": "Levi's",
+      "url": "https://shop.simon.com/search?q=Women%27s+Levi%27s+Premium+Premium+501+Crop+Jeans",
+      "discount_pct": 59,
+      "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRjj_B0S4dJkpw6-TX5HJWrFRVoLbkxc_KrDHyvWGQGhJ5NWpoKR02s2UDEA5n8twTqFijk4kGm9WYyOWsCCWSxTNnpGbrVe3v6yneD5_Yg",
+      "price": "$67.50",
+      "orig_price": "$163",
+      "created_at": "2026-12-20T22:09:41.622905+00:00"
+    },
+    {
+      "id": 5917,
+      "title": "Mizuno Sweep 6",
+      "brand": "Mizuno",
+      "url": "https://www.6pm.com/p/mizuno-sweep-6-black-white/product/9814434/color/151",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/71wLUo20G5L._SX700_.jpg",
+      "price": "$34.49",
+      "orig_price": "$114.99",
+      "created_at": "2026-12-20T22:08:57.134328+00:00"
+    },
+    {
+      "id": 5916,
+      "title": "adidas Mad IIInfinity Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/mad-iiinfinity-lace-up-sneakers-ji0346",
+      "discount_pct": 75,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JI0346_1l.jpg?v=1796420703",
+      "price": "$44.95",
+      "orig_price": "$180.00",
+      "created_at": "2026-12-20T22:07:42.731792+00:00"
+    },
+    {
+      "id": 5915,
+      "title": "DKNY Glazed Dressing Pant (purple)",
+      "brand": "DKNY",
+      "url": "https://shop.simon.com/products/dkny-glazed-dressing-pant-2",
+      "discount_pct": 80,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/7f0bda11ff9e48f68ff7a6f18f52b7da.jpg?v=1786737207",
+      "price": "$15.99",
+      "orig_price": "$79.00",
+      "created_at": "2026-12-20T22:07:37.658304+00:00"
+    },
+    {
+      "id": 5914,
+      "title": "DKNY Twist Neck Rib Knit Top (yellow)",
+      "brand": "DKNY",
+      "url": "https://shop.simon.com/products/dkny-twist-neck-rib-knit-top",
+      "discount_pct": 80,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/f055a986dad94d08949ada536ca0573e.jpg?v=1786736090",
+      "price": "$9.99",
+      "orig_price": "$49.00",
+      "created_at": "2026-12-20T22:07:30.369471+00:00"
+    },
+    {
+      "id": 5913,
+      "title": "Under Armour Rival Fleece Gym Pants",
+      "brand": "Under Armour",
+      "url": "https://www.zappos.com/p/under-armour-rival-fleece-gym-pants-ultimate-black-white/product/10048851/color/1118117",
+      "discount_pct": 40,
+      "image_url": "https://m.media-amazon.com/images/I/71qLlDby00L._SX700_.jpg",
+      "price": "$36.00",
+      "orig_price": "$60.00",
+      "created_at": "2026-12-20T22:07:22.224587+00:00"
+    },
+    {
+      "id": 5912,
+      "title": "UGG Tasman Track Jacket",
+      "brand": "UGG",
+      "url": "https://www.6pm.com/p/ugg-tasman-track-jacket-chestnut/product/10012379/color/278",
+      "discount_pct": 40,
+      "image_url": "https://m.media-amazon.com/images/I/71sSQoWSR3L._SX700_.jpg",
+      "price": "$76.80",
+      "orig_price": "$128.00",
+      "created_at": "2026-12-20T22:07:15.595266+00:00"
+    },
+    {
+      "id": 5911,
+      "title": "Crocs Micro Classic Tote (white taupe)",
+      "brand": "Crocs",
+      "url": "https://shop.simon.com/products/crocs-micro-classic-tote",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/3cb75df1b54a4c03b2943f5c4f2c1f3a.jpg?v=1793386509",
+      "price": "$34.99",
+      "orig_price": "$69.99",
+      "created_at": "2026-12-20T22:07:09.197512+00:00"
+    },
+    {
+      "id": 5910,
+      "title": "UGG Classic Klamath Mini Suede Classic Boot (brown)",
+      "brand": "UGG",
+      "url": "https://shop.simon.com/products/ugg-classic-klamath-mini-suede-classic-boot-1",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/7775731c5b0f4bd9957df8e72f6e0a0f.jpg?v=1732588281",
+      "price": "$125.98",
+      "orig_price": "$250.00",
+      "created_at": "2026-12-20T22:07:03.870549+00:00"
+    },
+    {
+      "id": 5909,
+      "title": "DKNY Linen Wrap Dress (black)",
+      "brand": "DKNY",
+      "url": "https://shop.simon.com/products/dkny-linen-wrap-dress-1",
+      "discount_pct": 77,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/cca15bec66d2485486786f002ce632d0.jpg?v=1776728826",
+      "price": "$35.98",
+      "orig_price": "$159.00",
+      "created_at": "2026-12-20T22:06:56.843623+00:00"
+    },
+    {
+      "id": 5908,
+      "title": "DKNY Mini Dress (black)",
+      "brand": "DKNY",
+      "url": "https://shop.simon.com/products/dkny-mini-dress-1",
+      "discount_pct": 77,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/c016123f657740be8b646725aa512672.jpg?v=1793648279",
+      "price": "$22.98",
+      "orig_price": "$99.00",
+      "created_at": "2026-12-20T22:06:51.322504+00:00"
+    },
+    {
+      "id": 5907,
+      "title": "DKNY Taffeta Cargo Pant (brown)",
+      "brand": "DKNY",
+      "url": "https://shop.simon.com/products/dkny-taffeta-cargo-pant-1",
+      "discount_pct": 80,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/a64af6146ec64f3eb00d24771c37d731.jpg?v=1786735901",
+      "price": "$17.99",
+      "orig_price": "$89.00",
+      "created_at": "2026-12-20T22:06:45.821499+00:00"
+    },
+    {
+      "id": 5906,
+      "title": "Nike P-6000 SE Men's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/p-6000-se-mens-shoes-nX3hJMZg/IR0923-001",
+      "discount_pct": 50,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8ca1d05d-fc71-4876-9681-1006e1b82820/NIKE+P-6000+SE.png",
+      "price": "$62.23",
+      "orig_price": "$125",
+      "created_at": "2026-12-20T22:06:34.849298+00:00"
+    },
+    {
+      "id": 5905,
+      "title": "Jordan Brooklyn Women's Graphic T-Shirt",
+      "brand": "Jordan",
+      "url": "https://www.nike.com/t/jordan-brooklyn-womens-graphic-t-shirt-qB0Gm9Sm/IR0778-664",
+      "discount_pct": 55,
+      "image_url": "https://static.nike.com/a/images/t_default/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/64e5ee20-227a-4010-a5f9-39a617a8e726/W+J+BRK+SS+SHGF+GFX+TEE+FC.png",
+      "price": "$15.73",
+      "orig_price": "$35",
+      "created_at": "2026-12-20T22:06:27.275086+00:00"
+    },
+    {
+      "id": 5904,
+      "title": "Nike Dunk Low Retro SE Men's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/dunk-low-retro-se-mens-shoes-RrfSUR27/II7078-201",
+      "discount_pct": 55,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/0ef5824a-15bc-48ae-abc2-88c12b764f80/NIKE+DUNK+LOW+RETRO+SE.png",
+      "price": "$58.48",
+      "orig_price": "$130",
+      "created_at": "2026-12-20T22:06:19.155333+00:00"
+    },
+    {
+      "id": 5903,
+      "title": "Nike Air Max 90 Premium Men's Shoes with Reflective Accents",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/air-max-90-premium-mens-shoes-with-reflective-accents-xVsNFxRK/IQ0225-002",
+      "discount_pct": 58,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/50253f4f-f3d8-4c8c-b8e2-c3d9ec24d9a2/AIR+MAX+90+PRM.png",
+      "price": "$61.48",
+      "orig_price": "$145",
+      "created_at": "2026-12-20T22:06:11.527149+00:00"
+    },
+    {
+      "id": 5902,
+      "title": "Nike Air Max 95 Big Bubble Premium Men's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/air-max-95-big-bubble-premium-mens-shoes-RrmHX5n7/IB7862-100",
+      "discount_pct": 60,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/25b1b91a-4ca5-4235-a5a3-7df16ee3e507/AIR+MAX+95+BIG+BBL+PREMIUM.png",
+      "price": "$75.73",
+      "orig_price": "$190",
+      "created_at": "2026-12-20T22:06:03.317991+00:00"
+    },
+    {
+      "id": 5901,
+      "title": "adidas Terrex Free Hiker 2.0 GORE-TEX Hiking Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/terrex-free-hiker-2-gtx-hiking-shoes-ih1318",
+      "discount_pct": 70,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/IH1318_1l.jpg?v=1796333275",
+      "price": "$64.95",
+      "orig_price": "$220.00",
+      "created_at": "2026-12-20T22:05:20.096235+00:00"
+    },
     {
       "id": 5900,
       "title": "FURTHER REDUCED FURTHER REDUCED ADD TO BAG MICHAEL KORS Nolita Medium Nubuck Shoulder Bag Was",
@@ -132,28 +528,6 @@
       "price": "$25.48",
       "orig_price": "$65",
       "created_at": "2026-12-20T21:58:14.317979+00:00"
-    },
-    {
-      "id": 5890,
-      "title": "Nike Offcourt Adjust Men's Slides",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/offcourt-adjust-mens-slides-eO1P0R1f/DQ9624-009",
-      "discount_pct": 61,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/531af3ae-d244-48bc-8914-09aee020cfd1/NIKE+OFFCOURT+ADJUST+SLIDE.png",
-      "price": "$16.48",
-      "orig_price": "$42",
-      "created_at": "2026-12-20T21:58:08.722576+00:00"
-    },
-    {
-      "id": 5889,
-      "title": "Nike Men's Kyrie 8 Orca Sneakers In Black/mercury Grey-White",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/mens-kyrie-8-orca-sneakers-in-black-mercury-grey-white",
-      "discount_pct": 81,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/c7504f7fab494f69b08a1d083a0e0c3f.jpg?v=1749164301",
-      "price": "$87.00",
-      "orig_price": "$460.00",
-      "created_at": "2026-12-20T21:58:03.043391+00:00"
     },
     {
       "id": 5888,
@@ -255,39 +629,6 @@
       "created_at": "2026-12-20T21:57:04.405802+00:00"
     },
     {
-      "id": 5879,
-      "title": "DKNY 3pk Litewear Cut Anywhere Thong (white)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-3pk-litewear-cut-anywhere-thong-10",
-      "discount_pct": 75,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/93cd2c224c404831a9b7d2a41fad16b8.jpg?v=1772831949",
-      "price": "$8.99",
-      "orig_price": "$36.00",
-      "created_at": "2026-12-20T21:56:41.913896+00:00"
-    },
-    {
-      "id": 5878,
-      "title": "DKNY Contrast Stitch Pant (white)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-contrast-stitch-pant",
-      "discount_pct": 80,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/e92272afc075405b97de01a2ec8aa918.jpg?v=1786735385",
-      "price": "$19.99",
-      "orig_price": "$99.00",
-      "created_at": "2026-12-20T21:56:34.4186+00:00"
-    },
-    {
-      "id": 5877,
-      "title": "DKNY Chiffon Printed Top (black)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-chiffon-printed-top",
-      "discount_pct": 81,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/7d34870e86d5447dae03a97126b72fd2.jpg?v=1787866665",
-      "price": "$23.99",
-      "orig_price": "$129.00",
-      "created_at": "2026-12-20T21:56:27.36875+00:00"
-    },
-    {
       "id": 5876,
       "title": "adidas Terrex Skychaser AX5 GORE-TEX Hiking Shoes",
       "brand": "Adidas",
@@ -319,17 +660,6 @@
       "price": "$39.95",
       "orig_price": "$210.00",
       "created_at": "2026-12-20T21:53:36.838823+00:00"
-    },
-    {
-      "id": 5873,
-      "title": "DKNY Sheer Striped Polo Sweater (white)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-sheer-striped-polo-sweater",
-      "discount_pct": 83,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/e75b1c5dddc2467687a0f591d262fe66.jpg?v=1786731814",
-      "price": "$17.99",
-      "orig_price": "$109.00",
-      "created_at": "2026-12-20T21:52:32.34687+00:00"
     },
     {
       "id": 5872,
@@ -387,17 +717,6 @@
       "created_at": "2026-12-20T21:51:52.647674+00:00"
     },
     {
-      "id": 5867,
-      "title": "DKNY Ruched Knit Top (brown)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-ruched-knit-top",
-      "discount_pct": 71,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/09db1689c2d74087a422ca4078f4d6d5.jpg?v=1778560346",
-      "price": "$19.98",
-      "orig_price": "$69.00",
-      "created_at": "2026-12-20T21:51:37.833765+00:00"
-    },
-    {
       "id": 5866,
       "title": "Coach Outlet Corner Zip Wristlet (gold/black)",
       "brand": "Coach",
@@ -451,39 +770,6 @@
       "price": "$89.40",
       "orig_price": "$299.50",
       "created_at": "2026-12-20T21:50:57.139235+00:00"
-    },
-    {
-      "id": 5861,
-      "title": "Nike Womens NSW Chill Knit Mid Crop (white/platinum tint)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-womens-nsw-chill-knit-mid-crop",
-      "discount_pct": 70,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/cf4eacc39cc04e96ba16f40bcd3b894a.png?v=1793374597",
-      "price": "$11.10",
-      "orig_price": "$37.00",
-      "created_at": "2026-12-20T21:50:48.450678+00:00"
-    },
-    {
-      "id": 5860,
-      "title": "Nike Womens NSW Chill Knit Waffle Shorts (sail/light magenta)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-womens-nsw-chill-knit-waffle-shorts-3",
-      "discount_pct": 70,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/8581de09a4cc4705a24c1cae61cfcf08.png?v=1793389185",
-      "price": "$12.60",
-      "orig_price": "$42.00",
-      "created_at": "2026-12-20T21:50:40.660914+00:00"
-    },
-    {
-      "id": 5859,
-      "title": "Nike Field General Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/field-general-womens-shoes-HZGxQuap/IQ9949-400",
-      "discount_pct": 60,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/db642365-d025-4575-a101-de54f3cf15f2/WMNS+NIKE+FIELD+GENERAL.png",
-      "price": "$41.98",
-      "orig_price": "$105",
-      "created_at": "2026-12-20T21:50:30.466567+00:00"
     },
     {
       "id": 5858,
@@ -607,39 +893,6 @@
       "created_at": "2026-12-20T21:26:52.729451+00:00"
     },
     {
-      "id": 5847,
-      "title": "Nike Cortez Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/cortez-womens-shoes-yejHKyxO/IR0042-900",
-      "discount_pct": 60,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8e1b60d4-66c2-4d78-adbf-31d1a2b2c9b1/W+NIKE+CORTEZ.png",
-      "price": "$41.98",
-      "orig_price": "$105",
-      "created_at": "2026-12-20T21:26:48.179693+00:00"
-    },
-    {
-      "id": 5846,
-      "title": "Nike SB Zoom Janoski OG+ Skate Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/sb-zoom-janoski-og-skate-shoes-L5n84l/FD6757-003",
-      "discount_pct": 60,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/f61beb04-0131-4a2b-a90d-2810fd765236/NIKE+SB+ZOOM+JANOSKI+OG%2B.png",
-      "price": "$39.73",
-      "orig_price": "$100",
-      "created_at": "2026-12-20T21:26:39.987985+00:00"
-    },
-    {
-      "id": 5845,
-      "title": "Nike One Classic Tank (White - Black Lilac Ice - Black)",
-      "brand": "Nike",
-      "url": "https://www.fit2run.com/products/nike_one_classic_tank_womens",
-      "discount_pct": 75,
-      "image_url": "https://cdn.shopify.com/s/files/1/0878/6811/3205/files/FN2845-440_1.png?v=1720045348",
-      "price": "$9.98",
-      "orig_price": "$40.00",
-      "created_at": "2026-12-20T21:26:30.778681+00:00"
-    },
-    {
       "id": 5844,
       "title": "adidas Unisex LOVB Team Trucker (Collegiate Navy / Pink Collegiate Navy / Blue)",
       "brand": "Adidas",
@@ -662,17 +915,6 @@
       "created_at": "2026-12-20T21:26:20.118429+00:00"
     },
     {
-      "id": 5842,
-      "title": "NIKE ZOOM VOMERO 5 (SAIL/SLVR-GRY)",
-      "brand": "Nike",
-      "url": "https://bdgastore.com/products/nike-zoom-vomero-14",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0049/9112/files/AURORA_FB9149-103_PHSRH000-2000.jpg?v=1763059273",
-      "price": "$102.00",
-      "orig_price": "$170.00",
-      "created_at": "2026-12-20T21:26:14.559147+00:00"
-    },
-    {
       "id": 5841,
       "title": "Air Jordan 1 Retro High OG Flight Club Mens Lifestyle Shoe - Black/University Red/Sail/Gum Medium Brown",
       "brand": "Jordan",
@@ -682,28 +924,6 @@
       "price": "$109.98",
       "orig_price": "$185.00",
       "created_at": "2026-12-20T21:26:09.821935+00:00"
-    },
-    {
-      "id": 5839,
-      "title": "adidas Men's Adilette Comfort 2.0 Slides (Cloud White / Core Black / Crystal White Grey / Carbon / Grey Three)",
-      "brand": "Adidas",
-      "url": "https://www.proozy.com/products/adidas-mens-adilette-comfort-2-0-slides-1",
-      "discount_pct": 60,
-      "image_url": "https://cdn.shopify.com/s/files/1/0471/0885/files/pazh5ap2zu5eywx67nkn.jpg?v=1795091771",
-      "price": "$15.99",
-      "orig_price": "$40.00",
-      "created_at": "2026-12-20T21:25:48.287157+00:00"
-    },
-    {
-      "id": 5838,
-      "title": "adidas Terrex Agravic Speed Trail Running Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/terrex-agravic-speed-trail-running-shoes-jq1617",
-      "discount_pct": 72,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JQ1617_1l.jpg?v=1796288836",
-      "price": "$44.95",
-      "orig_price": "$160.00",
-      "created_at": "2026-12-20T21:25:40.470589+00:00"
     },
     {
       "id": 5837,
@@ -803,226 +1023,6 @@
       "price": "$70.00",
       "orig_price": "$140.00",
       "created_at": "2026-12-20T21:03:12.805732+00:00"
-    },
-    {
-      "id": 5823,
-      "title": "JORDAN Brooklyn Fleece Oversized Open Hem Mens Pants (Black/Sail)",
-      "brand": "Jordan",
-      "url": "https://www.shoepalace.com/products/jordan-ib7238-010-brooklyn-fleece-oversized-open-hem-mens-pants-black-sail",
-      "discount_pct": 57,
-      "image_url": "https://cdn.shopify.com/s/files/1/0852/3376/files/101f13984073704fba92fe804498485a.jpg?v=1759271919",
-      "price": "$29.97",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-20T21:03:04.272739+00:00"
-    },
-    {
-      "id": 5822,
-      "title": "PUMA PALERMO OG \"LIGHT MINT/ORCHID SHADOW\"",
-      "brand": "Puma",
-      "url": "https://www.socialstatuspgh.com/products/palermo-og-light-mint-orchid-shadow",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0262/2475/files/PALERMOGRNPNK-1.jpg?v=1690385837",
-      "price": "$60.00",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-20T21:02:50.149856+00:00"
-    },
-    {
-      "id": 5821,
-      "title": "Jordan Brand Air Jordan 1 Mid SE - Metallic Gold/Black",
-      "brand": "Jordan",
-      "url": "https://sneakerpolitics.com/products/air-jordan-1-mid-se-metallic-gold-black",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_DC1419-700_PHSLH000-2000.jpg?v=1791310493",
-      "price": "$84.00",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-20T21:02:41.794474+00:00"
-    },
-    {
-      "id": 5820,
-      "title": "CARHARTT WIP GOODWIN TRACK JACKET CARDINAL",
-      "brand": "Carhartt",
-      "url": "https://www.privatesneakers.com/products/carhartt-wip-goodwin-track-jacket-cardinal",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0359/3348/7148/files/unnamed_a806c8e6-6e78-430c-ba4b-7b09f7692d6a.jpg?v=1797369531",
-      "price": "$30.00",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-20T21:02:28.469046+00:00"
-    },
-    {
-      "id": 5819,
-      "title": "CARHARTT WIP SCRIPT COACH JACKET SOFT ALOE",
-      "brand": "Carhartt",
-      "url": "https://www.privatesneakers.com/products/carhartt-wip-script-coach-jacket-soft-aloe",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0359/3348/7148/files/unnamed_e73abc71-26db-4bfe-afa8-c30d0766cd59.jpg?v=1797369481",
-      "price": "$30.00",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-20T21:02:11.51386+00:00"
-    },
-    {
-      "id": 5818,
-      "title": "Air Jordan 1 Retro High OG Psychic Blue Womens Lifestyle Shoe - Pale Ivory/Psychic Blue/Coconut Milk",
-      "brand": "Jordan",
-      "url": "https://shopnicekicks.com/products/jordan-fd2596-102-air-jordan-1-retro-high-og-psychic-blue-womens-lifestyle-shoe-pale-ivory-psychic-blue-coconut-milk",
-      "discount_pct": 62,
-      "image_url": "https://cdn.shopify.com/s/files/1/0219/2362/files/84c0b0d6cadff0ca99e77927fa9f82a0.jpg?v=1772668870",
-      "price": "$69.98",
-      "orig_price": "$185.00",
-      "created_at": "2026-12-20T21:02:06.144188+00:00"
-    },
-    {
-      "id": 5817,
-      "title": "PUMA PALERMO OG \"SILVER SKY/CAYENNE PEPPER\"",
-      "brand": "Puma",
-      "url": "https://www.socialstatuspgh.com/products/palermo-og-silver-sky-cayenne-pepper",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0262/2475/files/PALERMOBLUORG-1.jpg?v=1690385677",
-      "price": "$60.00",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-20T21:01:58.564514+00:00"
-    },
-    {
-      "id": 5814,
-      "title": "adidas Terrex Free Hiker 2.0 Low Hiking Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/terrex-free-hiker-2-low-hiking-shoes-ih0614",
-      "discount_pct": 72,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/IH0614_1l.jpg?v=1796340187",
-      "price": "$44.95",
-      "orig_price": "$160.00",
-      "created_at": "2026-12-20T21:01:35.890541+00:00"
-    },
-    {
-      "id": 5813,
-      "title": "adidas Yeezy Bsktbl Knit",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/adidas-yeezy-bsktbl-knit-lace-up-sneakers-hq6762",
-      "discount_pct": 83,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/HQ6762_1l.jpg?v=1797518024",
-      "price": "$49.95",
-      "orig_price": "$300.00",
-      "created_at": "2026-12-20T21:01:29.716057+00:00"
-    },
-    {
-      "id": 5811,
-      "title": "ASICS GT-2160 - WHITE / RASPBERRY",
-      "brand": "Asics",
-      "url": "https://www.lapstoneandhammer.com/products/1203a275_121",
-      "discount_pct": 56,
-      "image_url": "https://cdn.shopify.com/s/files/1/0852/0048/files/1203A275_121_1.jpg?v=1781722142",
-      "price": "$60.00",
-      "orig_price": "$135.00",
-      "created_at": "2026-12-20T21:01:16.85203+00:00"
-    },
-    {
-      "id": 5808,
-      "title": "The North Face Women's Borealis Backpack $29.99",
-      "brand": "The North Face",
-      "url": "https://slickdeals.net/f/20552295-the-north-face-women-s-borealis-backpack-29-99?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/3/6/9/5/2/8/450x450/22994061.thumb",
-      "price": "$29.99",
-      "orig_price": null,
-      "created_at": "2026-12-20T21:00:21.846227+00:00"
-    },
-    {
-      "id": 5807,
-      "title": "The North Face Women's Borealis Backpack, Bl Flax/Twilight Galaxy $29",
-      "brand": "The North Face",
-      "url": "https://slickdeals.net/f/20554689-the-north-face-women-s-borealis-backpack-bl-flax-twilight-galaxy-29?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/1/7/4/4/2/6/0/450x450/22997730.thumb",
-      "price": "$29",
-      "orig_price": null,
-      "created_at": "2026-12-20T21:00:14.458716+00:00"
-    },
-    {
-      "id": 5806,
-      "title": "17.5L The North Face Borealis Convertible Backpack & Lumbar Pack (TNF Black) $39.99 + Free Shipping",
-      "brand": "The North Face",
-      "url": "https://slickdeals.net/f/20560071-17-5l-the-north-face-borealis-convertible-backpack-lumbar-pack-tnf-black-39-99-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/3/5/9/0/8/1/7/9/450x450/23003319.thumb",
-      "price": "$39.99",
-      "orig_price": null,
-      "created_at": "2026-12-20T21:00:09.100951+00:00"
-    },
-    {
-      "id": 5805,
-      "title": "2.3L The North Face Jester Crossbody Sling Bag (Lemon Mist-pear) $17.70 & More",
-      "brand": "The North Face",
-      "url": "https://slickdeals.net/f/20560137-2-3l-the-north-face-jester-crossbody-sling-bag-lemon-mist-pear-17-70-more?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/3/2/8/3/7/2/3/1/450x450/23003454.thumb",
-      "price": "$17.70",
-      "orig_price": null,
-      "created_at": "2026-12-20T20:59:52.998057+00:00"
-    },
-    {
-      "id": 5804,
-      "title": "The North Face Women's Borealis 27L Backpack (Stone Slab Light Heather) $48.55 + Free Shipping",
-      "brand": "The North Face",
-      "url": "https://slickdeals.net/f/20562357-the-north-face-women-s-borealis-27l-backpack-stone-slab-light-heather-48-55-free-shipping?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/1/1/4/9/0/0/1/2/450x450/23008413.thumb",
-      "price": "$48.55",
-      "orig_price": null,
-      "created_at": "2026-12-20T20:59:43.095175+00:00"
-    },
-    {
-      "id": 5803,
-      "title": "Levi's Embroidered Badge Vintage Relaxed Graphic T-Shirt",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/shirts/embroidered-badge-vintage-relaxed-graphic-t-shirt/p/873730176",
-      "discount_pct": 50,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_87373-0176_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$14.98",
-      "orig_price": "$30.00",
-      "created_at": "2026-12-20T20:30:08.381785+00:00"
-    },
-    {
-      "id": 5802,
-      "title": "Levi's Original Garment Dye T-Shirt",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/shirts/basic-t-shirts/levis-original-garment-dye-t-shirt/p/005GX0021",
-      "discount_pct": 50,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_005GX-0021_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$14.98",
-      "orig_price": "$30.00",
-      "created_at": "2026-12-20T20:30:03.09136+00:00"
-    },
-    {
-      "id": 5801,
-      "title": "PUMA Rebound V6 Low Lace Up  Mens Size 13 M Sneakers Casual Shoes 39232802",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407307021919",
-      "discount_pct": 54,
-      "image_url": "https://i.ebayimg.com/images/g/3WMAAeSwAd5rBuRi/s-l1600.jpg",
-      "price": "$29.95",
-      "orig_price": "$65.00",
-      "created_at": "2026-12-20T20:29:57.798299+00:00"
-    },
-    {
-      "id": 5799,
-      "title": "PUMA Inverse Light Beam Lace Up  Womens Green Sneakers Casual Shoes 40528801",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407303061905",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/rTgAAeSwJUpq-aKa/s-l1600.jpg",
-      "price": "$39.95",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-20T20:29:45.762676+00:00"
-    },
-    {
-      "id": 5797,
-      "title": "Levi's Relaxed Trucker Jacket",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/outerwear/jean-jackets/relaxed-trucker-jacket/p/A57820123",
-      "discount_pct": 60,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_A5782-0123_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$35.98",
-      "orig_price": "$89.95",
-      "created_at": "2026-12-20T20:29:35.286349+00:00"
     }
   ]
 }
