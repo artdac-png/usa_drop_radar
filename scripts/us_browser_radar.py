@@ -15,7 +15,7 @@ import time
 from collections import Counter
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, urlencode, urlparse, urlunparse
 
 import aiohttp
 from playwright.async_api import async_playwright
@@ -41,6 +41,7 @@ BROWSER_MAX_PER_STORE = int(os.getenv("BROWSER_MAX_PER_STORE", "8"))
 BROWSER_MAX_PER_BRAND = int(os.getenv("BROWSER_MAX_PER_BRAND", "10"))
 ADMIN_USER_ID = int(os.getenv("ADMIN_USER_ID", "0") or "0")
 TALL_MAX_PRICE_USD = float(os.getenv("TALL_MAX_PRICE_USD", "50"))
+TALL_ONLY_BLACK = os.getenv("TALL_ONLY_BLACK", "1") == "1"
 
 if not all([BOT_TOKEN, CHANNEL_ID, SUPABASE_URL, SUPABASE_KEY]):
     logger.warning("⚠️ Не заданы секреты BOT_TOKEN / CHANNEL_ID / SUPABASE_URL / SUPABASE_KEY. Пропускаю запуск.")
@@ -149,23 +150,9 @@ TARGETS = [
 ]
 
 # Personal Men's Tall athletic pants targets (DM only to ADMIN_USER_ID, never posted to public channel)
+# Gap Factory has no Men's Tall size grid for pants/joggers; Old Navy & Gap both support Fit=Tall (vid=2)
+# and every candidate is PDP-verified for real in-stock M Tall / L Tall before sending.
 TALL_BROWSER_TARGETS = [
-    {
-        "store": "OldNavy.com",
-        "prefix": "tall_oldnavy",
-        "brand_prefix": "Old Navy",
-        "promo_key": "oldnavy",
-        "url": "https://oldnavy.gap.com/shop/mens-tall-jogger-pants",
-        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
-    },
-    {
-        "store": "OldNavy.com",
-        "prefix": "tall_oldnavy",
-        "brand_prefix": "Old Navy",
-        "promo_key": "oldnavy",
-        "url": "https://oldnavy.gap.com/shop/mens-tall-sweatpants-0aaz11c",
-        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
-    },
     {
         "store": "Gap.com",
         "prefix": "tall_gap",
@@ -175,19 +162,11 @@ TALL_BROWSER_TARGETS = [
         "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
     {
-        "store": "GapFactory.com",
-        "prefix": "tall_gapfactory",
-        "brand_prefix": "Gap Factory",
-        "promo_key": "gapfactory",
-        "url": "https://www.gapfactory.com/shop/tall-jogger-1aaz03a",
-        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
-    },
-    {
-        "store": "GapFactory.com",
-        "prefix": "tall_gapfactory",
-        "brand_prefix": "Gap Factory",
-        "promo_key": "gapfactory",
-        "url": "https://www.gapfactory.com/browse/men/pants/joggers-and-sweats?cid=1041793&style=1089179",
+        "store": "OldNavy.com",
+        "prefix": "tall_oldnavy",
+        "brand_prefix": "Old Navy",
+        "promo_key": "oldnavy",
+        "url": "https://oldnavy.gap.com/browse/men/tall/pants?cid=3056000&style=3056024",
         "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
 ]
@@ -1195,6 +1174,174 @@ async def _launch_camoufox_context(proxy_cfg: dict | None):
     return None, None
 
 
+def _with_gap_tall_vid(url: str) -> str:
+    """Ensure Gap / Old Navy PDP URL has vid=2 so the Tall fit tab opens by default."""
+    try:
+        u = urlparse(url)
+        if "product.do" not in (u.path or "").lower():
+            return url
+        qs = parse_qs(u.query, keep_blank_values=True)
+        qs["vid"] = ["2"]
+        new_query = urlencode([(k, v) for k, vals in qs.items() for v in vals])
+        return urlunparse((u.scheme, u.netloc, u.path, u.params, new_query, u.fragment))
+    except Exception:
+        return url
+
+
+EXTRACT_GAPINC_TALL_SIZES_JS = """
+() => {
+  const tallInput = document.querySelector("input#pdp_variant_TALL, input[id='pdp_variant_TALL']");
+  const hasTall = !!tallInput;
+  const tallChecked = !!(tallInput && tallInput.checked);
+
+  const blackRe = /\\b(black|blk|noir|onyx|jet|caviar|blackout)\\b/i;
+
+  // Detect currently selected color name
+  let selectedColor = "";
+  const checkedColorInp = document.querySelector("input[type='radio'][name*='color' i]:checked, input[type='radio'][aria-label*='color' i]:checked");
+  if (checkedColorInp) {
+    selectedColor = (checkedColorInp.getAttribute("aria-label") || checkedColorInp.value || "").trim();
+  }
+  if (!selectedColor) {
+    const colorEl = document.querySelector("[data-testid*='swatch-label' i], [class*='swatch-label' i], [data-testid*='color-name' i], [class*='color-name' i]");
+    if (colorEl) selectedColor = (colorEl.innerText || "").replace(/^color[:\\s]*/i, "").trim();
+  }
+  if (!selectedColor) {
+    const bodyTxt = (document.body ? document.body.innerText : "") || "";
+    const m = bodyTxt.match(/Color:\\s*([^\\n]{2,45})/i);
+    if (m) selectedColor = m[1].trim();
+  }
+  const isBlack = blackRe.test(selectedColor);
+
+  const checkSize = (code) => {
+    const inp = document.getElementById("pdp_buybox_dimension_" + code);
+    if (!inp) return { exists: false, inStock: false };
+    const aria = (inp.getAttribute("aria-label") || "").toLowerCase();
+    const disabled = !!inp.disabled || inp.getAttribute("aria-disabled") === "true";
+    const oosAria = aria.includes("out of stock") || aria.includes("unavailable") || aria.includes("sold out");
+    const lbl = document.querySelector('label[for="pdp_buybox_dimension_' + code + '"]');
+    const lblCls = lbl ? (lbl.className || "") : "";
+    const lblDis = lbl ? (lbl.getAttribute("aria-disabled") === "true") : false;
+    const lblOos = lblCls.includes("fds_selector__label--unavailable") || !!(lbl && lbl.querySelector('[data-testid="selector-swatch-slash"], .fds_selector__slash'));
+    return {
+      exists: true,
+      inStock: !disabled && !oosAria && !lblDis && !lblOos,
+    };
+  };
+
+  const bcEl = document.querySelector("nav[aria-label*='breadcrumb' i], [class*='breadcrumb' i], [data-testid*='breadcrumb' i]");
+  const breadcrumb = bcEl ? (bcEl.innerText || "").replace(/\\s+/g, " ").trim() : "";
+  const h1El = document.querySelector("h1");
+  const h1 = h1El ? (h1El.innerText || "").replace(/\\s+/g, " ").trim() : "";
+
+  return {
+    hasTall,
+    tallChecked,
+    selectedColor,
+    isBlack,
+    breadcrumb,
+    h1,
+    m: checkSize("M"),
+    l: checkSize("L"),
+    finalUrl: location.href,
+  };
+}
+"""
+
+
+SELECT_GAPINC_BLACK_SWATCH_JS = """
+() => {
+  const blackRe = /\\b(black|blk|noir|onyx|jet|caviar|blackout)\\b/i;
+  const candidates = document.querySelectorAll(
+    "input[type='radio'][name*='color' i], input[type='radio'][aria-label], button[aria-label], label[aria-label], [class*='swatch' i] img[alt]"
+  );
+  for (const el of candidates) {
+    const tag = el.tagName.toLowerCase();
+    const lbl = (el.getAttribute("aria-label") || el.getAttribute("alt") || el.getAttribute("title") || "").trim();
+    if (!lbl || !blackRe.test(lbl)) continue;
+    // Skip size/fit inputs
+    if (/^(?:size|fit)\\b/i.test(lbl) || (el.id && (el.id.startsWith("pdp_buybox_dimension_") || el.id.startsWith("pdp_variant_")))) continue;
+    if (tag === "input" && el.id) {
+      const pairLbl = document.querySelector('label[for="' + el.id + '"]');
+      if (pairLbl) { pairLbl.click(); return lbl; }
+    }
+    const target = tag === "img" ? (el.closest("button, label, a") || el) : el;
+    target.click();
+    return lbl;
+  }
+  return "";
+}
+"""
+
+
+async def verify_gapinc_tall_pdp(page, url: str) -> dict:
+    """
+    Open a Gap / Old Navy product page with vid=2 and verify that:
+      1) Product breadcrumb/title is NOT pajamas/sleepwear/loungewear/jeans/chinos;
+      2) If TALL_ONLY_BLACK is enabled, a Black colorway exists and is selected;
+      3) Fit=Tall (#pdp_variant_TALL) actually exists on the PDP;
+      4) Under Tall, M Tall and/or L Tall is actually present and in stock.
+    """
+    tall_url = _with_gap_tall_vid(url)
+    try:
+        resp = await page.goto(tall_url, wait_until="domcontentloaded", timeout=20000)
+        if not resp or resp.status in (404, 410, 403, 429):
+            return {"has_tall": False, "sizes": [], "url": tall_url, "reason": f"HTTP {resp.status if resp else 0}"}
+        try:
+            await page.wait_for_selector("input#pdp_variant_TALL, input[id^='pdp_buybox_dimension_']", timeout=8000)
+        except Exception:
+            pass
+        await page.wait_for_timeout(1200)
+
+        info = await page.evaluate(EXTRACT_GAPINC_TALL_SIZES_JS)
+        pdp_meta_text = f"{info.get('breadcrumb') or ''} {info.get('h1') or ''}".strip()
+        if pdp_meta_text and bot_main.TALL_PANTS_EXCLUDE_RE.search(pdp_meta_text):
+            return {"has_tall": False, "sizes": [], "url": tall_url, "reason": "excluded category (pajama/lounge/non-athletic)"}
+        if not info.get("hasTall"):
+            return {"has_tall": False, "sizes": [], "url": tall_url, "reason": "no Tall fit"}
+
+        # If Black-only filter is active and current swatch isn't Black, switch to Black swatch on PDP
+        if TALL_ONLY_BLACK and not info.get("isBlack"):
+            clicked_lbl = await page.evaluate(SELECT_GAPINC_BLACK_SWATCH_JS)
+            if not clicked_lbl:
+                return {"has_tall": False, "sizes": [], "url": tall_url, "reason": "no Black colorway"}
+            await page.wait_for_timeout(1400)
+            info = await page.evaluate(EXTRACT_GAPINC_TALL_SIZES_JS)
+            if not info.get("isBlack"):
+                return {"has_tall": False, "sizes": [], "url": tall_url, "reason": "Black swatch not active"}
+            if not info.get("hasTall"):
+                return {"has_tall": False, "sizes": [], "url": tall_url, "reason": "no Tall fit in Black"}
+
+        # If Tall wasn't pre-selected via vid=2 (or reset on color switch), click the Tall label and re-read sizes
+        if not info.get("tallChecked"):
+            try:
+                tall_lbl = page.locator("label[for='pdp_variant_TALL']").first
+                if await tall_lbl.count() > 0:
+                    await tall_lbl.click(timeout=4000)
+                    await page.wait_for_timeout(1400)
+                    info = await page.evaluate(EXTRACT_GAPINC_TALL_SIZES_JS)
+            except Exception:
+                pass
+            if not info.get("tallChecked"):
+                return {"has_tall": False, "sizes": [], "url": tall_url, "reason": "Tall tab not selectable"}
+
+        sizes: list[str] = []
+        if info.get("m", {}).get("inStock"):
+            sizes.append("M Tall")
+        if info.get("l", {}).get("inStock"):
+            sizes.append("L Tall")
+
+        return {
+            "has_tall": True,
+            "sizes": sizes,
+            "color": info.get("selectedColor") or "",
+            "url": _with_gap_tall_vid(info.get("finalUrl") or tall_url),
+            "reason": "ok" if sizes else "M/L Tall OOS",
+        }
+    except Exception as e:
+        return {"has_tall": False, "sizes": [], "url": tall_url, "reason": str(e)[:60]}
+
+
 async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | None = None) -> list[dict]:
     found_deals: list[dict] = []
     tall_raw: list[dict] = []
@@ -1494,6 +1641,61 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
                 est_months,
             )
 
+        # Stage 1D: Verify real Fit=Tall + in-stock M Tall / L Tall on Gap / Old Navy PDPs
+        if tall_out is not None and tall_raw:
+            tall_candidates: list[dict] = []
+            seen_tall_norm: set[str] = set()
+            for d in tall_raw:
+                vp = verified_by_store.get(d.get("promo_key", ""))
+                if vp:
+                    d["promo"] = vp
+                    final_val = round(d["cur_val"] * (1.0 - vp["pct"] / 100.0), 2)
+                    d["final_price"] = f"${final_val:.2f}"
+                    d["eval_price"] = d["final_price"]
+                    if d.get("orig_val") and d["orig_val"] > final_val:
+                        d["discount_pct"] = int(round((d["orig_val"] - final_val) / d["orig_val"] * 100))
+                    elif not d.get("discount_pct") or vp["pct"] > d["discount_pct"]:
+                        d["discount_pct"] = vp["pct"]
+                eff_usd = float((d.get("eval_price") or d.get("price") or "$999").replace("$", ""))
+                if eff_usd > TALL_MAX_PRICE_USD:
+                    continue
+                if not bot_main.is_tall_athletic_pants(d.get("title") or "", d.get("url") or ""):
+                    continue
+                norm_u = bot_main.normalize_url_for_dedup(d.get("url") or "")
+                if not norm_u or norm_u in seen_tall_norm:
+                    continue
+                seen_tall_norm.add(norm_u)
+                d["eff_usd"] = eff_usd
+                tall_candidates.append(d)
+
+            tall_candidates.sort(key=lambda x: float(x.get("eff_usd") or 999))
+            checked_tall = 0
+            rejected_tall = 0
+            for d in tall_candidates[:18]:
+                if len(tall_out) >= 10:
+                    break
+                checked_tall += 1
+                vres = await verify_gapinc_tall_pdp(page, d["url"])
+                if vres.get("has_tall") and vres.get("sizes"):
+                    d["confirmed_sizes"] = vres["sizes"]
+                    d["url"] = vres["url"]
+                    tall_out.append(d)
+                else:
+                    rejected_tall += 1
+                    logger.info(
+                        "⏭️ [TALL] %s пропущен (%s): %s",
+                        d.get("store"),
+                        vres.get("reason") or "no M/L Tall",
+                        (d.get("title") or "")[:55],
+                    )
+            logger.info(
+                "📏 Tall PDP Verify (Gap/Old Navy): кандидатов %d | проверено %d -> ✅ M/L Tall в наличии: %d | ❌ отсеяно: %d",
+                len(tall_candidates),
+                checked_tall,
+                len(tall_out),
+                rejected_tall,
+            )
+
         await browser.close()
 
     # Apply cart-verified promos & filter by MIN_DISCOUNT_PCT
@@ -1512,26 +1714,6 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
         if d.get("discount_pct") is not None and d["discount_pct"] < bot_main.MIN_DISCOUNT_PCT:
             continue
         final_deals.append(d)
-
-    if tall_out is not None and tall_raw:
-        for d in tall_raw:
-            vp = verified_by_store.get(d.get("promo_key", ""))
-            if vp:
-                d["promo"] = vp
-                final_val = round(d["cur_val"] * (1.0 - vp["pct"] / 100.0), 2)
-                d["final_price"] = f"${final_val:.2f}"
-                d["eval_price"] = d["final_price"]
-                if d.get("orig_val") and d["orig_val"] > final_val:
-                    d["discount_pct"] = int(round((d["orig_val"] - final_val) / d["orig_val"] * 100))
-                elif not d.get("discount_pct") or vp["pct"] > d["discount_pct"]:
-                    d["discount_pct"] = vp["pct"]
-            eff_usd = float((d.get("eval_price") or d.get("price") or "$999").replace("$", ""))
-            if eff_usd > TALL_MAX_PRICE_USD:
-                continue
-            if not bot_main.is_tall_athletic_pants(d.get("title") or "", d.get("url") or ""):
-                continue
-            d["eff_usd"] = eff_usd
-            tall_out.append(d)
 
     return final_deals
 
@@ -1701,14 +1883,22 @@ async def run() -> None:
                 brand_posted[br_key] += 1
                 await asyncio.sleep(3.2)
 
-        # Send personal Tall athletic pants (Gap / Gap Factory / Old Navy) directly to ADMIN_USER_ID DM
+        # Send personal Tall athletic pants (Gap / Old Navy, PDP-verified M Tall / L Tall) directly to ADMIN_USER_ID DM
         tall_sent = 0
         if ADMIN_USER_ID > 0 and tall_deals:
-            tall_deals.sort(key=lambda x: float(x.get("eff_usd") or 999))
+            tall_deals.sort(
+                key=lambda x: (
+                    0 if "M Tall" in (x.get("confirmed_sizes") or []) else 1,
+                    float(x.get("eff_usd") or 999),
+                )
+            )
             seen_tall_urls: set[str] = set()
             for td in tall_deals:
                 if tall_sent >= 8:
                     break
+                confirmed_sizes = td.get("confirmed_sizes") or []
+                if not confirmed_sizes:
+                    continue
                 norm_u = bot_main.normalize_url_for_dedup(td.get("url") or "")
                 if not norm_u or norm_u in seen_tall_urls:
                     continue
@@ -1740,16 +1930,23 @@ async def run() -> None:
                     disc_s = f", <b>-{disc_t}%</b>" if disc_t else ""
                     price_block += f" (было <s>{html.escape(td['orig_price'])}</s>{disc_s})"
 
+                has_m_tall = "M Tall" in confirmed_sizes
+                header = (
+                    "🔥 <b>M TALL В НАЛИЧИИ — СПОРТИВНЫЕ ШТАНЫ</b>"
+                    if has_m_tall
+                    else "📏 <b>L TALL В НАЛИЧИИ — СПОРТИВНЫЕ ШТАНЫ</b>"
+                )
+                sizes_str = ", ".join(confirmed_sizes)
                 dm_text = (
-                    f"📏 <b>TALL-ШТАНЫ (M Tall / L Tall)</b>\n\n"
+                    f"{header}\n\n"
                     f"🏷 <b>{html.escape(td['brand'])}</b> — {html.escape(td['title'])}\n"
                     f"🏪 <b>Магазин:</b> {html.escape(td['store'])}\n"
                     f"{price_block}\n"
-                    f"📏 <b>Размер:</b> Tall (выбери M Tall / L Tall на странице)"
+                    f"✅ <b>В наличии:</b> {html.escape(sizes_str)}"
                 )
                 dm_kb = {
                     "inline_keyboard": [
-                        [{"text": "🛒 Открыть на сайте", "url": td["url"]}],
+                        [{"text": "🛒 Открыть на сайте (Tall)", "url": td["url"]}],
                         [{"text": "➕ Отслеживать (M Tall, L Tall)", "callback_data": "tall_track"}],
                     ]
                 }
