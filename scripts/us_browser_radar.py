@@ -106,7 +106,7 @@ TARGETS = [
         "prefix": "armaniexchange",
         "brand_prefix": "Armani Exchange",
         "promo_key": "armani exchange",
-        "url": "https://www.armaniexchange.com/us/sale",
+        "url": "https://www.armani.com/en-us/armani-exchange/public-sale/",
         "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
     },
     {
@@ -122,7 +122,7 @@ TARGETS = [
         "prefix": "coachoutlet",
         "brand_prefix": "Coach",
         "promo_key": "coachoutlet",
-        "url": "https://www.coachoutlet.com/shop/clearance/view-all?srule=price-low-to-high",
+        "url": "https://www.coach.com/shop/outlet/clearance/view-all?srule=price-low-to-high",
         "wait_selector": "[data-qa='product-tile'], .product-tile, [class*='product-card'], article",
     },
     {
@@ -205,9 +205,11 @@ TALL_BROWSER_TARGETS = [
     },
 ]
 
-# Smart Camoufox + US_PROXY_URL mode (hard cap 12 MB/run; images/fonts/media & trackers aborted -> ~0.3-0.5 MB/site).
-# Priority official sites known to geo/bot-block GitHub Actions Azure IPs; Stage 1A blocked sites also auto-fallback here.
-PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "12"))
+# Smart Camoufox + US_PROXY_URL mode (~3-4 MB/run -> 5 GB lasts 10-14+ months at 4 runs/day!).
+# Empirical test (run 50684997663) proved Camoufox unlocks CalvinKlein.us (32 cards), MichaelKors.com (36 cards),
+# HugoBoss.com (23 cards), CoachOutlet.com (16 cards), while Joe's NB / NB / Adidas / UA / Lacoste / UGG / Timberland /
+# Columbia / KateSpade return 0 cards or 403 even via Camoufox -> NEVER burn proxy MBs on those!
+PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "8"))
 PROXY_BLOCKED_DOMAINS: tuple[str, ...] = (
     "google-analytics.com", "googletagmanager.com", "doubleclick.net", "googlesyndication.com",
     "facebook.net", "facebook.com/tr", "connect.facebook.net", "analytics.tiktok.com",
@@ -218,48 +220,11 @@ PROXY_BLOCKED_DOMAINS: tuple[str, ...] = (
     "youtube.com", "ytimg.com", "vimeo.com", "quantummetric.com", "fullstory.com",
     "contentsquare.net", "medallia.com", "onetrust.com", "cookielaw.org",
 )
-PROXY_TARGETS: list[dict] = [
-    {
-        "store": "JoesNewBalanceOutlet",
-        "prefix": "joesnb",
-        "brand_prefix": "New Balance",
-        "promo_key": "new balance",
-        "url": "https://www.joesnewbalanceoutlet.com/men/shoes/lifestyle/?srule=price-low-to-high",
-        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/pd/']",
-    },
-    {
-        "store": "JoesNewBalanceOutlet",
-        "prefix": "joesnb",
-        "brand_prefix": "New Balance",
-        "promo_key": "new balance",
-        "url": "https://www.joesnewbalanceoutlet.com/women/shoes/lifestyle/?srule=price-low-to-high",
-        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/pd/']",
-    },
-    {
-        "store": "NewBalance.com",
-        "prefix": "newbalance",
-        "brand_prefix": "New Balance",
-        "promo_key": "new balance",
-        "url": "https://www.newbalance.com/sale/?srule=price-low-to-high",
-        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/pd/']",
-    },
-    {
-        "store": "Adidas.com",
-        "prefix": "adidas",
-        "brand_prefix": "adidas",
-        "promo_key": "adidas",
-        "url": "https://www.adidas.com/us/men-sale?sort=price-low-to-high",
-        "wait_selector": "[data-auto-id='product-card'], [data-testid*='product-card'], article",
-    },
-    {
-        "store": "Adidas.com",
-        "prefix": "adidas",
-        "brand_prefix": "adidas",
-        "promo_key": "adidas",
-        "url": "https://www.adidas.com/us/women-sale?sort=price-low-to-high",
-        "wait_selector": "[data-auto-id='product-card'], [data-testid*='product-card'], article",
-    },
-]
+# Only allow Stage 1B Camoufox proxy retry for official stores proven to yield live cards via Camoufox
+PROXY_ALLOW_RETRY_PREFIXES: set[str] = {
+    "calvinklein", "michaelkors", "hugoboss", "coachoutlet", "armaniexchange",
+}
+PROXY_TARGETS: list[dict] = []
 
 STORE_PROMO_CONFIG = {
     "calvin klein": {"cf": "calvinklein.us", "cart": "https://www.calvinklein.us/en/cart"},
@@ -357,8 +322,23 @@ EXTRACT_CARDS_JS = """
     if (/\\/category\\/|\\/collections?\\//i.test(href) && !isProductHref(href)) continue;
     const text = (card.innerText || "").replace(/\\s+/g, " ").trim();
     if (!text || text.length < 6 || text.startsWith("Shop on eBay")) continue;
-    const prices = text.match(/\\$\\d+(?:\\.\\d{2})?/g) || [];
+    // Strip bundle/shipping threshold dollar amounts (e.g. "2 for $100", "orders $75+", "spend $100") before reading prices
+    const priceText = text.replace(
+      /(?:\\b\\d+\\s+for\\s+|free\\s+ship(?:ping)?[^$]{0,25}|(?:orders?|spend|over|above|min(?:imum)?|save|up\\s+to)\\s+(?:of\\s+)?)\\$\\d+(?:\\.\\d{2})?\\+?/ig,
+      " "
+    );
+    const prices = priceText.match(/\\$\\d+(?:\\.\\d{2})?/g) || [];
     if (!prices.length) continue;
+    const titleNode = card.querySelector(
+      "[class*='product-name' i], [class*='product-title' i], [class*='pdp-link' i] a, [data-testid*='product-title' i], [data-testid*='product-name' i], [data-qa*='product-name' i], h2, h3, h4"
+    );
+    const rawDomTitle = (
+      (titleNode && titleNode.innerText) ||
+      a.getAttribute("title") ||
+      a.getAttribute("aria-label") ||
+      ""
+    ).replace(/\\s+/g, " ").trim();
+    const domTitle = (rawDomTitle.length >= 4 && rawDomTitle.length <= 140 && !/^\\$?\\d/.test(rawDomTitle)) ? rawDomTitle : "";
     const isGoodImg = (u) => {
       if (!u) return false;
       const s = String(u).trim();
@@ -410,6 +390,7 @@ EXTRACT_CARDS_JS = """
     results.push({
       url: href,
       text: text.slice(0, 300),
+      domTitle: domTitle,
       prices: prices.slice(0, 4),
       pct: pctMatch ? parseInt(pctMatch[1], 10) : null,
       image: imgSrc,
@@ -496,21 +477,48 @@ def extract_extra_promo(text: str | None) -> dict | None:
     return None
 
 
-def clean_card_title(raw_text: str, brand_prefix: str | None) -> str:
-    clean_t = re.sub(r"\$\d+(?:\.\d{2})?.*", "", raw_text).strip(" -|•")
-    if len(clean_t) < 5:
-        clean_t = raw_text[:100]
-    # Remove noisy UI badges like "+9", "Selling fast", "Matching set", "2 COLORS", "NEW", "BESTSELLER"
-    for _ in range(3):
-        updated = re.sub(
-            r"^(?:\+\d+\s+|\d+\s+colors?|selling\s+fast|matching\s+set|top\s+rated|just\s+dropped|new(?:\s+arrival)?|best\s*sell(?:er|ing)|online\s+exclusive|limited\s+edition|member\s+exclusive|quick\s+view|extra\s+\d+%[^|•]+)\b[\s\-|•]*",
-            "",
-            clean_t,
-            flags=re.IGNORECASE,
-        ).strip(" -|•")
-        if updated == clean_t:
+_CARD_NOISE_PREFIX_RE = re.compile(
+    r"^(?:"
+    r"new\s+to\s+sale|to\s+sale|further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)"
+    r"|shop\s+now|final\s+sale|clearance|limited[\s-]?time|just\s+in|trending|sponsored"
+    r"|selling\s+fast|matching\s+set|top\s+rated|just\s+dropped|new(?:\s+arrival)?|best\s*sell(?:er|ing)"
+    r"|online\s+exclusive|limited\s+edition|member\s+exclusive|extra\s+\d+%[^|•]+"
+    r"|save\s+\d+%|select\s+colors?|\+\s*\d+\s*(?:colors?|more)?"
+    r"|\d+\s+colors?|(?:[1-9]\s+){2,8}[1-9]"
+    r")\b[\s\-|•,:]*",
+    re.IGNORECASE,
+)
+
+
+def _strip_card_ui_noise(text: str) -> str:
+    s = re.sub(r"\$\d+(?:\.\d{2})?.*", "", text or "").strip(" -|•,:")
+    # Strip repeated inline promo/CTA buttons anywhere in the title string
+    s = re.sub(
+        r"\b(?:further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)|new\s+to\s+sale)\b",
+        " ",
+        s,
+        flags=re.IGNORECASE,
+    )
+    s = re.sub(r"\+\s*\d+\s*(?:colors?|more)\b", " ", s, flags=re.IGNORECASE)
+    s = re.sub(r"(?:^|\s)\+\s*\d+(?=\s|$)", " ", s)
+    s = re.sub(r"\s+", " ", s).strip(" -|•,:")
+    for _ in range(6):
+        updated = _CARD_NOISE_PREFIX_RE.sub("", s).strip(" -|•,:")
+        if updated == s:
             break
-        clean_t = updated
+        s = updated
+    return s
+
+
+def clean_card_title(raw_text: str, brand_prefix: str | None, dom_title: str | None = None) -> str:
+    clean_t = _strip_card_ui_noise(dom_title or "") if dom_title else ""
+    if len(clean_t) < 5 or (brand_prefix and clean_t.lower() == brand_prefix.lower()):
+        clean_t = _strip_card_ui_noise(raw_text)
+    if len(clean_t) < 5:
+        clean_t = _strip_card_ui_noise(raw_text[:120])
+    # Reject cards whose title collapsed to just the brand name with no actual product name
+    if brand_prefix and re.sub(r"[^a-z0-9]+", "", clean_t.lower()) == re.sub(r"[^a-z0-9]+", "", brand_prefix.lower()):
+        return ""
     if brand_prefix and brand_prefix.lower() not in clean_t.lower():
         clean_t = f"{brand_prefix} {clean_t}"
     return clean_t[:140]
@@ -960,7 +968,9 @@ async def _scan_target_list(
                 elif not disc and card_promo and card_promo.get("pct"):
                     disc = card_promo["pct"]
 
-                clean_t = clean_card_title(c["text"], target.get("brand_prefix"))
+                clean_t = clean_card_title(c["text"], target.get("brand_prefix"), dom_title=c.get("domTitle"))
+                if not clean_t:
+                    continue
                 url_slug = (c.get("url") or "").replace("-", " ").replace("/", " ")
                 if bot_main.STOP_WORDS_REGEX.search(clean_t) or bot_main.STOP_WORDS_REGEX.search(url_slug):
                     continue
@@ -1003,6 +1013,11 @@ async def _scan_target_list(
         except Exception as e:
             logger.warning("⚠️ Ошибка %s: %s", store, e)
             failed_targets.append(target)
+            # Reset page state so SSL/redirect errors never domino-interrupt subsequent targets (incl. Tall radar)
+            try:
+                await page.goto("about:blank", wait_until="domcontentloaded", timeout=5000)
+            except Exception:
+                pass
     return failed_targets
 
 
@@ -1489,24 +1504,24 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
         if tall_out is not None and ADMIN_USER_ID > 0:
             await _scan_target_list(page, TALL_BROWSER_TARGETS, db_promos, tall_raw, store_samples, store_banner_promos, tag="[TALL] ")
 
-        # Stage 1B: Smart Camoufox + US_PROXY_URL (priority official NB/Adidas outlets + ONLY Stage 1A blocked official brands)
+        # Stage 1B: Smart Camoufox + US_PROXY_URL — ONLY proven high-yield official brands that failed Stage 1A
         proxy_ctx = None
         proxy_page = None
         proxy_queue: list[dict] = []
         seen_proxy_urls: set[str] = set()
-        # Priority #1: Super-core UA brand sites that failed free (e.g. CalvinKlein.us)
+        # Priority #1: Super-core UA brand sites (CalvinKlein.us)
         for t in failed_free_targets:
-            if t.get("promo_key") in ("calvin klein", "nike", "levis") and t["url"] not in seen_proxy_urls:
+            if t.get("prefix") in PROXY_ALLOW_RETRY_PREFIXES and t.get("promo_key") in ("calvin klein", "nike", "levis") and t["url"] not in seen_proxy_urls:
                 proxy_queue.append(t)
                 seen_proxy_urls.add(t["url"])
-        # Priority #2: Dedicated official US outlets blocked on Azure IPs (Joe's NB Lifestyle, NewBalance.com, Adidas.com)
+        # Priority #2: Dedicated PROXY_TARGETS (if any)
         for t in PROXY_TARGETS:
             if t["url"] not in seen_proxy_urls:
                 proxy_queue.append(t)
                 seen_proxy_urls.add(t["url"])
-        # Priority #3: Remaining official brand targets that got 403 / 0 cards in Stage 1A (skip Puma if open)
+        # Priority #3: Proven Camoufox-unlocked official sites (MichaelKors, HugoBoss, CoachOutlet, ArmaniExchange)
         for t in failed_free_targets:
-            if t["url"] not in seen_proxy_urls and t.get("promo_key") != "puma":
+            if t.get("prefix") in PROXY_ALLOW_RETRY_PREFIXES and t["url"] not in seen_proxy_urls:
                 proxy_queue.append(t)
                 seen_proxy_urls.add(t["url"])
 
@@ -1523,9 +1538,9 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
                 await route.continue_()
 
             logger.info(
-                "🛡️ Умный прокси (Camoufox + US_PROXY_URL): %d целей (приоритет NB/Adidas + %d заблокированных из Stage 1A; лимит %.0f МБ, медиа/трекеры отключены)",
+                "🛡️ Умный прокси (Camoufox + US_PROXY_URL): %d проверенных целей (%s; лимит %.0f МБ, медиа/трекеры отключены)",
                 len(proxy_queue),
-                len([t for t in failed_free_targets if t.get("promo_key") != "puma"]),
+                ", ".join(t["store"] for t in proxy_queue),
                 PROXY_MAX_MB_PER_RUN,
             )
             cf_1b_cm = None

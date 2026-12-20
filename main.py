@@ -3575,7 +3575,7 @@ async def cmd_resale(message: types.Message, state: FSMContext):
         f"• Порог «супер-акций» (&gt;${RESALE_EXPENSIVE_GATE_USD:.0f}): только скидки ≥55% или хитовые модели ≥40%\n"
         f"• Приоритет размеров обуви: <b>US 8–15</b> (подсветка <b>🎯 US {esc(USER_SHOE_SIZE_US)}</b> и <b>👟 Big Size 13–15</b>)\n"
         f"• Сумки/рюкзаки до <b>$148</b> + брендовые кепки/шапки (Boss/Lacoste/Armani/CK/Nike) до <b>$24</b>\n"
-        f"• Прокси (5 ГБ): <b>умный Camoufox-режим (до 12 МБ/прогон)</b> — только для Joe's NB / NB / Adidas и заблокированных офф. сайтов (Rakuten выкл)\n"
+        f"• Прокси (5 ГБ): <b>умный Camoufox-режим (~3–4 МБ/прогон, лимит 8 МБ)</b> — только для проверенных Calvin Klein / Michael Kors / Hugo Boss / Coach / Armani (Rakuten выкл)\n"
         f"• Авто-проверка цен в UA (Serper): <b>{used_today}/{UA_PRICE_CHECK_DAILY_LIMIT}</b> сегодня\n"
         f"• Прямые источники: <b>{len(SHOPIFY_SALE_STORES)}</b> ShopSimon/Shoebacca-коллекций, <b>{len(EBAY_OFFICIAL_SELLERS)}</b> eBay-аутлетов, Nike, Levi's, 6pm, Zappos, Serper, Slickdeals/Reddit\n\n"
         "Запустить полный скан прямо сейчас: <code>/resale scan</code>",
