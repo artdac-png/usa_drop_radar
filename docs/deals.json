@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-20T22:24:27.144961+00:00",
-  "count": 90,
+  "count": 87,
   "promos": [
     {
       "brand": "Lacoste",
@@ -36,7 +36,7 @@
   "deals": [
     {
       "id": 5936,
-      "title": "Crocs Crocs Classic 2.0 Sandals",
+      "title": "Crocs Classic 2.0 Sandals",
       "brand": "Crocs",
       "url": "https://www.6pm.com/p/crocs-crocs-classic-2-0-sandals-dragon-fruit/product/9929309/color/144507",
       "discount_pct": 70,
@@ -234,7 +234,7 @@
     },
     {
       "id": 5918,
-      "title": "Women's Levi's Premium Premium 501 Crop Jeans",
+      "title": "Women's Levi's Premium 501 Crop Jeans",
       "brand": "Levi's",
       "url": "https://shop.simon.com/search?q=Women%27s+Levi%27s+Premium+Premium+501+Crop+Jeans",
       "discount_pct": 59,
@@ -432,7 +432,7 @@
     },
     {
       "id": 5900,
-      "title": "FURTHER REDUCED FURTHER REDUCED ADD TO BAG MICHAEL KORS Nolita Medium Nubuck Shoulder Bag Was",
+      "title": "Michael Kors Nolita Medium Nubuck Shoulder Bag",
       "brand": "Michael Kors",
       "url": "https://www.michaelkors.com/nolita-medium-nubuck-shoulder-bag/30F5GY5M2L.html?astc=true&dwvar_30F5GY5M2L_color=3740&priceStatusType=md",
       "discount_pct": 68,
@@ -442,59 +442,26 @@
       "created_at": "2026-12-20T21:59:18.640552+00:00"
     },
     {
-      "id": 5898,
-      "title": "Calvin Klein to Sale + 1 color Icon Cotton Stretch Sleep Joggers",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/underwear/men/sleepwear/icon-cotton-stretch-sleep-joggers/NM2851-4OF.html?journey=Folder_21121728",
-      "discount_pct": 70,
-      "image_url": null,
-      "price": "$29.50",
-      "orig_price": "$100",
-      "created_at": "2026-12-20T21:59:10.665694+00:00"
-    },
-    {
-      "id": 5897,
-      "title": "Calvin Klein to Sale + 6 colors + 1 Ultra Soft Modal Boxer Brief",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/underwear/men/boxer-briefs/ultra-soft-modal-boxer-brief/NB4198-4NE.html?journey=Tier_0000037",
-      "discount_pct": 84,
-      "image_url": null,
-      "price": "$16.00",
-      "orig_price": "$100",
-      "created_at": "2026-12-20T21:59:04.830282+00:00"
-    },
-    {
       "id": 5896,
-      "title": "Calvin Klein to Sale 1 2 3 4 5 + 3 colors Icon Cotton Stretch Limited Edition Trunk",
+      "title": "Calvin Klein Icon Cotton Stretch Limited Edition Trunk",
       "brand": "Calvin Klein",
       "url": "https://www.calvinklein.us/en/underwear/men/trunks/icon-cotton-stretch-limited-edition-trunk/NB4687-4OQ.html?journey=Folder_0000097",
       "discount_pct": 84,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/NB4687_4OQ_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=webp",
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/NB4687_4OQ_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
       "price": "$16.00",
       "orig_price": "$100",
       "created_at": "2026-12-20T21:58:58.386003+00:00"
     },
     {
       "id": 5895,
-      "title": "Calvin Klein + 8 colors + 3 Graphic Monogram Microfiber Stretch Boxer Brief",
+      "title": "Calvin Klein Graphic Monogram Microfiber Stretch Boxer Brief",
       "brand": "Calvin Klein",
       "url": "https://www.calvinklein.us/en/underwear/men/boxer-briefs/graphic-monogram-microfiber-stretch-boxer-brief/NB4495-4N8.html?journey=Tier_0000010",
       "discount_pct": 87,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/NB4495_4N8_main",
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/NB4495_4N8_main?wid=600&fmt=jpeg",
       "price": "$12.80",
       "orig_price": "$100",
       "created_at": "2026-12-20T21:58:53.35689+00:00"
-    },
-    {
-      "id": 5894,
-      "title": "Calvin Klein + 2 colors Graphic Monogram Swim Bralette",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/apparel/womens-swim/graphic-monogram-swim-bralette/Q61100-UB1.html?journey=Tier_0000010",
-      "discount_pct": 76,
-      "image_url": null,
-      "price": "$23.60",
-      "orig_price": "$100",
-      "created_at": "2026-12-20T21:58:49.048837+00:00"
     },
     {
       "id": 5893,
@@ -542,7 +509,7 @@
     },
     {
       "id": 5887,
-      "title": "PUMA Slipstream Lo Hidden Beast Lace Up Sneakers",
+      "title": "Puma Slipstream Lo Hidden Beast Lace Up Sneakers",
       "brand": "Puma",
       "url": "https://www.shoebacca.com/products/slipstream-lo-hidden-beast-lace-up-sneakers-38839101",
       "discount_pct": 75,
@@ -641,7 +608,7 @@
     },
     {
       "id": 5875,
-      "title": "PUMA Palermo Moda Velvet Dream Lace Up  Womens Size 7.5 M Sneakers Casual Shoes",
+      "title": "Puma Palermo Moda Velvet Dream Lace Up Womens Size 7.5 M Sneakers Casual Shoes",
       "brand": "Puma",
       "url": "https://www.ebay.com/itm/407446551991",
       "discount_pct": 53,
@@ -652,7 +619,7 @@
     },
     {
       "id": 5874,
-      "title": "adidas  Yeezy Knit Rnr Mens Grey Sneakers Casual Shoes IE1663",
+      "title": "adidas Yeezy Knit Rnr Mens Grey Sneakers Casual Shoes IE1663",
       "brand": "Adidas",
       "url": "https://www.ebay.com/itm/407446552119",
       "discount_pct": 81,
@@ -674,7 +641,7 @@
     },
     {
       "id": 5871,
-      "title": "PUMA Palermo Lady Court Lace Up Sneakers",
+      "title": "Puma Palermo Lady Court Lace Up Sneakers",
       "brand": "Puma",
       "url": "https://www.shoebacca.com/products/palermo-lady-court-lace-up-sneakers-39725301",
       "discount_pct": 60,
@@ -696,7 +663,7 @@
     },
     {
       "id": 5869,
-      "title": "PUMA BMW M Motorsport X Extent NITRO Lace Up Sneakers",
+      "title": "Puma BMW M Motorsport X Extent NITRO Lace Up Sneakers",
       "brand": "Puma",
       "url": "https://www.shoebacca.com/products/bmw-mms-extent-nitro-lace-up-sneakers-30770302",
       "discount_pct": 75,
@@ -740,7 +707,7 @@
     },
     {
       "id": 5864,
-      "title": "PUMA Sherpa Logo Scuff Slippers",
+      "title": "Puma Sherpa Logo Scuff Slippers",
       "brand": "Puma",
       "url": "https://www.shoebacca.com/products/sherpa-logo-scuff-slippers-384943-01",
       "discount_pct": 66,
@@ -828,7 +795,7 @@
     },
     {
       "id": 5853,
-      "title": "NEW BALANCE 1906 UTILITY - ECLIPSE/ MINTFLASH",
+      "title": "New Balance 1906 UTILITY - ECLIPSE/ MINTFLASH",
       "brand": "New Balance",
       "url": "https://undefeated.com/products/new-balance-1906-utility-eclipse-mintflash",
       "discount_pct": 40,
@@ -850,7 +817,7 @@
     },
     {
       "id": 5851,
-      "title": "CARHARTT WIP NIMBUS PULLOVER (DRAGON)",
+      "title": "Carhartt WIP NIMBUS PULLOVER (DRAGON)",
       "brand": "Carhartt",
       "url": "https://www.privatesneakers.com/products/carhartt-nimbus-pullover-dragon",
       "discount_pct": 50,
@@ -883,7 +850,7 @@
     },
     {
       "id": 5848,
-      "title": "CONVERSE PATTA X CHUCK 70 HI \"NATURAL IVY\"",
+      "title": "Converse PATTA X CHUCK 70 HI \"NATURAL IVY\"",
       "brand": "Converse",
       "url": "https://www.socialstatuspgh.com/products/patta-x-chuck-70-hi-natural-ivy",
       "discount_pct": 40,
@@ -905,7 +872,7 @@
     },
     {
       "id": 5843,
-      "title": "adidas Gazelle Indoor  Mens Beige Sneakers Casual Shoes JI3523",
+      "title": "adidas Gazelle Indoor Mens Beige Sneakers Casual Shoes JI3523",
       "brand": "Adidas",
       "url": "https://www.ebay.com/itm/407305478220",
       "discount_pct": 63,
@@ -1004,7 +971,7 @@
     },
     {
       "id": 5827,
-      "title": "$25.20: Under Armour Men's HeatGear Armour Leggings",
+      "title": "Under Armour Men's HeatGear Armour Leggings",
       "brand": "Under Armour",
       "url": "https://slickdeals.net/f/20562183-25-20-under-armour-men-s-heatgear-armour-leggings?utm_source=rss&utm_content=ht&utm_medium=RSS2",
       "discount_pct": null,

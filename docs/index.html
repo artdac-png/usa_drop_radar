@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name='impact-site-verification' value='29c67f6a-a9d8-4064-82ee-d025040c94bd'>
   <title>ArtDrop Radar — Curated US Fashion, Sneaker & Apparel Deals</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%233b82f6'/%3E%3Cstop offset='100%25' stop-color='%238b5cf6'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='8' fill='url(%23g)'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='Inter,Arial,sans-serif' font-size='14' font-weight='800' fill='%23fff'%3EAR%3C/text%3E%3C/svg%3E" />
   <meta name="description" content="Daily curated US fashion, footwear, and streetwear markdowns, official brand sales, and verified promo codes from Nike, Adidas, Puma, Levi's, Calvin Klein, Gap, New Balance, and more." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -38,26 +39,77 @@
     }
     .nav {
       max-width: 1180px; margin: 0 auto; padding: 14px 20px;
-      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      position: relative;
     }
     .logo {
       font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em;
       display: flex; align-items: center; gap: 10px;
+      white-space: nowrap; flex-shrink: 0;
     }
     .logo-badge {
       width: 30px; height: 30px; border-radius: 8px;
       background: linear-gradient(135deg, #3b82f6, #8b5cf6);
       display: inline-flex; align-items: center; justify-content: center;
-      font-size: 0.9rem; font-weight: 800; color: #fff;
+      font-size: 0.9rem; font-weight: 800; color: #fff; flex-shrink: 0;
     }
-    .nav-links { display: flex; align-items: center; gap: 18px; font-size: 0.92rem; color: var(--muted); }
+    .nav-links {
+      display: flex; align-items: center; gap: 18px;
+      font-size: 0.92rem; color: var(--muted); white-space: nowrap;
+    }
+    .nav-links a { white-space: nowrap; }
     .nav-links a:hover { color: var(--text); }
     .tg-btn {
       background: var(--accent); color: #fff !important;
       padding: 8px 14px; border-radius: 9px; font-weight: 600; font-size: 0.88rem;
-      transition: opacity .15s;
+      transition: opacity .15s; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px;
     }
     .tg-btn:hover { opacity: 0.9; }
+    .nav-mobile-actions {
+      display: none; align-items: center; gap: 8px; flex-shrink: 0;
+    }
+    .tg-btn-mobile {
+      background: var(--accent); color: #fff !important;
+      padding: 7px 11px; border-radius: 8px; font-weight: 600; font-size: 0.82rem;
+      white-space: nowrap;
+    }
+    .menu-toggle {
+      width: 38px; height: 38px; border-radius: 9px;
+      background: var(--surface); border: 1px solid var(--border);
+      color: var(--text); cursor: pointer;
+      display: inline-flex; align-items: center; justify-content: center;
+      transition: border-color .15s, background .15s;
+    }
+    .menu-toggle:hover { border-color: var(--accent); background: var(--surface-2); }
+    .menu-toggle .icon-close { display: none; }
+    .menu-toggle[aria-expanded="true"] .icon-open { display: none; }
+    .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
+    @media (max-width: 768px) {
+      .nav { padding: 12px 16px; flex-wrap: wrap; gap: 10px; }
+      .logo { font-size: 1.05rem; gap: 8px; }
+      .logo-badge { width: 28px; height: 28px; font-size: 0.84rem; }
+      .nav-mobile-actions { display: flex; }
+      .nav-links {
+        display: none;
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 2px;
+        padding: 10px 0 4px;
+        border-top: 1px solid var(--border);
+        font-size: 0.95rem;
+      }
+      .nav-links.open { display: flex; }
+      .nav-links a {
+        padding: 10px 4px;
+        border-radius: 8px;
+      }
+      .nav-links a:hover { background: var(--surface); padding-left: 10px; }
+      .nav-links .tg-btn {
+        display: none;
+      }
+      .hero { padding: 30px 16px 20px; }
+    }
     .hero {
       max-width: 1180px; margin: 0 auto; padding: 48px 20px 28px;
     }
@@ -211,7 +263,21 @@
         <span class="logo-badge">AR</span>
         <span>ArtDrop Radar</span>
       </a>
-      <nav class="nav-links">
+      <div class="nav-mobile-actions">
+        <a href="https://t.me/artdac_radar" target="_blank" rel="noopener" class="tg-btn-mobile">Telegram ↗</a>
+        <button id="menu-toggle" class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-links" aria-label="Toggle navigation menu">
+          <svg class="icon-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+          <svg class="icon-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+      <nav id="nav-links" class="nav-links">
         <a href="#deals">Latest Deals</a>
         <a href="#brands">Brands</a>
         <a href="#about">About</a>
@@ -312,8 +378,33 @@
 
   <script>
     document.getElementById('yr').textContent = new Date().getFullYear();
+
+    // Mobile hamburger menu
+    (function initMobileMenu() {
+      const toggle = document.getElementById('menu-toggle');
+      const navLinks = document.getElementById('nav-links');
+      if (!toggle || !navLinks) return;
+      const closeMenu = () => {
+        navLinks.classList.remove('open');
+        toggle.setAttribute('aria-expanded', 'false');
+      };
+      toggle.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = navLinks.classList.toggle('open');
+        toggle.setAttribute('aria-expanded', String(isOpen));
+      });
+      navLinks.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+      document.addEventListener('click', (e) => {
+        if (!navLinks.contains(e.target) && !toggle.contains(e.target)) closeMenu();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+    })();
+
     let allDeals = [];
     let activeBrand = 'All';
+    const brokenImageUrls = new Set();
 
     function formatDate(iso) {
       if (!iso) return '';
@@ -332,13 +423,36 @@
       return m ? parseFloat(m[1]) : Infinity;
     }
 
+    function hasValidImage(d) {
+      const u = String((d && d.image_url) || '').trim();
+      if (!/^https?:\/\//i.test(u)) return false;
+      if (brokenImageUrls.has(u)) return false;
+      return !/(\.svg|spacer|blank\.gif|placeholder|1x1)/i.test(u);
+    }
+
+    function cleanTitle(title) {
+      return String(title || '')
+        .replace(/^\$\d+(?:\.\d{1,2})?\s*[:\-–|]\s*/i, '')
+        .replace(/\b(?:further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)|new\s+to\s+sale|to\s+sale)\b/gi, ' ')
+        .replace(/\+\s*\d+\s*(?:colors?|more)\b/gi, ' ')
+        .replace(/(?:^|\s)\+\s*\d+(?=\s|$)/g, ' ')
+        .replace(/(?:^|\s)(?:[1-9]\s+){2,8}[1-9](?=\s|$)/g, ' ')
+        .replace(/(?:\s+\b(?:was|now|orig(?:inal)?|reg(?:ular)?)\b)+\s*$/i, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+    }
+
+    function updateDealCount() {
+      const validCount = allDeals.filter(hasValidImage).length;
+      document.getElementById('deal-count').textContent = `${validCount} active US deals listed`;
+    }
+
     function imgFallback(img) {
-      const wrap = img.parentElement;
-      if (wrap) wrap.classList.add('no-img');
-      const span = document.createElement('span');
-      span.className = 'card-placeholder';
-      span.textContent = img.dataset.brand || 'Deal';
-      img.replaceWith(span);
+      const src = img.getAttribute('src') || '';
+      if (src) brokenImageUrls.add(src);
+      const card = img.closest('.card');
+      if (card) card.remove();
+      updateDealCount();
     }
 
     function renderPromos(promos) {
@@ -384,7 +498,7 @@
 
     function renderPills() {
       const counts = {};
-      allDeals.forEach(d => { counts[d.brand] = (counts[d.brand] || 0) + 1; });
+      allDeals.filter(hasValidImage).forEach(d => { counts[d.brand] = (counts[d.brand] || 0) + 1; });
       const topBrands = Object.entries(counts).sort((a,b) => b[1] - a[1]).slice(0, 12).map(x => x[0]);
       if (activeBrand !== 'All' && counts[activeBrand] && !topBrands.includes(activeBrand)) {
         topBrands.unshift(activeBrand);
@@ -408,6 +522,7 @@
       const q = (document.getElementById('search').value || '').trim().toLowerCase();
       const sortBy = document.getElementById('sort').value || 'newest';
       const filtered = allDeals.filter(d => {
+        if (!hasValidImage(d)) return false;
         if (activeBrand !== 'All' && d.brand !== activeBrand) return false;
         if (q && !(d.title.toLowerCase().includes(q) || d.brand.toLowerCase().includes(q))) return false;
         return true;
@@ -426,17 +541,13 @@
       }
       empty.style.display = 'none';
       grid.innerHTML = filtered.map(d => {
-        const hasImg = d.image_url && /^https?:\/\//i.test(d.image_url);
         const priceHtml = d.price
           ? `<div class="price-row"><span class="price-now">${escapeHtml(d.price)}</span>${d.orig_price ? `<span class="price-old">${escapeHtml(d.orig_price)}</span>` : ''}</div>`
           : '';
         return `
         <article class="card">
-          <a class="card-media ${hasImg ? '' : 'no-img'}" href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer sponsored">
-            ${hasImg
-              ? `<img src="${escapeHtml(d.image_url)}" alt="${escapeHtml(d.title)}" data-brand="${escapeHtml(d.brand)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)" />`
-              : `<span class="card-placeholder">${escapeHtml(d.brand)}</span>`
-            }
+          <a class="card-media" href="${escapeHtml(d.url)}" target="_blank" rel="noopener noreferrer sponsored">
+            <img src="${escapeHtml(d.image_url)}" alt="${escapeHtml(d.title)}" data-brand="${escapeHtml(d.brand)}" loading="lazy" referrerpolicy="no-referrer" onerror="imgFallback(this)" />
             <div class="card-badges">
               <span class="brand-tag">${escapeHtml(d.brand)}</span>
               ${d.discount_pct && d.discount_pct >= 20 ? `<span class="disc-tag">-${d.discount_pct}% OFF</span>` : ''}
@@ -462,8 +573,10 @@
     fetch('deals.json?t=' + Date.now())
       .then(r => r.json())
       .then(data => {
-        allDeals = data.deals || [];
-        document.getElementById('deal-count').textContent = `${allDeals.length} active US deals listed`;
+        allDeals = (data.deals || [])
+          .filter(hasValidImage)
+          .map(d => ({ ...d, title: cleanTitle(d.title) }));
+        updateDealCount();
         if (data.updated_at) {
           document.getElementById('updated-at').textContent = 'Updated: ' + new Date(data.updated_at).toLocaleString('en-US', { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
         }

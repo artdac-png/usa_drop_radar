@@ -510,19 +510,26 @@ def _strip_card_ui_noise(text: str) -> str:
     s = re.sub(r"\$\d+(?:\.\d{2})?.*", "", text or "").strip(" -|•,:")
     # Strip repeated inline promo/CTA buttons anywhere in the title string
     s = re.sub(
-        r"\b(?:further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)|new\s+to\s+sale)\b",
+        r"\b(?:further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)|new\s+to\s+sale|to\s+sale)\b",
         " ",
         s,
         flags=re.IGNORECASE,
     )
     s = re.sub(r"\+\s*\d+\s*(?:colors?|more)\b", " ", s, flags=re.IGNORECASE)
     s = re.sub(r"(?:^|\s)\+\s*\d+(?=\s|$)", " ", s)
+    # Strip swatch/carousel digit runs like "1 2 3 4 5"
+    s = re.sub(r"(?:^|\s)(?:[1-9]\s+){2,8}[1-9](?=\s|$)", " ", s)
     s = re.sub(r"\s+", " ", s).strip(" -|•,:")
     for _ in range(6):
         updated = _CARD_NOISE_PREFIX_RE.sub("", s).strip(" -|•,:")
         if updated == s:
             break
         s = updated
+    # Strip trailing leftover price labels (e.g. "... Shoulder Bag Was" when "$299.50" was stripped)
+    s = re.sub(r"(?:\s+\b(?:was|now|orig(?:inal)?|sale|reg(?:ular)?|from)\b)+\s*$", "", s, flags=re.IGNORECASE).strip(" -|•,:")
+    # Collapse accidental consecutive duplicate words (e.g. "Crocs Crocs", "Premium Premium")
+    s = re.sub(r"\b([A-Za-z][A-Za-z'&-]{1,20})\s+\1\b", r"\1", s, flags=re.IGNORECASE)
+    s = re.sub(r"\s+", " ", s).strip(" -|•,:")
     return s
 
 

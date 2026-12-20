@@ -11,14 +11,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
-from supabase import create_client
-
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip()
 SUPABASE_KEY = os.getenv("SUPABASE_KEY", "").strip()
-
-if not SUPABASE_URL or not SUPABASE_KEY:
-    print("SUPABASE_URL / SUPABASE_KEY not set, skipping docs/deals.json export.")
-    sys.exit(0)
 
 NON_US_TLDS = (
     ".co.uk", ".uk", ".de", ".fr", ".es", ".it", ".pl", ".eu", ".nl", ".be",
@@ -65,6 +59,60 @@ NON_DRESS_HINT_RE = re.compile(
 )
 USD_PRICE_RE = re.compile(r"\$\d+(?:\.\d{1,2})?")
 
+TITLE_INLINE_NOISE_RE = re.compile(
+    r"\b(?:further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)|new\s+to\s+sale|to\s+sale"
+    r"|shop\s+now|final\s+sale|selling\s+fast|top\s+rated|just\s+dropped|online\s+exclusive|member\s+exclusive)\b",
+    re.IGNORECASE,
+)
+TITLE_COLOR_COUNT_RE = re.compile(r"\+\s*\d+\s*(?:colors?|more)\b", re.IGNORECASE)
+TITLE_STANDALONE_PLUS_NUM_RE = re.compile(r"(?:^|\s)\+\s*\d+(?=\s|$)")
+TITLE_SWATCH_RUN_RE = re.compile(r"(?:^|\s)(?:[1-9]\s+){2,8}[1-9](?=\s|$)")
+TITLE_LEADING_PRICE_RE = re.compile(r"^\$\d+(?:\.\d{1,2})?\s*[:\-–|]\s*")
+TITLE_TRAILING_PRICE_LABEL_RE = re.compile(
+    r"(?:\s+\b(?:was|now|orig(?:inal)?|reg(?:ular)?)\b)+\s*$",
+    re.IGNORECASE,
+)
+TITLE_DUP_WORD_RE = re.compile(r"\b([A-Za-z][A-Za-z'&-]{1,20})\s+\1\b", re.IGNORECASE)
+
+
+def clean_deal_title(title: str, brand: str = "") -> str:
+    """Strip storefront UI/scraping artifacts so every catalog title looks clean and curated."""
+    s = (title or "").strip()
+    if not s:
+        return ""
+    s = TITLE_LEADING_PRICE_RE.sub("", s)
+    s = TITLE_INLINE_NOISE_RE.sub(" ", s)
+    s = TITLE_COLOR_COUNT_RE.sub(" ", s)
+    s = TITLE_STANDALONE_PLUS_NUM_RE.sub(" ", s)
+    s = TITLE_SWATCH_RUN_RE.sub(" ", s)
+    s = re.sub(r"\s+", " ", s).strip(" -|•,:")
+    s = TITLE_TRAILING_PRICE_LABEL_RE.sub("", s).strip(" -|•,:")
+    s = TITLE_DUP_WORD_RE.sub(r"\1", s)
+    # Normalize ALL-CAPS leading brand prefix (e.g. "MICHAEL KORS Nolita..." -> "Michael Kors Nolita...")
+    brand_clean = (brand or "").strip()
+    if brand_clean and len(brand_clean) >= 3 and s.upper().startswith(brand_clean.upper() + " "):
+        lead = s[:len(brand_clean)]
+        if lead.isupper() and not brand_clean.isupper():
+            s = brand_clean + s[len(brand_clean):]
+    s = re.sub(r"\s+", " ", s).strip(" -|•,:")
+    return s
+
+
+def normalize_image_url(raw_img: str | None) -> str:
+    """Return a clean http(s) image URL or empty string if missing/placeholder."""
+    img = (raw_img or "").strip()
+    if not img or not re.match(r"^https?://", img, re.IGNORECASE):
+        return ""
+    low = img.lower()
+    if any(bad in low for bad in (".svg", "spacer", "blank.gif", "placeholder", "1x1")):
+        return ""
+    if "calvinklein.scene7.com" in low:
+        if "fmt=webp" in low:
+            img = re.sub(r"fmt=webp", "fmt=jpeg", img, flags=re.IGNORECASE)
+        elif "?" not in img:
+            img = f"{img}?wid=600&fmt=jpeg"
+    return img
+
 
 def is_non_us(title: str, url: str, brand: str = "") -> bool:
     if "£" in title or "€" in title or NON_US_TITLE_RE.search(title) or JUNK_TITLE_RE.search(title):
@@ -107,107 +155,121 @@ def format_price(raw, title: str) -> str | None:
     return None
 
 
-sb = create_client(SUPABASE_URL, SUPABASE_KEY)
-try:
-    rows = (
-        sb.table("posted_deals")
-        .select("id,title,brand,url,discount_pct,image_url,price,orig_price,created_at")
-        .not_.is_("url", "null")
-        .order("id", desc=True)
-        .limit(800)
-        .execute()
-        .data
-        or []
-    )
-except Exception:
-    rows = (
-        sb.table("posted_deals")
-        .select("id,title,brand,url,discount_pct,created_at")
-        .not_.is_("url", "null")
-        .order("id", desc=True)
-        .limit(800)
-        .execute()
-        .data
-        or []
-    )
+def main() -> None:
+    if not SUPABASE_URL or not SUPABASE_KEY:
+        print("SUPABASE_URL / SUPABASE_KEY not set, skipping docs/deals.json export.")
+        sys.exit(0)
 
-clean = []
-seen = set()
-brand_counts: dict[str, int] = {}
-MAX_PER_BRAND = 12
-for r in rows:
-    title = (r.get("title") or "").strip()
-    url = (r.get("url") or "").strip()
-    brand = (r.get("brand") or "").strip() or "Fashion"
-    if not title or not url or not url.startswith("http") or title.startswith("[DEAD]"):
-        continue
-    if is_non_us(title, url, brand):
-        continue
-    key = (brand.lower(), title.lower()[:60])
-    if key in seen:
-        continue
-    if brand_counts.get(brand.lower(), 0) >= MAX_PER_BRAND:
-        continue
-    seen.add(key)
-    brand_counts[brand.lower()] = brand_counts.get(brand.lower(), 0) + 1
-    img = (r.get("image_url") or "").strip()
-    if not img.startswith("http"):
-        img = ""
-    orig_raw = r.get("orig_price")
-    orig_price = str(orig_raw).strip() if orig_raw is not None else ""
-    clean.append({
-        "id": r.get("id"),
-        "title": title,
-        "brand": brand,
-        "url": url,
-        "discount_pct": r.get("discount_pct"),
-        "image_url": img or None,
-        "price": format_price(r.get("price"), title),
-        "orig_price": orig_price or None,
-        "created_at": r.get("created_at"),
-    })
-    if len(clean) >= 90:
-        break
+    from supabase import create_client
 
-promos = []
-try:
-    now_iso = datetime.now(timezone.utc).isoformat()
-    p_rows = (
-        sb.table("active_promos")
-        .select("brand,code,pct,expires_at")
-        .gt("expires_at", now_iso)
-        .order("updated_at", desc=True)
-        .limit(20)
-        .execute()
-        .data
-        or []
+    sb = create_client(SUPABASE_URL, SUPABASE_KEY)
+    try:
+        rows = (
+            sb.table("posted_deals")
+            .select("id,title,brand,url,discount_pct,image_url,price,orig_price,created_at")
+            .not_.is_("url", "null")
+            .order("id", desc=True)
+            .limit(800)
+            .execute()
+            .data
+            or []
+        )
+    except Exception:
+        rows = (
+            sb.table("posted_deals")
+            .select("id,title,brand,url,discount_pct,created_at")
+            .not_.is_("url", "null")
+            .order("id", desc=True)
+            .limit(800)
+            .execute()
+            .data
+            or []
+        )
+
+    clean = []
+    seen = set()
+    brand_counts: dict[str, int] = {}
+    MAX_PER_BRAND = 12
+    for r in rows:
+        raw_title = (r.get("title") or "").strip()
+        url = (r.get("url") or "").strip()
+        brand = (r.get("brand") or "").strip() or "Fashion"
+        if not raw_title or not url or not url.startswith("http") or raw_title.startswith("[DEAD]"):
+            continue
+        if is_non_us(raw_title, url, brand):
+            continue
+        img = normalize_image_url(r.get("image_url"))
+        if not img:
+            continue
+        title = clean_deal_title(raw_title, brand)
+        if len(title) < 4:
+            continue
+        key = (brand.lower(), title.lower()[:60])
+        if key in seen:
+            continue
+        if brand_counts.get(brand.lower(), 0) >= MAX_PER_BRAND:
+            continue
+        seen.add(key)
+        brand_counts[brand.lower()] = brand_counts.get(brand.lower(), 0) + 1
+        orig_raw = r.get("orig_price")
+        orig_price = str(orig_raw).strip() if orig_raw is not None else ""
+        clean.append({
+            "id": r.get("id"),
+            "title": title,
+            "brand": brand,
+            "url": url,
+            "discount_pct": r.get("discount_pct"),
+            "image_url": img,
+            "price": format_price(r.get("price"), raw_title),
+            "orig_price": orig_price or None,
+            "created_at": r.get("created_at"),
+        })
+        if len(clean) >= 90:
+            break
+
+    promos = []
+    try:
+        now_iso = datetime.now(timezone.utc).isoformat()
+        p_rows = (
+            sb.table("active_promos")
+            .select("brand,code,pct,expires_at")
+            .gt("expires_at", now_iso)
+            .order("updated_at", desc=True)
+            .limit(20)
+            .execute()
+            .data
+            or []
+        )
+        for pr in p_rows:
+            brand_p = (pr.get("brand") or "").strip()
+            code_p = (pr.get("code") or "").strip().upper()
+            if brand_p and code_p and brand_p.lower() != "asos":
+                promos.append({
+                    "brand": brand_p.title(),
+                    "code": code_p,
+                    "pct": pr.get("pct"),
+                    "expires_at": pr.get("expires_at"),
+                })
+    except Exception:
+        pass
+
+    out_path = Path(__file__).resolve().parent.parent / "docs" / "deals.json"
+    out_path.parent.mkdir(parents=True, exist_ok=True)
+    out_path.write_text(
+        json.dumps(
+            {
+                "updated_at": datetime.now(timezone.utc).isoformat(),
+                "count": len(clean),
+                "promos": promos,
+                "deals": clean,
+            },
+            ensure_ascii=False,
+            indent=2,
+        ),
+        encoding="utf-8",
     )
-    for pr in p_rows:
-        brand_p = (pr.get("brand") or "").strip()
-        code_p = (pr.get("code") or "").strip().upper()
-        if brand_p and code_p and brand_p.lower() != "asos":
-            promos.append({
-                "brand": brand_p.title(),
-                "code": code_p,
-                "pct": pr.get("pct"),
-                "expires_at": pr.get("expires_at"),
-            })
-except Exception:
-    pass
+    print(f"Exported {len(clean)} US deals and {len(promos)} active promos to {out_path}")
 
-out_path = Path(__file__).resolve().parent.parent / "docs" / "deals.json"
-out_path.parent.mkdir(parents=True, exist_ok=True)
-out_path.write_text(
-    json.dumps(
-        {
-            "updated_at": datetime.now(timezone.utc).isoformat(),
-            "count": len(clean),
-            "promos": promos,
-            "deals": clean,
-        },
-        ensure_ascii=False,
-        indent=2,
-    ),
-    encoding="utf-8",
-)
-print(f"Exported {len(clean)} US deals and {len(promos)} active promos to {out_path}")
+
+if __name__ == "__main__":
+    main()
