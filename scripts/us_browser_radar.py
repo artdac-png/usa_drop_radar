@@ -205,10 +205,61 @@ TALL_BROWSER_TARGETS = [
     },
 ]
 
-# Zero paid proxy spend ($0 / 0 MB): PROXY_TARGETS is empty and RAKUTEN_VERIFY_IN_GH=0.
-# All core US brands & outlets are scanned free via direct APIs, eBay Official API, ShopSimon, Shoebacca, 6pm, Zappos & direct browser targets.
-PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "25"))
-PROXY_TARGETS: list[dict] = []
+# Smart Camoufox + US_PROXY_URL mode (hard cap 12 MB/run; images/fonts/media & trackers aborted -> ~0.3-0.5 MB/site).
+# Priority official sites known to geo/bot-block GitHub Actions Azure IPs; Stage 1A blocked sites also auto-fallback here.
+PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "12"))
+PROXY_BLOCKED_DOMAINS: tuple[str, ...] = (
+    "google-analytics.com", "googletagmanager.com", "doubleclick.net", "googlesyndication.com",
+    "facebook.net", "facebook.com/tr", "connect.facebook.net", "analytics.tiktok.com",
+    "pinterest.com/ct", "sc-static.net", "bat.bing.com", "hotjar.com", "clarity.ms",
+    "criteo.com", "criteo.net", "adnxs.com", "quantserve.com", "newrelic.com", "nr-data.net",
+    "datadoghq.com", "sentry.io", "optimizely.com", "segment.io", "segment.com",
+    "braze.com", "klaviyo.com", "bazaarvoice.com", "yotpo.com", "powerreviews.com",
+    "youtube.com", "ytimg.com", "vimeo.com", "quantummetric.com", "fullstory.com",
+    "contentsquare.net", "medallia.com", "onetrust.com", "cookielaw.org",
+)
+PROXY_TARGETS: list[dict] = [
+    {
+        "store": "JoesNewBalanceOutlet",
+        "prefix": "joesnb",
+        "brand_prefix": "New Balance",
+        "promo_key": "new balance",
+        "url": "https://www.joesnewbalanceoutlet.com/men/shoes/lifestyle/?srule=price-low-to-high",
+        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/pd/']",
+    },
+    {
+        "store": "JoesNewBalanceOutlet",
+        "prefix": "joesnb",
+        "brand_prefix": "New Balance",
+        "promo_key": "new balance",
+        "url": "https://www.joesnewbalanceoutlet.com/women/shoes/lifestyle/?srule=price-low-to-high",
+        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/pd/']",
+    },
+    {
+        "store": "NewBalance.com",
+        "prefix": "newbalance",
+        "brand_prefix": "New Balance",
+        "promo_key": "new balance",
+        "url": "https://www.newbalance.com/sale/?srule=price-low-to-high",
+        "wait_selector": ".product-tile, [class*='product-tile'], a[href*='/pd/']",
+    },
+    {
+        "store": "Adidas.com",
+        "prefix": "adidas",
+        "brand_prefix": "adidas",
+        "promo_key": "adidas",
+        "url": "https://www.adidas.com/us/men-sale?sort=price-low-to-high",
+        "wait_selector": "[data-auto-id='product-card'], [data-testid*='product-card'], article",
+    },
+    {
+        "store": "Adidas.com",
+        "prefix": "adidas",
+        "brand_prefix": "adidas",
+        "promo_key": "adidas",
+        "url": "https://www.adidas.com/us/women-sale?sort=price-low-to-high",
+        "wait_selector": "[data-auto-id='product-card'], [data-testid*='product-card'], article",
+    },
+]
 
 STORE_PROMO_CONFIG = {
     "calvin klein": {"cf": "calvinklein.us", "cart": "https://www.calvinklein.us/en/cart"},
@@ -830,7 +881,8 @@ async def _scan_target_list(
     store_banner_promos: dict[str, dict],
     tag: str = "",
     proxy_bytes: list[int] | None = None,
-) -> None:
+) -> list[dict]:
+    failed_targets: list[dict] = []
     for target in target_list:
         if proxy_bytes is not None and (proxy_bytes[0] / (1024 * 1024)) >= PROXY_MAX_MB_PER_RUN:
             logger.info("🛑 Достигнут лимит трафика прокси (%.1f МБ) — останавливаю прокси-сканирование.", PROXY_MAX_MB_PER_RUN)
@@ -841,6 +893,10 @@ async def _scan_target_list(
         try:
             resp = await page.goto(url, wait_until="domcontentloaded", timeout=25000)
             status = resp.status if resp else 0
+            if status in (403, 429, 503):
+                logger.info("🌐 %s%s (%s): HTTP %s | пропущен (блок)", tag, store, url[:50], status)
+                failed_targets.append(target)
+                continue
             try:
                 await page.wait_for_selector(target["wait_selector"], timeout=8000)
             except Exception:
@@ -881,6 +937,9 @@ async def _scan_target_list(
                 "🌐 %s%s (%s): HTTP %s | title=%r | карточек: %d%s",
                 tag, store, url[:50], status, page_title[:45], len(raw_cards), promo_log,
             )
+            if not raw_cards:
+                failed_targets.append(target)
+                continue
 
             for c in raw_cards:
                 prices = c["prices"]
@@ -943,6 +1002,8 @@ async def _scan_target_list(
                 })
         except Exception as e:
             logger.warning("⚠️ Ошибка %s: %s", store, e)
+            failed_targets.append(target)
+    return failed_targets
 
 
 DEAD_PAGE_MARKERS = (
@@ -1421,47 +1482,94 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
         await context.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
         page = await context.new_page()
 
-        # Stage 1A: Open US stores (free, no proxy)
-        await _scan_target_list(page, TARGETS, db_promos, found_deals, store_samples, store_banner_promos)
+        # Stage 1A: Open US stores (free, no proxy) — track any 403/0-card targets for smart Camoufox proxy retry
+        failed_free_targets = await _scan_target_list(page, TARGETS, db_promos, found_deals, store_samples, store_banner_promos)
 
-        # Stage 1A-Tall: Personal Men's Tall athletic pants (Gap, Gap Factory, Old Navy) -> DM only
+        # Stage 1A-Tall: Personal Men's Tall athletic pants (Gap, Old Navy) -> DM only (0 MB proxy)
         if tall_out is not None and ADMIN_USER_ID > 0:
             await _scan_target_list(page, TALL_BROWSER_TARGETS, db_promos, tall_raw, store_samples, store_banner_promos, tag="[TALL] ")
 
-        # Stage 1B: Protected US outlets via US_PROXY_URL (only if PROXY_TARGETS is non-empty)
+        # Stage 1B: Smart Camoufox + US_PROXY_URL (priority official NB/Adidas outlets + ONLY Stage 1A blocked official brands)
         proxy_ctx = None
         proxy_page = None
-        if proxy_cfg and PROXY_TARGETS:
+        proxy_queue: list[dict] = []
+        seen_proxy_urls: set[str] = set()
+        # Priority #1: Super-core UA brand sites that failed free (e.g. CalvinKlein.us)
+        for t in failed_free_targets:
+            if t.get("promo_key") in ("calvin klein", "nike", "levis") and t["url"] not in seen_proxy_urls:
+                proxy_queue.append(t)
+                seen_proxy_urls.add(t["url"])
+        # Priority #2: Dedicated official US outlets blocked on Azure IPs (Joe's NB Lifestyle, NewBalance.com, Adidas.com)
+        for t in PROXY_TARGETS:
+            if t["url"] not in seen_proxy_urls:
+                proxy_queue.append(t)
+                seen_proxy_urls.add(t["url"])
+        # Priority #3: Remaining official brand targets that got 403 / 0 cards in Stage 1A (skip Puma if open)
+        for t in failed_free_targets:
+            if t["url"] not in seen_proxy_urls and t.get("promo_key") != "puma":
+                proxy_queue.append(t)
+                seen_proxy_urls.add(t["url"])
+
+        if proxy_cfg and proxy_queue:
+            async def _proxy_route_filter(route) -> None:
+                req = route.request
+                if req.resource_type in ("image", "media", "font"):
+                    await route.abort()
+                    return
+                u_low = (req.url or "").lower()
+                if any(dom in u_low for dom in PROXY_BLOCKED_DOMAINS):
+                    await route.abort()
+                    return
+                await route.continue_()
+
             logger.info(
-                "🛡️ US_PROXY_URL активен — сканирую %d защищённых US-сайтов (лимит %.0f МБ/прогон, картинки отключены)",
-                len(PROXY_TARGETS),
+                "🛡️ Умный прокси (Camoufox + US_PROXY_URL): %d целей (приоритет NB/Adidas + %d заблокированных из Stage 1A; лимит %.0f МБ, медиа/трекеры отключены)",
+                len(proxy_queue),
+                len([t for t in failed_free_targets if t.get("promo_key") != "puma"]),
                 PROXY_MAX_MB_PER_RUN,
             )
-            proxy_ctx = await browser.new_context(
-                proxy=proxy_cfg,
-                viewport={"width": 1366, "height": 900},
-                locale="en-US",
-                timezone_id="America/New_York",
-                extra_http_headers={"Accept-Language": "en-US,en;q=0.9"},
-                user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-            )
-            await proxy_ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
-            await proxy_ctx.route(
-                "**/*",
-                lambda route: route.abort() if route.request.resource_type in ("image", "media", "font") else route.continue_(),
-            )
-            proxy_ctx.on("response", _on_proxy_resp)
-            proxy_page = await proxy_ctx.new_page()
-            await _scan_target_list(
-                proxy_page,
-                PROXY_TARGETS,
-                db_promos,
-                found_deals,
-                store_samples,
-                store_banner_promos,
-                tag="[PROXY] ",
-                proxy_bytes=proxy_bytes,
-            )
+            cf_1b_cm = None
+            try:
+                try:
+                    cf_1b_cm, cf_1b_browser = await _launch_camoufox_context(proxy_cfg)
+                    if cf_1b_browser is not None:
+                        proxy_page = await cf_1b_browser.new_page()
+                        await proxy_page.route("**/*", _proxy_route_filter)
+                        proxy_page.on("response", _on_proxy_resp)
+                except Exception as cf_err:
+                    logger.warning("⚠️ Camoufox для Stage 1B недоступен (%s) — fallback на Chromium.", str(cf_err)[:90])
+
+                if proxy_page is None:
+                    proxy_ctx = await browser.new_context(
+                        proxy=proxy_cfg,
+                        viewport={"width": 1366, "height": 900},
+                        locale="en-US",
+                        timezone_id="America/New_York",
+                        extra_http_headers={"Accept-Language": "en-US,en;q=0.9"},
+                        user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+                    )
+                    await proxy_ctx.add_init_script("Object.defineProperty(navigator, 'webdriver', {get: () => undefined});")
+                    await proxy_ctx.route("**/*", _proxy_route_filter)
+                    proxy_ctx.on("response", _on_proxy_resp)
+                    proxy_page = await proxy_ctx.new_page()
+
+                await _scan_target_list(
+                    proxy_page,
+                    proxy_queue,
+                    db_promos,
+                    found_deals,
+                    store_samples,
+                    store_banner_promos,
+                    tag="[PROXY] ",
+                    proxy_bytes=proxy_bytes,
+                )
+            finally:
+                if cf_1b_cm is not None:
+                    try:
+                        await cf_1b_cm.__aexit__(None, None, None)
+                    except Exception:
+                        pass
+                    proxy_page = None
         elif not proxy_cfg:
             logger.info("ℹ️ US_PROXY_URL не задан — прокси-режим отключён.")
 
@@ -1691,15 +1799,15 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
                     except Exception:
                         pass
         elif os.getenv("RAKUTEN_CLIENT_ID") and os.getenv("RAKUTEN_CLIENT_SECRET") and os.getenv("RAKUTEN_SID"):
-            logger.info("ℹ️ Rakuten публикуется напрямую основным ботом (RAKUTEN_VERIFY_IN_GH=0) — браузерная проверка пропущена.")
+            logger.info("ℹ️ Rakuten Live Verify отключён (RAKUTEN_VERIFY_IN_GH=0) — трафик прокси используется только для официальных US-брендов.")
 
         if proxy_ctx is not None:
             await proxy_ctx.close()
         if proxy_cfg and proxy_bytes[0] > 0:
             mb = proxy_bytes[0] / (1024 * 1024)
-            est_months = (5120.0 / (mb * 60.0)) if mb > 0.05 else 99.0
+            est_months = (5120.0 / (mb * 120.0)) if mb > 0.05 else 99.0
             logger.info(
-                "📊 Расход прокси за прогон: ~%.2f МБ (при 2 запусках/день 5 ГБ хватит примерно на ~%.1f мес.)",
+                "📊 Расход прокси за прогон: ~%.2f МБ (при 4 запусках/день 5 ГБ хватит примерно на ~%.1f мес.)",
                 mb,
                 est_months,
             )
