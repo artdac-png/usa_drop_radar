@@ -37,8 +37,9 @@ CHANNEL_ID = os.getenv("CHANNEL_ID", "").strip()
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip()
 SUPABASE_KEY = os.getenv("SUPABASE_KEY", "").strip()
 US_PROXY_URL = os.getenv("US_PROXY_URL", "").strip()
-BROWSER_MAX_PER_STORE = int(os.getenv("BROWSER_MAX_PER_STORE", "8"))
-BROWSER_MAX_PER_BRAND = int(os.getenv("BROWSER_MAX_PER_BRAND", "10"))
+BROWSER_MAX_PER_STORE = int(os.getenv("BROWSER_MAX_PER_STORE", "5"))
+BROWSER_MAX_PER_BRAND = int(os.getenv("BROWSER_MAX_PER_BRAND", "5"))
+BROWSER_MAX_TOTAL = int(os.getenv("BROWSER_MAX_TOTAL", "18"))
 ADMIN_USER_ID = int(os.getenv("ADMIN_USER_ID", "0") or "0")
 TALL_MAX_PRICE_USD = float(os.getenv("TALL_MAX_PRICE_USD", "50"))
 TALL_ONLY_BLACK = os.getenv("TALL_ONLY_BLACK", "1") == "1"
@@ -66,13 +67,14 @@ def parse_proxy_config(proxy_url: str) -> dict | None:
     return cfg
 
 
+# High-margin US browser targets for personal UA resale (Gap / Old Navy removed from main channel, kept in TALL_BROWSER_TARGETS only)
 TARGETS = [
     {
         "store": "Puma.com",
         "prefix": "puma",
         "brand_prefix": "PUMA",
         "promo_key": "puma",
-        "url": "https://us.puma.com/us/en/sale/all-sale?sort=price-low-to-high",
+        "url": "https://us.puma.com/us/en/men/sale?sort=price-low-to-high",
         "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
     },
     {
@@ -84,68 +86,60 @@ TARGETS = [
         "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
     },
     {
-        "store": "Puma.com",
-        "prefix": "puma",
-        "brand_prefix": "PUMA",
-        "promo_key": "puma",
-        "url": "https://us.puma.com/us/en/men/sale?sort=price-low-to-high",
-        "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
+        "store": "Columbia.com",
+        "prefix": "columbia",
+        "brand_prefix": "Columbia",
+        "promo_key": "columbia",
+        "url": "https://www.columbia.com/c/sale/?srule=price-low-to-high",
+        "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
     },
     {
-        "store": "GapFactory.com",
-        "prefix": "gapfactory",
-        "brand_prefix": "Gap Factory",
-        "promo_key": "gapfactory",
-        "url": "https://www.gapfactory.com/browse/category.do?cid=1092772",
-        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+        "store": "Timberland.com",
+        "prefix": "timberland",
+        "brand_prefix": "Timberland",
+        "promo_key": "timberland",
+        "url": "https://www.timberland.com/en-us/c/sale?sort=price-low-to-high",
+        "wait_selector": ".product-card, [class*='product-card'], [data-testid*='product'], article",
     },
     {
-        "store": "GapFactory.com",
-        "prefix": "gapfactory",
-        "brand_prefix": "Gap Factory",
-        "promo_key": "gapfactory",
-        "url": "https://www.gapfactory.com/browse/category.do?cid=1092771",
-        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+        "store": "Carhartt.com",
+        "prefix": "carhartt",
+        "brand_prefix": "Carhartt",
+        "promo_key": "carhartt",
+        "url": "https://www.carhartt.com/c/clearance",
+        "wait_selector": ".product-tile, .product-card, [class*='product-card'], article",
     },
     {
-        "store": "Gap.com",
-        "prefix": "gap",
-        "brand_prefix": "Gap",
-        "promo_key": "gap",
-        "url": "https://www.gap.com/browse/category.do?cid=65179",
-        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+        "store": "UGG.com",
+        "prefix": "ugg",
+        "brand_prefix": "UGG",
+        "promo_key": "ugg",
+        "url": "https://www.ugg.com/sale",
+        "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
     },
     {
-        "store": "Gap.com",
-        "prefix": "gap",
-        "brand_prefix": "Gap",
-        "promo_key": "gap",
-        "url": "https://www.gap.com/browse/category.do?cid=65289",
-        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+        "store": "CoachOutlet.com",
+        "prefix": "coachoutlet",
+        "brand_prefix": "Coach",
+        "promo_key": "coachoutlet",
+        "url": "https://www.coachoutlet.com/shop/clearance/view-all?srule=price-low-to-high",
+        "wait_selector": "[data-qa='product-tile'], .product-tile, [class*='product-card'], article",
     },
     {
-        "store": "OldNavy.com",
-        "prefix": "oldnavy",
-        "brand_prefix": "Old Navy",
-        "promo_key": "oldnavy",
-        "url": "https://oldnavy.gap.com/browse/category.do?cid=96964",
-        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+        "store": "KateSpadeOutlet.com",
+        "prefix": "katespade",
+        "brand_prefix": "Kate Spade",
+        "promo_key": "katespade",
+        "url": "https://www.katespadeoutlet.com/shop/clearance/view-all?srule=price-low-to-high",
+        "wait_selector": "[data-qa='product-tile'], .product-tile, [class*='product-card'], article",
     },
     {
-        "store": "OldNavy.com",
-        "prefix": "oldnavy",
-        "brand_prefix": "Old Navy",
-        "promo_key": "oldnavy",
-        "url": "https://oldnavy.gap.com/browse/category.do?cid=97035",
-        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
-    },
-    {
-        "store": "FootLocker.com",
-        "prefix": "footlocker",
-        "brand_prefix": None,
-        "promo_key": "footlocker",
-        "url": "https://www.footlocker.com/category/sale.html?sort=price-asc",
-        "wait_selector": ".ProductCard, [class*='ProductCard'], article, a[href*='/product/']",
+        "store": "Converse.com",
+        "prefix": "converse",
+        "brand_prefix": "Converse",
+        "promo_key": "converse",
+        "url": "https://www.converse.com/shop/sale?srule=price-low-to-high",
+        "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
     },
 ]
 
@@ -173,16 +167,18 @@ TALL_BROWSER_TARGETS = [
 
 # US_PROXY_URL is reserved for Rakuten Live Verify (~0.3 MB/run);
 # Joe's NB / Sierra / Adidas / Nordstrom Rack / Steep & Cheap are gated by Akamai/PerimeterX (0 cards, ~7.6 MB wasted/run)
-# and are already covered via eBay Official API, 6pm, Zappos, Slickdeals & Serper US.
+# and are already covered via eBay Official API, ShopSimon, 6pm, Zappos, Slickdeals & Serper US.
 PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "25"))
 PROXY_TARGETS: list[dict] = []
 
 STORE_PROMO_CONFIG = {
     "puma": {"cf": "us.puma.com", "cart": "https://us.puma.com/us/en/cart"},
-    "gapfactory": {"cf": "gapfactory.com", "cart": "https://www.gapfactory.com/shopping-bag"},
+    "columbia": {"cf": "columbia.com", "cart": "https://www.columbia.com/cart"},
+    "timberland": {"cf": "timberland.com", "cart": "https://www.timberland.com/en-us/cart"},
+    "coachoutlet": {"cf": "coachoutlet.com", "cart": "https://www.coachoutlet.com/cart"},
+    "converse": {"cf": "converse.com", "cart": "https://www.converse.com/cart"},
     "gap": {"cf": "gap.com", "cart": "https://www.gap.com/shopping-bag"},
     "oldnavy": {"cf": "oldnavy.com", "cart": "https://oldnavy.gap.com/shopping-bag"},
-    "footlocker": {"cf": "footlocker.com", "cart": "https://www.footlocker.com/cart"},
 }
 
 EXTRACT_CART_TOTAL_JS = """
@@ -335,7 +331,7 @@ BAD_PROMO_CODES = {
     "ITEMS", "STYLES", "WITH", "PROMO", "COUPON", "COUPONS", "DISCOUNT", "SAVINGS", "CHECKOUT",
     "SEE", "TRUE", "FALSE", "SHOW", "COPY", "GET", "VIEW", "CLICK", "REVEAL", "UNLOCK",
     "NULL", "NONE", "UNDEFINED", "OFFER", "SITEWIDE", "VERIFIED", "POPULAR", "EXCLUSIVE",
-    "LIMITED", "PERCENT", "CODES", "HERE",
+    "LIMITED", "PERCENT", "CODES", "HERE", "WORKED", "EXPIRED", "ACTIVE", "COPYCODE",
     "PUMA", "GAP", "OLD", "NAVY", "NIKE", "ADIDAS", "FOOT", "LOCKER", "SAUCONY", "FACTORY",
 }
 
@@ -1451,21 +1447,35 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
                 rakuten_raw = await bot_main.scan_rakuten_api(include_products=True)
 
                 def _select_fresh_candidates(raw_items: list[dict]) -> tuple[list[dict], int, int]:
-                    ordered = _interleave_rakuten_by_merchant(raw_items)
-                    fresh: list[dict] = []
+                    scored: list[tuple[int, dict]] = []
                     sniper_skip = dup_skip = 0
-                    for rd in ordered:
+                    for rd in raw_items:
                         flag = f"🇺🇸 [США / US] • {rd['store']}"
-                        ok_sn, _ = bot_main.evaluate_sniper_deal(rd["title"], rd["price"], rd.get("discount_pct"), flag)
-                        if not ok_sn:
+                        ev = bot_main.evaluate_resale_deal(
+                            title=rd["title"],
+                            brand=rd.get("brand"),
+                            price_str=rd["price"],
+                            orig_price_str=rd.get("orig_price"),
+                            discount_pct=rd.get("discount_pct"),
+                            flag=flag,
+                            sizes=rd.get("sizes"),
+                            url=rd["url"],
+                            store=rd["store"],
+                        )
+                        if not ev["ok"]:
                             sniper_skip += 1
                             continue
+                        scored.append((ev["score"], rd))
+                    scored.sort(key=lambda t: t[0], reverse=True)
+                    ordered = _interleave_rakuten_by_merchant([rd for _, rd in scored])
+                    fresh: list[dict] = []
+                    for rd in ordered:
                         already, _ = is_already_posted(rd["deal_id"], rd["title"], rd["brand"], rd["url"], rd["price"])
                         if already:
                             dup_skip += 1
                             continue
                         fresh.append(rd)
-                        if len(fresh) >= 40:
+                        if len(fresh) >= 30:
                             break
                     return fresh, sniper_skip, dup_skip
 
@@ -1485,7 +1495,7 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
                     rakuten_candidates.extend(more_fresh)
 
                 logger.info(
-                    "🔎 Rakuten кандидатов к проверке: %d (из %d в фиде; отфильтровано снайпером=%d, уже в БД=%d)",
+                    "🔎 Rakuten кандидатов к проверке: %d (из %d в фиде; отфильтровано Resale=%d, уже в БД=%d)",
                     len(rakuten_candidates), len(rakuten_raw), sn_skip, dp_skip,
                 )
 
@@ -1512,7 +1522,7 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
                         break
                     murl_list = parse_qs(urlparse(rd["url"]).query).get("murl")
                     target_host = urlparse(murl_list[0]).netloc.lower() if murl_list else urlparse(rd["url"]).netloc.lower()
-                    if target_host and blocked_hosts[target_host] >= 3:
+                    if target_host and blocked_hosts[target_host] >= 2:
                         skipped_host_cnt += 1
                         continue
                     flag = f"🇺🇸 [США / US] • {rd['store']}"
@@ -1795,41 +1805,62 @@ async def run() -> None:
         db_promos = load_active_promos_from_db()
         tall_deals: list[dict] = []
         deals = await scrape_store_cards(db_promos, tall_out=tall_deals)
-        # Prioritize non-accessories (shoes, outerwear, hoodies, apparel) + deepest discount % first
-        deals.sort(
-            key=lambda d: (
-                0 if bot_main.ACCESSORY_PRIORITY_RE.search(d.get("title") or "") else 1,
-                d.get("discount_pct") or 0,
-            ),
-            reverse=True,
-        )
+        # Score and rank strictly by UA Resale Score DESC
+        scored_deals: list[tuple[int, dict, dict]] = []
+        for d in deals:
+            if bot_main.is_non_us_deal(d.get("title") or "", d.get("url") or ""):
+                continue
+            flag = f"🇺🇸 [США / US] • {d['store']}"
+            ev = bot_main.evaluate_resale_deal(
+                title=d["title"],
+                brand=d.get("brand"),
+                price_str=d["eval_price"],
+                orig_price_str=d.get("orig_price"),
+                discount_pct=d.get("discount_pct"),
+                flag=flag,
+                sizes=d.get("sizes"),
+                url=d["url"],
+                store=d["store"],
+            )
+            if ev["ok"]:
+                scored_deals.append((ev["score"], d, ev))
+        scored_deals.sort(key=lambda t: (t[0], t[1].get("discount_pct") or 0), reverse=True)
 
         posted = 0
         store_posted: Counter[str] = Counter()
         brand_posted: Counter[str] = Counter()
-        for d in deals:
-            if posted >= 40:
+        for _score, d, resale in scored_deals:
+            if posted >= BROWSER_MAX_TOTAL:
                 break
-            if bot_main.is_non_us_deal(d.get("title") or "", d.get("url") or ""):
-                continue
             st_key = (d.get("store") or "").lower()
             br_key = (d.get("brand") or "").lower()
             if store_posted[st_key] >= BROWSER_MAX_PER_STORE or brand_posted[br_key] >= BROWSER_MAX_PER_BRAND:
                 continue
             flag = f"🇺🇸 [США / US] • {d['store']}"
             disc = d.get("discount_pct")
-            should_post, is_sniper = bot_main.evaluate_sniper_deal(d["title"], d["eval_price"], disc, flag)
-            if not should_post:
-                continue
             already, prev_price = is_already_posted(d["deal_id"], d["title"], d["brand"], d["url"], d["eval_price"])
             if already:
                 continue
+
+            eff_usd = bot_main.price_to_usd(d["eval_price"])
+            landed = resale.get("landed") or (bot_main.estimate_ua_landed_cost(eff_usd, resale["category"], d["title"]) if eff_usd else None)
+            ua_market = await bot_main.lookup_ua_market_price(
+                d["brand"], d["title"], d["url"], landed_uah=landed["landed_uah"] if landed else None
+            )
+            if ua_market and landed and ua_market.get("samples", 0) >= 2:
+                prof_usd = float(ua_market.get("profit_usd") or 0)
+                mult = float(ua_market.get("mult") or 0)
+                if prof_usd < 8.0 and mult < 1.35:
+                    logger.info("📉 Пропущен [%s] (слабая маржа в UA: +$%.0f, x%.2f): %s", d["store"], prof_usd, mult, d["title"][:55])
+                    continue
 
             row_id = save_posted_deal_sync(d, disc)
 
             price_multi = bot_main.format_price_multi(d["price"])
             orig_part = f" (было {html.escape(d['orig_price'])})" if d.get("orig_price") else ""
-            disc_badge = f"🔥 <b>Скидка -{disc}%</b>\n" if (disc and disc > 0) else ""
+            badges_line = f"{' • '.join(resale['badges'])}\n" if resale.get("badges") else ""
+            score_tag = f" | ⭐ {resale['score']}/100" if resale.get("score") else ""
+            disc_badge = f"🔥 <b>Скидка -{disc}%</b>{score_tag}\n" if (disc and disc > 0) else f"⚡ <b>Resale Score: {resale['score']}/100</b>\n"
             drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {html.escape(prev_price)})!</b>\n" if prev_price else ""
 
             promo_block = ""
@@ -1857,27 +1888,34 @@ async def run() -> None:
                         f"\n💰 <b>Итого в корзине:</b> {html.escape(final_multi)}"
                     )
 
+            econ_block = bot_main.format_resale_economics_block(eff_usd, resale["category"], d["title"], resale_eval=resale, ua_market=ua_market)
             sizes_block = f"\n{bot_main.format_sizes_block(d['sizes'])}" if d.get("sizes") else ""
             live_note = "\n✅ <i>Проверено на сайте — цена и наличие актуальны</i>" if d.get("verified_live") else ""
 
             post_text = (
                 f"{drop_note}"
+                f"{badges_line}"
                 f"{disc_badge}"
                 f"<b>DROP SIGNAL | {bot_main.brand_to_hashtag(d['brand'])}</b>\n"
                 f"{html.escape(flag)}\n\n"
                 f"<b>{html.escape(d['title'])}</b>\n"
-                f"💳 <b>Цена:</b> {html.escape(price_multi)}{orig_part}"
+                f"💳 <b>Цена США:</b> {html.escape(price_multi)}{orig_part}"
                 f"{promo_block}"
+                f"{econ_block}"
                 f"{sizes_block}"
                 f"{live_note}"
             )
-            buttons = [[{"text": "🛒 Купить (1 клик)", "url": d["url"]}]]
+            first_row = [{"text": "🛒 Купить (1 клик)", "url": d["url"]}]
             if bot_username and row_id:
-                buttons.append([{"text": "➕ Отслеживать", "url": f"https://t.me/{bot_username}?start=track_{row_id}"}])
+                first_row.append({"text": "➕ Отслеживать", "url": f"https://t.me/{bot_username}?start=track_{row_id}"})
+            buttons = [first_row]
+            ua_row = bot_main.build_ua_check_buttons_raw(d["brand"], d["title"], d["url"])
+            if ua_row:
+                buttons.append(ua_row)
             kb = {"inline_keyboard": buttons}
 
             if await send_telegram_deal(session, post_text, d.get("image_url"), kb, silent=bot_main.is_quiet_hours()):
-                logger.info("✅ Опубликовано [%s]: %s (%s, -%s%%)", d["store"], d["title"][:60], d["eval_price"], disc or "?")
+                logger.info("✅ Опубликовано [%s] (score=%d): %s (%s, -%s%%)", d["store"], resale["score"], d["title"][:55], d["eval_price"], disc or "?")
                 posted += 1
                 store_posted[st_key] += 1
                 brand_posted[br_key] += 1

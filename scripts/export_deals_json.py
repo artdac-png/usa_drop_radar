@@ -50,13 +50,14 @@ NON_US_TITLE_RE = re.compile(
 )
 JUNK_TITLE_RE = re.compile(
     r"\b(?:reebok|saucony|boba|pearls|strawberry|passion\s+fruit|floor\s+gap|fixer\s+tool|earrings?|necklace|jewelry|jordan\s+craig"
+    r"|sunglasses?|eyewear|swimsuit|bikini|swim\s+trunks?|maternity"
     r"|loafers?|oxfords?|derby|brogues?|pumps?|slingback|heels?|stiletto|mules?|wedges?|espadrilles?|moccasins?|boat\s+shoes?"
     r"|cleats?|futsal|golf\s+shoes?|firm\s+ground|artificial\s+ground)\b",
     re.IGNORECASE,
 )
-ZAPPOS_DRESS_BRANDS = {"calvin klein", "tommy hilfiger", "guess", "michael kors", "coach", "hugo boss"}
+ZAPPOS_DRESS_BRANDS = {"calvin klein", "tommy hilfiger", "guess", "michael kors", "coach", "kate spade", "marc jacobs", "hugo boss", "polo ralph lauren"}
 NON_DRESS_HINT_RE = re.compile(
-    r"\b(?:jacket|coat|puffer|vest|hoodie|fleece|sweatshirt|sweater|shirt|tee|polo|pants|jeans|shorts|joggers|boxer|brief|underwear|sneaker|runner|trainer|slide|bag|backpack)\b",
+    r"\b(?:jacket|coat|puffer|vest|hoodie|fleece|sweatshirt|sweater|shirt|tee|polo|pants|jeans|shorts|joggers|boxer|brief|underwear|sneaker|runner|trainer|slide|clog|boot|bag|handbag|tote|crossbody|satchel|backpack|wallet|clutch)\b",
     re.IGNORECASE,
 )
 USD_PRICE_RE = re.compile(r"\$\d+(?:\.\d{1,2})?")
@@ -74,7 +75,7 @@ def is_non_us(title: str, url: str, brand: str = "") -> bool:
         return True
     if any(m in path for m in NON_US_PATHS):
         return True
-    if brand.strip().lower() in ("reebok", "saucony"):
+    if brand.strip().lower() in ("reebok", "saucony", "old navy", "gap", "zara", "h&m", "mango"):
         return True
     if ("zappos.com" in host or "6pm.com" in host) and brand.strip().lower() in ZAPPOS_DRESS_BRANDS:
         if not NON_DRESS_HINT_RE.search(f"{title} {path.replace('-', ' ')}"):
