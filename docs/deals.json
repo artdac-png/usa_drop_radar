@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-20T22:24:27.144961+00:00",
-  "count": 87,
+  "count": 82,
   "promos": [
     {
       "brand": "Lacoste",
@@ -231,17 +231,6 @@
       "price": "$84.99",
       "orig_price": "$170.00",
       "created_at": "2026-12-20T22:11:36.237024+00:00"
-    },
-    {
-      "id": 5918,
-      "title": "Women's Levi's Premium 501 Crop Jeans",
-      "brand": "Levi's",
-      "url": "https://shop.simon.com/search?q=Women%27s+Levi%27s+Premium+Premium+501+Crop+Jeans",
-      "discount_pct": 59,
-      "image_url": "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:ANd9GcRjj_B0S4dJkpw6-TX5HJWrFRVoLbkxc_KrDHyvWGQGhJ5NWpoKR02s2UDEA5n8twTqFijk4kGm9WYyOWsCCWSxTNnpGbrVe3v6yneD5_Yg",
-      "price": "$67.50",
-      "orig_price": "$163",
-      "created_at": "2026-12-20T22:09:41.622905+00:00"
     },
     {
       "id": 5917,
@@ -563,17 +552,6 @@
       "created_at": "2026-12-20T21:57:23.259987+00:00"
     },
     {
-      "id": 5882,
-      "title": "DKNY Logo Elastic Scoop Neck Racerback Bra (black)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-logo-elastic-scoop-neck-racerback-bra",
-      "discount_pct": 60,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/a4599d60fedb4bdfa7ca099b008ebcaa.jpg?v=1796307502",
-      "price": "$19.98",
-      "orig_price": "$50.00",
-      "created_at": "2026-12-20T21:57:17.114472+00:00"
-    },
-    {
       "id": 5881,
       "title": "adidas Training Travel Tapered AEROREADY Joggers",
       "brand": "Adidas",
@@ -649,17 +627,6 @@
       "price": "$39.95",
       "orig_price": "$100.00",
       "created_at": "2026-12-20T21:52:16.514288+00:00"
-    },
-    {
-      "id": 5870,
-      "title": "BECCA Modern Edge Rib Jordan Hipster Bottom",
-      "brand": "Jordan",
-      "url": "https://www.6pm.com/p/becca-modern-edge-rib-jordan-hipster-bottom-caliente/product/10044239/color/165698",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/71ZIqa1ByRL._SX700_.jpg",
-      "price": "$23.40",
-      "orig_price": "$78.00",
-      "created_at": "2026-12-20T21:52:09.394392+00:00"
     },
     {
       "id": 5869,
@@ -957,28 +924,6 @@
       "price": "$33.98",
       "orig_price": "$84.95",
       "created_at": "2026-12-20T21:23:32.163589+00:00"
-    },
-    {
-      "id": 5828,
-      "title": "Levi's Washed Cotton Four-Pocket Shortie with Zip Out Fleece Hood Black LG | Men's, 100% Cotton, Sherpa Lined, Zip-Out Hood, Snap Cuffs, Multiple Pockets, Outdoor $61",
-      "brand": "Levi's",
-      "url": "https://slickdeals.net/f/20559999-levi-s-washed-cotton-four-pocket-shortie-with-zip-out-fleece-hood-black-lg-men-s-100-cotton-sherpa-lined-zip-out-hood-snap-cuffs-multiple-pockets-outdoor-61?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/6/2/0/0/0/9/450x450/23003172.thumb",
-      "price": "$61",
-      "orig_price": null,
-      "created_at": "2026-12-20T21:23:07.303782+00:00"
-    },
-    {
-      "id": 5827,
-      "title": "Under Armour Men's HeatGear Armour Leggings",
-      "brand": "Under Armour",
-      "url": "https://slickdeals.net/f/20562183-25-20-under-armour-men-s-heatgear-armour-leggings?utm_source=rss&utm_content=ht&utm_medium=RSS2",
-      "discount_pct": null,
-      "image_url": "https://slickdeals.net/attachment/8/6/7/1/9/450x450/23008200.thumb",
-      "price": "$25.20",
-      "orig_price": null,
-      "created_at": "2026-12-20T21:22:58.715372+00:00"
     },
     {
       "id": 5824,

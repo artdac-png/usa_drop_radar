@@ -30,6 +30,9 @@ NON_US_DOMAINS = (
     "adidas.co.uk", "adidas.de", "adidas.ca",
     "youtube.com", "youtu.be", "runrepeat.com", "kartenwelt.penny.",
 )
+BLOCKED_AGGREGATOR_DOMAINS = (
+    "slickdeals.net", "dealnews.com", "braddeals.com", "reddit.com", "woot.com",
+)
 NON_US_PATHS = (
     "/en-gb/", "/en_gb/", "/gb/", "/uk/", "/de-de/", "/de_de/", "/de/",
     "/fr-fr/", "/fr_fr/", "/es-es/", "/it-it/", "/pl-pl/", "/nl-nl/",
@@ -45,6 +48,7 @@ NON_US_TITLE_RE = re.compile(
 JUNK_TITLE_RE = re.compile(
     r"\b(?:reebok|saucony|boba|pearls|strawberry|passion\s+fruit|floor\s+gap|fixer\s+tool|earrings?|necklace|jewelry|jordan\s+craig"
     r"|sunglasses?|eyewear|swimsuit|bikini|swim\s+trunks?|maternity"
+    r"|hipster\s+bottom|swim\s+bottom|swim\s+top|bralette|becca|racerback\s+bra"
     r"|loafers?|oxfords?|derby|brogues?|pumps?|slingback|heels?|stiletto|mules?|wedges?|espadrilles?|moccasins?|boat\s+shoes?"
     r"|cleats?|spikes?|futsal|golf\s+shoes?|firm\s+ground|artificial\s+ground)\b",
     re.IGNORECASE,
@@ -122,13 +126,18 @@ def is_non_us(title: str, url: str, brand: str = "") -> bool:
     path = parsed.path.lower()
     if any(host.endswith(t) for t in NON_US_TLDS):
         return True
-    if any(d in host for d in NON_US_DOMAINS) or "saucony.com" in host:
+    if any(d in host for d in NON_US_DOMAINS) or any(d in host for d in BLOCKED_AGGREGATOR_DOMAINS) or "saucony.com" in host:
+        return True
+    if path.endswith("/search") or "/search/" in path or "/search?" in url.lower() or "search.php" in path:
         return True
     if any(m in path for m in NON_US_PATHS):
         return True
-    if brand.strip().lower() in ("reebok", "saucony", "old navy", "gap", "zara", "h&m", "mango"):
+    brand_low = brand.strip().lower()
+    if brand_low in ("reebok", "saucony", "old navy", "gap", "zara", "h&m", "mango"):
         return True
-    if ("zappos.com" in host or "6pm.com" in host) and brand.strip().lower() in ZAPPOS_DRESS_BRANDS:
+    if brand_low == "jordan" and re.search(r"\b(?:becca|hipster|bikini|swim|bottom|bra)\b", title, re.IGNORECASE):
+        return True
+    if ("zappos.com" in host or "6pm.com" in host) and brand_low in ZAPPOS_DRESS_BRANDS:
         if not NON_DRESS_HINT_RE.search(f"{title} {path.replace('-', ' ')}"):
             return True
     return False
