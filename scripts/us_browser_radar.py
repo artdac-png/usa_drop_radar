@@ -142,14 +142,6 @@ TARGETS = [
         "wait_selector": ".product-card, [class*='product-card'], [data-testid*='product'], article",
     },
     {
-        "store": "Carhartt.com",
-        "prefix": "carhartt",
-        "brand_prefix": "Carhartt",
-        "promo_key": "carhartt",
-        "url": "https://www.carhartt.com/c/clearance",
-        "wait_selector": ".product-tile, .product-card, [class*='product-card'], article",
-    },
-    {
         "store": "Columbia.com",
         "prefix": "columbia",
         "brand_prefix": "Columbia",
@@ -213,9 +205,8 @@ TALL_BROWSER_TARGETS = [
     },
 ]
 
-# US_PROXY_URL is reserved for Rakuten Live Verify (~0.3 MB/run);
-# Joe's NB / Sierra / Adidas / Nordstrom Rack / Steep & Cheap are gated by Akamai/PerimeterX (0 cards, ~7.6 MB wasted/run)
-# and are already covered via eBay Official API, ShopSimon, 6pm, Zappos, Slickdeals & Serper US.
+# Zero paid proxy spend ($0 / 0 MB): PROXY_TARGETS is empty and RAKUTEN_VERIFY_IN_GH=0.
+# All core US brands & outlets are scanned free via direct APIs, eBay Official API, ShopSimon, Shoebacca, 6pm, Zappos & direct browser targets.
 PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "25"))
 PROXY_TARGETS: list[dict] = []
 
@@ -913,6 +904,14 @@ async def _scan_target_list(
                 clean_t = clean_card_title(c["text"], target.get("brand_prefix"))
                 url_slug = (c.get("url") or "").replace("-", " ").replace("/", " ")
                 if bot_main.STOP_WORDS_REGEX.search(clean_t) or bot_main.STOP_WORDS_REGEX.search(url_slug):
+                    continue
+                if bot_main.is_youth_or_kids_item(title=clean_t, url=c.get("url") or ""):
+                    continue
+                if (
+                    not str(target.get("prefix") or "").startswith("tall_")
+                    and bot_main.detect_deal_category(clean_t, url=c.get("url") or "") == "footwear"
+                    and bot_main.is_pure_running_shoe(title=clean_t, url=c.get("url") or "")
+                ):
                     continue
                 if target.get("footwear_only") and re.search(
                     r"\b(?:jibbitz|charm|charms|sock|socks|bag|tote|backpack|pouch|hat|cap|beanie|lanyard|pack|tee|shirt|hoodie|jacket|shorts|pants|case|wallet)\b",

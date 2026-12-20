@@ -67,7 +67,8 @@ SERPER_INTERVAL = int(os.getenv("SERPER_INTERVAL", "43200"))
 RAKUTEN_CLIENT_ID = os.getenv("RAKUTEN_CLIENT_ID", "").strip()
 RAKUTEN_CLIENT_SECRET = os.getenv("RAKUTEN_CLIENT_SECRET", "").strip()
 RAKUTEN_SID = os.getenv("RAKUTEN_SID", "").strip()
-RAKUTEN_VERIFY_IN_GH = os.getenv("RAKUTEN_VERIFY_IN_GH", "1") == "1"
+RAKUTEN_ENABLED = os.getenv("RAKUTEN_ENABLED", "0") == "1"
+RAKUTEN_VERIFY_IN_GH = os.getenv("RAKUTEN_VERIFY_IN_GH", "0") == "1"
 EBAY_CLIENT_ID = os.getenv("EBAY_CLIENT_ID", "").strip()
 EBAY_CLIENT_SECRET = os.getenv("EBAY_CLIENT_SECRET", "").strip()
 
@@ -84,8 +85,10 @@ MAX_PRICE_NO_DISCOUNT_USD = float(os.getenv("MAX_PRICE_NO_DISCOUNT_USD", "75"))
 SNIPER_FILTER_ENABLED = os.getenv("SNIPER_FILTER_ENABLED", "1") == "1"
 RESALE_STRICT_MODE = os.getenv("RESALE_STRICT_MODE", "1") == "1"
 RESALE_MIN_SCORE = int(os.getenv("RESALE_MIN_SCORE", "54"))
+RESALE_LAST_RESORT_MIN_SCORE = int(os.getenv("RESALE_LAST_RESORT_MIN_SCORE", "68"))
 RESALE_CUSTOMS_MAX_USD = float(os.getenv("RESALE_CUSTOMS_MAX_USD", "152"))
 RESALE_EXPENSIVE_GATE_USD = float(os.getenv("RESALE_EXPENSIVE_GATE_USD", "85"))
+UA_AIR_RATE_PER_KG = float(os.getenv("UA_AIR_RATE_PER_KG", "8.19"))
 USER_SHOE_SIZE_US = os.getenv("USER_SHOE_SIZE_US", "13").strip()
 UA_PRICE_CHECK_ENABLED = os.getenv("UA_PRICE_CHECK_ENABLED", "1") == "1"
 UA_PRICE_CHECK_DAILY_LIMIT = int(os.getenv("UA_PRICE_CHECK_DAILY_LIMIT", "25"))
@@ -332,7 +335,6 @@ STANDARD_RSS_SOURCES = [
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=ugg&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=coach+outlet&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=polo+ralph+lauren&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=carhartt&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=timberland&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=columbia&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=crocs&rss=1"},
@@ -340,16 +342,11 @@ STANDARD_RSS_SOURCES = [
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=tommy+hilfiger&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=converse&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=6pm&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=running+warehouse&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=shopsimon&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=zappos&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=sierra&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nordstrom+rack&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=shopsimon&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=proozy&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=rei&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=woot&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=foot+locker&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=finish+line&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=jd+sports&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://www.dealnews.com/c196/Clothing-Accessories/?rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://www.dealnews.com/c202/Clothing-Accessories/Shoes/?rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://sneakersteal.com/feed/"},
@@ -359,7 +356,6 @@ REDDIT_RSS_SOURCES = [
     {"flag": "🇺🇸 [США / US]", "url": "https://www.reddit.com/r/frugalmalefashion/.rss"},
     {"flag": "🇺🇸 [США / US]", "url": "https://www.reddit.com/r/frugalfemalefashion/.rss"},
     {"flag": "🇺🇸 [США / US]", "url": "https://www.reddit.com/r/SneakerDeals/.rss"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://www.reddit.com/r/RunningShoeGeeks/.rss"},
 ]
 
 NON_US_TLDS: tuple[str, ...] = (
@@ -761,14 +757,14 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
         "footwear",
         re.compile(
             r"\b(?:shoes?|sneakers?|trainers?|boots?|slides?|sandals?|clogs?|runners?|footwear"
-            r"|air\s*max|air\s*force|af1|dunk|p-?6000|vomero|pegasus|shox|cortez|jordan\s*\d+|janoski|streakfly|zoom\s*fly|metcon|killshot|blazer"
-            r"|ultraboost|ultra\s*boost|samba|gazelle|spezial|campus\s*00s?|sl\s*72|superstar|stan\s*smith|forum|yeezy|adizero"
-            r"|speedcat|palermo|mostro|suede\s*classic|mb\.?0[1-4]|lafrance|hovr|velociti|curry\s*\d+"
-            r"|gel-[a-z0-9]+|kayano|gt-?2160|gt-?2000|nimbus|cumulus|novablast|superblast|metaspeed|magic\s*speed|glideride|trabuco"
-            r"|530|550|574|327|740|480|880|860|9060|990\w*|991|992|993|2002r|1906\w*|1080|fresh\s*foam|fuelcell|rebel\s*v\d|hierro|more\s*v\d|sc\s*elite"
-            r"|wave\s*rider|wave\s*inspire|wave\s*sky|wave\s*rebellion|wave\s*prophecy|wave\s*mujin|wave\s*horizon|neo\s*vista|neo\s*zen|sky\s*medal"
-            r"|clifton|bondi|mafate|speedgoat|skyward|xt-?6|xt-?4|acs\s*pro|speedcross"
-            r"|cloud\s*\d|cloudtilt|cloudmonster|cloudrunner|cloudsurfer|cloudultra|cloudstratus|cloudvista|cloudswift|cloudflow|cloudboom|cloudeclipse|cloudhorizon|the\s+roger"
+            r"|air\s*max|air\s*force|af1|dunk|p-?6000|vomero|pegasus|shox|cortez|jordan\s*\d+|janoski|metcon|killshot|blazer|field\s*general|acg"
+            r"|ultraboost|ultra\s*boost|samba|gazelle|spezial|campus\s*00s?|sl\s*72|superstar|stan\s*smith|forum|yeezy|response\s*cl|terrex|adizero"
+            r"|speedcat|palermo|mostro|suede\s*classic|mb\.?0[1-4]|lafrance|hovr|curry\s*\d+"
+            r"|gel-[a-z0-9]+|kayano|gt-?2160|ex89|japan\s*s|skyhand|nimbus|cumulus|novablast|superblast|metaspeed"
+            r"|530|550|574|580|610|327|740|480|373|9060|990\w*|991|992|993|2002r|1906\w*|t500|rc42|wrpd|1080|fresh\s*foam|fuelcell|hierro"
+            r"|wave\s*prophecy|wave\s*mujin|wave\s*rider|wave\s*rebellion|wave\s*sky|wave\s*inspire|sky\s*medal|contender|mxr"
+            r"|mafate|tor\s*ultra|kaha|anacapa|transport|hopara|clifton|bondi|speedgoat|xt-?6|xt-?4|acs\s*pro|xt-?pathway|xt-?rush|speedcross|xa\s*pro|x-?ultra"
+            r"|cloud\s*\d|cloudtilt|cloudnova|cloudvista|cloudwander|cloudrock|cloudhorizon|cloudmonster|cloudultra|cloudboom|the\s+roger"
             r"|tasman|tazz|ultra\s*mini|classic\s*mini|lowmel|neumel|6-?inch|1460|jadon|chuck\s*70|run\s*star|crocs|birkenstock|boston)\b",
             re.I,
         ),
@@ -812,40 +808,176 @@ SUPER_CORE_UA_BRANDS: set[str] = {
 TIER1_RESALE_BRANDS: set[str] = {
     "Adidas", "Under Armour", "Michael Kors", "Asics", "On Running", "Mizuno", "Hoka", "Salomon",
     "Armani Exchange", "Emporio Armani", "Lacoste", "Hugo Boss",
-    "The North Face", "UGG", "Coach", "Polo Ralph Lauren", "Carhartt", "Timberland",
+    "The North Face", "UGG", "Coach", "Polo Ralph Lauren", "Timberland",
     "Patagonia", "Arc'teryx", "Marc Jacobs", "Dr. Martens", "Stussy", "Fear of God", "Birkenstock",
 }
 TIER2_RESALE_BRANDS: set[str] = {
     "Columbia", "Tommy Hilfiger", "Kate Spade", "Converse", "Crocs", "Karl Lagerfeld",
-    "Guess", "DKNY", "Vans", "Champion",
+    "Guess", "DKNY", "Vans", "Champion", "Carhartt",
 }
 TIER1_BAG_BRANDS: set[str] = {
     "Michael Kors", "Coach", "Marc Jacobs", "Kate Spade", "Calvin Klein", "Armani Exchange", "Emporio Armani",
-    "The North Face", "Carhartt", "Karl Lagerfeld", "Guess", "Tommy Hilfiger", "Nike", "Under Armour", "Lacoste", "Hugo Boss",
+    "The North Face", "Karl Lagerfeld", "Guess", "Tommy Hilfiger", "Nike", "Under Armour", "Lacoste", "Hugo Boss",
 }
 BRANDED_CAP_BRANDS: set[str] = {
     "Hugo Boss", "Lacoste", "Armani Exchange", "Emporio Armani", "Calvin Klein",
     "Nike", "Jordan", "New Balance", "Polo Ralph Lauren", "Tommy Hilfiger",
-    "Under Armour", "Adidas", "The North Face", "Carhartt", "Levi's",
+    "Under Armour", "Adidas", "The North Face", "Levi's",
 }
+
+GORE_CORDURA_RE = re.compile(
+    r"\b(?:gore-?tex|gtx|cordura|protection\s*pack|waterproof|ballistic\s*nylon|ripstop)\b",
+    re.IGNORECASE,
+)
+
+# Lifestyle & Gore-Tex/Cordura trail silhouettes that MUST NOT be blocked by the pure-running filter
+LIFESTYLE_SHOE_EXEMPT_RE = re.compile(
+    r"\b(?:"
+    r"vomero\s*(?:5|roam)|p-?6000|kayano\s*14|gel-?nyc|gel-?1130|gt-?2160|gel-?terrain|gel-?sonoma\s*15-?50|gel-?lyte|gel-?kahana|gel-?quantum"
+    r"|wave\s*rider\s*(?:beta|10)|wave\s*mujin\s*tl|wave\s*prophecy|sky\s*medal|contender|mxr"
+    r"|project\s*clifton|clifton\s*ls?\b|bondi\s*(?:l|b3ls)\b|mafate\s*(?:speed\s*2|three2)|tor\s*ultra|kaha|anacapa|transport|hopara"
+    r"|xt-?[46]|acs\s*pro|xt-?pathway|xt-?rush|xa\s*pro|x-?ultra|speedcross|adizero\s*aruku|response\s*cl|terrex|acg"
+    r"|cloud\s*[56]\b|cloudtilt|cloudnova|cloudvista|cloudwander|cloudrock|cloudhorizon|the\s+roger"
+    r"|9060|2002r|1906\w*|990\w*|991|992|993|530|550|574|580|610|327|740|480|t500|rc42|wrpd"
+    r"|(?:pegasus\s*trail|hierro|speedgoat|trabuco|challenger|supercross).*(?:gore-?tex|gtx|cordura|waterproof)"
+    r"|(?:gore-?tex|gtx|cordura|waterproof).*(?:pegasus\s*trail|hierro|speedgoat|trabuco|challenger|supercross)"
+    r")\b",
+    re.IGNORECASE,
+)
+
+# Pure road/marathon/carbon-plated running shoes excluded per user preference (lifestyle & GTX/Cordura trail only!)
+PURE_RUNNING_SHOE_RE = re.compile(
+    r"\b(?:"
+    # Nike pure running / marathon
+    r"vaporfly|alphafly|streakfly|zoom\s*fly|vomero\s*(?:1[4-9]|plus|premium)|pegasus\s*(?:3\d|4\d|plus|turbo|easyon|trail)"
+    r"|invincible\s*\d|infinity\s*r(?:n|un)|structure\s*2\d|winflo|downshifter|revolution\s*\d|quest\s*\d|run\s*swift"
+    r"|journey\s*run|interact\s*run|motiva|wildhorse|zegama|kiger|ultrafly|juniper\s*trail|rival\s*fly|dragonfly|victory\s*\d|maxfly"
+    # Adidas pure running / marathon
+    r"|adizero|adios\s*pro|takumi\s*sen|evo\s*sl|boston\s*1[0-5]|prime\s*x|adistar|supernova|solarglide|solarboost"
+    r"|ultraboost\s*(?:light|5x?|2[123])|duramo|runfalcon|run\s*falcon|galaxy\s*\d|response\s*(?:super|runner)"
+    # New Balance pure running / marathon
+    r"|supercomp|sc\s*(?:elite|trainer|pacer)|fuelcell|fresh\s*foam\s*x?\s*(?:1080|880|860|840|more|vongo|tempo|arishi|roav|garoe|kaiha|680|520|411|hierro)"
+    r"|rebel\s*v\d|propel\s*v\d|pacer\s*v\d|880\s*v\d+|860\s*v\d+|1080\s*v\d+|more\s*v\d|vongo|arishi|dynasoft|nitrel"
+    # ASICS pure running / marathon
+    r"|metaspeed|magic\s*speed|superblast|novablast|sonicblast|glideride|evoride|noosa\s*tri|gel-?nimbus|gel-?cumulus"
+    r"|gel-?kayano\s*(?:2\d|3\d)|gt-?2000|gt-?1000|gt-?4000|gel-?excite|gel-?contend|gel-?pulse|gel-?ds\s*trainer|gel-?venture"
+    r"|dynablast|versablast|hyper\s*speed|trabuco|fujispeed|fujilite"
+    # Mizuno pure running / marathon
+    r"|wave\s*rebellion|wave\s*sky|wave\s*inspire|wave\s*horizon|wave\s*rider\s*(?:2\d|3\d|tt)|wave\s*equate|wave\s*ultim|wave\s*creation"
+    r"|neo\s*vista|neo\s*zen|wave\s*daichi|wave\s*ibuki"
+    # On Running marathon / training
+    r"|cloudboom|cloudflow|cloudstratus|cloudrunner|cloudsurfer|cloudflyer|cloudgo|cloudpulse|cloud\s*x\s*\d|cloudmonster\s*hyper|cloudultra|cloudspike"
+    # Hoka pure road / racing
+    r"|cielo\s*x|rocket\s*x|carbon\s*x|mach\s*(?:\d|x)|rincon|arahi|gaviota|skyflow|solimar|kawana|tecton\s*x|zinal|challenger\s*atr"
+    r"|clifton\s*(?:[789]|10)|bondi\s*(?:[789]|sr)|speedgoat"
+    # Salomon pure road / race
+    r"|s/lab\s*phantasm|aero\s*glide|aero\s*blaze|drx\s*bliss|sonic\s*\d|spectur|pulsar"
+    # Under Armour pure running
+    r"|velociti\s*(?:elite|pro|wind|\d)|infinite\s*(?:pro|elite|\d)|charged\s*(?:assert|pursuit|rogue|bandit|impulse|verssert)|surge\s*\d|flow\s*velociti"
+    # Generic marathon / racing copy
+    r"|marathon|road\s+running|tempo\s+running|carbon[\s-]?plate|racing\s+flat|stability\s+running|daily\s+trainer"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def is_pure_running_shoe(title: str = "", url: str = "", product_type: str = "") -> bool:
+    """Return True if item is a pure road/marathon/carbon running shoe (excluding lifestyle & GTX/Cordura trail models)."""
+    blob = f"{title or ''} {product_type or ''} {(url or '').replace('-', ' ').replace('/', ' ')}"
+    if LIFESTYLE_SHOE_EXEMPT_RE.search(blob):
+        return False
+    return bool(PURE_RUNNING_SHOE_RE.search(blob))
+
+
+YOUTH_TEXT_RE = re.compile(
+    r"(?:(?<!\w)(?:kids?'?s?|youth|yth|juniors?'?|jnr|jr\.?|boys?'?s?|girls?'?s?|teens?|tweens?"
+    r"|toddlers?|infants?|newborn|child|children|preschool|pre-school|grade[\s-]?school"
+    r"|big[\s-]?kids?'?|little[\s-]?kids?'?|older[\s-]?kids?'?|younger[\s-]?kids?'?"
+    r"|middle[\s-]?school|school[\s-]?uniform|crib|gs|ps|td|[2-6]t|6x"
+    r"|baby(?:'s|\s+(?:boys?|girls?|shoes?|sneakers?|boots?|set|suit|bodysuit|onesie|romper|clothes|apparel|fleece|hoodie|jacket|socks?)))(?!\w))",
+    re.IGNORECASE,
+)
+YOUTH_URL_RE = re.compile(
+    r"(?:/(?:kids?|youth|boys?|girls?|juniors?|toddlers?|infants?|grade[-_ ]?school|big[-_ ]?kids?|little[-_ ]?kids?|preschool|pre-school|teen)(?:/|-|_|\?|$)"
+    r"|[-_](?:gs|yth|youth|kids|boys|girls)[-_/.])",
+    re.IGNORECASE,
+)
+YOUTH_APPAREL_RANGE_RE = re.compile(
+    r"\b(?:4-7|4-6x|7-16|8-20|8-16|10-12|14-16)\b",
+    re.IGNORECASE,
+)
+# Unambiguous youth sizes (excludes Women's M (8-10) / L (12-14) / XL (16-18) and adult shoe widths like "9 M" / "8 C")
+YOUTH_SIZE_TOKEN_RE = re.compile(
+    r"(?:^\s*(?:yxxs|yxs|ys|ym|yl|yxl|yxxl|y/[sml]|youth\s*(?:xs|s|m|l|xl)|[2-6]t|6x)\s*$"
+    r"|\b[1-7](?:\.5)?\s*y\b"
+    r"|\b(?:[1-9]|1[0-3])(?:\.5)?[ck]\b"
+    r"|\b(?:xxs|xs)\s*\(\s*(?:4|5|6|6x|4-5|6-7)\s*\)"
+    r"|\bs\s*\(\s*(?:7|8|7-8)\s*\)"
+    r"|\bm\s*\(\s*10-12\s*\)"
+    r"|\bl\s*\(\s*14-16\s*\)"
+    r"|\bxl\s*\(\s*18-20\s*\)"
+    r"|\b(?:0-3|3-6|6-9|6-12|12-18|18-24|3|6|9|12|18|24)\s*(?:mo|mos|months?)\b)",
+    re.IGNORECASE,
+)
+YOUTH_MONTH_APPAREL_RE = re.compile(
+    r"^\s*(?:0-3|3-6|6-9|6-12|12-18|18-24|3|6|9|12|18|24)\s*m\s*$",
+    re.IGNORECASE,
+)
+
+
+def is_youth_or_kids_item(
+    title: str = "",
+    url: str = "",
+    sizes: list[str] | None = None,
+    extra_text: str = "",
+    category: str = "apparel",
+) -> bool:
+    """Strictly block ALL kids, toddler, junior, teen & youth (GS/4Y-7Y/YS-YXL/8-20) clothes & shoes."""
+    text_blob = f"{title or ''} {extra_text or ''}".strip()
+    if text_blob and YOUTH_TEXT_RE.search(text_blob):
+        return True
+    if url and YOUTH_URL_RE.search(url):
+        return True
+    if category != "footwear" and text_blob and YOUTH_APPAREL_RANGE_RE.search(text_blob):
+        return True
+    if sizes:
+        youth_hits = 0
+        non_empty = 0
+        for sz in sizes:
+            s = str(sz or "").strip()
+            if not s:
+                continue
+            non_empty += 1
+            if YOUTH_SIZE_TOKEN_RE.search(s) or YOUTH_TEXT_RE.search(s):
+                youth_hits += 1
+            elif category != "footwear" and (YOUTH_APPAREL_RANGE_RE.search(s) or YOUTH_MONTH_APPAREL_RE.search(s)):
+                youth_hits += 1
+        # If any explicit youth size is found (e.g. 5Y, YS, M (10-12)), reject the item!
+        if non_empty > 0 and youth_hits > 0:
+            return True
+    return False
+
 
 HYPE_MODEL_RE = re.compile(
     r"\b(?:"
-    # Nike & Jordan
-    r"dunk|air\s*force\s*1|af1|vomero|p-?6000|air\s*max\s*(?:1|90|95|97|98|plus|tn|dn|270)|shox|cortez|pegasus|invincible|vaporfly|alphafly|streakfly|zoom\s*fly|metcon|killshot|blazer\s*mid|field\s*general|club\s*fleece|phoenix\s*fleece"
+    # Nike & Jordan (Lifestyle + ACG / Gore-Tex Trail)
+    r"dunk|air\s*force\s*1|af1|vomero\s*(?:5|roam)|p-?6000|air\s*max\s*(?:1|90|95|97|98|plus|tn|dn|270)|shox|cortez|killshot|blazer\s*mid|field\s*general|club\s*fleece|phoenix\s*fleece"
     r"|tech\s*fleece|air\s*jordan|jordan\s*(?:1|3|4|5|6|11|12)\b|retro|sb\s*dunk|janoski|kobe|acg"
-    # New Balance (Official & Joe's NB Outlet cash-cows)
-    r"|9060|2002r|1906\w*|990\w*|991|992|993|530|550|574|327|740|480|880|860|made\s+in\s+(?:usa|uk)|1080|fresh\s*foam|fuelcell|rebel\s*v[345]|hierro|more\s*v[45]|sc\s*elite"
-    # Adidas Originals & Adizero
-    r"|samba|gazelle|spezial|campus\s*00s?|campus|sl\s*72|sl72|superstar|stan\s*smith|forum|ultraboost|ultra\s*boost|yeezy"
-    r"|adizero\s*evo|adios\s*pro|boston\s*1[123]|bad\s*bunny|fear\s*of\s*god|wales\s*bonner|terrex"
-    # Under Armour top lines
-    r"|project\s*rock|curry\s*\d*|hovr|velociti|heatgear|coldgear|armour\s*fleece|rival\s*fleece|unstoppable|hustle\s*\d"
-    # ASICS / Mizuno / Salomon / Hoka / On Running
-    r"|kayano|gel-?nyc|gel-?1130|gt-?2160|gt-?2000|nimbus|cumulus|quantum|kinsei|novablast|superblast|metaspeed|magic\s*speed|glideride|trabuco"
-    r"|wave\s*rider|wave\s*inspire|wave\s*sky|wave\s*rebellion|wave\s*prophecy|wave\s*mujin|wave\s*horizon|neo\s*vista|neo\s*zen|sky\s*medal|contender"
-    r"|xt-?6|xt-?4|acs\s*pro|speedcross|xa\s*pro|clifton|bondi|mafate|transport|challenger|speedgoat|skyward"
-    r"|cloud\s*[56]|cloudtilt|cloudmonster|cloudrunner|cloudsurfer|cloudultra|cloudstratus|cloudvista|cloudswift|cloudflow|cloudboom|cloudeclipse|cloudhorizon|the\s+roger"
+    # New Balance (Lifestyle & Gore-Tex/Cordura Trail ONLY — pure running excluded!)
+    r"|9060|2002r|1906\w*|990\w*|991|992|993|530|550|574|580|610|327|740|480|t500|rc42|wrpd|made\s+in\s+(?:usa|uk)"
+    # Adidas Originals & Terrex Trail-Lifestyle
+    r"|samba|gazelle|spezial|campus\s*00s?|campus|sl\s*72|sl72|superstar|stan\s*smith|forum|ultraboost\s*1\.0|yeezy|response\s*cl"
+    r"|bad\s*bunny|fear\s*of\s*god|wales\s*bonner|terrex"
+    # Under Armour top lifestyle/training apparel & bags
+    r"|project\s*rock|curry\s*\d*|heatgear|coldgear|armour\s*fleece|rival\s*fleece|unstoppable|hustle\s*\d"
+    # ASICS / Mizuno / Salomon / Hoka / On Running (LIFESTYLE & TRAIL-LIFESTYLE ONLY!)
+    r"|kayano\s*14|gel-?nyc|gel-?1130|gt-?2160|gel-?quantum|gel-?terrain|gel-?sonoma\s*15-?50|gel-?lyte|gel-?kahana|ex89|japan\s*s"
+    r"|wave\s*prophecy|wave\s*mujin\s*tl|wave\s*rider\s*(?:beta|10)|sky\s*medal|contender|mxr"
+    r"|xt-?6|xt-?4|acs\s*pro|xt-?pathway|xt-?rush|speedcross|xa\s*pro|x-?ultra"
+    r"|mafate|tor\s*ultra|kaha|anacapa|transport|project\s*clifton|clifton\s*ls?\b|bondi\s*(?:l|b3ls)\b|hopara"
+    r"|cloud\s*[56]\b|cloudtilt|cloudnova|cloudvista|cloudwander|cloudrock|cloudhorizon|the\s+roger"
+    # Gore-Tex / Cordura / Protection Pack universal hits
+    r"|gore-?tex|gtx|cordura|protection\s*pack"
     # UGG / Timberland / Dr. Martens / Converse / Crocs / Birkenstock
     r"|tasman|tazz|ultra\s*mini|classic\s*(?:mini|maxi|ultra|short|tall)|lowmel|neumel|disquette|funkette|goldenstar|6-?inch|premium\s*boot|field\s*boot|euro\s*sprint"
     r"|1460|jadon|chuck\s*70|run\s*star|echo\s*clog|mega\s*crush|pollex|salehe|classic\s*clog|literide|boston|arizona"
@@ -864,7 +996,7 @@ HYPE_MODEL_RE = re.compile(
 )
 
 ADIDAS_ORIGINALS_RE = re.compile(
-    r"\b(?:originals?|samba|gazelle|spezial|campus|sl\s*72|superstar|stan\s*smith|forum|ultraboost|ultra\s*boost|yeezy|bad\s*bunny|fear\s*of\s*god|adizero\s*evo|adios\s*pro|terrex)\b",
+    r"\b(?:originals?|samba|gazelle|spezial|campus|sl\s*72|superstar|stan\s*smith|forum|ultraboost\s*1\.0|yeezy|response\s*cl|bad\s*bunny|fear\s*of\s*god|terrex)\b",
     re.IGNORECASE,
 )
 
@@ -903,7 +1035,7 @@ NARROW_SIZE_RE = re.compile(r"\b(?:narrow|aa|2a|2n|n\s*-\s*narrow)\b", re.IGNORE
 
 
 def detect_deal_category(title: str, url: str = "", product_type: str = "") -> str:
-    """Classify a deal into bags, outerwear, footwear, hoodie_pants, tops_shorts, minor_accessories, or apparel."""
+    """Classify a deal into bags, outerwear, footwear, hoodie_pants, caps_hats, minor_accessories, tops_shorts, or apparel."""
     blob = f"{title or ''} {product_type or ''} {(url or '').replace('-', ' ').replace('/', ' ')}"
     for cat_name, pat, _cap, _cap_super, _steal in CATEGORY_PRICE_RULES:
         if pat.search(title or ""):
@@ -1085,28 +1217,82 @@ def analyze_resale_sizes(
     }
 
 
-def estimate_ua_landed_cost(price_usd: float, category: str, title: str = "") -> dict:
-    """Estimate total landed cost in Ukraine (US price + air/sea delivery via forwarder) and €150 customs status."""
+def estimate_item_weight_kg(category: str, title: str = "") -> float:
+    """Estimate realistic parcel weight in kg (user's air tariff is $8.19/kg billed by exact weight, no minimum)."""
     t_low = (title or "").lower()
+    if category == "footwear":
+        if any(k in t_low for k in ("slide", "sandal", "clog", "crocs", "slipper", "flip")):
+            return 0.55
+        if any(k in t_low for k in ("timberland", "6-inch", "6 inch", "field boot", "1460", "jadon", "dr. martens", "doc martens", "snow boot", "winter boot")):
+            return 1.35
+        if any(k in t_low for k in ("tasman", "tazz", "ultra mini", "lowmel")):
+            return 0.85
+        # Standard lifestyle / trail sneakers — user confirmed ~1.0 kg!
+        return 1.00
+    if category == "caps_hats":
+        return 0.18
+    if category == "minor_accessories":
+        return 0.20
+    if category == "tops_shorts":
+        if re.search(r"\b(?:3|4|5|6|7)-?pack\b|\bpack\b", t_low):
+            return 0.45
+        if any(k in t_low for k in ("polo", "oxford", "button", "flannel", "jersey", "shorts")):
+            return 0.32
+        return 0.25
+    if category == "hoodie_pants":
+        if any(k in t_low for k in ("shorts", "crop", "bralette", "tank")):
+            return 0.30
+        if any(k in t_low for k in ("jeans", "denim", "501", "502", "505", "510", "511", "512", "514", "541", "550", "555", "559", "568", "578", "ribcage", "wedgie")):
+            return 0.65
+        return 0.60
+    if category == "outerwear":
+        if any(k in t_low for k in ("vest", "windbreaker", "shell", "anorak", "rain")):
+            return 0.50
+        if any(k in t_low for k in ("puffer", "down", "parka", "nuptse", "mcmurdo", "winter", "coat")):
+            return 1.20
+        return 0.90
     if category == "bags":
-        ship_usd = 5.0 if any(k in t_low for k in ("wallet", "cardholder", "card holder", "wristlet", "clutch", "pouch", "belt bag", "fanny", "sling", "waistpack")) else 7.5
-    elif category == "outerwear":
-        ship_usd = 9.0 if any(k in t_low for k in ("vest", "windbreaker", "shell", "anorak")) else 13.0
-    elif category == "footwear":
-        ship_usd = 7.0 if any(k in t_low for k in ("slide", "sandal", "clog", "crocs", "slipper")) else 12.0
-    elif category == "hoodie_pants":
-        ship_usd = 8.0
-    elif category == "tops_shorts":
-        ship_usd = 5.0
-    elif category in ("caps_hats", "minor_accessories"):
-        ship_usd = 4.0
-    else:
-        ship_usd = 8.0
+        if any(k in t_low for k in ("wallet", "cardholder", "card holder", "wristlet", "clutch", "pouch", "belt bag", "fanny", "waistpack")):
+            return 0.25
+        if any(k in t_low for k in ("crossbody", "cross body", "shoulder", "sling", "mini")):
+            return 0.50
+        return 0.75
+    return 0.45
 
+
+BLOCKED_PAID_SHIPPING_DOMAINS: tuple[str, ...] = (
+    "sneakerpolitics.com", "bdgastore.com", "extrabutterny.com", "packershoes.com",
+    "undefeated.com", "a-ma-maniere.com", "socialstatuspgh.com", "apbstore.com",
+    "lapstoneandhammer.com", "corporategotem.com", "crsvr.com", "privatesneakers.com",
+    "millenniumshoes.com", "cncpts.com", "shopnicekicks.com", "culturekings.com",
+    "dtlr.com", "shoepalace.com", "proozy.com", "bluefly.com", "shopwss.com",
+    "fit2run.com", "runpacers.com", "heartbreak.run", "runningwarehouse.com",
+)
+
+
+def _infer_store_shipping_policy(store: str = "", url: str = "", price_usd: float = 0.0) -> tuple[float, bool]:
+    """Return (domestic_us_shipping_usd, is_last_resort_store) for stores with paid US shipping."""
+    blob = f"{store or ''} {url or ''}".lower()
+    if "bhfo" in blob:
+        return 7.0, True
+    if "relaygoods" in blob:
+        return (7.95 if price_usd < 75.0 else 0.0), True
+    return 0.0, False
+
+
+def estimate_ua_landed_cost(price_usd: float, category: str, title: str = "", us_ship_usd: float = 0.0) -> dict:
+    """Estimate total landed cost in Ukraine using user's exact $8.19/kg air rate (no minimum weight) + optional US domestic ship."""
+    weight_kg = estimate_item_weight_kg(category, title)
+    air_ship_usd = round(weight_kg * UA_AIR_RATE_PER_KG, 2)
+    us_ship = round(max(0.0, float(us_ship_usd or 0.0)), 2)
+    ship_usd = round(air_ship_usd + us_ship, 2)
     landed_usd = round(price_usd + ship_usd, 2)
     uah_rate = float(EXCHANGE_RATES.get("UAH") or 41.5)
     landed_uah = int(round(landed_usd * uah_rate))
     return {
+        "weight_kg": weight_kg,
+        "air_ship_usd": air_ship_usd,
+        "us_ship_usd": us_ship,
         "ship_usd": ship_usd,
         "landed_usd": landed_usd,
         "landed_uah": landed_uah,
@@ -1126,6 +1312,9 @@ def evaluate_resale_deal(
     url: str = "",
     store: str = "",
     product_type: str = "",
+    extra_text: str = "",
+    last_resort: bool = False,
+    us_ship_usd: float | None = None,
 ) -> dict:
     """
     Comprehensive UA Resale Sniper evaluator.
@@ -1151,6 +1340,20 @@ def evaluate_resale_deal(
             "landed": None,
         }
 
+    # 0. Strictly block ALL youth / teen / kids items (titles, URLs, Shopify tags & sizes like YS-YXL / 4Y-7Y / 8-20)
+    if is_youth_or_kids_item(title=title, url=url, sizes=sizes, extra_text=f"{product_type} {extra_text}", category=cat):
+        return _reject("youth_or_kids")
+
+    # 0b. Strictly block pure road/marathon/carbon running shoes (keep lifestyle & Gore-Tex/Cordura trail ONLY!)
+    if cat == "footwear" and is_pure_running_shoe(title=title, url=url, product_type=product_type):
+        return _reject("pure_running_shoe")
+
+    # 0c. Block paid-shipping / $150+-threshold boutiques & pure-running stores in strict resale mode
+    if RESALE_STRICT_MODE and url:
+        u_low = url.lower()
+        if any(dom in u_low for dom in BLOCKED_PAID_SHIPPING_DOMAINS):
+            return _reject("blocked_paid_shipping_store")
+
     # 1. Exclude low-margin mass-market brands in strict personal resale mode
     if RESALE_STRICT_MODE and b_canon in RESALE_EXCLUDED_BRANDS:
         return _reject("excluded_brand")
@@ -1167,6 +1370,11 @@ def evaluate_resale_deal(
                 "is_hype": False, "is_steal": False, "size_info": size_info, "landed": None,
             }
         return _reject("no_concrete_price")
+
+    inferred_ship, inferred_lr = _infer_store_shipping_policy(store=store or flag, url=url, price_usd=usd_val)
+    eff_us_ship = float(us_ship_usd) if us_ship_usd is not None else inferred_ship
+    is_last_resort = bool(last_resort or inferred_lr)
+    eff_buy_usd = round(usd_val + eff_us_ship, 2)
 
     # Compute effective discount from orig_price if not supplied
     eff_disc = discount_pct
@@ -1190,42 +1398,43 @@ def evaluate_resale_deal(
             sweet_max, super_max, steal_usd = s_max, sup_max, st_usd
             break
 
-    is_steal = usd_val <= steal_usd
+    is_steal = eff_buy_usd <= steal_usd
     is_hype = bool(HYPE_MODEL_RE.search(title or ""))
+    is_gore_cordura = bool(GORE_CORDURA_RE.search(f"{title or ''} {url or ''}"))
     is_trash = bool(OUTLET_TRASH_RE.search(title or "")) and not is_hype
 
     # Explicit discount below threshold is rejected (unless ultra-steal price like $2–$10 brand tee or $15–$26 sneakers without MSRP)
     if eff_disc is not None and eff_disc < MIN_DISCOUNT_PCT:
         if not (is_steal and eff_disc >= 25):
             return _reject("discount_too_low")
-    if eff_disc is None and not is_steal and usd_val > MAX_PRICE_NO_DISCOUNT_USD:
+    if eff_disc is None and not is_steal and eff_buy_usd > MAX_PRICE_NO_DISCOUNT_USD:
         return _reject("no_discount_too_pricey")
 
     # Branded caps/hats (Hugo Boss, Lacoste, Armani, CK, Nike, NB, UA, Polo...) — easy one-size UA flip at <=$24 w/ >=45% off or <=$11 steal
     if cat == "caps_hats":
         if b_canon not in BRANDED_CAP_BRANDS:
             return _reject("cap_non_priority_brand")
-        if (eff_disc is None or eff_disc < 45) and usd_val > 11.0:
+        if (eff_disc is None or eff_disc < 45) and eff_buy_usd > 11.0:
             return _reject("cap_low_discount")
 
     # Minor accessories (socks/belts/gloves) require >=55% off OR ultra-steal <= $10 on priority brand
     if cat == "minor_accessories":
         if (eff_disc is None or eff_disc < MIN_ACCESSORY_DISCOUNT_PCT) and not (
-            usd_val <= 10.0 and (b_canon in SUPER_CORE_UA_BRANDS or b_canon in TIER1_RESALE_BRANDS)
+            eff_buy_usd <= 10.0 and (b_canon in SUPER_CORE_UA_BRANDS or b_canon in TIER1_RESALE_BRANDS)
         ):
             return _reject("minor_accessory_low_discount")
 
     # Category upper price cap
-    if usd_val > super_max:
+    if eff_buy_usd > super_max:
         return _reject("over_category_super_cap")
 
-    # Above sweet_max or expensive gate ($85+): ONLY super-discounts (>=55%) OR hype models (>=40%) OR Tier-1 bags (>=45%)
-    if usd_val > RESALE_EXPENSIVE_GATE_USD or usd_val > sweet_max:
+    # Above sweet_max or expensive gate ($85+): ONLY super-discounts (>=55%) OR hype/GTX models (>=40%) OR Tier-1 bags (>=45%)
+    if eff_buy_usd > RESALE_EXPENSIVE_GATE_USD or eff_buy_usd > sweet_max:
         super_ok = (
             (eff_disc is not None and eff_disc >= 55)
-            or (is_hype and (eff_disc is None or eff_disc >= 40))
+            or ((is_hype or is_gore_cordura) and (eff_disc is None or eff_disc >= 40))
             or (cat == "bags" and b_canon in TIER1_BAG_BRANDS and (eff_disc is not None and eff_disc >= 45))
-            or (bool(size_info.get("big_sizes")) and is_hype and (eff_disc is None or eff_disc >= 38))
+            or (bool(size_info.get("big_sizes")) and (is_hype or is_gore_cordura) and (eff_disc is None or eff_disc >= 38))
         )
         if not super_ok:
             return _reject("expensive_not_super_deal")
@@ -1252,9 +1461,11 @@ def evaluate_resale_deal(
     else:
         score += 3
 
-    # Hype / Cash-cow silhouette bonus vs outlet-trash penalty
+    # Hype / Cash-cow silhouette + Gore-Tex/Cordura bonus vs outlet-trash penalty
     if is_hype:
         score += 26
+    if is_gore_cordura and cat in ("footwear", "outerwear"):
+        score += 14
     if is_trash:
         score -= 30
 
@@ -1274,10 +1485,14 @@ def evaluate_resale_deal(
     # ROI / Low-entry-cost bonus (user loves low investment + high % profit, e.g. $2-$10 tees, $15-$35 shoes/bags!)
     if is_steal:
         score += 20
-    elif usd_val <= sweet_max:
+    elif eff_buy_usd <= sweet_max:
         score += 10
-    elif usd_val > RESALE_EXPENSIVE_GATE_USD:
+    elif eff_buy_usd > RESALE_EXPENSIVE_GATE_USD:
         score -= 6
+
+    # Paid US domestic shipping penalty (discourage paid-ship last-resort stores unless truly massive steal)
+    if eff_us_ship >= 6.0:
+        score -= 8
 
     # Size liquidity + Big-size (US 13-15) bonus + No-size-risk bag/cap bonus
     if cat == "bags":
@@ -1310,6 +1525,8 @@ def evaluate_resale_deal(
         badges.append("💎 ТОП ФЛИП")
     elif is_steal and score >= RESALE_MIN_SCORE:
         badges.append("🔥 СУПЕР-ЦЕНА (ВЫСОКИЙ ROI)")
+    if is_gore_cordura and cat in ("footwear", "outerwear"):
+        badges.append("🌧 GORE-TEX / CORDURA")
     if size_info.get("has_user_us13"):
         badges.append(f"🎯 ЕСТЬ ТВОЙ US {USER_SHOE_SIZE_US}")
     elif size_info.get("big_sizes"):
@@ -1319,8 +1536,9 @@ def evaluate_resale_deal(
     elif cat == "caps_hats":
         badges.append("🧢 КЕПКА/ШАПКА (ONE SIZE)")
 
-    landed = estimate_ua_landed_cost(usd_val, cat, title)
-    ok = (not RESALE_STRICT_MODE) or (score >= RESALE_MIN_SCORE)
+    landed = estimate_ua_landed_cost(usd_val, cat, title, us_ship_usd=eff_us_ship)
+    min_req_score = RESALE_LAST_RESORT_MIN_SCORE if is_last_resort else RESALE_MIN_SCORE
+    ok = (not RESALE_STRICT_MODE) or (score >= min_req_score)
     return {
         "ok": ok,
         "score": score,
@@ -1510,14 +1728,22 @@ def format_resale_economics_block(
     resale_eval: dict | None = None,
     ua_market: dict | None = None,
 ) -> str:
-    """Format Landed Cost in Ukraine + UA Market comparison block for Telegram cards."""
+    """Format Landed Cost in Ukraine (exact weight × $8.19/kg, no min) + UA Market comparison block for Telegram cards."""
     if not price_usd or price_usd <= 0:
         return ""
     landed = (resale_eval or {}).get("landed") or estimate_ua_landed_cost(price_usd, category, title)
     l_uah_str = f"{landed['landed_uah']:,}".replace(",", " ")
     customs_tag = " ⚠️ близко к €150" if landed.get("near_customs") else " ✅ без пошлины"
+    w_kg = float(landed.get("weight_kg") or 0.5)
+    w_str = f"{w_kg:.1f}" if round(w_kg * 10, 4) % 1 == 0 else f"{w_kg:.2f}"
+    air_usd = float(landed.get("air_ship_usd") or landed.get("ship_usd") or 0.0)
+    us_ship = float(landed.get("us_ship_usd") or 0.0)
+    if us_ship > 0:
+        ship_desc = f"~{w_str} кг × ${UA_AIR_RATE_PER_KG:.2f} = +${air_usd:.2f} + шип США ${us_ship:.2f}"
+    else:
+        ship_desc = f"~{w_str} кг × ${UA_AIR_RATE_PER_KG:.2f} = +${air_usd:.2f}"
     lines = [
-        f"📦 <b>В Украине с доставкой (~+${landed['ship_usd']:.0f}):</b> <code>~${landed['landed_usd']:.2f} (~{l_uah_str} грн)</code>{customs_tag}"
+        f"✈️ <b>В Украине ({ship_desc}):</b> <code>~${landed['landed_usd']:.2f} (~{l_uah_str} грн)</code>{customs_tag}"
     ]
     if ua_market and ua_market.get("median_uah"):
         lo_s = f"{ua_market['low_uah']:,}".replace(",", " ")
@@ -3307,18 +3533,17 @@ async def cmd_resale(message: types.Message, state: FSMContext):
     await state.clear()
     parts = (message.text or "").split(maxsplit=1)
     if len(parts) == 2 and parts[1].strip().lower() in ("scan", "run", "now", "скан"):
-        status_msg = await message.answer("🎯 Запускаю внеплановый скан Resale Sniper (Nike, Levi's, ShopSimon, RelayGoods, RunningWarehouse, бутики, 6pm, Zappos, eBay)...")
+        status_msg = await message.answer("🎯 Запускаю внеплановый скан Resale Sniper (Nike, Levi's, ShopSimon, Shoebacca, 6pm, Zappos, eBay Official)...")
         try:
-            nike_d, levis_d, shop_d, rw_d, sixpm_d, zappos_d, ebay_d = await asyncio.gather(
+            nike_d, levis_d, shop_d, sixpm_d, zappos_d, ebay_d = await asyncio.gather(
                 scan_nike_sale(),
                 scan_levis_sale(),
                 scan_shopify_stores_sale(),
-                scan_runningwarehouse_clearance(),
                 scan_zappos_family_sale("www.6pm.com", "6pm.com", "6pm"),
                 scan_zappos_family_sale("www.zappos.com", "Zappos.com", "zappos"),
                 scan_ebay_browse_api(),
             )
-            all_d = nike_d + levis_d + shop_d + rw_d + sixpm_d + zappos_d + ebay_d
+            all_d = nike_d + levis_d + shop_d + sixpm_d + zappos_d + ebay_d
             q_cnt, posted = await _publish_ranked_direct_batch(
                 all_d,
                 max_total=MAX_DIRECT_PER_CYCLE,
@@ -3328,7 +3553,7 @@ async def cmd_resale(message: types.Message, state: FSMContext):
             await status_msg.edit_text(
                 f"✅ <b>Resale-скан завершён!</b>\n\n"
                 f"• Собрано кандидатов: <b>{len(all_d)}</b>\n"
-                f"  (Nike: {len(nike_d)}, Levi's: {len(levis_d)}, Shopify/ShopSimon/Relay: {len(shop_d)}, RunningWH: {len(rw_d)}, 6pm: {len(sixpm_d)}, Zappos: {len(zappos_d)}, eBay: {len(ebay_d)})\n"
+                f"  (Nike: {len(nike_d)}, Levi's: {len(levis_d)}, ShopSimon/Shoebacca: {len(shop_d)}, 6pm: {len(sixpm_d)}, Zappos: {len(zappos_d)}, eBay: {len(ebay_d)})\n"
                 f"• Прошли Resale-скор ≥ {RESALE_MIN_SCORE}: <b>{q_cnt}</b>\n"
                 f"• Опубликовано новых в канал: <b>{posted}</b>"
             )
@@ -3340,17 +3565,19 @@ async def cmd_resale(message: types.Message, state: FSMContext):
     used_today = int(_UA_PRICE_DAILY_COUNTER["count"]) if _UA_PRICE_DAILY_COUNTER.get("date") == today_str else 0
     await message.answer(
         "💎 <b>UA Resale Sniper — активный режим</b>\n\n"
-        f"• Строгий личный фильтр: <b>{'ВКЛ' if RESALE_STRICT_MODE else 'ВЫКЛ'}</b> (порог скора ≥ <b>{RESALE_MIN_SCORE}/100</b>)\n"
+        f"• Строгий личный фильтр: <b>{'ВКЛ' if RESALE_STRICT_MODE else 'ВЫКЛ'}</b> (порог скора ≥ <b>{RESALE_MIN_SCORE}/100</b>, крайний случай ≥ <b>{RESALE_LAST_RESORT_MIN_SCORE}/100</b>)\n"
         f"• Супер-приоритет UA (#1): <code>{esc(', '.join(sorted(SUPER_CORE_UA_BRANDS)))}</code>\n"
-        f"• Быстрый Fast-Lane радар: каждые <b>{FAST_FLASH_INTERVAL // 60} мин</b> (eBay newlyListed, 6pm New Arrivals, Levi's авто-корзина, ShopSimon, RelayGoods, ShopWSS, Fit2Run)\n"
+        f"• Доставка в UA (авиа): <b>${UA_AIR_RATE_PER_KG:.2f}/кг</b> по точному весу без минимального порога (кроссовки = 1.0 кг)\n"
+        "• Только взрослое (М/Ж, 0% детского/подросткового) • Только Lifestyle и трейл на Gore-Tex/Cordura (чисто беговые исключены)\n"
+        f"• Быстрый Fast-Lane радар: каждые <b>{FAST_FLASH_INTERVAL // 60} мин</b> (eBay Official, 6pm New Arrivals, Levi's авто-корзина, ShopSimon, Shoebacca — $0 шип по США)\n"
         f"• Почта (Early Access промо): каждые <b>{EMAIL_CHECK_INTERVAL // 60} мин</b> + мгновенный авто-рескан бренда\n"
         f"• Лимит закупки (без пошлины €150): <b>до ${RESALE_CUSTOMS_MAX_USD:.0f}</b>\n"
         f"• Порог «супер-акций» (&gt;${RESALE_EXPENSIVE_GATE_USD:.0f}): только скидки ≥55% или хитовые модели ≥40%\n"
         f"• Приоритет размеров обуви: <b>US 8–15</b> (подсветка <b>🎯 US {esc(USER_SHOE_SIZE_US)}</b> и <b>👟 Big Size 13–15</b>)\n"
         f"• Сумки/рюкзаки до <b>$148</b> + брендовые кепки/шапки (Boss/Lacoste/Armani/CK/Nike) до <b>$24</b>\n"
-        f"• Исключённый масс-маркет: <code>{esc(', '.join(sorted(RESALE_EXCLUDED_BRANDS)))}</code>\n"
+        f"• Платные прокси: <b>$0 (0 МБ)</b> • Платные бутики и $150+ сайты отключены (RelayGoods и BHFO только на крайний случай)\n"
         f"• Авто-проверка цен в UA (Serper): <b>{used_today}/{UA_PRICE_CHECK_DAILY_LIMIT}</b> сегодня\n"
-        f"• Прямые источники: <b>{len(SHOPIFY_SALE_STORES)}</b> Shopify/ShopSimon/RelayGoods-коллекций, RunningWarehouse (1500+ беговых), <b>{len(EBAY_OFFICIAL_SELLERS)}</b> eBay-аутлетов, Nike Wall API, Levi's, 6pm, Zappos, Serper, Slickdeals/Reddit\n\n"
+        f"• Прямые источники: <b>{len(SHOPIFY_SALE_STORES)}</b> ShopSimon/Shoebacca-коллекций, <b>{len(EBAY_OFFICIAL_SELLERS)}</b> eBay-аутлетов, Nike, Levi's, 6pm, Zappos, Serper, Slickdeals/Reddit\n\n"
         "Запустить полный скан прямо сейчас: <code>/resale scan</code>",
         reply_markup=get_main_keyboard(),
     )
@@ -5994,8 +6221,9 @@ NIKE_SALE_PAGES = [
 ]
 
 # (store_name, id_prefix, base_url, collection_json_base_url, default_brand)
+# STRICT FREE / LOW-THRESHOLD US SHIPPING ONLY (all $10-$16 paid-shipping boutiques removed!)
 SHOPIFY_SALE_STORES: list[tuple[str, str, str, str, str | None]] = [
-    # ShopSimon Official Brand Outlets (0% 403, open Shopify JSON with real in-stock sizes!)
+    # ShopSimon Official Brand Outlets ($0 FREE US shipping, 0% 403, live in-stock sizes!)
     ("ShopSimon • Calvin Klein", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-calvin-klein/products.json", "Calvin Klein"),
     ("ShopSimon • Nike", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-nike/products.json", "Nike"),
     ("ShopSimon • New Balance", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-new-balance/products.json", "New Balance"),
@@ -6014,62 +6242,29 @@ SHOPIFY_SALE_STORES: list[tuple[str, str, str, str, str | None]] = [
     ("ShopSimon • Crocs", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-crocs/products.json", "Crocs"),
     ("ShopSimon • Dr. Martens", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-dr-martens/products.json", "Dr. Martens"),
     ("ShopSimon • Handbags", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/women-handbags/products.json", None),
-    # Hidden US Running-Specialty & Liquidation Outlets (under the radar of regular UA buyers!)
-    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/on-running-shoes/products.json", "On Running"),
-    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/mens-running-shoes/products.json", None),
-    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/womens-running-shoes/products.json", None),
-    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/2-for-100/products.json", None),
-    ("Fit2Run", "fit2run", "https://www.fit2run.com", "https://www.fit2run.com/collections/sale/products.json", None),
-    ("PacersRunning", "pacers", "https://runpacers.com", "https://runpacers.com/collections/sale/products.json", None),
-    ("Heartbreak", "heartbreak", "https://heartbreak.run", "https://heartbreak.run/collections/sale/products.json", None),
-    ("ShopWSS", "shopwss", "https://www.shopwss.com", "https://www.shopwss.com/collections/clearance/products.json", None),
-    ("Bluefly", "bluefly", "https://www.bluefly.com", "https://www.bluefly.com/collections/sale/products.json", None),
-    ("Bluefly", "bluefly", "https://www.bluefly.com", "https://www.bluefly.com/collections/boutique-shoe-sale/products.json", None),
-    # Top US Sneaker & Streetwear Boutiques (verified open Shopify JSON + real sizes)
+    # Shoebacca.com ($0 FREE US shipping on every order, no minimum!)
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/clearance/products.json", None),
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/mens-shoes/products.json", None),
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/womens-shoes/products.json", None),
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/mens-apparel/products.json", None),
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/womens-apparel/products.json", None),
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/accessories/products.json", None),
-    ("Bodega", "bodega", "https://bdgastore.com", "https://bdgastore.com/collections/sale/products.json", None),
-    ("SneakerPolitics", "sneakerpolitics", "https://sneakerpolitics.com", "https://sneakerpolitics.com/collections/sale/products.json", None),
-    ("ExtraButter", "extrabutter", "https://extrabutterny.com", "https://extrabutterny.com/collections/sale/products.json", None),
-    ("DTLR.com", "dtlr", "https://www.dtlr.com", "https://www.dtlr.com/collections/sale/products.json", None),
-    ("PackerShoes", "packer", "https://packershoes.com", "https://packershoes.com/collections/sale/products.json", None),
-    ("ShopNiceKicks", "shopnicekicks", "https://shopnicekicks.com", "https://shopnicekicks.com/collections/sale/products.json", None),
-    ("ShoePalace", "shoepalace", "https://www.shoepalace.com", "https://www.shoepalace.com/collections/sale/products.json", None),
-    ("Undefeated", "undefeated", "https://undefeated.com", "https://undefeated.com/collections/sale/products.json", None),
-    ("Corporate", "corporate", "https://corporategotem.com", "https://corporategotem.com/collections/sale/products.json", None),
-    ("CRSVR", "crsvr", "https://crsvr.com", "https://crsvr.com/collections/sale/products.json", None),
-    ("A Ma Maniére", "amamaniere", "https://www.a-ma-maniere.com", "https://www.a-ma-maniere.com/collections/markdowns/products.json", None),
-    ("Social Status", "socialstatus", "https://www.socialstatuspgh.com", "https://www.socialstatuspgh.com/collections/final-sale/products.json", None),
-    ("APB Store", "apbstore", "https://www.apbstore.com", "https://www.apbstore.com/collections/sales/products.json", None),
-    ("APB Store", "apbstore", "https://www.apbstore.com", "https://www.apbstore.com/collections/final-sale-1/products.json", None),
-    ("Lapstone & Hammer", "lapstone", "https://www.lapstoneandhammer.com", "https://www.lapstoneandhammer.com/collections/50-under/products.json", None),
-    ("Lapstone & Hammer", "lapstone", "https://www.lapstoneandhammer.com", "https://www.lapstoneandhammer.com/collections/flash-40/products.json", None),
-    ("Private Sneakers", "privatesneakers", "https://www.privatesneakers.com", "https://www.privatesneakers.com/collections/sale/products.json", None),
-    ("Millennium Shoes", "millennium", "https://millenniumshoes.com", "https://millenniumshoes.com/collections/sale/products.json", None),
-    ("Concepts", "cncpts", "https://cncpts.com", "https://cncpts.com/collections/apparel-sale/products.json", None),
-    ("Culture Kings US", "culturekings", "https://www.culturekings.com", "https://www.culturekings.com/collections/sale-hoodies-outerwear/products.json", None),
-    ("Proozy", "proozy", "https://www.proozy.com", "https://www.proozy.com/collections/adidas-hoodies-pants-jackets-under-40/products.json", "Adidas"),
-    ("Proozy", "proozy", "https://www.proozy.com", "https://www.proozy.com/collections/adidas-tees-shorts-accessories-under-25/products.json", "Adidas"),
-    ("Proozy", "proozy", "https://www.proozy.com", "https://www.proozy.com/collections/adidas-slides-shoes-under-40/products.json", "Adidas"),
-    ("Proozy", "proozy", "https://www.proozy.com", "https://www.proozy.com/products.json", None),
+    # RelayGoods (last-resort ONLY: strict score >= 68, pure running auto-excluded, $7.95 US ship < $75 factored in!)
+    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/on-running-shoes/products.json", "On Running"),
+    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/mens-running-shoes/products.json", None),
 ]
-# High-velocity core stores scanned every 10 minutes by run_fast_flash_radar()
+# High-velocity $0-shipping core stores scanned every 10 minutes by run_fast_flash_radar()
 FAST_SHOPIFY_STORES: list[tuple[str, str, str, str, str | None]] = [
     ("ShopSimon • Calvin Klein", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-calvin-klein/products.json", "Calvin Klein"),
     ("ShopSimon • Nike", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-nike/products.json", "Nike"),
     ("ShopSimon • New Balance", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-new-balance/products.json", "New Balance"),
-    ("ShopSimon • Michael Kors", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-michael-kors/products.json", "Michael Kors"),
+    ("ShopSimon • Adidas", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-adidas/products.json", "Adidas"),
     ("ShopSimon • Under Armour", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-under-armour/products.json", "Under Armour"),
+    ("ShopSimon • Michael Kors", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-michael-kors/products.json", "Michael Kors"),
     ("ShopSimon • On Running", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-on/products.json", "On Running"),
     ("ShopSimon • Hugo Boss", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-hugo-boss/products.json", "Hugo Boss"),
-    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/on-running-shoes/products.json", "On Running"),
-    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/mens-running-shoes/products.json", None),
-    ("ShopWSS", "shopwss", "https://www.shopwss.com", "https://www.shopwss.com/collections/clearance/products.json", None),
-    ("Fit2Run", "fit2run", "https://www.fit2run.com", "https://www.fit2run.com/collections/sale/products.json", None),
+    ("ShopSimon • The North Face", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-the-north-face/products.json", "The North Face"),
+    ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/clearance/products.json", None),
 ]
 SHOPIFY_PAGE_CURSOR: dict[str, int] = {}
 
@@ -6078,7 +6273,7 @@ SIXPM_BRAND_SEARCHES = [
     "under armour", "michael kors", "asics", "on running", "mizuno", "hoka",
     "salomon", "armani exchange", "emporio armani", "lacoste", "hugo boss",
     "the north face", "ugg", "coach", "kate spade", "polo ralph lauren",
-    "carhartt", "timberland", "columbia", "crocs", "dr martens",
+    "timberland", "columbia", "crocs", "dr martens",
     "tommy hilfiger", "converse",
 ]
 FAST_SIXPM_BRANDS = [
@@ -6121,7 +6316,9 @@ async def scan_nike_sale() -> list[dict]:
                 seen_urls.add(pdp)
                 copy = p.get("copy") or {}
                 title = clean_text(f"{copy.get('title') or ''} {copy.get('subTitle') or ''}")
-                if not title or STOP_WORDS_REGEX.search(title):
+                if not title or STOP_WORDS_REGEX.search(title) or is_youth_or_kids_item(title=title, url=pdp):
+                    continue
+                if detect_deal_category(title, url=pdp) == "footwear" and is_pure_running_shoe(title=title, url=pdp):
                     continue
                 brand = "Jordan" if re.search(r"\b(?:jordan|jumpman)\b", title, re.I) else "Nike"
                 imgs = p.get("colorwayImages") or p.get("images") or {}
@@ -6232,7 +6429,7 @@ async def scan_shopify_stores_sale(
     use_cursor: bool = True,
     fresh_tag: bool = False,
 ) -> list[dict]:
-    """Scan ShopSimon Official Brand Outlets + hidden US running/designer outlets + sneaker boutiques (Shopify JSON)."""
+    """Scan $0-shipping ShopSimon Official Brand Outlets & Shoebacca (+ RelayGoods last-resort)."""
     deals: list[dict] = []
     seen_keys: set[str] = set()
     target_stores = stores_subset if stores_subset is not None else SHOPIFY_SALE_STORES
@@ -6268,10 +6465,13 @@ async def scan_shopify_stores_sale(
                         vendor = clean_text(p.get("vendor") or "")
                         raw_title = clean_text(p.get("title") or "")
                         prod_type = clean_text(p.get("product_type") or "")
-                        # Normalize RelayGoods/running vendor "On" -> "On Running"
+                        raw_tags = p.get("tags") or []
+                        tags_str = clean_text(" ".join(raw_tags) if isinstance(raw_tags, list) else str(raw_tags))
+                        prod_url = f"{base_url}/products/{handle}"
+                        # Normalize RelayGoods vendor "On" -> "On Running"
                         if vendor.strip().lower() == "on":
                             vendor = "On Running"
-                        # Skip numeric/merchant-code vendors (ShopSimon '2000'/'R2808', Bluefly 'VPID-10087')
+                        # Skip numeric/merchant-code vendors (ShopSimon '2000'/'R2808')
                         vendor_is_code = bool(re.fullmatch(r"(?:[A-Z]?\d{3,6}|VPID-\d+)", vendor, re.I))
                         if vendor and not vendor_is_code and vendor.lower() not in raw_title.lower():
                             full_title = f"{vendor} {raw_title}".strip()
@@ -6311,7 +6511,6 @@ async def scan_shopify_stores_sale(
                             continue
 
                         sizes, color_txt = _shopify_size_and_color(p, avail_vars)
-                        # RelayGoods lists single-pair running shoes with size in title suffix (e.g. ', 13 D')
                         if id_prefix == "relaygoods" and not sizes:
                             m_rg_sz = RELAYGOODS_SIZE_SUFFIX_RE.search(raw_title)
                             if m_rg_sz:
@@ -6321,8 +6520,14 @@ async def scan_shopify_stores_sale(
                         if color_txt and color_txt.lower() not in full_title.lower() and len(full_title) < 105:
                             title_with_color = f"{full_title} ({color_txt})"
 
-                        # Require >=1 good size (bags/one-size, RelayGoods single pairs, & Big Size US 13-15 steals kept; dead micro-sizes rejected!)
-                        cat = detect_deal_category(title_with_color, product_type=prod_type)
+                        cat = detect_deal_category(title_with_color, url=prod_url, product_type=prod_type)
+                        # Block ALL youth/teen items across title, URL, Shopify tags & variant sizes!
+                        if is_youth_or_kids_item(title=title_with_color, url=prod_url, sizes=sizes, extra_text=f"{prod_type} {tags_str}", category=cat):
+                            continue
+                        # Block pure road/marathon running shoes (lifestyle & Gore-Tex/Cordura trail ONLY!)
+                        if cat == "footwear" and is_pure_running_shoe(title=title_with_color, url=prod_url, product_type=prod_type):
+                            continue
+
                         sz_info = analyze_resale_sizes(sizes, title=title_with_color, category=cat)
                         if sz_info.get("dead_size_only"):
                             continue
@@ -6330,7 +6535,7 @@ async def scan_shopify_stores_sale(
                             if not (sz_info.get("big_sizes") or best_disc >= 55):
                                 continue
 
-                        # Filter fashion dress shoes on ShopSimon / Bluefly just like on Zappos/6pm
+                        # Filter fashion dress shoes on ShopSimon just like on Zappos/6pm
                         if brand in ZAPPOS_NO_DRESS_SHOE_BRANDS and cat == "footwear":
                             if not ATHLETIC_SHOE_HINT_RE.search(f"{title_with_color} {prod_type}"):
                                 continue
@@ -6346,12 +6551,13 @@ async def scan_shopify_stores_sale(
                             "price": f"${best_cur:.2f}",
                             "orig_price": f"${best_cmp:.2f}",
                             "discount_pct": best_disc,
-                            "url": f"{base_url}/products/{handle}",
+                            "url": prod_url,
                             "image_url": img_url,
                             "sizes": sizes,
                             "product_type": prod_type,
                             "verified_live": True,  # Shopify JSON live inventory already verified!
                             "is_fresh_drop": fresh_tag,
+                            "last_resort": (id_prefix == "relaygoods"),
                         })
                 except Exception as e:
                     logger.debug("Shopify scan error (%s): %s", store_name, e)
@@ -6509,6 +6715,13 @@ async def scan_zappos_family_sale(
                             continue
                         # Fashion brands on Zappos/6pm list dress shoes/heels/loafers under bare model names (e.g. "Obexx", "Ginelly")
                         prod_type = (it.get("productType") or "").strip().lower()
+                        full_url = f"https://{base_host}{rel_url}" if rel_url.startswith("/") else rel_url
+                        if is_youth_or_kids_item(title=full_title, url=full_url, extra_text=prod_type):
+                            continue
+                        if (prod_type == "shoes" or detect_deal_category(full_title, url=full_url, product_type=prod_type) == "footwear") and is_pure_running_shoe(
+                            title=full_title, url=full_url, product_type=prod_type
+                        ):
+                            continue
                         if prod_type == "shoes" and brand in ZAPPOS_NO_DRESS_SHOE_BRANDS:
                             if not ATHLETIC_SHOE_HINT_RE.search(f"{full_title} {url_slug_text}"):
                                 continue
@@ -6516,7 +6729,6 @@ async def scan_zappos_family_sale(
                         orig_str = clean_text(it.get("originalPrice") or "")
                         if not rel_url or not price_str:
                             continue
-                        full_url = f"https://{base_host}{rel_url}" if rel_url.startswith("/") else rel_url
                         if full_url in seen_urls:
                             continue
                         seen_urls.add(full_url)
@@ -6600,6 +6812,7 @@ async def publish_direct_deal(deal: dict) -> bool:
         url=target_link,
         store=deal["store"],
         product_type=prod_type,
+        last_resort=bool(deal.get("last_resort")),
     )
     if not resale["ok"]:
         return False
@@ -6684,6 +6897,7 @@ async def publish_direct_deal(deal: dict) -> bool:
                 url=target_link,
                 store=deal["store"],
                 product_type=prod_type,
+                last_resort=bool(deal.get("last_resort")),
             )
             if not resale["ok"]:
                 remember_deal(deal_id, title)
@@ -7174,9 +7388,9 @@ async def _get_rakuten_oauth_token(sess: aiohttp.ClientSession) -> str | None:
 
 
 async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
-    """Fetch official brand coupons & discounted product catalogs via Rakuten Advertising API ($0, 0% 403)."""
+    """Fetch official brand coupons & discounted product catalogs via Rakuten Advertising API (disabled by default to keep proxy spend at $0)."""
     global RAKUTEN_KW_CURSOR
-    if not (RAKUTEN_CLIENT_ID and RAKUTEN_CLIENT_SECRET and RAKUTEN_SID):
+    if not RAKUTEN_ENABLED or not (RAKUTEN_CLIENT_ID and RAKUTEN_CLIENT_SECRET and RAKUTEN_SID):
         return []
     if include_products is None:
         include_products = not RAKUTEN_VERIFY_IN_GH
@@ -7301,21 +7515,21 @@ async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
 
 EBAY_OFFICIAL_SELLERS: list[tuple[str, str, str | None, int]] = [
     ("joesnewbalanceoutlet", "eBay • Joe's NB Outlet", "New Balance", 2),
-    ("bhfo", "eBay • BHFO Outlet", None, 2),
     ("official_shoebacca", "eBay • Shoebacca Official", None, 2),
+    ("adidas_official", "eBay • Adidas Official", "Adidas", 2),
     ("asicsamerica", "eBay • ASICS Official", "Asics", 1),
-    ("adidas_official", "eBay • Adidas Official", "Adidas", 1),
     ("officialcolumbiasportswear", "eBay • Columbia Official", "Columbia", 1),
     ("officialcrocs", "eBay • Crocs Official", "Crocs", 1),
     ("officialpumastore", "eBay • Puma Official", "Puma", 1),
+    # Last-resort only (paid ~$7 US ship factored into landed cost & requires score >= 68!)
+    ("bhfo", "eBay • BHFO Outlet", None, 1),
 ]
-# High-velocity eBay sellers polled every 10 min with sort=newlyListed (1-10 min after drop!)
+# High-velocity $0-shipping eBay official outlets polled every 10 min with sort=newlyListed (1-10 min after drop!)
 FAST_EBAY_SELLERS: list[tuple[str, str, str | None, int]] = [
     ("joesnewbalanceoutlet", "eBay • Joe's NB Outlet", "New Balance", 1),
-    ("bhfo", "eBay • BHFO Outlet", None, 1),
     ("official_shoebacca", "eBay • Shoebacca Official", None, 1),
-    ("asicsamerica", "eBay • ASICS Official", "Asics", 1),
     ("adidas_official", "eBay • Adidas Official", "Adidas", 1),
+    ("asicsamerica", "eBay • ASICS Official", "Asics", 1),
 ]
 EBAY_PAGE_CURSOR: dict[str, int] = {}
 _EBAY_TOKEN_CACHE: dict[str, object] = {"token": None, "exp": 0.0}
@@ -7360,7 +7574,7 @@ async def scan_ebay_browse_api(
     newly_listed: bool = False,
     sellers_override: list[tuple[str, str, str | None, int]] | None = None,
 ) -> list[dict]:
-    """Fetch discounted official US outlet & major liquidator listings via eBay Browse API ($0, 5k calls/day, 0% 403)."""
+    """Fetch discounted official US outlet listings via eBay Browse API ($0, 5k calls/day, 0% 403)."""
     if not (EBAY_CLIENT_ID and EBAY_CLIENT_SECRET):
         return []
     deals: list[dict] = []
@@ -7465,8 +7679,12 @@ async def scan_ebay_browse_api(
                         if not disc or disc < MIN_DISCOUNT_PCT or disc > 92:
                             continue
 
-                    # Early filter on single-size titles (reject micro Men's 5-7 / narrow; KEEP US 13-15!)
+                    # Early filter on youth/teen, pure running shoes & dead micro single-size titles (KEEP US 13-15!)
                     cat = detect_deal_category(title)
+                    if is_youth_or_kids_item(title=title, category=cat):
+                        continue
+                    if cat == "footwear" and is_pure_running_shoe(title=title):
+                        continue
                     sz_info = analyze_resale_sizes(None, title=title, category=cat)
                     if sz_info.get("dead_size_only"):
                         continue
@@ -7501,6 +7719,7 @@ async def scan_ebay_browse_api(
                         "url": clean_url,
                         "image_url": img or None,
                         "is_fresh_drop": newly_listed,
+                        "last_resort": (seller == "bhfo"),
                     })
 
                 cur_offset += page_size
@@ -7539,6 +7758,7 @@ def _rank_direct_deal_for_resale(d: dict) -> tuple[int, int, int]:
         url=d.get("url") or "",
         store=d.get("store") or "",
         product_type=d.get("product_type") or "",
+        last_resort=bool(d.get("last_resort")),
     )
     d["_resale_score"] = ev["score"]
     d["_resale_ok"] = ev["ok"]
@@ -7595,7 +7815,7 @@ async def _publish_ranked_direct_batch(
 
 
 async def _trigger_brand_flash_rescan(brand: str) -> None:
-    """Immediately scan relevant fast US stores when an email promo or flash sale launches for a core brand."""
+    """Immediately scan relevant $0/$50-shipping US stores when an email promo or flash sale launches for a core brand."""
     b_low = (brand or "").strip().lower()
     if not b_low or not CHANNEL_ID:
         return
@@ -7610,20 +7830,20 @@ async def _trigger_brand_flash_rescan(brand: str) -> None:
             coros.append(scan_zappos_family_sale("www.6pm.com", "6pm.com • NEW", "6pm", sort_mode="isNew/desc/", terms_override=["levis"], fresh_tag=True))
         elif b_low in ("nike", "jordan"):
             coros.append(scan_nike_sale())
-            nk_stores = [st for st in FAST_SHOPIFY_STORES if st[4] == "Nike" or st[1] == "shopwss"]
+            nk_stores = [st for st in FAST_SHOPIFY_STORES if st[4] == "Nike"]
             if nk_stores:
                 coros.append(scan_shopify_stores_sale(stores_subset=nk_stores, limit_per_store=80, use_cursor=False, fresh_tag=True))
         elif b_low == "new balance":
             coros.append(scan_ebay_browse_api(newly_listed=True, sellers_override=[("joesnewbalanceoutlet", "eBay • Joe's NB Outlet", "New Balance", 1)]))
-            nb_stores = [st for st in FAST_SHOPIFY_STORES if st[4] == "New Balance" or st[1] in ("relaygoods", "fit2run")]
+            nb_stores = [st for st in FAST_SHOPIFY_STORES if st[4] == "New Balance" or st[1] == "shoebacca"]
             if nb_stores:
                 coros.append(scan_shopify_stores_sale(stores_subset=nb_stores, limit_per_store=80, use_cursor=False, fresh_tag=True))
-            coros.append(scan_runningwarehouse_clearance())
-        elif b_low in ("asics", "on running", "mizuno", "hoka"):
-            run_stores = [st for st in FAST_SHOPIFY_STORES if st[1] in ("relaygoods", "fit2run") or st[4] == brand]
-            if run_stores:
-                coros.append(scan_shopify_stores_sale(stores_subset=run_stores, limit_per_store=80, use_cursor=False, fresh_tag=True))
-            coros.append(scan_runningwarehouse_clearance())
+        elif b_low in ("asics", "on running", "mizuno", "hoka", "salomon"):
+            term = b_low.replace("'", "")
+            coros.append(scan_zappos_family_sale("www.6pm.com", "6pm.com • NEW", "6pm", sort_mode="isNew/desc/", terms_override=[term], fresh_tag=True))
+            matching_shop = [st for st in FAST_SHOPIFY_STORES if (st[4] or "").lower() == b_low or st[1] == "shoebacca"]
+            if matching_shop:
+                coros.append(scan_shopify_stores_sale(stores_subset=matching_shop[:2], limit_per_store=80, use_cursor=False, fresh_tag=True))
             if b_low == "asics":
                 coros.append(scan_ebay_browse_api(newly_listed=True, sellers_override=[("asicsamerica", "eBay • ASICS Official", "Asics", 1)]))
         else:
@@ -7632,7 +7852,6 @@ async def _trigger_brand_flash_rescan(brand: str) -> None:
             matching_shop = [st for st in SHOPIFY_SALE_STORES if (st[4] or "").lower() == b_low]
             if matching_shop:
                 coros.append(scan_shopify_stores_sale(stores_subset=matching_shop[:3], limit_per_store=80, use_cursor=False, fresh_tag=True))
-            coros.append(scan_ebay_browse_api(newly_listed=True, sellers_override=[("bhfo", "eBay • BHFO Outlet", None, 1)]))
 
         if not coros:
             return
@@ -7649,7 +7868,7 @@ async def _trigger_brand_flash_rescan(brand: str) -> None:
 
 
 async def run_fast_flash_radar():
-    """10-minute high-speed Fast-Lane radar catching newly listed eBay steals, 6pm New Arrivals, Levi's auto-cart drops, and core outlets before buyers strip sizes."""
+    """10-minute high-speed Fast-Lane radar ($0/$50-shipping US stores ONLY) catching fresh drops before buyers strip sizes."""
     await asyncio.sleep(25)
     cycle = 0
     while True:
@@ -7699,22 +7918,21 @@ async def run_fast_flash_radar():
 
 
 async def run_direct_store_radar():
-    """Periodically scan full official US Sale/Clearance catalogs ranked strictly by UA Resale Score."""
+    """Periodically scan official $0/$50-shipping US Sale/Clearance catalogs ranked strictly by UA Resale Score."""
     await asyncio.sleep(90)
     while True:
         try:
-            nike_deals, levis_deals, shopify_deals, rw_deals, sixpm_deals, zappos_deals, impact_deals, rakuten_deals, ebay_deals = await asyncio.gather(
+            nike_deals, levis_deals, shopify_deals, sixpm_deals, zappos_deals, impact_deals, rakuten_deals, ebay_deals = await asyncio.gather(
                 scan_nike_sale(),
                 scan_levis_sale(),
                 scan_shopify_stores_sale(),
-                scan_runningwarehouse_clearance(),
                 scan_zappos_family_sale("www.6pm.com", "6pm.com", "6pm"),
                 scan_zappos_family_sale("www.zappos.com", "Zappos.com", "zappos"),
                 scan_impact_api(),
                 scan_rakuten_api(),
                 scan_ebay_browse_api(),
             )
-            all_direct = nike_deals + levis_deals + shopify_deals + rw_deals + sixpm_deals + zappos_deals + impact_deals + rakuten_deals + ebay_deals
+            all_direct = nike_deals + levis_deals + shopify_deals + sixpm_deals + zappos_deals + impact_deals + rakuten_deals + ebay_deals
             q_cnt, posted = await _publish_ranked_direct_batch(
                 all_direct,
                 max_total=MAX_DIRECT_PER_CYCLE,
@@ -7722,8 +7940,8 @@ async def run_direct_store_radar():
                 max_per_brand=MAX_DIRECT_PER_BRAND,
             )
             logger.info(
-                "🛍 Прямой сканер US-магазинов: всего %d -> прошли Resale-фильтр %d (Nike:%d, Levi's:%d, Shopify/ShopSimon:%d, RunningWH:%d, 6pm:%d, Zappos:%d, Impact:%d, Rakuten:%d, eBay:%d), опубликовано %d",
-                len(all_direct), q_cnt, len(nike_deals), len(levis_deals), len(shopify_deals), len(rw_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), len(rakuten_deals), len(ebay_deals), posted,
+                "🛍 Прямой сканер US-магазинов: всего %d -> прошли Resale-фильтр %d (Nike:%d, Levi's:%d, ShopSimon/Shoebacca:%d, 6pm:%d, Zappos:%d, Impact:%d, eBay:%d), опубликовано %d",
+                len(all_direct), q_cnt, len(nike_deals), len(levis_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), len(ebay_deals), posted,
             )
         except Exception as e:
             logger.error("⚠️ Ошибка прямого сканера US-магазинов: %s", e)
@@ -7732,15 +7950,15 @@ async def run_direct_store_radar():
 
 SERPER_SHOPPING_QUERIES: list[tuple[str, str]] = [
     ("Levi's Jeans Sale", "levis 501 OR 505 OR 511 OR 514 jeans clearance sale"),
-    ("Nike Hype", "nike vomero 5 OR p-6000 OR dunk low OR air max sale"),
+    ("Nike Lifestyle/GTX", "nike vomero 5 OR p-6000 OR dunk low OR air max gore-tex sale"),
     ("Calvin Klein Sale", "calvin klein t-shirt OR hoodie OR boxer briefs OR bag sale"),
-    ("Joe's NB / NB Hype", "new balance 9060 OR 2002r OR 1906r OR 574 joes outlet sale"),
-    ("ASICS / Mizuno Run", "asics gel kayano OR novablast OR mizuno wave rider clearance sale"),
-    ("On Running / Hoka", "on running cloudtilt OR cloudmonster OR hoka clifton sale"),
-    ("Adidas / UA Deals", "adidas samba OR gazelle OR spezial OR under armour project rock sale"),
+    ("Joe's NB Lifestyle/GTX", "new balance 9060 OR 2002r gore-tex OR 1906r cordura OR 574 joes outlet sale"),
+    ("ASICS/Mizuno Lifestyle", "asics gel kayano 14 OR gel nyc OR gel 1130 OR mizuno wave mujin gore-tex sale"),
+    ("Salomon/On/Hoka Trail", "salomon xt-6 gore-tex OR on cloudtilt OR on cloudvista waterproof OR hoka tor ultra sale"),
+    ("Adidas / UA Deals", "adidas samba OR gazelle OR spezial OR terrex gore-tex OR under armour project rock sale"),
     ("Michael Kors / Coach", "michael kors OR coach crossbody tote bag outlet clearance"),
     ("Armani / Lacoste / Boss", "armani exchange OR lacoste polo OR hugo boss t-shirt cap sale"),
-    ("TNF / UGG / Salomon", "the north face nuptse OR ugg tasman OR salomon xt-6 sale"),
+    ("TNF / UGG / Timberland", "the north face nuptse OR ugg tasman OR timberland 6 inch gore-tex sale"),
 ]
 _SERPER_QUERY_CURSOR = 0
 SERPER_QUERIES_PER_CYCLE = 5
@@ -7761,17 +7979,9 @@ SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
     "boss",
     "mizuno",
     "on running",
-    "running warehouse",
-    "relaygoods",
-    "fit2run",
-    "shopwss",
-    "bluefly",
-    "jd sports",
     "shopsimon",
     "shop simon",
     "nordstrom",
-    "foot locker",
-    "finish line",
     "6pm",
     "zappos",
     "sierra",
@@ -7782,7 +7992,6 @@ SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
     "kate spade",
     "polo ralph lauren",
     "ralph lauren",
-    "carhartt",
     "timberland",
     "columbia",
     "ugg",
@@ -7790,12 +7999,7 @@ SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
     "hoka",
     "salomon",
     "shoebacca",
-    "bodega",
-    "proozy",
-    "dtlr",
-    "hibbett",
     "dsw",
-    "saks off 5th",
     "dr. martens",
     "crocs",
 )
@@ -8011,6 +8215,7 @@ async def scan_serper_shopping() -> list[dict]:
                     orig_price_str=orig_str,
                     discount_pct=disc or None,
                     flag=flag,
+                    url=link,
                     store=source,
                 )
                 if not ev["ok"]:
@@ -9421,7 +9626,7 @@ async def cmd_stats(message: types.Message, state: FSMContext):
     all_source_counts = Counter(_source_name_from_deal_id(r.get("deal_id")) for r in rows_7d)
     source_counts = all_source_counts.most_common(6)
 
-    monitored_sources = ("Slickdeals", "Nike.com", "Levi.com US", "ShopSimon", "RunningWarehouse", "RelayGoods", "6pm.com", "Shoebacca", "eBay US Official")
+    monitored_sources = ("Slickdeals", "Nike.com", "Levi.com US", "ShopSimon", "6pm.com", "Zappos.com", "Shoebacca", "eBay US Official")
     silent_sources = [s for s in monitored_sources if all_source_counts.get(s, 0) == 0]
 
     uptime_sec = int(time.time() - BOT_START_TS)
