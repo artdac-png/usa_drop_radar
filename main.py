@@ -74,10 +74,11 @@ EBAY_CLIENT_SECRET = os.getenv("EBAY_CLIENT_SECRET", "").strip()
 RADAR_STANDARD_INTERVAL = int(os.getenv("RADAR_STANDARD_INTERVAL", "600"))
 RADAR_REDDIT_INTERVAL = int(os.getenv("RADAR_REDDIT_INTERVAL", "900"))
 DIRECT_RADAR_INTERVAL = int(os.getenv("DIRECT_RADAR_INTERVAL", "2700"))
+FAST_FLASH_INTERVAL = int(os.getenv("FAST_FLASH_INTERVAL", "600"))
 TRACKER_INTERVAL = int(os.getenv("TRACKER_INTERVAL", "10800"))
 CROSS_SEARCH_INTERVAL = int(os.getenv("CROSS_SEARCH_INTERVAL", "21600"))
 CROSS_SEARCH_SERPER_TTL = int(os.getenv("CROSS_SEARCH_SERPER_TTL", "86400"))
-EMAIL_CHECK_INTERVAL = int(os.getenv("EMAIL_CHECK_INTERVAL", "600"))
+EMAIL_CHECK_INTERVAL = int(os.getenv("EMAIL_CHECK_INTERVAL", "180"))
 MIN_DISCOUNT_PCT = int(os.getenv("MIN_DISCOUNT_PCT", "35"))
 MAX_PRICE_NO_DISCOUNT_USD = float(os.getenv("MAX_PRICE_NO_DISCOUNT_USD", "75"))
 SNIPER_FILTER_ENABLED = os.getenv("SNIPER_FILTER_ENABLED", "1") == "1"
@@ -92,6 +93,7 @@ DEAL_DEDUP_DAYS = int(os.getenv("DEAL_DEDUP_DAYS", "7"))
 MAX_DIRECT_PER_STORE = int(os.getenv("MAX_DIRECT_PER_STORE", "5"))
 MAX_DIRECT_PER_BRAND = int(os.getenv("MAX_DIRECT_PER_BRAND", "5"))
 MAX_DIRECT_PER_CYCLE = int(os.getenv("MAX_DIRECT_PER_CYCLE", "18"))
+MAX_FAST_PER_CYCLE = int(os.getenv("MAX_FAST_PER_CYCLE", "8"))
 MAX_RSS_AGE_DAYS = int(os.getenv("MAX_RSS_AGE_DAYS", "3"))
 MIN_ACCESSORY_DISCOUNT_PCT = int(os.getenv("MIN_ACCESSORY_DISCOUNT_PCT", "55"))
 STOREFRONT_URL = os.getenv("STOREFRONT_URL", "https://artdac-png.github.io/usa_drop_radar/").strip()
@@ -137,6 +139,7 @@ RECENT_TITLES_SET: set[str] = set()
 # Today's active store/brand promo codes (TTL = 24h), populated from RSS coupon feeds & store pages
 PROMO_TTL_SECONDS = 86400
 ACTIVE_STORE_PROMOS: dict[str, dict] = {}
+FLASH_SALE_ALERT_CACHE: dict[str, float] = {}
 NOTIFIED_PROMOS: set[tuple[int, str, str]] = set()
 _TRACKED_ITEMS_CACHE: dict[str, object] = {"ts": 0.0, "items": []}
 NOTIFIED_TRACKED_ALTS: dict[tuple[int, str], tuple[float, float]] = {}
@@ -184,6 +187,13 @@ BRAND_ALIASES: list[tuple[str, str]] = [
     ("tommy jeans", "Tommy Hilfiger"),
     ("calvin klein", "Calvin Klein"),
     ("calvin", "Calvin Klein"),
+    ("armani exchange", "Armani Exchange"),
+    ("a|x armani", "Armani Exchange"),
+    ("a|x", "Armani Exchange"),
+    ("emporio armani", "Emporio Armani"),
+    ("ea7", "Emporio Armani"),
+    ("giorgio armani", "Emporio Armani"),
+    ("armani", "Armani Exchange"),
     ("guess", "Guess"),
     ("michael kors", "Michael Kors"),
     ("kors", "Michael Kors"),
@@ -246,6 +256,11 @@ COMPILED_BRANDS: list[tuple[re.Pattern[str], str]] = [
     for alias, canonical in BRAND_ALIASES
 ]
 
+ON_RUNNING_MODEL_RE = re.compile(
+    r"\bon\s+(?:(?:men'?s?|women'?s?|wmns|unisex)\s+)?(?:cloud[a-z0-9]*|the\s+roger|roger\s+(?:advantage|spin|pro|centre))\b",
+    re.IGNORECASE,
+)
+
 EXCLUDE_STOP_WORDS = [
     "reebok", "saucony",
     "watch", "watches", "chronograph", "timepiece", "smartwatch", "quartz", "dial", "clock",
@@ -277,7 +292,7 @@ EXCLUDE_STOP_WORDS = [
     "boat shoe", "boat shoes", "driving shoe", "driving shoes", "chelsea boot", "chelsea boots",
     "knee high", "thigh high", "ankle strap", "strappy sandal", "dress sandal", "chukka",
     "cleat", "cleats", "soccer cleat", "soccer cleats", "football cleat", "football cleats",
-    "baseball cleat", "baseball cleats", "lacrosse cleat", "track spike", "track spikes",
+    "baseball cleat", "baseball cleats", "lacrosse cleat", "track spike", "track spikes", "spike", "spikes", "cloudspike",
     "golf shoe", "golf shoes", "spikeless golf", "bowling shoe", "cycling shoe", "turf shoe",
     "firm ground", "artificial ground", "indoor soccer", "futsal",
     "jibbitz", "shoe charm", "charms",
@@ -294,34 +309,38 @@ STOP_WORDS_REGEX = re.compile(
 # 100% USA RSS sources focused on high-margin sneakers, apparel & bags for UA resale
 STANDARD_RSS_SOURCES = [
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nike+jordan+adidas+new+balance+asics+salomon+hoka+north+face+ugg+coach+michael+kors+carhartt+polo+ralph+lauren+timberland+columbia&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=levis+nike+calvin+klein+new+balance+adidas+under+armour+asics+on+running+mizuno+michael+kors+armani+lacoste+hugo+boss&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=shoebacca&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=levis&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nike&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=jordan&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=adidas&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=calvin+klein&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=new+balance&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=joes+new+balance&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=north+face&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=levis&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=adidas&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=under+armour&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=michael+kors&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=asics&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=on+running&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=mizuno&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=hoka&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=salomon&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=on+running&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=armani&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=lacoste&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=hugo+boss&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=north+face&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=ugg&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=coach+outlet&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=michael+kors&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=polo+ralph+lauren&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=carhartt&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=timberland&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=columbia&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=crocs&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=patagonia&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=calvin+klein&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=tommy+hilfiger&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=lacoste&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=under+armour&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=converse&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=6pm&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=running+warehouse&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=sierra&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nordstrom+rack&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=shopsimon&rss=1"},
@@ -515,11 +534,21 @@ def find_matched_brand(text: str | None) -> str | None:
                 return canonical
         elif pattern.search(text):
             return canonical
+    if ON_RUNNING_MODEL_RE.search(text):
+        return "On Running"
     text_lower = text.lower()
     if "calvinklein" in text_lower:
         return "Calvin Klein"
     if "levi.com" in text_lower:
         return "Levi's"
+    if "armaniexchange" in text_lower:
+        return "Armani Exchange"
+    if "hugoboss" in text_lower:
+        return "Hugo Boss"
+    if "underarmour" in text_lower:
+        return "Under Armour"
+    if "joesnewbalance" in text_lower:
+        return "New Balance"
     return None
 
 
@@ -714,7 +743,7 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
             r"\b(?:handbags?|tote\s*bags?|totes?|crossbody|cross\s*body|shoulder\s*bags?|satchels?|backpacks?"
             r"|duffels?|duffles?|sling\s*bags?|belt\s*bags?|waistpacks?|fanny\s*packs?|messenger\s*bags?"
             r"|bucket\s*bags?|hobo\s*bags?|clutches?|wristlets?|wallets?|card\s*holders?|cardholders?|purses?|pouches?"
-            r"|gym\s*bags?|rucksacks?|borealis|jester|kanken|tabby|nolita|rowan|klare|mercer|jet\s*set)\b",
+            r"|gym\s*bags?|rucksacks?|borealis|jester|kanken|tabby|nolita|rowan|klare|mercer|jet\s*set|hustle\s*\d)\b",
             re.I,
         ),
         78.0, 148.0, 35.0,
@@ -732,10 +761,14 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
         "footwear",
         re.compile(
             r"\b(?:shoes?|sneakers?|trainers?|boots?|slides?|sandals?|clogs?|runners?|footwear"
-            r"|air\s*max|air\s*force|af1|dunk|p-?6000|vomero|pegasus|shox|cortez|jordan\s*\d+|janoski"
+            r"|air\s*max|air\s*force|af1|dunk|p-?6000|vomero|pegasus|shox|cortez|jordan\s*\d+|janoski|streakfly|zoom\s*fly|metcon|killshot|blazer"
             r"|ultraboost|ultra\s*boost|samba|gazelle|spezial|campus\s*00s?|sl\s*72|superstar|stan\s*smith|forum|yeezy|adizero"
-            r"|gel-[a-z0-9]+|kayano|gt-?2160|nimbus|novablast|530|550|574|327|9060|990\w*|991|992|993|2002r|1906\w*"
-            r"|clifton|bondi|mafate|speedgoat|skyward|xt-?6|xt-?4|acs\s*pro|speedcross|cloud\s*\d|cloudtilt|cloudmonster"
+            r"|speedcat|palermo|mostro|suede\s*classic|mb\.?0[1-4]|lafrance|hovr|velociti|curry\s*\d+"
+            r"|gel-[a-z0-9]+|kayano|gt-?2160|gt-?2000|nimbus|cumulus|novablast|superblast|metaspeed|magic\s*speed|glideride|trabuco"
+            r"|530|550|574|327|740|480|880|860|9060|990\w*|991|992|993|2002r|1906\w*|1080|fresh\s*foam|fuelcell|rebel\s*v\d|hierro|more\s*v\d|sc\s*elite"
+            r"|wave\s*rider|wave\s*inspire|wave\s*sky|wave\s*rebellion|wave\s*prophecy|wave\s*mujin|wave\s*horizon|neo\s*vista|neo\s*zen|sky\s*medal"
+            r"|clifton|bondi|mafate|speedgoat|skyward|xt-?6|xt-?4|acs\s*pro|speedcross"
+            r"|cloud\s*\d|cloudtilt|cloudmonster|cloudrunner|cloudsurfer|cloudultra|cloudstratus|cloudvista|cloudswift|cloudflow|cloudboom|cloudeclipse|cloudhorizon|the\s+roger"
             r"|tasman|tazz|ultra\s*mini|classic\s*mini|lowmel|neumel|6-?inch|1460|jadon|chuck\s*70|run\s*star|crocs|birkenstock|boston)\b",
             re.I,
         ),
@@ -745,60 +778,87 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
         "hoodie_pants",
         re.compile(
             r"\b(?:hoodies?|hoody|fleece|sweatshirts?|pullovers?|crewnecks?|joggers?|pants?|jeans?|denim"
-            r"|sweatpants?|tracksuits?|track\s*pants?|sweaters?|knits?|cardigans?|chinos|cargo|501|505|511|550|568)\b",
+            r"|sweatpants?|tracksuits?|track\s*pants?|sweaters?|knits?|cardigans?|chinos|cargo"
+            r"|501|502|505|510|511|512|514|541|550|555|559|568|578|ribcage|wedgie)\b",
             re.I,
         ),
         38.0, 68.0, 20.0,
     ),
     (
+        "caps_hats",
+        re.compile(
+            r"(?<!\w)(?:baseball\s+caps?|trucker\s+caps?|twill\s+caps?|logo\s+caps?|dad\s+hats?|bucket\s+hats?"
+            r"|trucker\s+hats?|snapbacks?|beanies?|knit\s+hats?|hats?|caps?(?!\s*(?:sleeve|toe)))(?!\w)",
+            re.I,
+        ),
+        18.0, 24.0, 11.0,
+    ),
+    (
         "minor_accessories",
-        re.compile(r"\b(?:caps?|hats?|beanies?|socks?|quarter\s*(?:socks?|pack)|no-?show|crew\s+socks?|ankle\s+socks?|belts?|gloves?|scarf|scarves|headbands?|wristbands?|lanyards?|\d-?pack\s+(?:quarter|crew|ankle|no-?show))\b", re.I),
+        re.compile(r"\b(?:socks?|quarter\s*(?:socks?|pack)|no-?show|crew\s+socks?|ankle\s+socks?|belts?|gloves?|scarf|scarves|headbands?|wristbands?|lanyards?|\d-?pack\s+(?:quarter|crew|ankle|no-?show))\b", re.I),
         14.0, 18.0, 9.0,
     ),
     (
         "tops_shorts",
         re.compile(r"\b(?:tees?|t-?shirts?|shirts?|polos?|shorts?|jerseys?|boxers?|briefs?|underwear|tank\s*tops?)\b", re.I),
-        18.0, 32.0, 10.0,
+        18.0, 45.0, 10.0,
     ),
 ]
 
+# Fastest-selling #1 Ukraine resale brands (user's top focus: Levi's, Nike/Jordan, Calvin Klein, New Balance!)
+SUPER_CORE_UA_BRANDS: set[str] = {
+    "Levi's", "Nike", "Jordan", "Calvin Klein", "New Balance",
+}
 TIER1_RESALE_BRANDS: set[str] = {
-    "Nike", "Jordan", "New Balance", "The North Face", "Salomon", "Asics", "Hoka", "On Running",
-    "UGG", "Patagonia", "Arc'teryx", "Polo Ralph Lauren", "Carhartt", "Coach", "Marc Jacobs",
-    "Timberland", "Dr. Martens", "Stussy", "Fear of God", "Birkenstock",
+    "Adidas", "Under Armour", "Michael Kors", "Asics", "On Running", "Mizuno", "Hoka", "Salomon",
+    "Armani Exchange", "Emporio Armani", "Lacoste", "Hugo Boss",
+    "The North Face", "UGG", "Coach", "Polo Ralph Lauren", "Carhartt", "Timberland",
+    "Patagonia", "Arc'teryx", "Marc Jacobs", "Dr. Martens", "Stussy", "Fear of God", "Birkenstock",
 }
 TIER2_RESALE_BRANDS: set[str] = {
-    "Adidas", "Columbia", "Levi's", "Calvin Klein", "Tommy Hilfiger", "Lacoste",
-    "Michael Kors", "Kate Spade", "Hugo Boss", "Converse", "Crocs", "Karl Lagerfeld",
+    "Columbia", "Tommy Hilfiger", "Kate Spade", "Converse", "Crocs", "Karl Lagerfeld",
+    "Guess", "DKNY", "Vans", "Champion",
 }
 TIER1_BAG_BRANDS: set[str] = {
-    "Coach", "Marc Jacobs", "Michael Kors", "Kate Spade", "The North Face", "Carhartt", "Karl Lagerfeld", "Guess", "Calvin Klein", "Tommy Hilfiger", "Nike",
+    "Michael Kors", "Coach", "Marc Jacobs", "Kate Spade", "Calvin Klein", "Armani Exchange", "Emporio Armani",
+    "The North Face", "Carhartt", "Karl Lagerfeld", "Guess", "Tommy Hilfiger", "Nike", "Under Armour", "Lacoste", "Hugo Boss",
+}
+BRANDED_CAP_BRANDS: set[str] = {
+    "Hugo Boss", "Lacoste", "Armani Exchange", "Emporio Armani", "Calvin Klein",
+    "Nike", "Jordan", "New Balance", "Polo Ralph Lauren", "Tommy Hilfiger",
+    "Under Armour", "Adidas", "The North Face", "Carhartt", "Levi's",
 }
 
 HYPE_MODEL_RE = re.compile(
     r"\b(?:"
     # Nike & Jordan
-    r"dunk|air\s*force\s*1|af1|vomero|p-?6000|air\s*max\s*(?:1|90|95|97|98|plus|tn|dn|270)|shox|cortez|pegasus|invincible|vaporfly|alphafly"
+    r"dunk|air\s*force\s*1|af1|vomero|p-?6000|air\s*max\s*(?:1|90|95|97|98|plus|tn|dn|270)|shox|cortez|pegasus|invincible|vaporfly|alphafly|streakfly|zoom\s*fly|metcon|killshot|blazer\s*mid|field\s*general|club\s*fleece|phoenix\s*fleece"
     r"|tech\s*fleece|air\s*jordan|jordan\s*(?:1|3|4|5|6|11|12)\b|retro|sb\s*dunk|janoski|kobe|acg"
-    # New Balance
-    r"|9060|2002r|1906\w*|990\w*|991|992|993|530|550|574|327|made\s+in\s+(?:usa|uk)|1080|fresh\s*foam|fuelcell"
-    # Adidas Originals & collabs
+    # New Balance (Official & Joe's NB Outlet cash-cows)
+    r"|9060|2002r|1906\w*|990\w*|991|992|993|530|550|574|327|740|480|880|860|made\s+in\s+(?:usa|uk)|1080|fresh\s*foam|fuelcell|rebel\s*v[345]|hierro|more\s*v[45]|sc\s*elite"
+    # Adidas Originals & Adizero
     r"|samba|gazelle|spezial|campus\s*00s?|campus|sl\s*72|sl72|superstar|stan\s*smith|forum|ultraboost|ultra\s*boost|yeezy"
     r"|adizero\s*evo|adios\s*pro|boston\s*1[123]|bad\s*bunny|fear\s*of\s*god|wales\s*bonner|terrex"
-    # ASICS / Salomon / Hoka / On
-    r"|kayano|gel-?nyc|gel-?1130|gt-?2160|nimbus|cumulus|quantum|kinsei|novablast|superblast"
+    # Under Armour top lines
+    r"|project\s*rock|curry\s*\d*|hovr|velociti|heatgear|coldgear|armour\s*fleece|rival\s*fleece|unstoppable|hustle\s*\d"
+    # ASICS / Mizuno / Salomon / Hoka / On Running
+    r"|kayano|gel-?nyc|gel-?1130|gt-?2160|gt-?2000|nimbus|cumulus|quantum|kinsei|novablast|superblast|metaspeed|magic\s*speed|glideride|trabuco"
+    r"|wave\s*rider|wave\s*inspire|wave\s*sky|wave\s*rebellion|wave\s*prophecy|wave\s*mujin|wave\s*horizon|neo\s*vista|neo\s*zen|sky\s*medal|contender"
     r"|xt-?6|xt-?4|acs\s*pro|speedcross|xa\s*pro|clifton|bondi|mafate|transport|challenger|speedgoat|skyward"
-    r"|cloud\s*[56]|cloudtilt|cloudmonster|cloudrunner|cloudsurfer"
+    r"|cloud\s*[56]|cloudtilt|cloudmonster|cloudrunner|cloudsurfer|cloudultra|cloudstratus|cloudvista|cloudswift|cloudflow|cloudboom|cloudeclipse|cloudhorizon|the\s+roger"
     # UGG / Timberland / Dr. Martens / Converse / Crocs / Birkenstock
     r"|tasman|tazz|ultra\s*mini|classic\s*(?:mini|maxi|ultra|short|tall)|lowmel|neumel|disquette|funkette|goldenstar|6-?inch|premium\s*boot|field\s*boot|euro\s*sprint"
     r"|1460|jadon|chuck\s*70|run\s*star|echo\s*clog|mega\s*crush|pollex|salehe|classic\s*clog|literide|boston|arizona"
     # Puma hype only
     r"|speedcat|palermo|mostro|suede\s*classic|mb\.?0[1-4]|lamelo|fenty"
+    # Levi's iconic fits & jackets
+    r"|501|502|505|510|511|512|514|541|550|555|559|568|578|ribcage|wedgie|baggy\s+dad|sherpa|trucker"
+    # Calvin Klein / Armani / Lacoste / Hugo Boss hits
+    r"|monogram|modern\s+cotton|intense\s+power|cotton\s+stretch|steel\s+micro|ck\s+one|pique\s*polo|classic\s*fit\s*polo|crocodile|ea7|icon\s+logo|logo\s+(?:tee|t-?shirt|polo|hoodie|cap|hat|sweatshirt|jacket)"
     # Outerwear / Apparel / Bags cash-cows
     r"|nuptse|mcmurdo|denali|borealis|jester|hydrenalite|mountain\s*jacket|antora|detroit|active\s*jac|double\s*knee|chore\s*coat|wip"
     r"|better\s*sweater|nano\s*puff|torrentshell|down\s*sweater|cable-?knit|polo\s*bear|oxford"
-    r"|501|505|511|550|568|sherpa|trucker"
-    r"|tabby|teri|nolita|rowan|klare|brooklyn|empire|tote\s*bag|jet\s*set|mercer|marilyn|boxer\s*brief|(?:3|5)-?pack\s+(?:boxer|brief|trunk|underwear|tee|t-?shirt)"
+    r"|tabby|teri|nolita|rowan|klare|brooklyn|empire|tote\s*bag|jet\s*set|mercer|marilyn|boxer\s*brief|(?:3|5|7)-?pack\s+(?:boxer|brief|trunk|underwear|tee|t-?shirt)"
     r")\b",
     re.IGNORECASE,
 )
@@ -889,7 +949,7 @@ def analyze_resale_sizes(
     title_low = f"{title or ''} {url or ''}"
     is_women = bool(WOMEN_HINT_RE.search(title_low)) and not bool(MEN_HINT_RE.search(title_low))
 
-    if category in ("bags", "minor_accessories"):
+    if category in ("bags", "caps_hats", "minor_accessories"):
         return {
             "has_sizes": bool(norm_sizes),
             "good_count": max(1, len(norm_sizes)),
@@ -1003,13 +1063,14 @@ def analyze_resale_sizes(
             recognized += 1
             good_apparel += 1
             continue
-        # Jeans waist sizes 28–38 (e.g. 32x32, W34, 32)
+        # Jeans waist sizes 24–48 (good resale range 28–38, e.g. 32x32, W34, 32); ignore small numbers like shoe/dress sizes 10–15
         m_w = re.search(r"\bW?(\d{2})(?:X\d{2})?\b", u)
         if m_w:
             w_val = int(m_w.group(1))
-            recognized += 1
-            if 28 <= w_val <= 38:
-                good_apparel += 1
+            if 24 <= w_val <= 48:
+                recognized += 1
+                if 28 <= w_val <= 38:
+                    good_apparel += 1
 
     dead_only = recognized > 0 and good_apparel == 0
     return {
@@ -1037,7 +1098,7 @@ def estimate_ua_landed_cost(price_usd: float, category: str, title: str = "") ->
         ship_usd = 8.0
     elif category == "tops_shorts":
         ship_usd = 5.0
-    elif category == "minor_accessories":
+    elif category in ("caps_hats", "minor_accessories"):
         ship_usd = 4.0
     else:
         ship_usd = 8.0
@@ -1140,9 +1201,18 @@ def evaluate_resale_deal(
     if eff_disc is None and not is_steal and usd_val > MAX_PRICE_NO_DISCOUNT_USD:
         return _reject("no_discount_too_pricey")
 
-    # Minor accessories require >=55% off OR ultra-steal <= $10 on Tier-1 brand
+    # Branded caps/hats (Hugo Boss, Lacoste, Armani, CK, Nike, NB, UA, Polo...) — easy one-size UA flip at <=$24 w/ >=45% off or <=$11 steal
+    if cat == "caps_hats":
+        if b_canon not in BRANDED_CAP_BRANDS:
+            return _reject("cap_non_priority_brand")
+        if (eff_disc is None or eff_disc < 45) and usd_val > 11.0:
+            return _reject("cap_low_discount")
+
+    # Minor accessories (socks/belts/gloves) require >=55% off OR ultra-steal <= $10 on priority brand
     if cat == "minor_accessories":
-        if (eff_disc is None or eff_disc < MIN_ACCESSORY_DISCOUNT_PCT) and not (usd_val <= 10.0 and b_canon in TIER1_RESALE_BRANDS):
+        if (eff_disc is None or eff_disc < MIN_ACCESSORY_DISCOUNT_PCT) and not (
+            usd_val <= 10.0 and (b_canon in SUPER_CORE_UA_BRANDS or b_canon in TIER1_RESALE_BRANDS)
+        ):
             return _reject("minor_accessory_low_discount")
 
     # Category upper price cap
@@ -1162,13 +1232,21 @@ def evaluate_resale_deal(
 
     # 5. Compute UA Resale Score (0..100)
     score = 0
-    # Brand tier
-    if b_canon in TIER1_RESALE_BRANDS:
+    # Brand tier aligned with fastest-moving UA resale demand
+    if b_canon in SUPER_CORE_UA_BRANDS:
+        score += 24
+    elif b_canon == "Adidas":
+        score += 20 if ADIDAS_ORIGINALS_RE.search(title or "") else 16
+    elif b_canon in TIER1_RESALE_BRANDS:
         score += 18
-    elif b_canon == "Adidas" and ADIDAS_ORIGINALS_RE.search(title or ""):
-        score += 18
-    elif b_canon == "Puma" and PUMA_HYPE_RE.search(title or ""):
-        score += 14
+    elif b_canon == "Puma":
+        # Puma deprioritized in UA: allow only hype models (Speedcat/Palermo/LaMelo/Fenty) or ultra-steal apparel >=60% off
+        if PUMA_HYPE_RE.search(title or ""):
+            score += 14
+        elif cat in ("hoodie_pants", "outerwear", "tops_shorts") and is_steal and (eff_disc or 0) >= 60:
+            score += 10
+        else:
+            score += 0
     elif b_canon in TIER2_RESALE_BRANDS:
         score += 11
     else:
@@ -1201,15 +1279,17 @@ def evaluate_resale_deal(
     elif usd_val > RESALE_EXPENSIVE_GATE_USD:
         score -= 6
 
-    # Size liquidity + Big-size (US 13-15) bonus + No-size-risk bag bonus
+    # Size liquidity + Big-size (US 13-15) bonus + No-size-risk bag/cap bonus
     if cat == "bags":
         score += 12
+    elif cat == "caps_hats":
+        score += 10
     elif size_info.get("has_user_us13"):
         score += 14
     elif size_info.get("big_sizes"):
         score += 10
 
-    if cat != "bags":
+    if cat not in ("bags", "caps_hats"):
         gc = int(size_info.get("good_count") or 0)
         if gc >= 4:
             score += 10
@@ -1236,6 +1316,8 @@ def evaluate_resale_deal(
         badges.append(f"👟 BIG SIZE (US {', '.join(size_info['big_sizes'][:3])})")
     if cat == "bags":
         badges.append("👜 СУМКА/РЮКЗАК (БЕЗ РАЗМЕРОВ)")
+    elif cat == "caps_hats":
+        badges.append("🧢 КЕПКА/ШАПКА (ONE SIZE)")
 
     landed = estimate_ua_landed_cost(usd_val, cat, title)
     ok = (not RESALE_STRICT_MODE) or (score >= RESALE_MIN_SCORE)
@@ -1571,7 +1653,10 @@ OFFICIAL_BRAND_DOMAINS: dict[str, tuple[str, ...]] = {
     "calvin klein": ("calvinklein.",),
     "levi's": ("levi.com",),
     "hugo boss": ("hugoboss.com",),
+    "armani exchange": ("armaniexchange.com",),
+    "emporio armani": ("armani.com",),
     "asics": ("asics.com",),
+    "mizuno": ("mizunousa.com",),
     "salomon": ("salomon.com",),
     "hoka": ("hoka.com",),
     "on running": ("on.com", "on-running.com"),
@@ -1606,7 +1691,7 @@ def _promo_source_priority(source: str | None) -> int:
     s = (source or "").lower()
     if s in ("вручную", "почта", "verified_cart"):
         return 3
-    if s in ("nike.com", "сайт магазина", "gas", "official"):
+    if s in ("nike.com", "сайт магазина", "авто в корзине", "gas", "official"):
         return 2
     return 1
 
@@ -1651,6 +1736,63 @@ def register_store_promo(
     ACTIVE_STORE_PROMOS[key] = promo
     _schedule_promo_persist(key, promo)
     return True
+
+
+async def notify_flash_sale_start(
+    brand: str,
+    headline: str,
+    pct: int | None = None,
+    code: str | None = None,
+    url: str = "",
+    auto_cart: bool = False,
+) -> bool:
+    """Send an instant Telegram alert to CHANNEL_ID when a major US brand sale / auto-cart extra discount starts (24h dedup)."""
+    if not CHANNEL_ID or not brand:
+        return False
+    now_ts = time.time()
+    today_key = datetime.now(KYIV_TZ).strftime("%Y-%m-%d")
+    dedup_key = f"flash:{brand.strip().lower()}:{today_key}:{code or ('auto' if auto_cart else 'sale')}:{pct or 0}"
+    if now_ts - FLASH_SALE_ALERT_CACHE.get(dedup_key, 0.0) < PROMO_TTL_SECONDS:
+        return False
+    # Also check DB dedup so container restarts don't re-post the same daily flash alert
+    already, _ = await is_deal_already_posted(dedup_key, headline, brand=brand)
+    if already:
+        FLASH_SALE_ALERT_CACHE[dedup_key] = now_ts
+        return False
+
+    FLASH_SALE_ALERT_CACHE[dedup_key] = now_ts
+    lines = [
+        f"🚨 <b>СТАРТ АКЦИИ В США | {brand_to_hashtag(brand)}</b>",
+        "⚡ <i>Перехватываем в первые минуты, пока байеры не выгребли ходовые и большие размеры!</i>\n",
+        f"🔥 <b>{esc(headline)}</b>",
+    ]
+    if auto_cart and pct:
+        lines.append(f"🛒 <b>Авто-скидка в корзине:</b> <b>-{pct}%</b> (применяется сама без кода!)")
+    elif code and code != "AUTO_CART":
+        disc_s = f" (-{pct}%)" if pct else ""
+        lines.append(f"🎟 <b>Промокод:</b> <code>{esc(code)}</code>{disc_s}")
+    elif pct:
+        lines.append(f"💥 <b>Дополнительная скидка:</b> <b>-{pct}%</b>")
+
+    kb = (
+        InlineKeyboardMarkup(inline_keyboard=[[InlineKeyboardButton(text="⚡ Открыть сейл прямо сейчас", url=url)]])
+        if url
+        else None
+    )
+    try:
+        await bot.send_message(
+            CHANNEL_ID,
+            "\n".join(lines),
+            reply_markup=kb,
+            disable_web_page_preview=True,
+            disable_notification=is_quiet_hours(),
+        )
+        await save_posted_deal(deal_id=dedup_key, title=f"[FLASH] {headline[:120]}", brand=brand, url=url or None, discount_pct=pct)
+        logger.info("🚨 Опубликован Flash Sale Start alert: [%s] %s", brand, headline[:70])
+        return True
+    except Exception as e:
+        logger.warning("⚠️ Не удалось отправить Flash Sale alert (%s): %s", brand, e)
+        return False
 
 
 def get_active_promo_for_item(item: dict, page_promo: dict | None = None) -> dict | None:
@@ -1699,6 +1841,12 @@ def format_promo_lines(price_str: str | None, promo: dict | None) -> list[str]:
     elif promo.get("fixed") and promo.get("fixed_cur"):
         sym = {"USD": "$", "GBP": "£", "EUR": "€"}.get(promo["fixed_cur"], "$")
         disc_desc = f" (-{sym}{promo['fixed']:.0f})"
+    if code == "AUTO_CART":
+        lines = [f"🛒 <b>Авто-скидка в корзине:</b> <b>-{promo.get('pct') or ''}%</b> (без промокода!)"]
+        discounted_multi = apply_promo_to_price(price_str, promo)
+        if discounted_multi:
+            lines.append(f"🔥 <b>Итого в корзине сейчас:</b> <code>{esc(discounted_multi)}</code>")
+        return lines
     verified_tag = " ✅" if (promo.get("source") or "").lower() == "verified_cart" else ""
     lines = [f"🎟 <b>Промокод сегодня:</b> <code>{esc(code)}</code>{disc_desc}{verified_tag}"]
     discounted_multi = apply_promo_to_price(price_str, promo)
@@ -2349,7 +2497,15 @@ async def fetch_nike_active_promo() -> dict | None:
             if home.status_code == 200:
                 p = extract_page_promo(home.text)
                 if p:
-                    register_store_promo("Nike", p["code"], pct=p.get("pct"), source="nike.com")
+                    is_new = register_store_promo("Nike", p["code"], pct=p.get("pct"), source="nike.com")
+                    if is_new and (p.get("pct") or 0) >= 20:
+                        await notify_flash_sale_start(
+                            "Nike",
+                            f"Nike US запустил доп. скидку -{p.get('pct')}% на Sale!",
+                            pct=p.get("pct"),
+                            code=p["code"],
+                            url="https://www.nike.com/w/sale-3yaep",
+                        )
                     return p
                 for m in re.finditer(r'href="(https://www\.nike\.com/w/[^"]+)"[^>]*>[^<]{0,60}%\s*Off', home.text, re.I):
                     if m.group(1) not in candidate_urls:
@@ -2364,12 +2520,44 @@ async def fetch_nike_active_promo() -> dict | None:
                 if resp.status_code == 200:
                     p = extract_page_promo(resp.text)
                     if p:
-                        register_store_promo("Nike", p["code"], pct=p.get("pct"), source="nike.com")
+                        is_new = register_store_promo("Nike", p["code"], pct=p.get("pct"), source="nike.com")
                         logger.info("🎟 Найден официальный промокод Nike: %s (-%s%%)", p["code"], p.get("pct"))
+                        if is_new and (p.get("pct") or 0) >= 20:
+                            await notify_flash_sale_start(
+                                "Nike",
+                                f"Nike US запустил доп. скидку -{p.get('pct')}% по коду {p['code']}!",
+                                pct=p.get("pct"),
+                                code=p["code"],
+                                url=promo_url,
+                            )
                         return p
     except Exception as e:
         logger.debug("Nike active promo check error: %s", e)
     return None
+
+
+def extract_runningwarehouse_pdp_sizes(page_html: str) -> list[str]:
+    """Extract live in-stock shoe sizes from RunningWarehouse PDP attribute data-gtm_detail_styles='8.5/D,10.5/D,13.0/D,'."""
+    if not page_html:
+        return []
+    m = re.search(r'data-gtm_detail_styles="([^"]+)"', page_html, re.IGNORECASE)
+    if not m:
+        return []
+    raw_tokens = [t.strip() for t in m.group(1).split(",") if t.strip()]
+    sizes: list[str] = []
+    for tok in raw_tokens:
+        parts = tok.split("/", 1)
+        sz = parts[0].strip()
+        width = parts[1].strip().upper() if len(parts) > 1 else ""
+        if not sz:
+            continue
+        if sz.endswith(".0"):
+            sz = sz[:-2]
+        if width and width not in ("D", "B", "M"):
+            sizes.append(f"{sz} {width}")
+        else:
+            sizes.append(sz)
+    return _dedupe_preserve_order(sizes)
 
 
 async def fetch_adidas_sizes(url: str, session: AsyncSession) -> tuple[list[str], bool | None]:
@@ -3119,38 +3307,29 @@ async def cmd_resale(message: types.Message, state: FSMContext):
     await state.clear()
     parts = (message.text or "").split(maxsplit=1)
     if len(parts) == 2 and parts[1].strip().lower() in ("scan", "run", "now", "скан"):
-        status_msg = await message.answer("🎯 Запускаю внеплановый скан Resale Sniper (Nike, ShopSimon, бутики, 6pm, Zappos, eBay)...")
+        status_msg = await message.answer("🎯 Запускаю внеплановый скан Resale Sniper (Nike, Levi's, ShopSimon, RelayGoods, RunningWarehouse, бутики, 6pm, Zappos, eBay)...")
         try:
-            nike_d, levis_d, shop_d, sixpm_d, zappos_d, ebay_d = await asyncio.gather(
+            nike_d, levis_d, shop_d, rw_d, sixpm_d, zappos_d, ebay_d = await asyncio.gather(
                 scan_nike_sale(),
                 scan_levis_sale(),
                 scan_shopify_stores_sale(),
+                scan_runningwarehouse_clearance(),
                 scan_zappos_family_sale("www.6pm.com", "6pm.com", "6pm"),
                 scan_zappos_family_sale("www.zappos.com", "Zappos.com", "zappos"),
                 scan_ebay_browse_api(),
             )
-            all_d = nike_d + levis_d + shop_d + sixpm_d + zappos_d + ebay_d
-            all_d.sort(key=_rank_direct_deal_for_resale, reverse=True)
-            qualified = [d for d in all_d if d.get("_resale_ok")]
-            posted = 0
-            st_c: Counter[str] = Counter()
-            br_c: Counter[str] = Counter()
-            for d in qualified:
-                if posted >= MAX_DIRECT_PER_CYCLE:
-                    break
-                sk = (d.get("store") or "").lower()
-                bk = (d.get("brand") or "").lower()
-                if st_c[sk] >= MAX_DIRECT_PER_STORE or br_c[bk] >= MAX_DIRECT_PER_BRAND:
-                    continue
-                if await publish_direct_deal(d):
-                    posted += 1
-                    st_c[sk] += 1
-                    br_c[bk] += 1
+            all_d = nike_d + levis_d + shop_d + rw_d + sixpm_d + zappos_d + ebay_d
+            q_cnt, posted = await _publish_ranked_direct_batch(
+                all_d,
+                max_total=MAX_DIRECT_PER_CYCLE,
+                max_per_store=MAX_DIRECT_PER_STORE,
+                max_per_brand=MAX_DIRECT_PER_BRAND,
+            )
             await status_msg.edit_text(
                 f"✅ <b>Resale-скан завершён!</b>\n\n"
                 f"• Собрано кандидатов: <b>{len(all_d)}</b>\n"
-                f"  (Nike: {len(nike_d)}, Shopify/ShopSimon: {len(shop_d)}, 6pm: {len(sixpm_d)}, Zappos: {len(zappos_d)}, eBay: {len(ebay_d)}, Levi's: {len(levis_d)})\n"
-                f"• Прошли Resale-скор ≥ {RESALE_MIN_SCORE}: <b>{len(qualified)}</b>\n"
+                f"  (Nike: {len(nike_d)}, Levi's: {len(levis_d)}, Shopify/ShopSimon/Relay: {len(shop_d)}, RunningWH: {len(rw_d)}, 6pm: {len(sixpm_d)}, Zappos: {len(zappos_d)}, eBay: {len(ebay_d)})\n"
+                f"• Прошли Resale-скор ≥ {RESALE_MIN_SCORE}: <b>{q_cnt}</b>\n"
                 f"• Опубликовано новых в канал: <b>{posted}</b>"
             )
         except Exception as e:
@@ -3162,14 +3341,17 @@ async def cmd_resale(message: types.Message, state: FSMContext):
     await message.answer(
         "💎 <b>UA Resale Sniper — активный режим</b>\n\n"
         f"• Строгий личный фильтр: <b>{'ВКЛ' if RESALE_STRICT_MODE else 'ВЫКЛ'}</b> (порог скора ≥ <b>{RESALE_MIN_SCORE}/100</b>)\n"
+        f"• Супер-приоритет UA (#1): <code>{esc(', '.join(sorted(SUPER_CORE_UA_BRANDS)))}</code>\n"
+        f"• Быстрый Fast-Lane радар: каждые <b>{FAST_FLASH_INTERVAL // 60} мин</b> (eBay newlyListed, 6pm New Arrivals, Levi's авто-корзина, ShopSimon, RelayGoods, ShopWSS, Fit2Run)\n"
+        f"• Почта (Early Access промо): каждые <b>{EMAIL_CHECK_INTERVAL // 60} мин</b> + мгновенный авто-рескан бренда\n"
         f"• Лимит закупки (без пошлины €150): <b>до ${RESALE_CUSTOMS_MAX_USD:.0f}</b>\n"
         f"• Порог «супер-акций» (&gt;${RESALE_EXPENSIVE_GATE_USD:.0f}): только скидки ≥55% или хитовые модели ≥40%\n"
         f"• Приоритет размеров обуви: <b>US 8–15</b> (подсветка <b>🎯 US {esc(USER_SHOE_SIZE_US)}</b> и <b>👟 Big Size 13–15</b>)\n"
-        f"• Сумки и рюкзаки: <b>отдельная категория до $148</b> (без риска размеров)\n"
+        f"• Сумки/рюкзаки до <b>$148</b> + брендовые кепки/шапки (Boss/Lacoste/Armani/CK/Nike) до <b>$24</b>\n"
         f"• Исключённый масс-маркет: <code>{esc(', '.join(sorted(RESALE_EXCLUDED_BRANDS)))}</code>\n"
         f"• Авто-проверка цен в UA (Serper): <b>{used_today}/{UA_PRICE_CHECK_DAILY_LIMIT}</b> сегодня\n"
-        f"• Прямые источники: <b>{len(SHOPIFY_SALE_STORES)}</b> Shopify/ShopSimon-коллекций, <b>{len(EBAY_OFFICIAL_SELLERS)}</b> eBay-аутлетов, Nike Wall API, 6pm, Zappos, Levi's, Serper, Slickdeals/Reddit\n\n"
-        "Запустить скан прямо сейчас: <code>/resale scan</code>",
+        f"• Прямые источники: <b>{len(SHOPIFY_SALE_STORES)}</b> Shopify/ShopSimon/RelayGoods-коллекций, RunningWarehouse (1500+ беговых), <b>{len(EBAY_OFFICIAL_SELLERS)}</b> eBay-аутлетов, Nike Wall API, Levi's, 6pm, Zappos, Serper, Slickdeals/Reddit\n\n"
+        "Запустить полный скан прямо сейчас: <code>/resale scan</code>",
         reply_markup=get_main_keyboard(),
     )
 
@@ -3777,10 +3959,11 @@ async def delete_user_alert(callback: types.CallbackQuery):
 
 BRAND_DEALS_PAGE_SIZE = 10
 CHANNEL_NAV_BRANDS = [
-    "Nike", "Jordan", "New Balance", "Adidas", "Asics", "The North Face",
-    "UGG", "Coach", "Michael Kors", "Polo Ralph Lauren", "Carhartt", "Timberland",
-    "Salomon", "Hoka", "On Running", "Columbia", "Levi's", "Calvin Klein",
-    "Tommy Hilfiger", "Lacoste", "Crocs", "Puma",
+    "Levi's", "Nike", "Jordan", "Calvin Klein", "New Balance", "Adidas",
+    "Under Armour", "Michael Kors", "Asics", "On Running", "Mizuno", "Hoka",
+    "Salomon", "Armani Exchange", "Emporio Armani", "Lacoste", "Hugo Boss",
+    "The North Face", "UGG", "Coach", "Polo Ralph Lauren", "Carhartt",
+    "Timberland", "Columbia", "Tommy Hilfiger", "Crocs", "Puma",
 ]
 
 
@@ -5813,22 +5996,35 @@ NIKE_SALE_PAGES = [
 # (store_name, id_prefix, base_url, collection_json_base_url, default_brand)
 SHOPIFY_SALE_STORES: list[tuple[str, str, str, str, str | None]] = [
     # ShopSimon Official Brand Outlets (0% 403, open Shopify JSON with real in-stock sizes!)
+    ("ShopSimon • Calvin Klein", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-calvin-klein/products.json", "Calvin Klein"),
     ("ShopSimon • Nike", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-nike/products.json", "Nike"),
-    ("ShopSimon • Adidas", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-adidas/products.json", "Adidas"),
     ("ShopSimon • New Balance", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-new-balance/products.json", "New Balance"),
+    ("ShopSimon • Adidas", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-adidas/products.json", "Adidas"),
+    ("ShopSimon • Under Armour", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-under-armour/products.json", "Under Armour"),
+    ("ShopSimon • Michael Kors", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-michael-kors/products.json", "Michael Kors"),
+    ("ShopSimon • On Running", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-on/products.json", "On Running"),
+    ("ShopSimon • Hoka", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-hoka/products.json", "Hoka"),
+    ("ShopSimon • Hugo Boss", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-hugo-boss/products.json", "Hugo Boss"),
     ("ShopSimon • The North Face", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-the-north-face/products.json", "The North Face"),
     ("ShopSimon • UGG", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-ugg/products.json", "UGG"),
-    ("ShopSimon • Hoka", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-hoka/products.json", "Hoka"),
-    ("ShopSimon • Michael Kors", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-michael-kors/products.json", "Michael Kors"),
     ("ShopSimon • Kate Spade", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-kate-spade/products.json", "Kate Spade"),
     ("ShopSimon • Marc Jacobs", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-marc-jacobs/products.json", "Marc Jacobs"),
-    ("ShopSimon • Calvin Klein", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-calvin-klein/products.json", "Calvin Klein"),
     ("ShopSimon • Tommy Hilfiger", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-tommy-hilfiger/products.json", "Tommy Hilfiger"),
-    ("ShopSimon • Under Armour", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-under-armour/products.json", "Under Armour"),
+    ("ShopSimon • DKNY", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-dkny/products.json", "DKNY"),
     ("ShopSimon • Crocs", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-crocs/products.json", "Crocs"),
-    ("ShopSimon • Hugo Boss", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-hugo-boss/products.json", "Hugo Boss"),
     ("ShopSimon • Dr. Martens", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-dr-martens/products.json", "Dr. Martens"),
     ("ShopSimon • Handbags", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/women-handbags/products.json", None),
+    # Hidden US Running-Specialty & Liquidation Outlets (under the radar of regular UA buyers!)
+    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/on-running-shoes/products.json", "On Running"),
+    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/mens-running-shoes/products.json", None),
+    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/womens-running-shoes/products.json", None),
+    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/2-for-100/products.json", None),
+    ("Fit2Run", "fit2run", "https://www.fit2run.com", "https://www.fit2run.com/collections/sale/products.json", None),
+    ("PacersRunning", "pacers", "https://runpacers.com", "https://runpacers.com/collections/sale/products.json", None),
+    ("Heartbreak", "heartbreak", "https://heartbreak.run", "https://heartbreak.run/collections/sale/products.json", None),
+    ("ShopWSS", "shopwss", "https://www.shopwss.com", "https://www.shopwss.com/collections/clearance/products.json", None),
+    ("Bluefly", "bluefly", "https://www.bluefly.com", "https://www.bluefly.com/collections/sale/products.json", None),
+    ("Bluefly", "bluefly", "https://www.bluefly.com", "https://www.bluefly.com/collections/boutique-shoe-sale/products.json", None),
     # Top US Sneaker & Streetwear Boutiques (verified open Shopify JSON + real sizes)
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/clearance/products.json", None),
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/mens-shoes/products.json", None),
@@ -5861,14 +6057,34 @@ SHOPIFY_SALE_STORES: list[tuple[str, str, str, str, str | None]] = [
     ("Proozy", "proozy", "https://www.proozy.com", "https://www.proozy.com/collections/adidas-slides-shoes-under-40/products.json", "Adidas"),
     ("Proozy", "proozy", "https://www.proozy.com", "https://www.proozy.com/products.json", None),
 ]
+# High-velocity core stores scanned every 10 minutes by run_fast_flash_radar()
+FAST_SHOPIFY_STORES: list[tuple[str, str, str, str, str | None]] = [
+    ("ShopSimon • Calvin Klein", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-calvin-klein/products.json", "Calvin Klein"),
+    ("ShopSimon • Nike", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-nike/products.json", "Nike"),
+    ("ShopSimon • New Balance", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-new-balance/products.json", "New Balance"),
+    ("ShopSimon • Michael Kors", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-michael-kors/products.json", "Michael Kors"),
+    ("ShopSimon • Under Armour", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-under-armour/products.json", "Under Armour"),
+    ("ShopSimon • On Running", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-on/products.json", "On Running"),
+    ("ShopSimon • Hugo Boss", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-hugo-boss/products.json", "Hugo Boss"),
+    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/on-running-shoes/products.json", "On Running"),
+    ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/mens-running-shoes/products.json", None),
+    ("ShopWSS", "shopwss", "https://www.shopwss.com", "https://www.shopwss.com/collections/clearance/products.json", None),
+    ("Fit2Run", "fit2run", "https://www.fit2run.com", "https://www.fit2run.com/collections/sale/products.json", None),
+]
 SHOPIFY_PAGE_CURSOR: dict[str, int] = {}
 
 SIXPM_BRAND_SEARCHES = [
-    "nike", "jordan", "new balance", "ugg", "asics", "the north face",
-    "hoka", "salomon", "on running", "coach", "michael kors", "kate spade",
-    "polo ralph lauren", "carhartt", "timberland", "columbia", "crocs",
-    "dr martens", "adidas", "levis", "calvin klein", "tommy hilfiger",
-    "lacoste", "under armour", "converse",
+    "levis", "nike", "calvin klein", "new balance", "jordan", "adidas",
+    "under armour", "michael kors", "asics", "on running", "mizuno", "hoka",
+    "salomon", "armani exchange", "emporio armani", "lacoste", "hugo boss",
+    "the north face", "ugg", "coach", "kate spade", "polo ralph lauren",
+    "carhartt", "timberland", "columbia", "crocs", "dr martens",
+    "tommy hilfiger", "converse",
+]
+FAST_SIXPM_BRANDS = [
+    "levis", "nike", "calvin klein", "new balance", "adidas", "under armour",
+    "michael kors", "asics", "on running", "mizuno", "lacoste", "hugo boss",
+    "armani exchange",
 ]
 
 
@@ -5970,6 +6186,12 @@ async def scan_nike_sale() -> list[dict]:
     return deals
 
 
+RELAYGOODS_SIZE_SUFFIX_RE = re.compile(
+    r",\s*(\d{1,2}(?:\.5)?(?:\s*(?:2E|4E|AA|2A|[DMBEW]))?(?:\s*(?:Medium|Standard|Regular|Extra\s*Wide|Wide|Narrow))?)\s*$",
+    re.IGNORECASE,
+)
+
+
 def _shopify_size_and_color(product: dict, avail_vars: list[dict]) -> tuple[list[str], str]:
     """Extract clean Size list and Color text from a Shopify product using its `options` metadata."""
     opts = product.get("options") or []
@@ -6004,32 +6226,39 @@ def _shopify_size_and_color(product: dict, avail_vars: list[dict]) -> tuple[list
     return _dedupe_preserve_order(sizes), " ".join(_dedupe_preserve_order(colors)[:2])
 
 
-async def scan_shopify_stores_sale() -> list[dict]:
-    """Scan ShopSimon Official Brand Outlets + 20 verified US Shopify sneaker/fashion boutiques (limit=250 + rotating pages)."""
+async def scan_shopify_stores_sale(
+    stores_subset: list[tuple[str, str, str, str, str | None]] | None = None,
+    limit_per_store: int = 250,
+    use_cursor: bool = True,
+    fresh_tag: bool = False,
+) -> list[dict]:
+    """Scan ShopSimon Official Brand Outlets + hidden US running/designer outlets + sneaker boutiques (Shopify JSON)."""
     deals: list[dict] = []
     seen_keys: set[str] = set()
+    target_stores = stores_subset if stores_subset is not None else SHOPIFY_SALE_STORES
     try:
         async with AsyncSession() as s:
-            for store_name, id_prefix, base_url, col_base, default_brand in SHOPIFY_SALE_STORES:
-                page_num = SHOPIFY_PAGE_CURSOR.get(col_base, 1)
+            for store_name, id_prefix, base_url, col_base, default_brand in target_stores:
+                page_num = SHOPIFY_PAGE_CURSOR.get(col_base, 1) if use_cursor else 1
                 sep = "&" if "?" in col_base else "?"
-                col_url = f"{col_base}{sep}limit=250&page={page_num}"
+                col_url = f"{col_base}{sep}limit={limit_per_store}&page={page_num}"
                 try:
                     r = await s.get(col_url, impersonate="chrome", timeout=15)
                     if r.status_code != 200:
-                        SHOPIFY_PAGE_CURSOR[col_base] = 1
+                        if use_cursor:
+                            SHOPIFY_PAGE_CURSOR[col_base] = 1
                         continue
                     prods = r.json().get("products") or []
-                    if not prods and page_num > 1:
+                    if not prods and use_cursor and page_num > 1:
                         SHOPIFY_PAGE_CURSOR[col_base] = 1
-                        r = await s.get(f"{col_base}{sep}limit=250&page=1", impersonate="chrome", timeout=15)
+                        r = await s.get(f"{col_base}{sep}limit={limit_per_store}&page=1", impersonate="chrome", timeout=15)
                         if r.status_code == 200:
                             prods = r.json().get("products") or []
-                    # Advance rotating page cursor up to page 4 when full page returned
-                    if len(prods) >= 240 and page_num < 4:
-                        SHOPIFY_PAGE_CURSOR[col_base] = page_num + 1
-                    else:
-                        SHOPIFY_PAGE_CURSOR[col_base] = 1
+                    if use_cursor:
+                        if len(prods) >= 240 and page_num < 4:
+                            SHOPIFY_PAGE_CURSOR[col_base] = page_num + 1
+                        else:
+                            SHOPIFY_PAGE_CURSOR[col_base] = 1
 
                     for p in prods:
                         handle = p.get("handle")
@@ -6039,8 +6268,11 @@ async def scan_shopify_stores_sale() -> list[dict]:
                         vendor = clean_text(p.get("vendor") or "")
                         raw_title = clean_text(p.get("title") or "")
                         prod_type = clean_text(p.get("product_type") or "")
-                        # ShopSimon stores numeric merchant IDs (e.g. '2000', 'R2808') in vendor — never prepend those!
-                        vendor_is_code = bool(re.fullmatch(r"[A-Z]?\d{3,6}", vendor, re.I))
+                        # Normalize RelayGoods/running vendor "On" -> "On Running"
+                        if vendor.strip().lower() == "on":
+                            vendor = "On Running"
+                        # Skip numeric/merchant-code vendors (ShopSimon '2000'/'R2808', Bluefly 'VPID-10087')
+                        vendor_is_code = bool(re.fullmatch(r"(?:[A-Z]?\d{3,6}|VPID-\d+)", vendor, re.I))
                         if vendor and not vendor_is_code and vendor.lower() not in raw_title.lower():
                             full_title = f"{vendor} {raw_title}".strip()
                         elif default_brand and default_brand.lower() not in raw_title.lower():
@@ -6079,21 +6311,26 @@ async def scan_shopify_stores_sale() -> list[dict]:
                             continue
 
                         sizes, color_txt = _shopify_size_and_color(p, avail_vars)
+                        # RelayGoods lists single-pair running shoes with size in title suffix (e.g. ', 13 D')
+                        if id_prefix == "relaygoods" and not sizes:
+                            m_rg_sz = RELAYGOODS_SIZE_SUFFIX_RE.search(raw_title)
+                            if m_rg_sz:
+                                sizes = [m_rg_sz.group(1).strip().upper()]
+
                         title_with_color = full_title
                         if color_txt and color_txt.lower() not in full_title.lower() and len(full_title) < 105:
                             title_with_color = f"{full_title} ({color_txt})"
 
-                        # Require >=1 good size (bags/one-size & Big Size US 13-15 single-pair steals are kept; dead micro-sizes rejected!)
+                        # Require >=1 good size (bags/one-size, RelayGoods single pairs, & Big Size US 13-15 steals kept; dead micro-sizes rejected!)
                         cat = detect_deal_category(title_with_color, product_type=prod_type)
                         sz_info = analyze_resale_sizes(sizes, title=title_with_color, category=cat)
                         if sz_info.get("dead_size_only"):
                             continue
-                        # For non-bag items with only 1 variant, keep if it's US 13-15 big size OR deep steal (>=55% off)
-                        if len(avail_vars) < 2 and cat != "bags" and not sz_info.get("no_size_risk"):
+                        if len(avail_vars) < 2 and id_prefix != "relaygoods" and cat not in ("bags", "caps_hats") and not sz_info.get("no_size_risk"):
                             if not (sz_info.get("big_sizes") or best_disc >= 55):
                                 continue
 
-                        # Filter fashion dress shoes on ShopSimon just like on Zappos/6pm
+                        # Filter fashion dress shoes on ShopSimon / Bluefly just like on Zappos/6pm
                         if brand in ZAPPOS_NO_DRESS_SHOE_BRANDS and cat == "footwear":
                             if not ATHLETIC_SHOE_HINT_RE.search(f"{title_with_color} {prod_type}"):
                                 continue
@@ -6114,6 +6351,7 @@ async def scan_shopify_stores_sale() -> list[dict]:
                             "sizes": sizes,
                             "product_type": prod_type,
                             "verified_live": True,  # Shopify JSON live inventory already verified!
+                            "is_fresh_drop": fresh_tag,
                         })
                 except Exception as e:
                     logger.debug("Shopify scan error (%s): %s", store_name, e)
@@ -6123,9 +6361,99 @@ async def scan_shopify_stores_sale() -> list[dict]:
     return deals
 
 
+RUNNINGWAREHOUSE_CLEARANCE_URLS: list[tuple[str, str]] = [
+    ("Men's", "https://www.runningwarehouse.com/catpage-MRSCLEAR.html"),
+    ("Women's", "https://www.runningwarehouse.com/catpage-WRSCLEAR.html"),
+]
+RW_CLEARANCE_CARD_RE = re.compile(
+    r'data-code="([A-Z0-9_-]+)".*?class="cattable-wrap-cell-info"\s+href="\s*(https?://[^"\s]+)\s*".*?'
+    r'cattable-wrap-cell-info-name">([^<]+)</div>\s*<div class="cattable-wrap-cell-info-sub">([^<]*)</div>.*?'
+    r'is-sale">\s*\$\s*<span>(\d+(?:\.\d+)?)</span>.*?is-crossout">\s*\$(\d+(?:\.\d+)?)\s*</span>',
+    re.S | re.I,
+)
+
+
+def parse_runningwarehouse_clearance_html(page_html: str, gender_prefix: str = "Men's") -> list[dict]:
+    """Parse RunningWarehouse open clearance HTML (775+ men's & 775+ women's ASICS/Mizuno/On/NB/Hoka/Nike/Adidas)."""
+    deals: list[dict] = []
+    seen_codes: set[str] = set()
+    if not page_html:
+        return deals
+    for m in RW_CLEARANCE_CARD_RE.finditer(page_html):
+        code, href, raw_name, raw_sub, sale_s, orig_s = m.groups()
+        code = code.strip()
+        if not code or code in seen_codes:
+            continue
+        name = clean_text(html.unescape(raw_name))
+        sub = clean_text(html.unescape(raw_sub))
+        if not name:
+            continue
+        full_title = f"{name} {sub}".strip() if sub else name
+        if gender_prefix and not re.search(r"\b(?:men'?s?|women'?s?|wmns|unisex)\b", full_title, re.I):
+            full_title = f"{gender_prefix} {full_title}"
+        if STOP_WORDS_REGEX.search(full_title):
+            continue
+        brand = find_matched_brand(full_title)
+        if not brand and re.match(r"^on\s+", name, re.I):
+            brand = "On Running"
+        if not brand:
+            continue
+        if RESALE_STRICT_MODE and brand in RESALE_EXCLUDED_BRANDS:
+            continue
+        try:
+            sale_val = float(sale_s)
+            orig_val = float(orig_s)
+        except ValueError:
+            continue
+        if sale_val <= 1.0 or orig_val <= sale_val or sale_val > RESALE_CUSTOMS_MAX_USD:
+            continue
+        disc = int(round((orig_val - sale_val) / orig_val * 100))
+        if disc < MIN_DISCOUNT_PCT:
+            continue
+        seen_codes.add(code)
+        deals.append({
+            "deal_id": f"direct:runningwarehouse:{code}",
+            "store": "RunningWarehouse",
+            "brand": brand,
+            "title": full_title[:140],
+            "price": f"${sale_val:.2f}",
+            "orig_price": f"${orig_val:.2f}",
+            "discount_pct": disc,
+            "url": href.strip(),
+            "image_url": f"https://img.runningwarehouse.com/watermark/rs.php?path={code}-1.jpg&nw=678",
+            "sizes": [],
+            "product_type": "shoes",
+        })
+    return deals
+
+
+async def scan_runningwarehouse_clearance() -> list[dict]:
+    """Scan RunningWarehouse Men's & Women's Clearance catalogs (0% 403, ASICS/Mizuno/On/NB/Hoka/Nike/Adidas)."""
+    deals: list[dict] = []
+    seen_ids: set[str] = set()
+    try:
+        async with AsyncSession() as s:
+            for gender_prefix, url in RUNNINGWAREHOUSE_CLEARANCE_URLS:
+                try:
+                    r = await s.get(url, impersonate="chrome", timeout=20)
+                    if r.status_code != 200:
+                        continue
+                    for d in parse_runningwarehouse_clearance_html(r.text, gender_prefix=gender_prefix):
+                        if d["deal_id"] not in seen_ids:
+                            seen_ids.add(d["deal_id"])
+                            deals.append(d)
+                except Exception as e:
+                    logger.debug("RunningWarehouse scan error (%s): %s", url, e)
+                await asyncio.sleep(0.5)
+    except Exception as e:
+        logger.warning("⚠️ Ошибка сканера RunningWarehouse: %s", e)
+    return deals
+
+
 ZAPPOS_NO_DRESS_SHOE_BRANDS = {
     "Calvin Klein", "Tommy Hilfiger", "Guess", "Michael Kors", "Coach", "Kate Spade",
     "Marc Jacobs", "Karl Lagerfeld", "DKNY", "Hugo Boss", "Levi's", "Polo Ralph Lauren",
+    "Armani Exchange", "Emporio Armani", "Lacoste",
     "Zara", "Mango", "Massimo Dutti", "H&M", "Gap", "Old Navy",
 }
 ATHLETIC_SHOE_HINT_RE = re.compile(
@@ -6134,14 +6462,22 @@ ATHLETIC_SHOE_HINT_RE = re.compile(
 )
 
 
-async def scan_zappos_family_sale(base_host: str, store_name: str, id_prefix: str) -> list[dict]:
-    """Scan 6pm.com or zappos.com (identical __INITIAL_STATE__.products.list format) sorted by highest % off."""
+async def scan_zappos_family_sale(
+    base_host: str,
+    store_name: str,
+    id_prefix: str,
+    sort_mode: str = "percentOff/desc/",
+    terms_override: list[str] | None = None,
+    fresh_tag: bool = False,
+) -> list[dict]:
+    """Scan 6pm.com or zappos.com (identical __INITIAL_STATE__.products.list format) by discount or newest arrivals."""
     deals: list[dict] = []
     seen_urls: set[str] = set()
+    search_terms = terms_override if terms_override is not None else SIXPM_BRAND_SEARCHES
     try:
         async with AsyncSession() as s:
-            for term in SIXPM_BRAND_SEARCHES:
-                search_url = f"https://{base_host}/search?term={term.replace(' ', '+')}&s=percentOff/desc/"
+            for term in search_terms:
+                search_url = f"https://{base_host}/search?term={term.replace(' ', '+')}&s={sort_mode}"
                 try:
                     r = await s.get(search_url, impersonate="chrome", timeout=15)
                     if r.status_code != 200:
@@ -6151,14 +6487,15 @@ async def scan_zappos_family_sale(base_host: str, store_name: str, id_prefix: st
                         continue
                     d = json.loads(m.group(1))
                     items = (d.get("products") or {}).get("list") or []
-                    # Sort all returned items by actual percentOff desc since site sort param isn't always honored
+                    # Sort returned items by actual percentOff desc so highest-margin drops surface first
                     def _item_pct(x: dict) -> int:
                         raw = str(x.get("percentOff") or "").replace("%", "").strip()
                         return int(raw) if raw.isdigit() else 0
                     items = sorted(items, key=_item_pct, reverse=True)
+                    min_disc_req = MIN_DISCOUNT_PCT if fresh_tag else max(MIN_DISCOUNT_PCT, 40)
                     for it in items:
                         disc = _item_pct(it)
-                        if disc < max(MIN_DISCOUNT_PCT, 40):
+                        if disc < min_disc_req:
                             break
                         b_name = clean_text(it.get("brandName") or "")
                         p_name = clean_text(it.get("productName") or "")
@@ -6198,10 +6535,11 @@ async def scan_zappos_family_sale(base_host: str, store_name: str, id_prefix: st
                             "image_url": img_url,
                             "sizes": [],
                             "product_type": prod_type,
+                            "is_fresh_drop": fresh_tag,
                         })
                 except Exception as e:
                     logger.debug("%s scan error (%s): %s", store_name, term, e)
-                await asyncio.sleep(0.8)
+                await asyncio.sleep(0.5 if fresh_tag else 0.8)
     except Exception as e:
         logger.warning("⚠️ Ошибка прямого сканера %s: %s", store_name, e)
     return deals
@@ -6298,7 +6636,7 @@ async def publish_direct_deal(deal: dict) -> bool:
             if not image_url and page_html:
                 image_url = extract_page_image(page_html, target_link)
 
-            # Extract real in-stock sizes on 6pm / Zappos / Nike from already-fetched PDP HTML!
+            # Extract real in-stock sizes on 6pm / Zappos / RunningWarehouse / Nike from already-fetched PDP HTML!
             tl_low = target_link.lower()
             if page_html and not sizes:
                 if "6pm.com" in tl_low or "zappos.com" in tl_low:
@@ -6307,6 +6645,10 @@ async def publish_direct_deal(deal: dict) -> bool:
                         sizes = zp_sizes
                     if zp_live_p and not live_price:
                         live_price = zp_live_p
+                elif "runningwarehouse.com" in tl_low:
+                    rw_sizes = extract_runningwarehouse_pdp_sizes(page_html)
+                    if rw_sizes:
+                        sizes = rw_sizes
                 elif "nike.com" in tl_low:
                     try:
                         async with AsyncSession() as _ns:
@@ -6378,7 +6720,10 @@ async def publish_direct_deal(deal: dict) -> bool:
     price_with_multi = format_price_multi(price)
     orig_part = f" (было {esc(deal['orig_price'])})" if deal.get("orig_price") else ""
     disc_num = eval_disc or 0
-    badges_line = f"{' • '.join(resale['badges'])}\n" if resale.get("badges") else ""
+    display_badges = list(resale.get("badges") or [])
+    if deal.get("is_fresh_drop") and "⚡ СВЕЖИЙ ЗАВОЗ" not in display_badges:
+        display_badges.insert(0, "⚡ СВЕЖИЙ ЗАВОЗ")
+    badges_line = f"{' • '.join(display_badges)}\n" if display_badges else ""
     score_tag = f" | ⭐ {resale['score']}/100" if resale.get("score") else ""
     disc_badge = f"🔥 <b>Скидка -{disc_num}%</b>{score_tag}\n" if disc_num > 0 else f"⚡ <b>Resale Score: {resale['score']}/100</b>\n"
     drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {esc(prev_price)})!</b>\n" if prev_price else ""
@@ -6525,22 +6870,67 @@ async def scan_impact_api() -> list[dict]:
     return deals
 
 
-async def scan_levis_sale() -> list[dict]:
-    """Scan official Levi's US Sale (general + men + women) via GAS_PROXY_URL ($0, no residential proxy needed)."""
+LEVIS_AUTO_CART_PATTERNS = (
+    re.compile(
+        r"(?:extra|additional)\s+(\d{1,2})\s*%\s*off\s+(?:all\s+)?(?:sale|clearance|markdowns?|end[- ]of[- ]season|warehouse)[^.<\n\"']{0,110}?"
+        r"(?:auto(?:matically)?\s+applied|applied\s+(?:at|in)\s+(?:checkout|cart|bag)|taken\s+(?:at|in)\s+(?:checkout|cart|bag)|no\s+code\s+(?:needed|required))",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r"(?:auto(?:matically)?\s+applied|applied\s+(?:at|in)\s+(?:checkout|cart|bag)|taken\s+(?:at|in)\s+(?:checkout|cart|bag))[^.<\n\"']{0,90}?"
+        r"(?:extra|additional)\s+(\d{1,2})\s*%\s*off",
+        re.IGNORECASE,
+    ),
+    re.compile(
+        r'"(?:promoBadge|promotionText|bannerText|promoMessage|marketingText)"\s*:\s*"[^"]{0,40}?(?:extra|additional)\s+(\d{1,2})\s*%\s*off[^"]{0,70}?(?:checkout|cart|bag|auto|sale)"',
+        re.IGNORECASE,
+    ),
+)
+
+
+def extract_levis_auto_cart_pct(body: str) -> int | None:
+    """Detect Levi's US auto-applied in-cart extra discount (e.g. 'Extra 40% Off Sale — Automatically applied at checkout')."""
+    if not body:
+        return None
+    chunk = body[:220000]
+    best = 0
+    for pat in LEVIS_AUTO_CART_PATTERNS:
+        for m in pat.finditer(chunk):
+            try:
+                pct = int(m.group(1))
+            except (TypeError, ValueError):
+                continue
+            if 15 <= pct <= 65 and pct > best:
+                best = pct
+    return best or None
+
+
+async def scan_levis_sale(fast_only: bool = False) -> list[dict]:
+    """Scan official Levi's US Sale (incl. Men's/Women's Sale Jeans) via GAS_PROXY_URL with auto-cart extra % off & flash alerts."""
     if not GAS_PROXY_URL:
         return []
     deals: list[dict] = []
     seen_skus: set[str] = set()
     urls = [
         "https://www.levi.com/US/en_US/sale/c/levi_clothing_sale_us",
-        "https://www.levi.com/US/en_US/sale/mens-sale/c/levi_clothing_men_sale_us",
-        "https://www.levi.com/US/en_US/sale/womens-sale/c/levi_clothing_women_sale_us",
+        "https://www.levi.com/US/en_US/sale/mens-sale/jeans/c/levi_clothing_men_sale_jeans_us",
+        "https://www.levi.com/US/en_US/sale/womens-sale/jeans/c/levi_clothing_women_sale_jeans_us",
     ]
+    if not fast_only:
+        urls.extend([
+            "https://www.levi.com/US/en_US/sale/mens-sale/c/levi_clothing_men_sale_us",
+            "https://www.levi.com/US/en_US/sale/womens-sale/c/levi_clothing_women_sale_us",
+        ])
     pat = re.compile(
         r'"name":"([^"]{4,110})","url":"(/[^"]+/p/([A-Z0-9]+))","price":\{[^}]*?"regularPrice":(\d+(?:\.\d+)?)[^}]*?"value":(\d+(?:\.\d+)?)'
     )
     sess = http_session or aiohttp.ClientSession()
     close_after = http_session is None
+    active_levis_promo: dict | None = None
+    now_ts = time.time()
+    existing_lp = ACTIVE_STORE_PROMOS.get("levi's")
+    if existing_lp and (now_ts - float(existing_lp.get("ts") or 0)) < PROMO_TTL_SECONDS:
+        active_levis_promo = existing_lp
     try:
         for page_url in urls:
             try:
@@ -6553,18 +6943,43 @@ async def scan_levis_sale() -> list[dict]:
                 logger.warning("⚠️ Levi's GAS fetch error (%s): %s", page_url, e)
                 continue
 
-            # Auto-detect official Levi's extra promo code on the sale page banner
+            # 1. Auto-detect official Levi's extra promo code on the sale page banner
             m_promo = re.search(
                 r"(?:extra|additional)\s+(\d{1,2})%\s*(?:off|savings?)[^.|\n%]{0,45}?(?:with\s+)?(?:promo\s+)?code[:\s]+([A-Z0-9]{3,16})\b",
-                body[:120000],
+                body[:160000],
                 re.IGNORECASE,
             )
             if m_promo:
                 pct = int(m_promo.group(1))
                 code = m_promo.group(2).upper()
-                if 5 <= pct <= 75 and not code.isdigit():
-                    register_store_promo("Levi's", code, pct=pct, source="сайт магазина")
+                if 5 <= pct <= 75 and not code.isdigit() and code not in PROMO_STOP_WORDS:
+                    is_new = register_store_promo("Levi's", code, pct=pct, source="сайт магазина")
+                    active_levis_promo = ACTIVE_STORE_PROMOS.get("levi's")
+                    if is_new and pct >= 25:
+                        await notify_flash_sale_start(
+                            "Levi's",
+                            f"Levi.com US: доп. скидка -{pct}% на Sale по коду {code}!",
+                            pct=pct,
+                            code=code,
+                            url="https://www.levi.com/US/en_US/sale/c/levi_clothing_sale_us",
+                        )
 
+            # 2. Auto-detect Levi's famous in-cart automatic Extra 40%–50% Off Sale (no promo code!)
+            auto_pct = extract_levis_auto_cart_pct(body)
+            if auto_pct and (not active_levis_promo or auto_pct > int(active_levis_promo.get("pct") or 0)):
+                is_new = register_store_promo("Levi's", "AUTO_CART", pct=auto_pct, source="авто в корзине")
+                active_levis_promo = ACTIVE_STORE_PROMOS.get("levi's")
+                if is_new and auto_pct >= 30:
+                    await notify_flash_sale_start(
+                        "Levi's",
+                        f"Levi.com US запустил Extra -{auto_pct}% Off Sale (джинсы 501/505/511 ~1200–1500 грн с доставкой)!",
+                        pct=auto_pct,
+                        code="AUTO_CART",
+                        url="https://www.levi.com/US/en_US/sale/mens-sale/jeans/c/levi_clothing_men_sale_jeans_us",
+                        auto_cart=True,
+                    )
+
+            extra_pct = int(active_levis_promo.get("pct") or 0) if active_levis_promo else 0
             pending_images: list[tuple[dict, str]] = []
             for m in pat.finditer(body):
                 name, rel_url, sku, reg_s, val_s = m.groups()
@@ -6580,8 +6995,9 @@ async def scan_levis_sale() -> list[dict]:
                     continue
                 if cur_val <= 0 or reg_val <= cur_val:
                     continue
-                disc = int(round((reg_val - cur_val) / reg_val * 100))
-                if disc < MIN_DISCOUNT_PCT:
+                eff_val = round(cur_val * (1.0 - extra_pct / 100.0), 2) if (5 <= extra_pct <= 70) else cur_val
+                eff_disc = int(round((reg_val - eff_val) / reg_val * 100)) if reg_val > eff_val else 0
+                if eff_disc < MIN_DISCOUNT_PCT:
                     continue
                 full_title = name if "levi" in name.lower() else f"Levi's {name}"
                 full_url = f"https://www.levi.com/US/en_US{rel_url}" if not rel_url.startswith("/US/") else f"https://www.levi.com{rel_url}"
@@ -6593,7 +7009,8 @@ async def scan_levis_sale() -> list[dict]:
                     "title": full_title[:140],
                     "price": f"${cur_val:.2f}",
                     "orig_price": f"${reg_val:.2f}",
-                    "discount_pct": disc,
+                    "discount_pct": eff_disc,
+                    "promo": active_levis_promo if extra_pct else None,
                     "url": full_url,
                     "image_url": img_url,
                 }
@@ -6887,10 +7304,18 @@ EBAY_OFFICIAL_SELLERS: list[tuple[str, str, str | None, int]] = [
     ("bhfo", "eBay • BHFO Outlet", None, 2),
     ("official_shoebacca", "eBay • Shoebacca Official", None, 2),
     ("asicsamerica", "eBay • ASICS Official", "Asics", 1),
-    ("officialcrocs", "eBay • Crocs Official", "Crocs", 1),
-    ("officialcolumbiasportswear", "eBay • Columbia Official", "Columbia", 1),
     ("adidas_official", "eBay • Adidas Official", "Adidas", 1),
+    ("officialcolumbiasportswear", "eBay • Columbia Official", "Columbia", 1),
+    ("officialcrocs", "eBay • Crocs Official", "Crocs", 1),
     ("officialpumastore", "eBay • Puma Official", "Puma", 1),
+]
+# High-velocity eBay sellers polled every 10 min with sort=newlyListed (1-10 min after drop!)
+FAST_EBAY_SELLERS: list[tuple[str, str, str | None, int]] = [
+    ("joesnewbalanceoutlet", "eBay • Joe's NB Outlet", "New Balance", 1),
+    ("bhfo", "eBay • BHFO Outlet", None, 1),
+    ("official_shoebacca", "eBay • Shoebacca Official", None, 1),
+    ("asicsamerica", "eBay • ASICS Official", "Asics", 1),
+    ("adidas_official", "eBay • Adidas Official", "Adidas", 1),
 ]
 EBAY_PAGE_CURSOR: dict[str, int] = {}
 _EBAY_TOKEN_CACHE: dict[str, object] = {"token": None, "exp": 0.0}
@@ -6931,7 +7356,10 @@ async def _get_ebay_oauth_token(sess: aiohttp.ClientSession) -> str | None:
         return None
 
 
-async def scan_ebay_browse_api() -> list[dict]:
+async def scan_ebay_browse_api(
+    newly_listed: bool = False,
+    sellers_override: list[tuple[str, str, str | None, int]] | None = None,
+) -> list[dict]:
     """Fetch discounted official US outlet & major liquidator listings via eBay Browse API ($0, 5k calls/day, 0% 403)."""
     if not (EBAY_CLIENT_ID and EBAY_CLIENT_SECRET):
         return []
@@ -6939,6 +7367,7 @@ async def scan_ebay_browse_api() -> list[dict]:
     seen_ids: set[str] = set()
     sess = http_session or aiohttp.ClientSession()
     close_after = http_session is None
+    sellers_list = sellers_override if sellers_override is not None else EBAY_OFFICIAL_SELLERS
     try:
         token = await _get_ebay_oauth_token(sess)
         if not token:
@@ -6948,11 +7377,12 @@ async def scan_ebay_browse_api() -> list[dict]:
             "X-EBAY-C-MARKETPLACE-ID": "EBAY_US",
             "X-EBAY-C-ENDUSERCTX": "contextualLocation=country=US,zip=19720",
         }
-        page_size = 100
-        for seller, store_label, default_brand, pages_per_run in EBAY_OFFICIAL_SELLERS:
-            cur_offset = EBAY_PAGE_CURSOR.get(seller, 0)
+        page_size = 60 if newly_listed else 100
+        for seller, store_label, default_brand, pages_per_run in sellers_list:
+            cur_offset = 0 if newly_listed else EBAY_PAGE_CURSOR.get(seller, 0)
+            run_pages = 1 if newly_listed else pages_per_run
             total_avail = 0
-            for _ in range(pages_per_run):
+            for _ in range(run_pages):
                 cond_part = ",conditions:{NEW}"
                 price_part = f",price:[3..{int(RESALE_CUSTOMS_MAX_USD)}],priceCurrency:USD"
                 params = {
@@ -6961,6 +7391,8 @@ async def scan_ebay_browse_api() -> list[dict]:
                     "limit": str(page_size),
                     "offset": str(cur_offset),
                 }
+                if newly_listed:
+                    params["sort"] = "newlyListed"
                 try:
                     async with sess.get(
                         "https://api.ebay.com/buy/browse/v1/item_summary/search",
@@ -7068,6 +7500,7 @@ async def scan_ebay_browse_api() -> list[dict]:
                         "discount_pct": disc,
                         "url": clean_url,
                         "image_url": img or None,
+                        "is_fresh_drop": newly_listed,
                     })
 
                 cur_offset += page_size
@@ -7076,7 +7509,8 @@ async def scan_ebay_browse_api() -> list[dict]:
                     break
                 await asyncio.sleep(0.3)
 
-            EBAY_PAGE_CURSOR[seller] = cur_offset
+            if not newly_listed:
+                EBAY_PAGE_CURSOR[seller] = cur_offset
     finally:
         if close_after:
             await sess.close()
@@ -7087,6 +7521,9 @@ ACCESSORY_PRIORITY_RE = re.compile(
     r"\b(?:socks?|cap|caps|hat|hats|beanie|belt|gloves?|scarf|headband|wristband|lanyard)\b",
     re.IGNORECASE,
 )
+
+_IN_FLIGHT_DEAL_IDS: set[str] = set()
+_BRAND_RESCAN_TS: dict[str, float] = {}
 
 
 def _rank_direct_deal_for_resale(d: dict) -> tuple[int, int, int]:
@@ -7112,54 +7549,181 @@ def _rank_direct_deal_for_resale(d: dict) -> tuple[int, int, int]:
     )
 
 
-async def run_direct_store_radar():
-    """Periodically scan official US Sale/Clearance catalogs ranked strictly by UA Resale Score."""
-    await asyncio.sleep(45)
+async def _publish_ranked_direct_batch(
+    all_deals: list[dict],
+    max_total: int,
+    max_per_store: int = MAX_DIRECT_PER_STORE,
+    max_per_brand: int = MAX_DIRECT_PER_BRAND,
+) -> tuple[int, int]:
+    """Notify personal tracker matches, rank batch by UA Resale Score, and publish top non-duplicate steals."""
+    for d in all_deals:
+        await notify_tracked_item_matches(
+            title=d.get("title") or "",
+            brand=d.get("brand") or "",
+            price=d.get("price") or "",
+            url=d.get("url") or "",
+            store=d.get("store") or "US Store",
+            image_url=d.get("image_url"),
+            orig_price=d.get("orig_price"),
+            discount_pct=d.get("discount_pct"),
+        )
+    all_deals.sort(key=_rank_direct_deal_for_resale, reverse=True)
+    qualified = [d for d in all_deals if d.get("_resale_ok")]
+
+    posted = 0
+    store_posted: Counter[str] = Counter()
+    brand_posted: Counter[str] = Counter()
+    for d in qualified:
+        if posted >= max_total:
+            break
+        did = d.get("deal_id") or ""
+        if did in _IN_FLIGHT_DEAL_IDS:
+            continue
+        st_key = (d.get("store") or "").lower()
+        br_key = (d.get("brand") or "").lower()
+        if store_posted[st_key] >= max_per_store or brand_posted[br_key] >= max_per_brand:
+            continue
+        _IN_FLIGHT_DEAL_IDS.add(did)
+        try:
+            if await publish_direct_deal(d):
+                posted += 1
+                store_posted[st_key] += 1
+                brand_posted[br_key] += 1
+        finally:
+            _IN_FLIGHT_DEAL_IDS.discard(did)
+    return len(qualified), posted
+
+
+async def _trigger_brand_flash_rescan(brand: str) -> None:
+    """Immediately scan relevant fast US stores when an email promo or flash sale launches for a core brand."""
+    b_low = (brand or "").strip().lower()
+    if not b_low or not CHANNEL_ID:
+        return
+    now_ts = time.time()
+    if now_ts - _BRAND_RESCAN_TS.get(b_low, 0.0) < 900:
+        return
+    _BRAND_RESCAN_TS[b_low] = now_ts
+    try:
+        coros = []
+        if b_low == "levi's":
+            coros.append(scan_levis_sale(fast_only=False))
+            coros.append(scan_zappos_family_sale("www.6pm.com", "6pm.com • NEW", "6pm", sort_mode="isNew/desc/", terms_override=["levis"], fresh_tag=True))
+        elif b_low in ("nike", "jordan"):
+            coros.append(scan_nike_sale())
+            nk_stores = [st for st in FAST_SHOPIFY_STORES if st[4] == "Nike" or st[1] == "shopwss"]
+            if nk_stores:
+                coros.append(scan_shopify_stores_sale(stores_subset=nk_stores, limit_per_store=80, use_cursor=False, fresh_tag=True))
+        elif b_low == "new balance":
+            coros.append(scan_ebay_browse_api(newly_listed=True, sellers_override=[("joesnewbalanceoutlet", "eBay • Joe's NB Outlet", "New Balance", 1)]))
+            nb_stores = [st for st in FAST_SHOPIFY_STORES if st[4] == "New Balance" or st[1] in ("relaygoods", "fit2run")]
+            if nb_stores:
+                coros.append(scan_shopify_stores_sale(stores_subset=nb_stores, limit_per_store=80, use_cursor=False, fresh_tag=True))
+            coros.append(scan_runningwarehouse_clearance())
+        elif b_low in ("asics", "on running", "mizuno", "hoka"):
+            run_stores = [st for st in FAST_SHOPIFY_STORES if st[1] in ("relaygoods", "fit2run") or st[4] == brand]
+            if run_stores:
+                coros.append(scan_shopify_stores_sale(stores_subset=run_stores, limit_per_store=80, use_cursor=False, fresh_tag=True))
+            coros.append(scan_runningwarehouse_clearance())
+            if b_low == "asics":
+                coros.append(scan_ebay_browse_api(newly_listed=True, sellers_override=[("asicsamerica", "eBay • ASICS Official", "Asics", 1)]))
+        else:
+            term = b_low.replace("'", "")
+            coros.append(scan_zappos_family_sale("www.6pm.com", "6pm.com • NEW", "6pm", sort_mode="isNew/desc/", terms_override=[term], fresh_tag=True))
+            matching_shop = [st for st in SHOPIFY_SALE_STORES if (st[4] or "").lower() == b_low]
+            if matching_shop:
+                coros.append(scan_shopify_stores_sale(stores_subset=matching_shop[:3], limit_per_store=80, use_cursor=False, fresh_tag=True))
+            coros.append(scan_ebay_browse_api(newly_listed=True, sellers_override=[("bhfo", "eBay • BHFO Outlet", None, 1)]))
+
+        if not coros:
+            return
+        batches = await asyncio.gather(*coros, return_exceptions=True)
+        merged: list[dict] = []
+        for b in batches:
+            if isinstance(b, list):
+                merged.extend(b)
+        if merged:
+            q_cnt, p_cnt = await _publish_ranked_direct_batch(merged, max_total=6, max_per_store=4, max_per_brand=6)
+            logger.info("⚡ Авто-рескан по промо [%s]: собрано %d -> прошли %d -> опубликовано %d", brand, len(merged), q_cnt, p_cnt)
+    except Exception as e:
+        logger.warning("⚠️ Ошибка авто-рескана [%s]: %s", brand, e)
+
+
+async def run_fast_flash_radar():
+    """10-minute high-speed Fast-Lane radar catching newly listed eBay steals, 6pm New Arrivals, Levi's auto-cart drops, and core outlets before buyers strip sizes."""
+    await asyncio.sleep(25)
+    cycle = 0
     while True:
         try:
-            nike_deals, levis_deals, shopify_deals, sixpm_deals, zappos_deals, impact_deals, rakuten_deals, ebay_deals = await asyncio.gather(
+            cycle += 1
+            tasks = [
+                scan_ebay_browse_api(newly_listed=True, sellers_override=FAST_EBAY_SELLERS),
+                scan_zappos_family_sale(
+                    "www.6pm.com",
+                    "6pm.com • NEW",
+                    "6pm",
+                    sort_mode="isNew/desc/",
+                    terms_override=FAST_SIXPM_BRANDS,
+                    fresh_tag=True,
+                ),
+                scan_shopify_stores_sale(
+                    stores_subset=FAST_SHOPIFY_STORES,
+                    limit_per_store=50,
+                    use_cursor=False,
+                    fresh_tag=True,
+                ),
+                scan_levis_sale(fast_only=True),
+            ]
+            # Every 3rd fast cycle (~30 min) also check Nike promo banner for instant Flash Sale start detection
+            nike_fresh_deals: list[dict] = []
+            if cycle % 3 == 1:
+                old_nk_code = (ACTIVE_STORE_PROMOS.get("nike") or {}).get("code")
+                nk_p = await fetch_nike_active_promo()
+                if nk_p and nk_p.get("code") and nk_p.get("code") != old_nk_code:
+                    nike_fresh_deals = await scan_nike_sale()
+
+            ebay_new, sixpm_new, shop_new, levis_new = await asyncio.gather(*tasks)
+            all_fast = ebay_new + sixpm_new + shop_new + levis_new + nike_fresh_deals
+            q_cnt, posted = await _publish_ranked_direct_batch(
+                all_fast,
+                max_total=MAX_FAST_PER_CYCLE,
+                max_per_store=3,
+                max_per_brand=4,
+            )
+            logger.info(
+                "⚡ Fast-Lane радар (10м): всего %d -> прошли %d (eBayNew:%d, 6pmNew:%d, CoreShopify:%d, Levi's:%d, Nike:%d), опубликовано %d",
+                len(all_fast), q_cnt, len(ebay_new), len(sixpm_new), len(shop_new), len(levis_new), len(nike_fresh_deals), posted,
+            )
+        except Exception as e:
+            logger.error("⚠️ Ошибка Fast-Lane радара: %s", e)
+        await asyncio.sleep(FAST_FLASH_INTERVAL)
+
+
+async def run_direct_store_radar():
+    """Periodically scan full official US Sale/Clearance catalogs ranked strictly by UA Resale Score."""
+    await asyncio.sleep(90)
+    while True:
+        try:
+            nike_deals, levis_deals, shopify_deals, rw_deals, sixpm_deals, zappos_deals, impact_deals, rakuten_deals, ebay_deals = await asyncio.gather(
                 scan_nike_sale(),
                 scan_levis_sale(),
                 scan_shopify_stores_sale(),
+                scan_runningwarehouse_clearance(),
                 scan_zappos_family_sale("www.6pm.com", "6pm.com", "6pm"),
                 scan_zappos_family_sale("www.zappos.com", "Zappos.com", "zappos"),
                 scan_impact_api(),
                 scan_rakuten_api(),
                 scan_ebay_browse_api(),
             )
-            all_direct = nike_deals + levis_deals + shopify_deals + sixpm_deals + zappos_deals + impact_deals + rakuten_deals + ebay_deals
-            for d in all_direct:
-                await notify_tracked_item_matches(
-                    title=d.get("title") or "",
-                    brand=d.get("brand") or "",
-                    price=d.get("price") or "",
-                    url=d.get("url") or "",
-                    store=d.get("store") or "US Store",
-                    image_url=d.get("image_url"),
-                    orig_price=d.get("orig_price"),
-                    discount_pct=d.get("discount_pct"),
-                )
-            # Rank strictly by UA Resale Score DESC so hype models, bags, high-ROI steals & US 13-15 beat outlet trash
-            all_direct.sort(key=_rank_direct_deal_for_resale, reverse=True)
-            qualified = [d for d in all_direct if d.get("_resale_ok")]
-
-            posted = 0
-            store_posted: Counter[str] = Counter()
-            brand_posted: Counter[str] = Counter()
-            for d in qualified:
-                if posted >= MAX_DIRECT_PER_CYCLE:
-                    break
-                st_key = (d.get("store") or "").lower()
-                br_key = (d.get("brand") or "").lower()
-                if store_posted[st_key] >= MAX_DIRECT_PER_STORE or brand_posted[br_key] >= MAX_DIRECT_PER_BRAND:
-                    continue
-                if await publish_direct_deal(d):
-                    posted += 1
-                    store_posted[st_key] += 1
-                    brand_posted[br_key] += 1
+            all_direct = nike_deals + levis_deals + shopify_deals + rw_deals + sixpm_deals + zappos_deals + impact_deals + rakuten_deals + ebay_deals
+            q_cnt, posted = await _publish_ranked_direct_batch(
+                all_direct,
+                max_total=MAX_DIRECT_PER_CYCLE,
+                max_per_store=MAX_DIRECT_PER_STORE,
+                max_per_brand=MAX_DIRECT_PER_BRAND,
+            )
             logger.info(
-                "🛍 Прямой сканер US-магазинов: всего %d -> прошли Resale-фильтр %d (Nike:%d, Levi's:%d, Shopify/ShopSimon:%d, 6pm:%d, Zappos:%d, Impact:%d, Rakuten:%d, eBay:%d), опубликовано %d",
-                len(all_direct), len(qualified), len(nike_deals), len(levis_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), len(rakuten_deals), len(ebay_deals), posted,
+                "🛍 Прямой сканер US-магазинов: всего %d -> прошли Resale-фильтр %d (Nike:%d, Levi's:%d, Shopify/ShopSimon:%d, RunningWH:%d, 6pm:%d, Zappos:%d, Impact:%d, Rakuten:%d, eBay:%d), опубликовано %d",
+                len(all_direct), q_cnt, len(nike_deals), len(levis_deals), len(shopify_deals), len(rw_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), len(rakuten_deals), len(ebay_deals), posted,
             )
         except Exception as e:
             logger.error("⚠️ Ошибка прямого сканера US-магазинов: %s", e)
@@ -7167,21 +7731,22 @@ async def run_direct_store_radar():
 
 
 SERPER_SHOPPING_QUERIES: list[tuple[str, str]] = [
-    ("NB Hype", "new balance 9060 OR 2002r OR 1906r sale"),
-    ("Nike Hype", "nike vomero 5 OR p-6000 OR dunk low sale"),
-    ("ASICS Hype", "asics gel kayano 14 OR gel nyc OR gel 1130 sale"),
-    ("Salomon/Hoka", "salomon xt-6 OR hoka clifton OR bondi sale"),
-    ("TNF Outerwear", "the north face nuptse OR jacket clearance sale"),
-    ("UGG Hits", "ugg tasman OR ultra mini OR tazz sale"),
-    ("Coach/MK Bags", "coach OR michael kors crossbody tote bag outlet sale"),
-    ("Polo/Carhartt", "polo ralph lauren OR carhartt wip jacket hoodie sale"),
-    ("Adidas Originals", "adidas samba OR gazelle OR spezial OR campus 00s sale"),
-    ("Timberland/Docs", "timberland 6 inch OR dr martens 1460 boot sale"),
+    ("Levi's Jeans Sale", "levis 501 OR 505 OR 511 OR 514 jeans clearance sale"),
+    ("Nike Hype", "nike vomero 5 OR p-6000 OR dunk low OR air max sale"),
+    ("Calvin Klein Sale", "calvin klein t-shirt OR hoodie OR boxer briefs OR bag sale"),
+    ("Joe's NB / NB Hype", "new balance 9060 OR 2002r OR 1906r OR 574 joes outlet sale"),
+    ("ASICS / Mizuno Run", "asics gel kayano OR novablast OR mizuno wave rider clearance sale"),
+    ("On Running / Hoka", "on running cloudtilt OR cloudmonster OR hoka clifton sale"),
+    ("Adidas / UA Deals", "adidas samba OR gazelle OR spezial OR under armour project rock sale"),
+    ("Michael Kors / Coach", "michael kors OR coach crossbody tote bag outlet clearance"),
+    ("Armani / Lacoste / Boss", "armani exchange OR lacoste polo OR hugo boss t-shirt cap sale"),
+    ("TNF / UGG / Salomon", "the north face nuptse OR ugg tasman OR salomon xt-6 sale"),
 ]
 _SERPER_QUERY_CURSOR = 0
 SERPER_QUERIES_PER_CYCLE = 5
 
 SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
+    "levi",
     "nike",
     "calvin klein",
     "lacoste",
@@ -7191,6 +7756,16 @@ SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
     "new balance",
     "the north face",
     "under armour",
+    "armani",
+    "hugo boss",
+    "boss",
+    "mizuno",
+    "on running",
+    "running warehouse",
+    "relaygoods",
+    "fit2run",
+    "shopwss",
+    "bluefly",
     "jd sports",
     "shopsimon",
     "shop simon",
@@ -7227,7 +7802,6 @@ SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
 
 CROSS_SEARCH_ALLOWED_SOURCES: tuple[str, ...] = SERPER_ALLOWED_SOURCES + (
     "puma",
-    "levi",
     "gap",
     "old navy",
     "converse",
@@ -7264,10 +7838,28 @@ def resolve_serper_link(source: str, title: str, raw_link: str) -> str:
         return f"https://www.calvinklein.us/en/search?q={q}"
     if "lacoste" in s:
         return f"https://www.lacoste.com/us/search/?q={q}"
+    if "armani exchange" in s:
+        return f"https://www.armaniexchange.com/us/search?q={q}"
+    if "armani" in s:
+        return f"https://www.armani.com/en-us/search?q={q}"
+    if "hugo boss" in s or s == "boss":
+        return f"https://www.hugoboss.com/us/search?q={q}"
     if "joe's new balance" in s or "joes new balance" in s:
         return f"https://www.joesnewbalanceoutlet.com/search/?q={q}"
     if "new balance" in s:
         return f"https://www.newbalance.com/search/?q={q}"
+    if "running warehouse" in s:
+        return f"https://www.runningwarehouse.com/searchshoe.html?searchtext={q}"
+    if "relaygoods" in s:
+        return f"https://relaygoods.com/search?q={q}"
+    if "fit2run" in s:
+        return f"https://www.fit2run.com/search?q={q}"
+    if "shopwss" in s:
+        return f"https://www.shopwss.com/search?q={q}"
+    if "bluefly" in s:
+        return f"https://www.bluefly.com/search?q={q}"
+    if "mizuno" in s:
+        return f"https://usa.mizuno.com/search?q={q}"
     if "north face" in s:
         return f"https://www.thenorthface.com/en-us/search/product?q={q}"
     if "under armour" in s:
@@ -8481,8 +9073,9 @@ def fetch_unread_emails_sync(limit: int = 10) -> list[dict]:
                 promo_code = extract_promo_code(clean_subj, plain[:8000])
                 discount_pct = extract_discount_pct(clean_subj, plain[:8000])
                 fixed_disc, fixed_cur = extract_discount_fixed(clean_subj, plain[:8000])
-                # Allow emails with a real promo code OR known-brand major sale announcements (>= 40% off)
-                if not promo_code and not (brand != "Магазин" and discount_pct and discount_pct >= 40):
+                # Allow emails with a real promo code OR known-brand major sale announcements (>= 30% for core brands, >= 40% others)
+                min_em_pct = 30 if (brand in SUPER_CORE_UA_BRANDS or brand in TIER1_RESALE_BRANDS) else 40
+                if not promo_code and not (brand != "Магазин" and discount_pct and discount_pct >= min_em_pct):
                     continue
                 valid_until = extract_promo_validity(clean_subj, plain[:8000])
                 link = extract_email_store_link(raw_html)
@@ -8597,12 +9190,19 @@ async def process_email_promos(target_user_id: int | None = None) -> int:
                 source="почта",
             )
 
-        # Auto-publish email promo or major brand sale (>= 40%) straight to the channel
+        # Immediately trigger a targeted fast rescan for priority brands when a promo/sale email hits inbox!
+        if brand in SUPER_CORE_UA_BRANDS or brand in TIER1_RESALE_BRANDS:
+            try:
+                asyncio.create_task(_trigger_brand_flash_rescan(brand))
+            except Exception:
+                pass
+
+        # Auto-publish email promo or major brand sale straight to the channel
         if CHANNEL_ID:
             header = (
-                f"🎟 <b>ПРОМОКОД | {brand_to_hashtag(brand)}</b>"
+                f"🎟 <b>ПРОМОКОД (ПОЧТА) | {brand_to_hashtag(brand)}</b>"
                 if promo_code
-                else f"🔥 <b>РАСПРОДАЖА ОТ БРЕНДА | {brand_to_hashtag(brand)}</b>"
+                else f"🚨 <b>СТАРТ РАСПРОДАЖИ (ПОЧТА) | {brand_to_hashtag(brand)}</b>"
             )
             ch_lines = [
                 header,
@@ -8749,6 +9349,14 @@ def _source_name_from_deal_id(deal_id: str | None) -> str:
         ("direct:nordstromrack:", "Nordstrom Rack"),
         ("direct:adidas:", "Adidas.com US"),
         ("direct:levis:", "Levi.com US"),
+        ("direct:shopsimon:", "ShopSimon"),
+        ("direct:relaygoods:", "RelayGoods"),
+        ("direct:runningwarehouse:", "RunningWarehouse"),
+        ("direct:fit2run:", "Fit2Run"),
+        ("direct:pacers:", "PacersRunning"),
+        ("direct:heartbreak:", "Heartbreak"),
+        ("direct:shopwss:", "ShopWSS"),
+        ("direct:bluefly:", "Bluefly"),
         ("direct:shoebacca:", "Shoebacca"),
         ("direct:dtlr:", "DTLR"),
         ("direct:sneakerpolitics:", "SneakerPolitics"),
@@ -8813,7 +9421,7 @@ async def cmd_stats(message: types.Message, state: FSMContext):
     all_source_counts = Counter(_source_name_from_deal_id(r.get("deal_id")) for r in rows_7d)
     source_counts = all_source_counts.most_common(6)
 
-    monitored_sources = ("Slickdeals", "DealNews", "Puma.com US", "Gap.com US", "GapFactory.com", "OldNavy.com", "Nike.com", "6pm.com", "Shoebacca")
+    monitored_sources = ("Slickdeals", "Nike.com", "Levi.com US", "ShopSimon", "RunningWarehouse", "RelayGoods", "6pm.com", "Shoebacca", "eBay US Official")
     silent_sources = [s for s in monitored_sources if all_source_counts.get(s, 0) == 0]
 
     uptime_sec = int(time.time() - BOT_START_TS)
@@ -8992,12 +9600,14 @@ async def main():
         asyncio.create_task(update_rates_loop()),
     ]
     if CHANNEL_ID:
+        tasks.append(asyncio.create_task(run_fast_flash_radar()))
         tasks.append(asyncio.create_task(run_radar_standard()))
         tasks.append(asyncio.create_task(run_radar_reddit()))
         tasks.append(asyncio.create_task(run_direct_store_radar()))
         if SERPER_API_KEY:
             tasks.append(asyncio.create_task(run_serper_shopping_radar()))
         tasks.append(asyncio.create_task(run_daily_digest_loop()))
+        logger.info("⚡ Fast-Lane флеш-радар запущен (интервал %d сек)", FAST_FLASH_INTERVAL)
     else:
         logger.warning("⚠️ CHANNEL_ID не задан — публикация RSS-дропов в канал отключена.")
 
