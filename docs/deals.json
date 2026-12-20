@@ -1,7 +1,19 @@
 {
-  "updated_at": "2026-12-20T18:22:53.655092+00:00",
+  "updated_at": "2026-12-20T20:23:25.434076+00:00",
   "count": 90,
   "promos": [
+    {
+      "brand": "Gap",
+      "code": "GIVE",
+      "pct": 10,
+      "expires_at": "2026-12-21T20:16:47.264412+00:00"
+    },
+    {
+      "brand": "Puma",
+      "code": "JOLLY",
+      "pct": 30,
+      "expires_at": "2026-12-21T20:15:52.390062+00:00"
+    },
     {
       "brand": "Under Armour",
       "code": "WINTER25",
@@ -13,21 +25,350 @@
       "code": "FINISH",
       "pct": 25,
       "expires_at": "2026-12-21T17:22:13.159295+00:00"
-    },
-    {
-      "brand": "Gap",
-      "code": "GIVE",
-      "pct": 10,
-      "expires_at": "2026-12-21T14:47:04.453563+00:00"
-    },
-    {
-      "brand": "Puma",
-      "code": "JOLLY",
-      "pct": 30,
-      "expires_at": "2026-12-21T14:46:02.776484+00:00"
     }
   ],
   "deals": [
+    {
+      "id": 5791,
+      "title": "Old Navy Solo Leveling™ T-Shirt",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=896512002&vid=1&pcid=97035&cid=97035",
+      "discount_pct": 53,
+      "image_url": "https://content.gapinc.com/b/0062/884/935/cn62884935.png?width=585",
+      "price": "$9.47",
+      "orig_price": "$19.99",
+      "created_at": "2026-12-20T20:22:53.517156+00:00"
+    },
+    {
+      "id": 5790,
+      "title": "Old Navy Blink 182™ T-Shirt",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=896555002&vid=1&pcid=97035&cid=97035",
+      "discount_pct": 53,
+      "image_url": "https://content.gapinc.com/b/0062/808/441/cn62808441.png?width=585",
+      "price": "$9.47",
+      "orig_price": "$19.99",
+      "created_at": "2026-12-20T20:22:47.292883+00:00"
+    },
+    {
+      "id": 5789,
+      "title": "Old Navy Dragon Ball Z™ T-Shirt",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=896522002&vid=1&pcid=97035&cid=97035",
+      "discount_pct": 53,
+      "image_url": "https://content.gapinc.com/b/0062/885/021/cn62885021.png?width=585",
+      "price": "$9.49",
+      "orig_price": "$19.99",
+      "created_at": "2026-12-20T20:22:41.225919+00:00"
+    },
+    {
+      "id": 5788,
+      "title": "Scuderia Ferrari PUMA BLACK Men's Sweat Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/scuderia-ferrari-mens-sweat-jacket/630182?swatch=01",
+      "discount_pct": 53,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/630182/01/mod01/fnd/PNA/fmt/png/Scuderia-Ferrari-Men's-Sweat-Jacket",
+      "price": "$52.49",
+      "orig_price": "$112.00",
+      "created_at": "2026-12-20T20:22:35.624948+00:00"
+    },
+    {
+      "id": 5787,
+      "title": "PUMA Scuderia Ferrari Rosso Corsa Men's T7 Oversized Track Pants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/scuderia-ferrari-mens-t7-oversized-track-pants/634233?swatch=02",
+      "discount_pct": 54,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/634233/02/mod01/fnd/PNA/fmt/png/Scuderia-Ferrari-Men's-T7-Oversized-Track-Pants",
+      "price": "$41.29",
+      "orig_price": "$90.00",
+      "created_at": "2026-12-20T20:22:29.048857+00:00"
+    },
+    {
+      "id": 5786,
+      "title": "PUMA Scuderia Ferrari Rosso Corsa Men's T7 Oversized Track Jacket",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/scuderia-ferrari-mens-t7-oversized-track-jacket/634232?swatch=02",
+      "discount_pct": 55,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/634232/02/mod01/fnd/PNA/fmt/png/Scuderia-Ferrari-Men's-T7-Oversized-Track-Jacket",
+      "price": "$45.49",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-20T20:22:21.386659+00:00"
+    },
+    {
+      "id": 5785,
+      "title": "PUMA x HYROX PUMA WHITE Women's Crop Tank",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/puma-x-hyrox-womens-crop-tank/527940?swatch=02",
+      "discount_pct": 55,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/527940/02/mod01/fnd/PNA/fmt/png/PUMA-x-HYROX-Women's-Crop-Tank",
+      "price": "$31.49",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-20T20:22:14.940071+00:00"
+    },
+    {
+      "id": 5784,
+      "title": "PUMA Formula 1® Miami Inverse Flat Dark Gray-Aquatic Unisex Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/formula-1-miami-inverse-unisex-sneakers/309016?swatch=01",
+      "discount_pct": 56,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/309016/01/sv01/fnd/PNA/fmt/png/Formula-1®-Miami-Inverse-Unisex-Sneakers",
+      "price": "$44.09",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-20T20:22:07.125706+00:00"
+    },
+    {
+      "id": 5783,
+      "title": "Old Navy Minnesota Twins T-Shirt for Men",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=901192002&vid=1&pcid=97035&cid=97035",
+      "discount_pct": 58,
+      "image_url": "https://content.gapinc.com/b/0061/952/923/cn61952923.png?width=585",
+      "price": "$12.47",
+      "orig_price": "$29.99",
+      "created_at": "2026-12-20T20:22:00.180923+00:00"
+    },
+    {
+      "id": 5782,
+      "title": "Porsche Legacy PUMA BLACK Men's Jersey",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/porsche-legacy-mens-jersey/634483?swatch=01",
+      "discount_pct": 60,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/634483/01/mod01/fnd/PNA/fmt/png/Porsche-Legacy-Men's-Jersey",
+      "price": "$23.79",
+      "orig_price": "$60.00",
+      "created_at": "2026-12-20T20:21:49.807232+00:00"
+    },
+    {
+      "id": 5781,
+      "title": "PUMA Porsche Legacy T7 CLUB NAVY Men's Motorsport Track Pants",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/porsche-legacy-t7-mens-motorsport-track-pants/626373?swatch=03",
+      "discount_pct": 60,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/626373/03/mod01/fnd/PNA/fmt/png/Porsche-Legacy-T7-Men's-Motorsport-Track-Pants",
+      "price": "$35.69",
+      "orig_price": "$90.00",
+      "created_at": "2026-12-20T20:21:43.438322+00:00"
+    },
+    {
+      "id": 5780,
+      "title": "Old Navy 90s Baggy Carpenter Jeans",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=747932002&vid=1&pcid=97035&cid=97035",
+      "discount_pct": 61,
+      "image_url": "https://content.gapinc.com/b/0059/873/645/cn59873645.png?width=585",
+      "price": "$21.47",
+      "orig_price": "$54.99",
+      "created_at": "2026-12-20T20:21:36.094656+00:00"
+    },
+    {
+      "id": 5779,
+      "title": "Old Navy Oversized Graphic Crew-Neck Sweatshirt",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=906144002&vid=1&pcid=97035&cid=97035",
+      "discount_pct": 62,
+      "image_url": "https://content.gapinc.com/b/0062/756/102/cn62756102.png?width=585",
+      "price": "$16.97",
+      "orig_price": "$44.99",
+      "created_at": "2026-12-20T20:21:29.656909+00:00"
+    },
+    {
+      "id": 5778,
+      "title": "Old Navy Pigment-Dyed ProTrain Shorts -- 7-inch inseam",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=907932022&vid=1&pcid=97035&cid=97035",
+      "discount_pct": 65,
+      "image_url": "https://content.gapinc.com/b/0063/215/126/cn63215126.png?width=585",
+      "price": "$13.97",
+      "orig_price": "$39.99",
+      "created_at": "2026-12-20T20:21:20.499061+00:00"
+    },
+    {
+      "id": 5777,
+      "title": "Court Lally PUMA White-Sea Glass Women's Sneakers",
+      "brand": "Puma",
+      "url": "https://us.puma.com/us/en/pd/court-lally-womens-sneakers/400367?swatch=08",
+      "discount_pct": 66,
+      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/400367/08/sv01/fnd/PNA/fmt/png/Court-Lally-Women's-Sneakers",
+      "price": "$23.09",
+      "orig_price": "$68.00",
+      "created_at": "2026-12-20T20:21:11.036988+00:00"
+    },
+    {
+      "id": 5776,
+      "title": "Old Navy Formula 1® T-Shirt",
+      "brand": "Old Navy",
+      "url": "https://oldnavy.gap.com/browse/product.do?pid=909954002&vid=1&pcid=97035&cid=97035",
+      "discount_pct": 70,
+      "image_url": "https://content.gapinc.com/b/0062/785/133/cn62785133.png?width=585",
+      "price": "$5.97",
+      "orig_price": "$19.99",
+      "created_at": "2026-12-20T20:20:57.089297+00:00"
+    },
+    {
+      "id": 5775,
+      "title": "Gap 9\" Linen-Cotton Easy Shorts",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=726474052&vid=1&pcid=65289&cid=65289",
+      "discount_pct": 70,
+      "image_url": "https://content.gapinc.com/b/0057/638/201/cn57638201.png?width=585",
+      "price": "$17.97",
+      "orig_price": "$59.95",
+      "created_at": "2026-12-20T20:20:53.078987+00:00"
+    },
+    {
+      "id": 5774,
+      "title": "Gap 5.5\" Linen-Blend Relaxed Shorts",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=887838022&vid=1&pcid=65289&cid=65289",
+      "discount_pct": 70,
+      "image_url": "https://content.gapinc.com/b/0062/763/467/cn62763467.png?width=585",
+      "price": "$17.97",
+      "orig_price": "$59.95",
+      "created_at": "2026-12-20T20:20:49.044999+00:00"
+    },
+    {
+      "id": 5773,
+      "title": "Gap Lower Price Matching set Canvas Relaxed Shirt Jacket",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=894748002&vid=1&pcid=65289&cid=65289",
+      "discount_pct": 71,
+      "image_url": "https://content.gapinc.com/b/0062/373/313/cn62373313.png?width=585",
+      "price": "$31.47",
+      "orig_price": "$108.00",
+      "created_at": "2026-12-20T20:20:45.021379+00:00"
+    },
+    {
+      "id": 5772,
+      "title": "Gap Linen-Blend Camp Polo Sweater Shirt",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=898564012&vid=1&pcid=65289&cid=65289",
+      "discount_pct": 72,
+      "image_url": "https://content.gapinc.com/b/0062/184/539/cn62184539.png?width=585",
+      "price": "$22.47",
+      "orig_price": "$79.95",
+      "created_at": "2026-12-20T20:20:38.711833+00:00"
+    },
+    {
+      "id": 5771,
+      "title": "Gap Stripe Camp Collar Sweater Shirt",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=895300002&vid=2&pcid=65289&cid=65289",
+      "discount_pct": 72,
+      "image_url": "https://content.gapinc.com/b/0062/100/115/cn62100115.png?width=585",
+      "price": "$22.47",
+      "orig_price": "$79.95",
+      "created_at": "2026-12-20T20:20:34.690294+00:00"
+    },
+    {
+      "id": 5770,
+      "title": "Gap Linen-Cotton Relaxed Taper Easy Pants",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=887835002&vid=1&pcid=65289&cid=65289",
+      "discount_pct": 72,
+      "image_url": "https://content.gapinc.com/b/0061/440/967/cn61440967.png?width=585",
+      "price": "$22.47",
+      "orig_price": "$79.95",
+      "created_at": "2026-12-20T20:20:26.80888+00:00"
+    },
+    {
+      "id": 5769,
+      "title": "Gap Lower Price Relaxed Straight Trouser Jeans",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=781290002&vid=1&pcid=65289&cid=65289",
+      "discount_pct": 72,
+      "image_url": "https://content.gapinc.com/b/0063/430/896/cn63430896.png?width=585",
+      "price": "$22.47",
+      "orig_price": "$79.95",
+      "created_at": "2026-12-20T20:20:22.410769+00:00"
+    },
+    {
+      "id": 5768,
+      "title": "Gap Straight Jeans",
+      "brand": "Gap",
+      "url": "https://www.gap.com/browse/product.do?pid=709159002&vid=1&pcid=65289&cid=65289",
+      "discount_pct": 72,
+      "image_url": "https://content.gapinc.com/b/0059/178/377/cn59178377.png?width=585",
+      "price": "$22.47",
+      "orig_price": "$79.95",
+      "created_at": "2026-12-20T20:20:17.723438+00:00"
+    },
+    {
+      "id": 5767,
+      "title": "adidas Spiritain 2000 Trainers Mens White Sneakers Casual Shoes KI6816",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307422320",
+      "discount_pct": 50,
+      "image_url": "https://i.ebayimg.com/images/g/z~sAAeSwjq9rBVf2/s-l1600.jpg",
+      "price": "$44.95",
+      "orig_price": "$90.00",
+      "created_at": "2026-12-20T19:43:27.21053+00:00"
+    },
+    {
+      "id": 5766,
+      "title": "adidas Ultraboost Ultra Boost 5X  Mens Black Sneakers Athletic Shoes JQ0230",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307151048",
+      "discount_pct": 69,
+      "image_url": "https://i.ebayimg.com/images/g/kpUAAeSwVFRrAAmA/s-l1600.jpg",
+      "price": "$54.95",
+      "orig_price": "$180.00",
+      "created_at": "2026-12-20T19:43:11.85344+00:00"
+    },
+    {
+      "id": 5765,
+      "title": "adidas Adizero Aruku  Mens Green Sneakers Casual Shoes JH8118",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407443039085",
+      "discount_pct": 71,
+      "image_url": "https://i.ebayimg.com/images/g/KyAAAeSwn8prJe6E/s-l1600.jpg",
+      "price": "$39.95",
+      "orig_price": "$140.00",
+      "created_at": "2026-12-20T19:43:06.866516+00:00"
+    },
+    {
+      "id": 5764,
+      "title": "adidas Japan  Womens Off White Sneakers Casual Shoes JI2662",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307208657",
+      "discount_pct": 58,
+      "image_url": "https://i.ebayimg.com/images/g/oOAAAeSw2qZq9sxi/s-l1600.jpg",
+      "price": "$49.95",
+      "orig_price": "$120.00",
+      "created_at": "2026-12-20T18:57:20.71146+00:00"
+    },
+    {
+      "id": 5763,
+      "title": "adidas Adizero Aruku  Womens Grey, White Sneakers Casual Shoes JR6250",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307208267",
+      "discount_pct": 61,
+      "image_url": "https://i.ebayimg.com/images/g/pSkAAeSwClRq9swr/s-l1600.jpg",
+      "price": "$54.95",
+      "orig_price": "$140.00",
+      "created_at": "2026-12-20T18:57:13.016111+00:00"
+    },
+    {
+      "id": 5762,
+      "title": "adidas Intimidation  Mens Beige Sneakers Casual Shoes JS0824",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307241656",
+      "discount_pct": 61,
+      "image_url": "https://i.ebayimg.com/images/g/gMgAAeSwt3xrJkCJ/s-l1600.jpg",
+      "price": "$54.95",
+      "orig_price": "$140.00",
+      "created_at": "2026-12-20T18:57:07.94845+00:00"
+    },
+    {
+      "id": 5761,
+      "title": "adidas  Yeezy Qntm Adults Mens Grey Sneakers Casual Shoes GX6594",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407295453311",
+      "discount_pct": 80,
+      "image_url": "https://i.ebayimg.com/images/g/38AAAeSwEv9q~KFu/s-l1600.jpg",
+      "price": "$49.95",
+      "orig_price": "$250.00",
+      "created_at": "2026-12-20T18:56:49.986459+00:00"
+    },
     {
       "id": 5760,
       "title": "adidas Adizero Aruku  Womens Pink, Yellow Sneakers Casual Shoes JR6175",
@@ -95,28 +436,6 @@
       "created_at": "2026-12-20T18:10:38.619602+00:00"
     },
     {
-      "id": 5754,
-      "title": "adidas  Yeezy Knit Rnr Mens Size 6.5 M Sneakers Casual Shoes IE1663",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407444588160",
-      "discount_pct": 81,
-      "image_url": "https://i.ebayimg.com/images/g/SfoAAeSwwzxrJvsf/s-l1600.jpg",
-      "price": "$39.95",
-      "orig_price": "$210.00",
-      "created_at": "2026-12-20T18:10:14.526162+00:00"
-    },
-    {
-      "id": 5753,
-      "title": "adidas women Runfalcon 5 Running Shoes",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960288548944",
-      "discount_pct": 50,
-      "image_url": "https://i.ebayimg.com/images/g/9-oAAeSwlqprJruC/s-l1600.jpg",
-      "price": "$30.00",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-20T17:24:25.529453+00:00"
-    },
-    {
       "id": 5752,
       "title": "ASICS Gel-Dedicate 8",
       "brand": "Asics",
@@ -126,17 +445,6 @@
       "price": "$39.97",
       "orig_price": "$80.00",
       "created_at": "2026-12-20T17:24:19.995044+00:00"
-    },
-    {
-      "id": 5751,
-      "title": "adidas women Gazelle Bold Shoes",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/157982251580",
-      "discount_pct": 52,
-      "image_url": "https://i.ebayimg.com/images/g/vIYAAeSwNLJrJruh/s-l1600.jpg",
-      "price": "$58.00",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-20T17:24:04.711532+00:00"
     },
     {
       "id": 5750,
@@ -150,28 +458,6 @@
       "created_at": "2026-12-20T17:23:30.767851+00:00"
     },
     {
-      "id": 5749,
-      "title": "adidas men Essentials 3-Stripes Fleece Sweatshirt",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/157817741516",
-      "discount_pct": 38,
-      "image_url": "https://i.ebayimg.com/images/g/AKsAAeSw~NlrJrs~/s-l1600.jpg",
-      "price": "$34.00",
-      "orig_price": "$55.00",
-      "created_at": "2026-12-20T17:06:10.060392+00:00"
-    },
-    {
-      "id": 5748,
-      "title": "adidas Terrex Winter SlipOn Cold.Rdy  Mens Brown Sneakers Athletic Shoes JR5301",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307261426",
-      "discount_pct": 39,
-      "image_url": "https://i.ebayimg.com/images/g/4ucAAeSwLhtq91MY/s-l1600.jpg",
-      "price": "$54.95",
-      "orig_price": "$90.00",
-      "created_at": "2026-12-20T17:06:05.065246+00:00"
-    },
-    {
       "id": 5747,
       "title": "PUMA Contempt Demi Training  Mens Red Sneakers Athletic Shoes 19316005",
       "brand": "Puma",
@@ -181,28 +467,6 @@
       "price": "$34.95",
       "orig_price": "$60.00",
       "created_at": "2026-12-20T17:05:58.274265+00:00"
-    },
-    {
-      "id": 5746,
-      "title": "adidas men GAZELLE INDOOR SHOES",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960222403326",
-      "discount_pct": 43,
-      "image_url": "https://i.ebayimg.com/images/g/sCkAAeSwBmhrJrt3/s-l1600.jpg",
-      "price": "$68.00",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-20T17:05:53.188702+00:00"
-    },
-    {
-      "id": 5745,
-      "title": "adidas men CRAZY ENERGY SHOES",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960288558950",
-      "discount_pct": 46,
-      "image_url": "https://i.ebayimg.com/images/g/v9gAAeSwL2ZrJruN/s-l1600.jpg",
-      "price": "$59.00",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-20T17:05:47.293702+00:00"
     },
     {
       "id": 5739,
@@ -260,39 +524,6 @@
       "created_at": "2026-12-20T16:19:26.018246+00:00"
     },
     {
-      "id": 5733,
-      "title": "PUMA H.St.20 Training  Mens Black Sneakers Athletic Shoes 193069-14",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407438715802",
-      "discount_pct": 65,
-      "image_url": "https://i.ebayimg.com/images/g/2B0AAeSwjG1rJT39/s-l1600.jpg",
-      "price": "$29.95",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-20T16:19:13.918056+00:00"
-    },
-    {
-      "id": 5732,
-      "title": "PUMA Enzo 2 Revamp Running  Mens Size 10 M Sneakers Athletic Shoes 37925306",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407445001449",
-      "discount_pct": 43,
-      "image_url": "https://i.ebayimg.com/images/g/-qUAAeSw2FBrJ0Q8/s-l1600.jpg",
-      "price": "$39.95",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-20T15:33:32.340301+00:00"
-    },
-    {
-      "id": 5731,
-      "title": "PUMA Capri Para High Top  Mens Green Sneakers Casual Shoes 36978603",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407444992041",
-      "discount_pct": 72,
-      "image_url": "https://i.ebayimg.com/images/g/QzIAAeSwFWxrJ0Fz/s-l1600.jpg",
-      "price": "$24.95",
-      "orig_price": "$90.00",
-      "created_at": "2026-12-20T15:33:20.288222+00:00"
-    },
-    {
       "id": 5730,
       "title": "Levi’s Winter Sale Up to 50% Off",
       "brand": "Levi's",
@@ -348,28 +579,6 @@
       "created_at": "2026-12-20T14:52:04.238423+00:00"
     },
     {
-      "id": 5725,
-      "title": "Indoor Club Las Vegas PUMA White-Vapor Gray-Loden Green Unisex Sneakers",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/indoor-club-las-vegas-unisex-sneakers/404544?swatch=01",
-      "discount_pct": 60,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/404544/01/sv01/fnd/PNA/fmt/png/Indoor-Club-Las-Vegas-Unisex-Sneakers",
-      "price": "$48.29",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-20T14:51:53.050994+00:00"
-    },
-    {
-      "id": 5724,
-      "title": "PUMA Race Day POISON PINK Women's Track & Field Running Arm Sleeves",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/race-day-womens-track--field-running-arm-sleeves/607804?swatch=03",
-      "discount_pct": 62,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/607804/03/mod01/fnd/PNA/fmt/png/Race-Day-Women's-Track-&-Field-Running-Arm-Sleeves",
-      "price": "$15.39",
-      "orig_price": "$40.00",
-      "created_at": "2026-12-20T14:51:44.42355+00:00"
-    },
-    {
       "id": 5723,
       "title": "Old Navy Relaxed Color-Block Sweater T-Shirt",
       "brand": "Old Navy",
@@ -379,83 +588,6 @@
       "price": "$14.47",
       "orig_price": "$39.99",
       "created_at": "2026-12-20T14:51:36.564893+00:00"
-    },
-    {
-      "id": 5722,
-      "title": "Old Navy Active Shorts -- 5-inch inseam",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=896057002&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 65,
-      "image_url": "https://content.gapinc.com/b/0062/635/991/cn62635991.png?width=585",
-      "price": "$10.47",
-      "orig_price": "$29.99",
-      "created_at": "2026-12-20T14:51:29.305769+00:00"
-    },
-    {
-      "id": 5721,
-      "title": "PUMA Redon Move white-dark shadow-black Men's Shoes",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/redon-move-mens-shoes/185999?swatch=06",
-      "discount_pct": 65,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/185999/06/sv01/fnd/PNA/fmt/png/Redon-Move-Men's-Shoes",
-      "price": "$24.49",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-20T14:51:24.456188+00:00"
-    },
-    {
-      "id": 5720,
-      "title": "PUMA Porsche Legacy 944 ZEN BLUE Men's Motorsport Hoodie",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/porsche-legacy-944-mens-motorsport-hoodie/624555?swatch=03",
-      "discount_pct": 66,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/624555/03/mod01/fnd/PNA/fmt/png/Porsche-Legacy-944-Men's-Motorsport-Hoodie",
-      "price": "$30.79",
-      "orig_price": "$90.00",
-      "created_at": "2026-12-20T14:51:18.169904+00:00"
-    },
-    {
-      "id": 5719,
-      "title": "PUMA Essentials Outerwear Dark Olive Men's Puffer Vest",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/puma-essentials-outerwear-mens-puffer-vest/685209?swatch=70",
-      "discount_pct": 66,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/685209/70/mod01/fnd/PNA/fmt/png/PUMA-Essentials-Outerwear-Men's-Puffer-Vest",
-      "price": "$23.79",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-20T14:51:12.68691+00:00"
-    },
-    {
-      "id": 5716,
-      "title": "Old Navy Baggy Workwear Pants",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=905456022&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 69,
-      "image_url": "https://content.gapinc.com/b/0063/436/809/cn63436809.png?width=585",
-      "price": "$13.97",
-      "orig_price": "$44.99",
-      "created_at": "2026-12-20T14:50:44.804754+00:00"
-    },
-    {
-      "id": 5715,
-      "title": "Old Navy High-Waisted PowerSoft Crop Pocket Leggings",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=751121002&vid=1&pcid=96964&cid=96964",
-      "discount_pct": 69,
-      "image_url": "https://content.gapinc.com/b/0053/648/350/cn53648350.png?width=585",
-      "price": "$11.47",
-      "orig_price": "$36.99",
-      "created_at": "2026-12-20T14:50:39.09063+00:00"
-    },
-    {
-      "id": 5714,
-      "title": "Old Navy x Disney Graphic T-Shirt for Adults",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=909911002&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 70,
-      "image_url": "https://content.gapinc.com/b/0062/859/113/cn62859113.png?width=585",
-      "price": "$5.97",
-      "orig_price": "$19.99",
-      "created_at": "2026-12-20T14:50:32.791448+00:00"
     },
     {
       "id": 5713,
@@ -500,50 +632,6 @@
       "price": "$26.97",
       "orig_price": "$99.95",
       "created_at": "2026-12-20T14:49:59.507005+00:00"
-    },
-    {
-      "id": 5708,
-      "title": "Gap Lower Price Low Rise Long & Lean Split-Hem Jeans",
-      "brand": "Gap",
-      "url": "https://www.gap.com/browse/product.do?pid=840333002&vid=1&pcid=65179&cid=65179",
-      "discount_pct": 73,
-      "image_url": "https://content.gapinc.com/b/0060/957/177/cn60957177.png?width=585",
-      "price": "$26.97",
-      "orig_price": "$99.95",
-      "created_at": "2026-12-20T14:49:53.833415+00:00"
-    },
-    {
-      "id": 5707,
-      "title": "Gap Vegan Suede T-Strap Sandals",
-      "brand": "Gap",
-      "url": "https://www.gap.com/browse/product.do?pid=877145002&vid=1&pcid=65179&cid=65179",
-      "discount_pct": 73,
-      "image_url": "https://content.gapinc.com/b/0061/798/252/cn61798252.png?width=585",
-      "price": "$13.47",
-      "orig_price": "$49.95",
-      "created_at": "2026-12-20T14:49:47.84741+00:00"
-    },
-    {
-      "id": 5706,
-      "title": "Gap Mid Rise '90s Loose Cargo Jeans",
-      "brand": "Gap",
-      "url": "https://www.gap.com/browse/product.do?pid=803528002&vid=1&pcid=65179&cid=65179",
-      "discount_pct": 75,
-      "image_url": "https://content.gapinc.com/b/0059/548/880/cn59548880.png?width=585",
-      "price": "$22.47",
-      "orig_price": "$89.95",
-      "created_at": "2026-12-20T14:49:40.185365+00:00"
-    },
-    {
-      "id": 5705,
-      "title": "Gap Slim City Jeans",
-      "brand": "Gap",
-      "url": "https://www.gap.com/browse/product.do?pid=876543022&vid=1&pcid=65289&cid=65289",
-      "discount_pct": 78,
-      "image_url": "https://content.gapinc.com/b/0061/162/967/cn61162967.png?width=585",
-      "price": "$17.97",
-      "orig_price": "$79.95",
-      "created_at": "2026-12-20T14:49:32.56847+00:00"
     },
     {
       "id": 5669,
@@ -632,94 +720,6 @@
       "price": "$50.97",
       "orig_price": "$85",
       "created_at": "2026-12-19T22:38:38.179493+00:00"
-    },
-    {
-      "id": 5543,
-      "title": "Old Navy Varsity Corduroy Bomber Jacket",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=907463002&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 61,
-      "image_url": "https://content.gapinc.com/b/0062/634/589/cn62634589.png?width=585",
-      "price": "$38.99",
-      "orig_price": "$99.99",
-      "created_at": "2026-12-19T20:02:21.037124+00:00"
-    },
-    {
-      "id": 5542,
-      "title": "Old Navy Rocky™ T-Shirt",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=909961002&vid=1&pcid=97035&cid=97035",
-      "discount_pct": 65,
-      "image_url": "https://content.gapinc.com/b/0062/831/002/cn62831002.png?width=585",
-      "price": "$6.99",
-      "orig_price": "$19.99",
-      "created_at": "2026-12-19T20:02:13.245973+00:00"
-    },
-    {
-      "id": 5541,
-      "title": "Old Navy Long-Sleeve Button-Front Pointelle Top",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=908492002&vid=1&pcid=96964&cid=96964",
-      "discount_pct": 65,
-      "image_url": "https://content.gapinc.com/b/0062/830/410/cn62830410.png?width=585",
-      "price": "$10.49",
-      "orig_price": "$29.99",
-      "created_at": "2026-12-19T20:02:07.598777+00:00"
-    },
-    {
-      "id": 5540,
-      "title": "Old Navy High-Waisted PowerChill Fold-Over Bootcut Leggings",
-      "brand": "Old Navy",
-      "url": "https://oldnavy.gap.com/browse/product.do?pid=861722032&vid=1&pcid=96964&cid=96964",
-      "discount_pct": 66,
-      "image_url": "https://content.gapinc.com/b/0061/769/117/cn61769117.png?width=585",
-      "price": "$11.97",
-      "orig_price": "$34.99",
-      "created_at": "2026-12-19T20:02:02.419515+00:00"
-    },
-    {
-      "id": 5536,
-      "title": "Gap Linen-Blend Maxi Slip Skirt",
-      "brand": "Gap",
-      "url": "https://www.gap.com/browse/product.do?pid=894387042&vid=1&pcid=65179&cid=65179",
-      "discount_pct": 69,
-      "image_url": "https://content.gapinc.com/b/0061/860/912/cn61860912.png?width=585",
-      "price": "$24.97",
-      "orig_price": "$79.95",
-      "created_at": "2026-12-19T20:01:38.375134+00:00"
-    },
-    {
-      "id": 5535,
-      "title": "Gap 100% Cotton Crochet Sweater Pants",
-      "brand": "Gap",
-      "url": "https://www.gap.com/browse/product.do?pid=886529032&vid=1&pcid=65179&cid=65179",
-      "discount_pct": 69,
-      "image_url": "https://content.gapinc.com/b/0062/053/034/cn62053034.png?width=585",
-      "price": "$24.97",
-      "orig_price": "$79.95",
-      "created_at": "2026-12-19T20:01:33.480089+00:00"
-    },
-    {
-      "id": 5532,
-      "title": "Gap Linen-Cotton Wide-Leg Pants",
-      "brand": "Gap",
-      "url": "https://www.gap.com/browse/product.do?pid=877629042&vid=1&pcid=65179&cid=65179",
-      "discount_pct": 70,
-      "image_url": "https://content.gapinc.com/b/0062/022/993/cn62022993.png?width=585",
-      "price": "$29.97",
-      "orig_price": "$99.95",
-      "created_at": "2026-12-19T20:01:14.515733+00:00"
-    },
-    {
-      "id": 5530,
-      "title": "Gap 4\" Mid Rise Linen-Blend Shorts",
-      "brand": "Gap",
-      "url": "https://www.gap.com/browse/product.do?pid=866115012&vid=1&pcid=65179&cid=65179",
-      "discount_pct": 70,
-      "image_url": "https://content.gapinc.com/b/0060/969/157/cn60969157.png?width=585",
-      "price": "$14.97",
-      "orig_price": "$49.95",
-      "created_at": "2026-12-19T20:01:02.118804+00:00"
     },
     {
       "id": 5522,
