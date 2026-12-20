@@ -274,7 +274,18 @@ EXCLUDE_STOP_WORDS = [
     "perfume", "fragrance", "cologne", "eau de", "parfum", "toilette", "edp", "edt",
     "giftset", "gift set", "body wash", "shower gel", "deodorant", "shampoo", "lotion", "cream", "soap", "skincare", "beauty",
     "earring", "earrings", "necklace", "bracelet", "jewelry", "jewellery", "jordan craig",
-    "swimsuit", "swimwear", "bikini", "swim trunk", "swim trunks", "boardshort", "boardshorts", "maternity",
+    "swim", "swimsuit", "swimwear", "bikini", "swim trunk", "swim trunks", "boardshort", "boardshorts", "maternity",
+    "underwear", "boxer", "boxers", "boxer brief", "boxer briefs", "brief", "briefs", "trunk", "trunks",
+    "jockstrap", "jockstraps", "thong", "thongs", "g-string", "panty", "panties", "hipster", "cheeky",
+    "boyshort", "boyshorts", "tanga", "lingerie", "intimate", "intimates", "shapewear",
+    "bra", "bras", "bralette", "bralettes", "sports bra", "bandeau", "bustier", "corset", "chemise",
+    "undershirt", "undershirts", "a-shirt", "long johns", "thermal bottom", "thermal underwear",
+    "pajama", "pajamas", "pyjama", "pyjamas", "pj", "pjs", "sleep", "sleepwear", "sleepshirt",
+    "sleep shirt", "sleep short", "sleep shorts", "sleep pant", "sleep pants", "sleep jogger",
+    "sleep joggers", "sleep tee", "sleep set", "nightgown", "nightshirt", "nightwear", "nightie",
+    "robe", "bathrobe", "dressing gown", "housecoat", "loungewear", "lounge pant", "lounge pants",
+    "lounge short", "lounge shorts", "lounge jogger", "lounge joggers", "lounge tee", "lounge set",
+    "lounge top", "lounge hoodie",
     "kids", "kid's", "kid", "toddler", "toddlers", "infant", "infants", "newborn", "youth",
     "baby", "babygap", "gapkids", "gap kids", "child", "children", "junior", "juniors",
     "boy", "boys", "boy's", "girl", "girls", "girl's", "teen", "teens",
@@ -300,7 +311,7 @@ EXCLUDE_STOP_WORDS = [
     "firm ground", "artificial ground", "indoor soccer", "futsal",
     "jibbitz", "shoe charm", "charms",
     "pet", "dog", "cat", "vitamin", "supplement", "protein", "diaper", "stroller", "tire",
-    "battery", "charger", "cable", "router", "camera", "lens", "drone", "guitar", "pedal",
+    "battery", "charger", "cable", "router", "digital camera", "security camera", "dash camera", "action camera", "webcam", "camera lens", "lens", "drone", "guitar", "pedal",
     "dehumidifier", "frigidaire", "air filter", "appliance", "heater", "cooler", "fridge", "refrigerator", "washing", "dryer", "microwave", "oven", "blender",
 ]
 
@@ -796,7 +807,7 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
     ),
     (
         "tops_shorts",
-        re.compile(r"\b(?:tees?|t-?shirts?|shirts?|polos?|shorts?|jerseys?|boxers?|briefs?|underwear|tank\s*tops?)\b", re.I),
+        re.compile(r"\b(?:tees?|t-?shirts?|shirts?|polos?|shorts?|jerseys?|tank\s*tops?)\b", re.I),
         18.0, 45.0, 10.0,
     ),
 ]
@@ -985,12 +996,12 @@ HYPE_MODEL_RE = re.compile(
     r"|speedcat|palermo|mostro|suede\s*classic|mb\.?0[1-4]|lamelo|fenty"
     # Levi's iconic fits & jackets
     r"|501|502|505|510|511|512|514|541|550|555|559|568|578|ribcage|wedgie|baggy\s+dad|sherpa|trucker"
-    # Calvin Klein / Armani / Lacoste / Hugo Boss hits
-    r"|monogram|modern\s+cotton|intense\s+power|cotton\s+stretch|steel\s+micro|ck\s+one|pique\s*polo|classic\s*fit\s*polo|crocodile|ea7|icon\s+logo|logo\s+(?:tee|t-?shirt|polo|hoodie|cap|hat|sweatshirt|jacket)"
+    # Calvin Klein / Armani / Lacoste / Hugo Boss hits (apparel, bags, caps — NO underwear!)
+    r"|monogram|ck\s+one|pique\s*polo|classic\s*fit\s*polo|crocodile|ea7|icon\s+logo|logo\s+(?:tee|t-?shirt|polo|hoodie|cap|hat|sweatshirt|jacket)"
     # Outerwear / Apparel / Bags cash-cows
     r"|nuptse|mcmurdo|denali|borealis|jester|hydrenalite|mountain\s*jacket|antora|detroit|active\s*jac|double\s*knee|chore\s*coat|wip"
     r"|better\s*sweater|nano\s*puff|torrentshell|down\s*sweater|cable-?knit|polo\s*bear|oxford"
-    r"|tabby|teri|nolita|rowan|klare|brooklyn|empire|tote\s*bag|jet\s*set|mercer|marilyn|boxer\s*brief|(?:3|5|7)-?pack\s+(?:boxer|brief|trunk|underwear|tee|t-?shirt)"
+    r"|tabby|teri|nolita|rowan|klare|brooklyn|empire|tote\s*bag|jet\s*set|mercer|marilyn|(?:3|5|7)-?pack\s+(?:tee|t-?shirt)"
     r")\b",
     re.IGNORECASE,
 )
@@ -7951,7 +7962,7 @@ async def run_direct_store_radar():
 SERPER_SHOPPING_QUERIES: list[tuple[str, str]] = [
     ("Levi's Jeans Sale", "levis 501 OR 505 OR 511 OR 514 jeans clearance sale"),
     ("Nike Lifestyle/GTX", "nike vomero 5 OR p-6000 OR dunk low OR air max gore-tex sale"),
-    ("Calvin Klein Sale", "calvin klein t-shirt OR hoodie OR boxer briefs OR bag sale"),
+    ("Calvin Klein Sale", "calvin klein t-shirt OR hoodie OR jeans OR jacket OR bag sale"),
     ("Joe's NB Lifestyle/GTX", "new balance 9060 OR 2002r gore-tex OR 1906r cordura OR 574 joes outlet sale"),
     ("ASICS/Mizuno Lifestyle", "asics gel kayano 14 OR gel nyc OR gel 1130 OR mizuno wave mujin gore-tex sale"),
     ("Salomon/On/Hoka Trail", "salomon xt-6 gore-tex OR on cloudtilt OR on cloudvista waterproof OR hoka tor ultra sale"),

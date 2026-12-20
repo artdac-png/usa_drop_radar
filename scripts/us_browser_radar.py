@@ -74,7 +74,23 @@ TARGETS = [
         "prefix": "calvinklein",
         "brand_prefix": "Calvin Klein",
         "promo_key": "calvin klein",
-        "url": "https://www.calvinklein.us/en/sale",
+        "url": "https://www.calvinklein.us/en/sale/men/clothing",
+        "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
+    },
+    {
+        "store": "CalvinKlein.us",
+        "prefix": "calvinklein",
+        "brand_prefix": "Calvin Klein",
+        "promo_key": "calvin klein",
+        "url": "https://www.calvinklein.us/en/logo-shop-sale/women",
+        "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
+    },
+    {
+        "store": "CalvinKlein.us",
+        "prefix": "calvinklein",
+        "brand_prefix": "Calvin Klein",
+        "promo_key": "calvin klein",
+        "url": "https://www.calvinklein.us/en/sale/women/accessories",
         "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
     },
     {
@@ -322,9 +338,9 @@ EXTRACT_CARDS_JS = """
     if (/\\/category\\/|\\/collections?\\//i.test(href) && !isProductHref(href)) continue;
     const text = (card.innerText || "").replace(/\\s+/g, " ").trim();
     if (!text || text.length < 6 || text.startsWith("Shop on eBay")) continue;
-    // Strip bundle/shipping threshold dollar amounts (e.g. "2 for $100", "orders $75+", "spend $100") before reading prices
+    // Strip bundle/gift/shipping threshold dollar amounts (e.g. "2 for $100", "Under $100", "orders $75+", "$100+") before reading prices
     const priceText = text.replace(
-      /(?:\\b\\d+\\s+for\\s+|free\\s+ship(?:ping)?[^$]{0,25}|(?:orders?|spend|over|above|min(?:imum)?|save|up\\s+to)\\s+(?:of\\s+)?)\\$\\d+(?:\\.\\d{2})?\\+?/ig,
+      /(?:(?:\\b\\d+\\s+for\\s+|free\\s+ship(?:ping)?[^$]{0,30}|(?:orders?|spend|over|above|under|below|on|min(?:imum)?|save|up\\s+to)\\s+(?:of\\s+)?)\\$\\d+(?:\\.\\d{2})?\\+?|\\$\\d+(?:\\.\\d{2})?\\+)/ig,
       " "
     );
     const prices = priceText.match(/\\$\\d+(?:\\.\\d{2})?/g) || [];
@@ -880,6 +896,27 @@ def _is_product_sample_url(url: str) -> bool:
     return any(tok in u for tok in ("/pd/", "/p/", "/product/", "/products/", "product.do", "/itm/", "~p~", "/s/"))
 
 
+def _resolve_card_image_url(image_url: str | None, product_url: str) -> str | None:
+    """Ensure clean JPEG photo URLs (especially CalvinKlein.us lazy-loaded cards via deterministic Scene7 SKU URL)."""
+    img = (image_url or "").strip()
+    if img and "calvinklein.scene7.com" in img.lower():
+        if "fmt=webp" in img.lower():
+            img = re.sub(r"fmt=webp", "fmt=jpeg", img, flags=re.IGNORECASE)
+        elif "?" not in img:
+            img = f"{img}?wid=600&fmt=jpeg"
+        return img
+    if img:
+        return img
+    u = (product_url or "").strip()
+    if "calvinklein.us" in u.lower():
+        m_sku = re.search(r"/([A-Z0-9]{4,10})-([A-Z0-9]{2,5})\.html(?:\?|$)", u, re.IGNORECASE)
+        if m_sku:
+            style_code = m_sku.group(1).upper()
+            color_code = m_sku.group(2).upper()
+            return f"https://calvinklein.scene7.com/is/image/CalvinKlein/{style_code}_{color_code}_main?wid=600&fmt=jpeg"
+    return None
+
+
 async def _scan_target_list(
     page,
     target_list: list[dict],
@@ -1008,7 +1045,7 @@ async def _scan_target_list(
                     "discount_pct": disc,
                     "promo": card_promo,
                     "url": c["url"],
-                    "image_url": c.get("image") or None,
+                    "image_url": _resolve_card_image_url(c.get("image"), c["url"]),
                 })
         except Exception as e:
             logger.warning("⚠️ Ошибка %s: %s", store, e)
