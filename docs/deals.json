@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-20T22:24:27.144961+00:00",
-  "count": 82,
+  "count": 69,
   "promos": [
     {
       "brand": "Lacoste",
@@ -66,39 +66,6 @@
       "price": "$59.95",
       "orig_price": "$200.00",
       "created_at": "2026-12-20T22:14:16.033491+00:00"
-    },
-    {
-      "id": 5933,
-      "title": "DKNY Lantern Silky Stretch Poplin Dress (purple)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-lantern-silky-stretch-poplin-dress",
-      "discount_pct": 75,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/cdd1dcc976114f5380609e18cb711302.jpg?v=1786732857",
-      "price": "$39.99",
-      "orig_price": "$159.00",
-      "created_at": "2026-12-20T22:14:10.841245+00:00"
-    },
-    {
-      "id": 5932,
-      "title": "DKNY V-Neck Twist Sleeve Top (blue)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-v-neck-twist-sleeve-top-1",
-      "discount_pct": 77,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/9880673bfcb1406eaf6f1048da168677.jpg?v=1776718176",
-      "price": "$17.98",
-      "orig_price": "$79.00",
-      "created_at": "2026-12-20T22:14:06.024768+00:00"
-    },
-    {
-      "id": 5931,
-      "title": "DKNY Stripe Pleated Wide Leg Linen-Blend Pant (blue)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-stripe-pleated-wide-leg-linen-blend-pant-2",
-      "discount_pct": 80,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/e6aaebff8d204f72a8ce57a85954657d.jpg?v=1786741242",
-      "price": "$19.99",
-      "orig_price": "$99.00",
-      "created_at": "2026-12-20T22:14:01.693886+00:00"
     },
     {
       "id": 5930,
@@ -167,28 +134,6 @@
       "created_at": "2026-12-20T22:13:09.672593+00:00"
     },
     {
-      "id": 5924,
-      "title": "DKNY Sheer Plaid Sweater (black)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-sheer-plaid-sweater",
-      "discount_pct": 70,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/324e506803b54f47a424aa7086696508.jpg?v=1758319962",
-      "price": "$29.98",
-      "orig_price": "$99.00",
-      "created_at": "2026-12-20T22:13:00.487173+00:00"
-    },
-    {
-      "id": 5923,
-      "title": "DKNY Striped Sweaterdress (black)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-striped-sweaterdress",
-      "discount_pct": 71,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/b17e15bb0f404cc591dc5892d277128d.jpg?v=1786731228",
-      "price": "$42.98",
-      "orig_price": "$149.00",
-      "created_at": "2026-12-20T22:12:53.514332+00:00"
-    },
-    {
       "id": 5922,
       "title": "Nike P-6000 Men's Shoes",
       "brand": "Nike",
@@ -255,28 +200,6 @@
       "created_at": "2026-12-20T22:07:42.731792+00:00"
     },
     {
-      "id": 5915,
-      "title": "DKNY Glazed Dressing Pant (purple)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-glazed-dressing-pant-2",
-      "discount_pct": 80,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/7f0bda11ff9e48f68ff7a6f18f52b7da.jpg?v=1786737207",
-      "price": "$15.99",
-      "orig_price": "$79.00",
-      "created_at": "2026-12-20T22:07:37.658304+00:00"
-    },
-    {
-      "id": 5914,
-      "title": "DKNY Twist Neck Rib Knit Top (yellow)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-twist-neck-rib-knit-top",
-      "discount_pct": 80,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/f055a986dad94d08949ada536ca0573e.jpg?v=1786736090",
-      "price": "$9.99",
-      "orig_price": "$49.00",
-      "created_at": "2026-12-20T22:07:30.369471+00:00"
-    },
-    {
       "id": 5913,
       "title": "Under Armour Rival Fleece Gym Pants",
       "brand": "Under Armour",
@@ -319,39 +242,6 @@
       "price": "$125.98",
       "orig_price": "$250.00",
       "created_at": "2026-12-20T22:07:03.870549+00:00"
-    },
-    {
-      "id": 5909,
-      "title": "DKNY Linen Wrap Dress (black)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-linen-wrap-dress-1",
-      "discount_pct": 77,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/cca15bec66d2485486786f002ce632d0.jpg?v=1776728826",
-      "price": "$35.98",
-      "orig_price": "$159.00",
-      "created_at": "2026-12-20T22:06:56.843623+00:00"
-    },
-    {
-      "id": 5908,
-      "title": "DKNY Mini Dress (black)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-mini-dress-1",
-      "discount_pct": 77,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/c016123f657740be8b646725aa512672.jpg?v=1793648279",
-      "price": "$22.98",
-      "orig_price": "$99.00",
-      "created_at": "2026-12-20T22:06:51.322504+00:00"
-    },
-    {
-      "id": 5907,
-      "title": "DKNY Taffeta Cargo Pant (brown)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-taffeta-cargo-pant-1",
-      "discount_pct": 80,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/a64af6146ec64f3eb00d24771c37d731.jpg?v=1786735901",
-      "price": "$17.99",
-      "orig_price": "$89.00",
-      "created_at": "2026-12-20T22:06:45.821499+00:00"
     },
     {
       "id": 5906,
@@ -563,17 +453,6 @@
       "created_at": "2026-12-20T21:57:10.413491+00:00"
     },
     {
-      "id": 5880,
-      "title": "DKNY Printed Asymmetrical Dress (red)",
-      "brand": "DKNY",
-      "url": "https://shop.simon.com/products/dkny-printed-asymmetrical-dress",
-      "discount_pct": 82,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/0daea0eddb6a45328b075ab9d75e21a9.jpg?v=1778543172",
-      "price": "$22.99",
-      "orig_price": "$129.00",
-      "created_at": "2026-12-20T21:57:04.405802+00:00"
-    },
-    {
       "id": 5876,
       "title": "adidas Terrex Skychaser AX5 GORE-TEX Hiking Shoes",
       "brand": "Adidas",
@@ -638,17 +517,6 @@
       "price": "$34.95",
       "orig_price": "$140.00",
       "created_at": "2026-12-20T21:52:01.350811+00:00"
-    },
-    {
-      "id": 5868,
-      "title": "Calvin Klein Crepe Dolman Sleeve Midi Dress (beige)",
-      "brand": "Calvin Klein",
-      "url": "https://shop.simon.com/products/calvin-klein-crepe-dolman-sleeve-midi-dress",
-      "discount_pct": 73,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/d2d3da55e178461e92414d3d0a96a519.jpg?v=1778283341",
-      "price": "$47.98",
-      "orig_price": "$179.00",
-      "created_at": "2026-12-20T21:51:52.647674+00:00"
     },
     {
       "id": 5866,
@@ -748,17 +616,6 @@
       "price": "$44.97",
       "orig_price": "$74.95",
       "created_at": "2026-12-20T21:35:11.225347+00:00"
-    },
-    {
-      "id": 5854,
-      "title": "Calvin Klein Zigzag Rib Mini Dress (black)",
-      "brand": "Calvin Klein",
-      "url": "https://shop.simon.com/products/calvin-klein-zigzag-rib-mini-dress",
-      "discount_pct": 81,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/b9e5fb101ed343dcadb3025b671f8e09.jpg?v=1784593881",
-      "price": "$23.99",
-      "orig_price": "$129.00",
-      "created_at": "2026-12-20T21:27:18.581414+00:00"
     },
     {
       "id": 5853,

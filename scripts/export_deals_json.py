@@ -61,6 +61,12 @@ NON_DRESS_HINT_RE = re.compile(
     r"\b(?:jacket|coat|puffer|vest|hoodie|fleece|sweatshirt|sweater|shirt|tee|polo|pants|jeans|shorts|joggers|boxer|brief|underwear|sneaker|runner|trainer|slide|clog|boot|bag|handbag|tote|crossbody|satchel|backpack|wallet|clutch|cap|hat|beanie)\b",
     re.IGNORECASE,
 )
+# Any dress (Dress, Sweaterdress, Shirtdress, Minidress, gowns...) — keep men's dress shirts/pants.
+DRESS_TITLE_RE = re.compile(
+    r"\b(?:gowns?|(?!(?:ad|un)dress)\w*dress(?:es)?\b"
+    r"(?!\s*(?:shirts?|pants?|trousers?|slacks|socks?|belts?|watch(?:es)?|shoes?|boots?|sandals?)))",
+    re.IGNORECASE,
+)
 USD_PRICE_RE = re.compile(r"\$\d+(?:\.\d{1,2})?")
 
 TITLE_INLINE_NOISE_RE = re.compile(
@@ -119,7 +125,7 @@ def normalize_image_url(raw_img: str | None) -> str:
 
 
 def is_non_us(title: str, url: str, brand: str = "") -> bool:
-    if "£" in title or "€" in title or NON_US_TITLE_RE.search(title) or JUNK_TITLE_RE.search(title):
+    if "£" in title or "€" in title or NON_US_TITLE_RE.search(title) or JUNK_TITLE_RE.search(title) or DRESS_TITLE_RE.search(title):
         return True
     parsed = urlparse(url.strip())
     host = parsed.netloc.lower()
@@ -130,10 +136,12 @@ def is_non_us(title: str, url: str, brand: str = "") -> bool:
         return True
     if path.endswith("/search") or "/search/" in path or "/search?" in url.lower() or "search.php" in path:
         return True
+    if "dkny" in url.lower() or re.search(r"\bdkny\b", title, re.IGNORECASE):
+        return True
     if any(m in path for m in NON_US_PATHS):
         return True
     brand_low = brand.strip().lower()
-    if brand_low in ("reebok", "saucony", "old navy", "gap", "zara", "h&m", "mango"):
+    if brand_low in ("reebok", "saucony", "dkny", "donna karan", "old navy", "gap", "zara", "h&m", "mango"):
         return True
     if brand_low == "jordan" and re.search(r"\b(?:becca|hipster|bikini|swim|bottom|bra)\b", title, re.IGNORECASE):
         return True

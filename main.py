@@ -203,7 +203,6 @@ BRAND_ALIASES: list[tuple[str, str]] = [
     ("kate spade", "Kate Spade"),
     ("marc jacobs", "Marc Jacobs"),
     ("karl lagerfeld", "Karl Lagerfeld"),
-    ("dkny", "DKNY"),
     ("levi's", "Levi's"),
     ("levis", "Levi's"),
     ("levi", "Levi's"),
@@ -310,13 +309,23 @@ EXCLUDE_STOP_WORDS = [
     "golf shoe", "golf shoes", "spikeless golf", "bowling shoe", "cycling shoe", "turf shoe",
     "firm ground", "artificial ground", "indoor soccer", "futsal",
     "jibbitz", "shoe charm", "charms",
+    # DKNY fully removed (women's dresses/fashion don't resell)
+    "dkny", "donna karan",
+    "gown", "gowns", "ball gown", "evening gown", "sundress", "sundresses",
     "pet", "dog", "cat", "vitamin", "supplement", "protein", "diaper", "stroller", "tire",
     "battery", "charger", "cable", "router", "digital camera", "security camera", "dash camera", "action camera", "webcam", "camera lens", "lens", "drone", "guitar", "pedal",
     "dehumidifier", "frigidaire", "air filter", "appliance", "heater", "cooler", "fridge", "refrigerator", "washing", "dryer", "microwave", "oven", "blender",
 ]
 
+# Any dress (Dress, Dresses, Sweaterdress, Shirtdress, Minidress, Slip Dress...) — but keep men's
+# "dress shirt" / "dress pants" / "dress socks" etc. and ignore words like "address".
+DRESS_PATTERN = (
+    r"(?!(?:ad|un)dress)\w*dress(?:es)?\b"
+    r"(?!\s*(?:shirts?|pants?|trousers?|slacks|socks?|belts?|watch(?:es)?|shoes?|boots?|sandals?))"
+)
+
 STOP_WORDS_REGEX = re.compile(
-    r"\b(?:" + "|".join(re.escape(w) for w in EXCLUDE_STOP_WORDS) + r")\b",
+    r"\b(?:" + "|".join(re.escape(w) for w in EXCLUDE_STOP_WORDS) + r"|" + DRESS_PATTERN + r")\b",
     re.IGNORECASE,
 )
 
@@ -824,7 +833,7 @@ TIER1_RESALE_BRANDS: set[str] = {
 }
 TIER2_RESALE_BRANDS: set[str] = {
     "Columbia", "Tommy Hilfiger", "Kate Spade", "Converse", "Crocs", "Karl Lagerfeld",
-    "Guess", "DKNY", "Vans", "Champion", "Carhartt",
+    "Guess", "Vans", "Champion", "Carhartt",
 }
 TIER1_BAG_BRANDS: set[str] = {
     "Michael Kors", "Coach", "Marc Jacobs", "Kate Spade", "Calvin Klein", "Armani Exchange", "Emporio Armani",
@@ -6249,7 +6258,6 @@ SHOPIFY_SALE_STORES: list[tuple[str, str, str, str, str | None]] = [
     ("ShopSimon • Kate Spade", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-kate-spade/products.json", "Kate Spade"),
     ("ShopSimon • Marc Jacobs", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-marc-jacobs/products.json", "Marc Jacobs"),
     ("ShopSimon • Tommy Hilfiger", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-tommy-hilfiger/products.json", "Tommy Hilfiger"),
-    ("ShopSimon • DKNY", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-dkny/products.json", "DKNY"),
     ("ShopSimon • Crocs", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-crocs/products.json", "Crocs"),
     ("ShopSimon • Dr. Martens", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-dr-martens/products.json", "Dr. Martens"),
     ("ShopSimon • Handbags", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/women-handbags/products.json", None),
