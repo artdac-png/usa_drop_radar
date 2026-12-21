@@ -46,13 +46,33 @@ NON_US_TITLE_RE = re.compile(
     re.IGNORECASE,
 )
 JUNK_TITLE_RE = re.compile(
-    r"\b(?:reebok|saucony|boba|pearls|strawberry|passion\s+fruit|floor\s+gap|fixer\s+tool|earrings?|necklace|jewelry|jordan\s+craig"
+    r"\b(?:reebok|saucony|dr\.?\s*martens|doc\s*martens|drmartens|boba|pearls|strawberry|passion\s+fruit|floor\s+gap|fixer\s+tool|earrings?|necklace|jewelry|jordan\s+craig"
     r"|sunglasses?|eyewear|swimsuit|bikini|swim\s+trunks?|maternity"
     r"|hipster\s+bottom|swim\s+bottom|swim\s+top|bralette|becca|racerback\s+bra"
     r"|loafers?|oxfords?|derby|brogues?|pumps?|slingback|heels?|stiletto|mules?|wedges?|espadrilles?|moccasins?|boat\s+shoes?"
-    r"|cleats?|spikes?|futsal|golf\s+shoes?|firm\s+ground|artificial\s+ground)\b",
+    r"|pool\s+slides?|fisherman\s+sandals?"
+    r"|cleats?|spikes?|futsal|golf\s+shoes?|firm\s+ground|artificial\s+ground"
+    # Basketball shoes & lines
+    r"|basketball|hoops|trae\s*(?:young|unlimited|[123])|d\.?o\.?n\.?\s*issue|harden\s*(?:vol|stepback|volume)|dame\s*(?:\d|x|certified)"
+    r"|ae\s*1|anthony\s+edwards|fear\s*of\s*god\s*athletics|fog\s*athletics|exhibit\s*(?:select|a|b)|mad\s*iiinfinity|nova\s*iiinfinity|jabbar"
+    r"|kyrie|lebron|witness\s*[5-9]|kd\s*(?:1[0-9]|trey)|kevin\s+durant|giannis|zoom\s+freak|immortality\s*[2-5]|ja\s*[123]|luka\s*(?:[1-4]|\.?77)|zion\s*[1-4]|tatum\s*[1-4]|book\s*1|sabrina\s*[1-3]|kobe|g\.?t\.?\s*(?:cut|jump|hustle)"
+    r"|mb\.?\s*0[1-5]|lamelo|all-?pro\s*nitro|scoot\s*(?:zero|henderson)|stewie\s*[1-4]|curry\s*(?:\d+|flow|splash)|two\s*wxy|kawhi\s*[1-4]"
+    # Niche sport & pure running / outlet weirdos
+    r"|tennis|barricade|courtjam|avacourt|ubersonic|soccer|turf|mahomes|dropset|metcon|romaleos|taekwondo|track\s+shoes?|rival\s+sprint|volleyball"
+    r"|ultra\s*boost\s*(?:light|5x?|2[123])|alphaboost|pureboost|puma\s+transport|transport\s+running"
+    r"|mostro|rocket\s+league|cunning|palermo\s+elevata|adifom|superskate|zx\s*750|italia\s*70s|bw\s*army"
+    # Cardholders & tiny junk accessories
+    r"|card\s*holders?|cardholders?|card\s*cases?|key\s*fobs?|keychains?|key\s*chains?|coin\s*(?:purse|pouch)|lanyards?"
+    r"|shoe\s*laces?|shoelaces?|flat\s*laces?|insoles?|leg\s*sleeves?|arm\s*sleeves?|shin\s*guards?|knee\s*pads?|headbands?|wristbands?"
+    # NBA / team sports fan merch & novelty
+    r"|nba|wnba|nfl|mlb|nhl|ncaa|name\s*&\s*number|name\s+and\s+number|foam\s+finger|swingman|jersey\s+shorts|finals\s+graphic"
+    r"|nikola\s+jokic|jokic|kd2|knicks|nuggets|lakers|celtics|warriors|pride"
+    # Women's skirts / blouses / tank tops
+    r"|skirts?|miniskirts?|skorts?|blouses?|chiffon|camisoles?|bodysuits?|rompers?|jumpsuits?|tunics?|halter|tube\s+top|crop\s+top|tank\s+tops?|rib\s+tank|tie\s+neck|drape\s+neck|cowl\s+neck|matte\s+satin|satin\s+top"
+    r")\b",
     re.IGNORECASE,
 )
+MICRO_SHOE_SIZE_RE = re.compile(r"\bsize\s*[1-5](?:\.5)?\s*[md]\b", re.IGNORECASE)
 ZAPPOS_DRESS_BRANDS = {
     "calvin klein", "tommy hilfiger", "guess", "michael kors", "coach", "kate spade",
     "marc jacobs", "hugo boss", "polo ralph lauren", "armani exchange", "emporio armani", "lacoste",
@@ -61,13 +81,19 @@ NON_DRESS_HINT_RE = re.compile(
     r"\b(?:jacket|coat|puffer|vest|hoodie|fleece|sweatshirt|sweater|shirt|tee|polo|pants|jeans|shorts|joggers|boxer|brief|underwear|sneaker|runner|trainer|slide|clog|boot|bag|handbag|tote|crossbody|satchel|backpack|wallet|clutch|cap|hat|beanie)\b",
     re.IGNORECASE,
 )
-# Any dress (Dress, Sweaterdress, Shirtdress, Minidress, gowns...) — keep men's dress shirts/pants.
+# Any dress (Dress, Sweaterdress, Shirtdress, Minidress, gowns, Nike "Tank DRS"...) — keep men's dress shirts/pants.
 DRESS_TITLE_RE = re.compile(
     r"\b(?:gowns?|(?!(?:ad|un)dress)\w*dress(?:es)?\b"
-    r"(?!\s*(?:shirts?|pants?|trousers?|slacks|socks?|belts?|watch(?:es)?|shoes?|boots?|sandals?)))",
+    r"(?!\s*(?:shirts?|pants?|trousers?|slacks|socks?|belts?|watch(?:es)?|shoes?|boots?|sandals?))"
+    r"|(?:tank|rib|knit|jersey|fleece|polo|mesh|midi|mini|maxi|slip|tee|shirt|chill|nsw)\s+drs\b"
+    r"|drs(?=\s*\(|\s*$))",
     re.IGNORECASE,
 )
 USD_PRICE_RE = re.compile(r"\$\d+(?:\.\d{1,2})?")
+_EXP_SKU_NIKE_RE = re.compile(r"\b([A-Z]{2}\d{4}-\d{3})\b", re.IGNORECASE)
+_EXP_SKU_ADIDAS_RE = re.compile(r"\b([A-Z]{2}\d{4})\b", re.IGNORECASE)
+_EXP_SKU_PUMA_RE = re.compile(r"\b([34]\d{5}-\d{2}|[34]\d{7})\b")
+_EXP_SKU_IGNORE = ("SB", "US", "UK", "EU", "XL", "XS", "XX", "ID")
 
 TITLE_INLINE_NOISE_RE = re.compile(
     r"\b(?:further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)|new\s+to\s+sale|to\s+sale"
@@ -83,6 +109,30 @@ TITLE_TRAILING_PRICE_LABEL_RE = re.compile(
     re.IGNORECASE,
 )
 TITLE_DUP_WORD_RE = re.compile(r"\b([A-Za-z][A-Za-z'&-]{1,20})\s+\1\b", re.IGNORECASE)
+
+
+def _extract_export_skus(title: str, url: str) -> set[str]:
+    path_slug = urlparse(url.strip()).path.replace("/", " ").replace("_", " ") if url else ""
+    blob = f"{title or ''} {path_slug}"
+    skus: set[str] = set()
+    for m in _EXP_SKU_NIKE_RE.findall(blob):
+        skus.add(m.upper())
+    for m in _EXP_SKU_ADIDAS_RE.findall(blob):
+        c = m.upper()
+        if not c.startswith(_EXP_SKU_IGNORE):
+            skus.add(c)
+    for m in _EXP_SKU_PUMA_RE.findall(blob):
+        skus.add(m.replace("-", ""))
+    return skus
+
+
+def _parse_usd_float(raw) -> float | None:
+    if raw is None:
+        return None
+    if isinstance(raw, (int, float)):
+        return float(raw) if raw > 0 else None
+    m = re.search(r"(\d+(?:\.\d{1,2})?)", str(raw).replace(",", ""))
+    return float(m.group(1)) if m else None
 
 
 def clean_deal_title(title: str, brand: str = "") -> str:
@@ -124,15 +174,24 @@ def normalize_image_url(raw_img: str | None) -> str:
     return img
 
 
-def is_non_us(title: str, url: str, brand: str = "") -> bool:
-    if "£" in title or "€" in title or NON_US_TITLE_RE.search(title) or JUNK_TITLE_RE.search(title) or DRESS_TITLE_RE.search(title):
-        return True
+def is_non_us(title: str, url: str, brand: str = "", price=None, orig_price=None) -> bool:
     parsed = urlparse(url.strip())
     host = parsed.netloc.lower()
     path = parsed.path.lower()
+    slug_text = path.replace("-", " ").replace("/", " ")
+    if (
+        "£" in title
+        or "€" in title
+        or NON_US_TITLE_RE.search(title)
+        or JUNK_TITLE_RE.search(title)
+        or JUNK_TITLE_RE.search(slug_text)
+        or DRESS_TITLE_RE.search(title)
+        or MICRO_SHOE_SIZE_RE.search(title)
+    ):
+        return True
     if any(host.endswith(t) for t in NON_US_TLDS):
         return True
-    if any(d in host for d in NON_US_DOMAINS) or any(d in host for d in BLOCKED_AGGREGATOR_DOMAINS) or "saucony.com" in host:
+    if any(d in host for d in NON_US_DOMAINS) or any(d in host for d in BLOCKED_AGGREGATOR_DOMAINS) or "saucony.com" in host or "drmartens.com" in host:
         return True
     if path.endswith("/search") or "/search/" in path or "/search?" in url.lower() or "search.php" in path:
         return True
@@ -141,13 +200,20 @@ def is_non_us(title: str, url: str, brand: str = "") -> bool:
     if any(m in path for m in NON_US_PATHS):
         return True
     brand_low = brand.strip().lower()
-    if brand_low in ("reebok", "saucony", "dkny", "donna karan", "old navy", "gap", "zara", "h&m", "mango"):
+    if brand_low in ("reebok", "saucony", "dkny", "donna karan", "dr. martens", "dr martens", "doc martens", "old navy", "gap", "zara", "h&m", "mango"):
         return True
     if brand_low == "jordan" and re.search(r"\b(?:becca|hipster|bikini|swim|bottom|bra)\b", title, re.IGNORECASE):
         return True
     if ("zappos.com" in host or "6pm.com" in host) and brand_low in ZAPPOS_DRESS_BRANDS:
-        if not NON_DRESS_HINT_RE.search(f"{title} {path.replace('-', ' ')}"):
+        if not NON_DRESS_HINT_RE.search(f"{title} {slug_text}"):
             return True
+    # Guard against inflated 3P marketplace MSRPs on ShopSimon (e.g. $137/$311 On Cloudnova, $85/$173 Crocs)
+    p_val = _parse_usd_float(price)
+    o_val = _parse_usd_float(orig_price)
+    if brand_low == "crocs" and p_val and p_val > 45.0 and not re.search(r"\b(?:pollex|salehe|mega\s*crush)\b", title, re.I):
+        return True
+    if brand_low == "on running" and p_val and o_val and o_val > 235.0 and p_val > 125.0:
+        return True
     return False
 
 
@@ -205,6 +271,7 @@ def main() -> None:
 
     clean = []
     seen = set()
+    seen_skus: set[tuple[str, str]] = set()
     brand_counts: dict[str, int] = {}
     MAX_PER_BRAND = 12
     for r in rows:
@@ -213,7 +280,7 @@ def main() -> None:
         brand = (r.get("brand") or "").strip() or "Fashion"
         if not raw_title or not url or not url.startswith("http") or raw_title.startswith("[DEAD]"):
             continue
-        if is_non_us(raw_title, url, brand):
+        if is_non_us(raw_title, url, brand, price=r.get("price"), orig_price=r.get("orig_price")):
             continue
         img = normalize_image_url(r.get("image_url"))
         if not img:
@@ -224,9 +291,14 @@ def main() -> None:
         key = (brand.lower(), title.lower()[:60])
         if key in seen:
             continue
+        row_skus = _extract_export_skus(raw_title, url)
+        if any((brand.lower(), sk) in seen_skus for sk in row_skus):
+            continue
         if brand_counts.get(brand.lower(), 0) >= MAX_PER_BRAND:
             continue
         seen.add(key)
+        for sk in row_skus:
+            seen_skus.add((brand.lower(), sk))
         brand_counts[brand.lower()] = brand_counts.get(brand.lower(), 0) + 1
         orig_raw = r.get("orig_price")
         orig_price = str(orig_raw).strip() if orig_raw is not None else ""

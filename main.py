@@ -250,8 +250,8 @@ BRAND_ALIASES: list[tuple[str, str]] = [
     ("old navy", "Old Navy"),
 ]
 
-# Mass-market brands with near-zero resale margin in Ukraine after US shipping (Gap/Old Navy still active in personal Tall radar)
-RESALE_EXCLUDED_BRANDS: set[str] = {"Old Navy", "Gap", "Zara", "H&M", "Mango"}
+# Mass-market / unwanted brands with near-zero resale margin in Ukraine after US shipping (Gap/Old Navy still active in personal Tall radar)
+RESALE_EXCLUDED_BRANDS: set[str] = {"Old Navy", "Gap", "Zara", "H&M", "Mango", "Dr. Martens"}
 
 COMPILED_BRANDS: list[tuple[re.Pattern[str], str]] = [
     (re.compile(r"\b" + re.escape(alias) + r"\b", re.IGNORECASE), canonical)
@@ -264,7 +264,7 @@ ON_RUNNING_MODEL_RE = re.compile(
 )
 
 EXCLUDE_STOP_WORDS = [
-    "reebok", "saucony",
+    "reebok", "saucony", "dr. martens", "dr martens", "doc martens", "drmartens",
     "watch", "watches", "chronograph", "timepiece", "smartwatch", "quartz", "dial", "clock",
     "sunglasses", "sunglass", "eyewear", "eyeglasses", "reading glasses", "optical",
     "headphone", "headphones", "earbuds", "earphone", "headset", "speaker",
@@ -304,24 +304,54 @@ EXCLUDE_STOP_WORDS = [
     "espadrille", "espadrilles", "peep toe", "pointed toe", "moccasin", "moccasins",
     "boat shoe", "boat shoes", "driving shoe", "driving shoes", "chelsea boot", "chelsea boots",
     "knee high", "thigh high", "ankle strap", "strappy sandal", "dress sandal", "chukka",
+    "pool slide", "pool slides", "fisherman sandal", "fisherman sandals",
     "cleat", "cleats", "soccer cleat", "soccer cleats", "football cleat", "football cleats",
     "baseball cleat", "baseball cleats", "lacrosse cleat", "track spike", "track spikes", "spike", "spikes", "cloudspike",
     "golf shoe", "golf shoes", "spikeless golf", "bowling shoe", "cycling shoe", "turf shoe",
     "firm ground", "artificial ground", "indoor soccer", "futsal",
-    "jibbitz", "shoe charm", "charms",
-    # DKNY fully removed (women's dresses/fashion don't resell)
+    # Basketball & niche sports footwear/equipment excluded per user preference
+    "basketball", "mostro",
+    "tennis", "barricade", "courtjam", "avacourt", "ubersonic", "defiant speed", "vapor pro", "vapor lite",
+    "gp challenge", "court ff", "gel-resolution", "solution speed", "gel-dedicate", "wave exceed", "wave enforce",
+    "soccer", "turf", "mahomes", "copa mundial", "copa pure", "predator", "mercurial", "tiempo",
+    "phantom gx", "phantom luna", "ultra ultimate", "future ultimate", "king ultimate",
+    "dropset", "metcon", "romaleos", "savaleos", "adipower", "powerlift", "taekwondo",
+    "wrestling", "boxing", "track shoe", "track shoes", "rival sprint", "rival distance", "rival multi", "volleyball",
+    # Cardholders & tiny low-resale accessories
+    "cardholder", "cardholders", "card holder", "card holders", "card case", "card cases",
+    "key fob", "keychain", "key chain", "keyring", "key ring", "coin purse", "coin pouch",
+    "id holder", "id case", "badge holder", "lanyard", "lanyards", "bag charm", "bag charms",
+    "jibbitz", "shoe charm", "shoe charms", "charms",
+    "shoe lace", "shoe laces", "shoelace", "shoelaces", "flat lace", "flat laces", "insole", "insoles", "shoe tree",
+    "leg sleeve", "leg sleeves", "arm sleeve", "arm sleeves", "calf sleeve", "compression sleeve",
+    "knee pad", "knee pads", "elbow pad", "shin guard", "shin guards", "mouthguard",
+    "headband", "wristband", "sweatband", "scrunchie",
+    # NBA / team sports fan merch & low-demand novelty tees
+    "nba", "wnba", "nfl", "mlb", "nhl", "ncaa", "name & number", "name and number", "foam finger",
+    "swingman", "replica jersey", "game jersey", "player tee", "player t-shirt",
+    "nikola jokic", "jokic", "kevin durant", "knicks", "nuggets", "pride",
+    # DKNY & women's dresses / skirts / blouses / tank tops (low resale liquidity in UA)
     "dkny", "donna karan",
     "gown", "gowns", "ball gown", "evening gown", "sundress", "sundresses",
+    "skirt", "skirts", "miniskirt", "mini skirt", "midi skirt", "maxi skirt", "skort", "skorts",
+    "blouse", "blouses", "chiffon", "camisole", "cami", "bodysuit", "bodysuits",
+    "romper", "rompers", "jumpsuit", "jumpsuits", "playsuit", "tunic", "peplum",
+    "halter", "tube top", "crop top", "cropped top", "tank top", "tank tops", "rib tank", "ribbed tank",
+    "tie neck", "drape neck", "cowl neck", "ruffle", "lace trim",
+    "satin top", "satin shirt", "satin pant", "satin pants", "wrap top", "wrap skirt",
+    "shrug", "bolero", "kimono", "kaftan", "sarong",
     "pet", "dog", "cat", "vitamin", "supplement", "protein", "diaper", "stroller", "tire",
     "battery", "charger", "cable", "router", "digital camera", "security camera", "dash camera", "action camera", "webcam", "camera lens", "lens", "drone", "guitar", "pedal",
     "dehumidifier", "frigidaire", "air filter", "appliance", "heater", "cooler", "fridge", "refrigerator", "washing", "dryer", "microwave", "oven", "blender",
 ]
 
-# Any dress (Dress, Dresses, Sweaterdress, Shirtdress, Minidress, Slip Dress...) — but keep men's
+# Any dress (Dress, Dresses, Sweaterdress, Shirtdress, Minidress, Slip Dress, Nike "Tank DRS"...) — but keep men's
 # "dress shirt" / "dress pants" / "dress socks" etc. and ignore words like "address".
 DRESS_PATTERN = (
-    r"(?!(?:ad|un)dress)\w*dress(?:es)?\b"
+    r"(?:(?!(?:ad|un)dress)\w*dress(?:es)?\b"
     r"(?!\s*(?:shirts?|pants?|trousers?|slacks|socks?|belts?|watch(?:es)?|shoes?|boots?|sandals?))"
+    r"|(?:tank|rib|knit|jersey|fleece|polo|mesh|midi|mini|maxi|slip|tee|shirt|chill|nsw)\s+drs\b"
+    r"|drs(?=\s*\(|\s*$))"
 )
 
 STOP_WORDS_REGEX = re.compile(
@@ -757,8 +787,8 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
         "bags",
         re.compile(
             r"\b(?:handbags?|tote\s*bags?|totes?|crossbody|cross\s*body|shoulder\s*bags?|satchels?|backpacks?"
-            r"|duffels?|duffles?|sling\s*bags?|belt\s*bags?|waistpacks?|fanny\s*packs?|messenger\s*bags?"
-            r"|bucket\s*bags?|hobo\s*bags?|clutches?|wristlets?|wallets?|card\s*holders?|cardholders?|purses?|pouches?"
+            r"|duffel\s*bags?|duffle\s*bags?|sling\s*bags?|belt\s*bags?|waistpacks?|fanny\s*packs?|messenger\s*bags?"
+            r"|bucket\s*bags?|hobo\s*bags?|clutches?|wristlets?|wallets?|purses?|pouches?"
             r"|gym\s*bags?|rucksacks?|borealis|jester|kanken|tabby|nolita|rowan|klare|mercer|jet\s*set|hustle\s*\d)\b",
             re.I,
         ),
@@ -767,7 +797,8 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
     (
         "outerwear",
         re.compile(
-            r"\b(?:jackets?|puffers?|parkas?|coats?|vests?|windbreakers?|anoraks?|bombers?|shells?|outerwear"
+            r"\b(?:jackets?|puffers?|parkas?|coats?|vests?|windbreakers?|anoraks?|bombers?|outerwear"
+            r"|(?:soft|hard|rain|wind|ski|snow|tech|gore-?tex)\s*shells?|shell\s+(?:jacket|coat|parka|anorak|vest|hoodie)"
             r"|trucker|sherpa|down\s+hood|nuptse|mcmurdo|detroit|active\s+jac|chore\s+coat|rain\s+jacket|trench)\b",
             re.I,
         ),
@@ -777,15 +808,15 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
         "footwear",
         re.compile(
             r"\b(?:shoes?|sneakers?|trainers?|boots?|slides?|sandals?|clogs?|runners?|footwear"
-            r"|air\s*max|air\s*force|af1|dunk|p-?6000|vomero|pegasus|shox|cortez|jordan\s*\d+|janoski|metcon|killshot|blazer|field\s*general|acg"
-            r"|ultraboost|ultra\s*boost|samba|gazelle|spezial|campus\s*00s?|sl\s*72|superstar|stan\s*smith|forum|yeezy|response\s*cl|terrex|adizero"
-            r"|speedcat|palermo|mostro|suede\s*classic|mb\.?0[1-4]|lafrance|hovr|curry\s*\d+"
+            r"|air\s*max|air\s*force|af1|dunk|p-?6000|vomero|pegasus|shox|cortez|jordan\s*\d+|janoski|killshot|blazer|field\s*general|acg"
+            r"|ultraboost|ultra\s*boost|samba|gazelle|spezial|campus\s*00s?|sl\s*72|superstar|stan\s*smith|forum|tobacco|yeezy|response\s*cl|terrex|adizero"
+            r"|speedcat|palermo|suede\s*(?:xl|classic)|hovr"
             r"|gel-[a-z0-9]+|kayano|gt-?2160|ex89|japan\s*s|skyhand|nimbus|cumulus|novablast|superblast|metaspeed"
             r"|530|550|574|580|610|327|740|480|373|9060|990\w*|991|992|993|2002r|1906\w*|t500|rc42|wrpd|1080|fresh\s*foam|fuelcell|hierro"
             r"|wave\s*prophecy|wave\s*mujin|wave\s*rider|wave\s*rebellion|wave\s*sky|wave\s*inspire|sky\s*medal|contender|mxr"
-            r"|mafate|tor\s*ultra|kaha|anacapa|transport|hopara|clifton|bondi|speedgoat|xt-?6|xt-?4|acs\s*pro|xt-?pathway|xt-?rush|speedcross|xa\s*pro|x-?ultra"
+            r"|mafate|tor\s*ultra|kaha|anacapa|hoka\s+transport|hopara|clifton|bondi|speedgoat|xt-?6|xt-?4|acs\s*pro|xt-?pathway|xt-?rush|speedcross|xa\s*pro|x-?ultra"
             r"|cloud\s*\d|cloudtilt|cloudnova|cloudvista|cloudwander|cloudrock|cloudhorizon|cloudmonster|cloudultra|cloudboom|the\s+roger"
-            r"|tasman|tazz|ultra\s*mini|classic\s*mini|lowmel|neumel|6-?inch|1460|jadon|chuck\s*70|run\s*star|crocs|birkenstock|boston)\b",
+            r"|tasman|tazz|ultra\s*mini|classic\s*mini|lowmel|neumel|6-?inch|chuck\s*70|run\s*star|crocs|birkenstock|boston)\b",
             re.I,
         ),
         72.0, 138.0, 36.0,
@@ -811,12 +842,12 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
     ),
     (
         "minor_accessories",
-        re.compile(r"\b(?:socks?|quarter\s*(?:socks?|pack)|no-?show|crew\s+socks?|ankle\s+socks?|belts?|gloves?|scarf|scarves|headbands?|wristbands?|lanyards?|\d-?pack\s+(?:quarter|crew|ankle|no-?show))\b", re.I),
+        re.compile(r"\b(?:socks?|quarter\s*(?:socks?|pack)|no-?show|crew\s+socks?|ankle\s+socks?|belts?|gloves?|scarf|scarves|\d-?pack\s+(?:quarter|crew|ankle|no-?show))\b", re.I),
         14.0, 18.0, 9.0,
     ),
     (
         "tops_shorts",
-        re.compile(r"\b(?:tees?|t-?shirts?|shirts?|polos?|shorts?|jerseys?|tank\s*tops?)\b", re.I),
+        re.compile(r"\b(?:tees?|t-?shirts?|shirts?|polos?|shorts?)\b", re.I),
         18.0, 45.0, 10.0,
     ),
 ]
@@ -829,7 +860,7 @@ TIER1_RESALE_BRANDS: set[str] = {
     "Adidas", "Under Armour", "Michael Kors", "Asics", "On Running", "Mizuno", "Hoka", "Salomon",
     "Armani Exchange", "Emporio Armani", "Lacoste", "Hugo Boss",
     "The North Face", "UGG", "Coach", "Polo Ralph Lauren", "Timberland",
-    "Patagonia", "Arc'teryx", "Marc Jacobs", "Dr. Martens", "Stussy", "Fear of God", "Birkenstock",
+    "Patagonia", "Arc'teryx", "Marc Jacobs", "Stussy", "Fear of God", "Birkenstock",
 }
 TIER2_RESALE_BRANDS: set[str] = {
     "Columbia", "Tommy Hilfiger", "Kate Spade", "Converse", "Crocs", "Karl Lagerfeld",
@@ -855,12 +886,12 @@ LIFESTYLE_SHOE_EXEMPT_RE = re.compile(
     r"\b(?:"
     r"vomero\s*(?:5|roam)|p-?6000|kayano\s*14|gel-?nyc|gel-?1130|gt-?2160|gel-?terrain|gel-?sonoma\s*15-?50|gel-?lyte|gel-?kahana|gel-?quantum"
     r"|wave\s*rider\s*(?:beta|10)|wave\s*mujin\s*tl|wave\s*prophecy|sky\s*medal|contender|mxr"
-    r"|project\s*clifton|clifton\s*ls?\b|bondi\s*(?:l|b3ls)\b|mafate\s*(?:speed\s*2|three2)|tor\s*ultra|kaha|anacapa|transport|hopara"
+    r"|project\s*clifton|clifton\s*ls?\b|bondi\s*(?:l|b3ls)\b|mafate\s*(?:speed\s*2|three2)|tor\s*ultra|kaha|anacapa|hoka\s+transport|hopara"
     r"|xt-?[46]|acs\s*pro|xt-?pathway|xt-?rush|xa\s*pro|x-?ultra|speedcross|adizero\s*aruku|response\s*cl|terrex|acg"
     r"|cloud\s*[56]\b|cloudtilt|cloudnova|cloudvista|cloudwander|cloudrock|cloudhorizon|the\s+roger"
     r"|9060|2002r|1906\w*|990\w*|991|992|993|530|550|574|580|610|327|740|480|t500|rc42|wrpd"
-    r"|(?:pegasus\s*trail|hierro|speedgoat|trabuco|challenger|supercross).*(?:gore-?tex|gtx|cordura|waterproof)"
-    r"|(?:gore-?tex|gtx|cordura|waterproof).*(?:pegasus\s*trail|hierro|speedgoat|trabuco|challenger|supercross)"
+    r"|(?:pegasus\s*trail|hierro|speedgoat|trabuco|challenger|supercross|voyage\s*nitro).*(?:gore-?tex|gtx|cordura|waterproof)"
+    r"|(?:gore-?tex|gtx|cordura|waterproof).*(?:pegasus\s*trail|hierro|speedgoat|trabuco|challenger|supercross|voyage\s*nitro)"
     r")\b",
     re.IGNORECASE,
 )
@@ -874,7 +905,9 @@ PURE_RUNNING_SHOE_RE = re.compile(
     r"|journey\s*run|interact\s*run|motiva|wildhorse|zegama|kiger|ultrafly|juniper\s*trail|rival\s*fly|dragonfly|victory\s*\d|maxfly"
     # Adidas pure running / marathon
     r"|adizero|adios\s*pro|takumi\s*sen|evo\s*sl|boston\s*1[0-5]|prime\s*x|adistar|supernova|solarglide|solarboost"
-    r"|ultraboost\s*(?:light|5x?|2[123])|duramo|runfalcon|run\s*falcon|galaxy\s*\d|response\s*(?:super|runner)"
+    r"|ultra\s*boost\s*(?:light|5x?|2[123])|alphaboost|pureboost|switch\s*fwd|4dfwd|duramo|runfalcon|run\s*falcon|galaxy\s*\d|response\s*(?:super|runner)"
+    # Puma pure running
+    r"|puma\s+transport|transport\s+running|velocity\s*nitro|deviate\s*nitro|foreverrun|magnify\s*nitro|liberate\s*nitro|electrify\s*nitro|fast-?r\s*nitro|skyrocket\s*lite"
     # New Balance pure running / marathon
     r"|supercomp|sc\s*(?:elite|trainer|pacer)|fuelcell|fresh\s*foam\s*x?\s*(?:1080|880|860|840|more|vongo|tempo|arishi|roav|garoe|kaiha|680|520|411|hierro)"
     r"|rebel\s*v\d|propel\s*v\d|pacer\s*v\d|880\s*v\d+|860\s*v\d+|1080\s*v\d+|more\s*v\d|vongo|arishi|dynasoft|nitrel"
@@ -907,6 +940,58 @@ def is_pure_running_shoe(title: str = "", url: str = "", product_type: str = "")
     if LIFESTYLE_SHOE_EXEMPT_RE.search(blob):
         return False
     return bool(PURE_RUNNING_SHOE_RE.search(blob))
+
+
+# Basketball shoes & signature court lines excluded per user preference (keeps iconic retro lifestyle AJ1/AJ3/AJ4/AF1/Dunk!)
+BASKETBALL_SHOE_RE = re.compile(
+    r"\b(?:"
+    r"basketball|hoops"
+    # Adidas basketball
+    r"|trae\s*(?:young|unlimited|[123])\b|d\.?o\.?n\.?\s*issue|harden\s*(?:vol|stepback|volume)|dame\s*(?:\d|x|certified|extply)"
+    r"|ae\s*1\b|anthony\s+edwards|d\s*rose\b|rose\s+son\s+of\s+chi|fear\s*of\s*god\s*athletics|fog\s*athletics"
+    r"|exhibit\s*(?:select|a|b)|mad\s*iiinfinity|nova\s*iiinfinity|crazy\s*(?:iiinfinity|1|8|97|byw)|jabbar\b"
+    r"|own\s*the\s*game|cross\s*em\s*up|pro\s*model\s*2g|marquee\s*boost|t-?mac|gil\s*zero|bounce\s*legends"
+    # Nike / Jordan performance basketball
+    r"|kyrie\b|lebron\s*(?:\d+|xx|xxi|xxii|witness|nxxt|tr)|witness\s*[5-9]\b|kd\s*(?:1[0-9]|trey)\b|kevin\s+durant"
+    r"|giannis\b|zoom\s+freak|immortality\s*[2-5]\b|ja\s*[123]\b|luka\s*(?:[1-4]|\.?77)\b|zion\s*[1-4]\b|tatum\s*[1-4]\b"
+    r"|book\s*1\b|sabrina\s*[1-3]\b|a['’]one|kobe\b|mamba\s+(?:fury|focus|rage)|pg\s*[456]\b"
+    r"|g\.?t\.?\s*(?:cut|jump|hustle)\b|cosmic\s+unity|precision\s*[567]\b|impact\s*[34]\b|elevate\s*[23]\b"
+    r"|air\s+deldon|one\s+take\s*[345]\b|why\s+not\b|jumpman\s+two\s+trey|stay\s+loyal|max\s+aura|heir\s+series"
+    # Puma basketball
+    r"|mb\.?\s*0[1-5]\b|lamelo|all-?pro\s*nitro|scoot\s*(?:zero|henderson)|stewie\s*[1-4]\b|playmaker\s*pro|court\s*rider|clyde\s*all-?pro|rise\s*nitro"
+    # Under Armour / NB / Converse basketball
+    r"|curry\s*(?:\d+|flow|splash|fox|hovr|series)|jet\s*2[123]\b|lockdown\s*[567]\b|spawn\s*[456]\b|futr\s*x"
+    r"|two\s*wxy|hezi\s*low|kawhi\s*[1-4]\b|fresh\s*foam\s*bb|omn1s|all\s*star\s*bb|shai\s*001"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def is_basketball_shoe(title: str = "", url: str = "", product_type: str = "") -> bool:
+    """Return True if item is a performance basketball shoe or signature basketball slide/line."""
+    blob = f"{title or ''} {product_type or ''} {(url or '').replace('-', ' ').replace('/', ' ')}"
+    return bool(BASKETBALL_SHOE_RE.search(blob))
+
+
+# NBA / sports league fan tees, jerseys & shorts excluded per user preference
+NBA_FAN_APPAREL_RE = re.compile(
+    r"\b(?:"
+    r"nba|wnba|nfl|mlb|nhl|ncaa|name\s*&\s*number|name\s+and\s+number|foam\s+finger|swingman|replica\s+jersey|jersey\s+shorts"
+    r"|finals\s+graphic|city\s+edition|statement\s+edition|association\s+edition|icon\s+edition|courtside"
+    r"|nikola\s+jokic|jokic|kevin\s+durant|kd2|lebron|giannis|luka\s+doncic|steph\s+curry|jayson\s+tatum|anthony\s+edwards"
+    r"|knicks|nuggets|lakers|celtics|warriors|chicago\s+bulls|miami\s+heat|brooklyn\s+nets|76ers|sixers"
+    r"|milwaukee\s+bucks|phoenix\s+suns|mavericks|clippers|san\s+antonio\s+spurs|rockets|grizzlies|pelicans"
+    r"|timberwolves|oklahoma\s+city\s+thunder|trail\s+blazers|pacers|pistons|hornets|orlando\s+magic|wizards"
+    r"|raptors|atlanta\s+hawks|cavaliers|utah\s+jazz|sacramento\s+kings"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def is_nba_fan_apparel(title: str = "", url: str = "") -> bool:
+    """Return True if non-footwear item is NBA/sports-team fan merch (player tees, jerseys, team shorts)."""
+    blob = f"{title or ''} {(url or '').replace('-', ' ').replace('/', ' ')}"
+    return bool(NBA_FAN_APPAREL_RE.search(blob))
 
 
 YOUTH_TEXT_RE = re.compile(
@@ -980,29 +1065,29 @@ def is_youth_or_kids_item(
 
 HYPE_MODEL_RE = re.compile(
     r"\b(?:"
-    # Nike & Jordan (Lifestyle + ACG / Gore-Tex Trail)
+    # Nike & Jordan (Lifestyle + ACG / Gore-Tex Trail — NO basketball performance models!)
     r"dunk|air\s*force\s*1|af1|vomero\s*(?:5|roam)|p-?6000|air\s*max\s*(?:1|90|95|97|98|plus|tn|dn|270)|shox|cortez|killshot|blazer\s*mid|field\s*general|club\s*fleece|phoenix\s*fleece"
-    r"|tech\s*fleece|air\s*jordan|jordan\s*(?:1|3|4|5|6|11|12)\b|retro|sb\s*dunk|janoski|kobe|acg"
+    r"|tech\s*fleece|air\s*jordan|jordan\s*(?:1|3|4|5|6|11|12)\b|retro|sb\s*dunk|janoski|acg"
     # New Balance (Lifestyle & Gore-Tex/Cordura Trail ONLY — pure running excluded!)
     r"|9060|2002r|1906\w*|990\w*|991|992|993|530|550|574|580|610|327|740|480|t500|rc42|wrpd|made\s+in\s+(?:usa|uk)"
     # Adidas Originals & Terrex Trail-Lifestyle
-    r"|samba|gazelle|spezial|campus\s*00s?|campus|sl\s*72|sl72|superstar|stan\s*smith|forum|ultraboost\s*1\.0|yeezy|response\s*cl"
-    r"|bad\s*bunny|fear\s*of\s*god|wales\s*bonner|terrex"
+    r"|samba|gazelle|spezial|campus\s*00s?|campus|sl\s*72|sl72|superstar|stan\s*smith|forum\w*|tobacco|rivalry\s*low|ozweego|adimatic|ultraboost\s*1\.0|yeezy|response\s*cl"
+    r"|bad\s*bunny|fear\s*of\s*god\s+essentials|wales\s*bonner|terrex"
     # Under Armour top lifestyle/training apparel & bags
-    r"|project\s*rock|curry\s*\d*|heatgear|coldgear|armour\s*fleece|rival\s*fleece|unstoppable|hustle\s*\d"
+    r"|project\s*rock|heatgear|coldgear|armour\s*fleece|rival\s*fleece|unstoppable|hustle\s*\d"
     # ASICS / Mizuno / Salomon / Hoka / On Running (LIFESTYLE & TRAIL-LIFESTYLE ONLY!)
     r"|kayano\s*14|gel-?nyc|gel-?1130|gt-?2160|gel-?quantum|gel-?terrain|gel-?sonoma\s*15-?50|gel-?lyte|gel-?kahana|ex89|japan\s*s"
     r"|wave\s*prophecy|wave\s*mujin\s*tl|wave\s*rider\s*(?:beta|10)|sky\s*medal|contender|mxr"
     r"|xt-?6|xt-?4|acs\s*pro|xt-?pathway|xt-?rush|speedcross|xa\s*pro|x-?ultra"
-    r"|mafate|tor\s*ultra|kaha|anacapa|transport|project\s*clifton|clifton\s*ls?\b|bondi\s*(?:l|b3ls)\b|hopara"
+    r"|mafate|tor\s*ultra|kaha|anacapa|hoka\s+transport|project\s*clifton|clifton\s*ls?\b|bondi\s*(?:l|b3ls)\b|hopara"
     r"|cloud\s*[56]\b|cloudtilt|cloudnova|cloudvista|cloudwander|cloudrock|cloudhorizon|the\s+roger"
     # Gore-Tex / Cordura / Protection Pack universal hits
     r"|gore-?tex|gtx|cordura|protection\s*pack"
-    # UGG / Timberland / Dr. Martens / Converse / Crocs / Birkenstock
+    # UGG / Timberland / Converse / Crocs / Birkenstock (Dr. Martens excluded)
     r"|tasman|tazz|ultra\s*mini|classic\s*(?:mini|maxi|ultra|short|tall)|lowmel|neumel|disquette|funkette|goldenstar|6-?inch|premium\s*boot|field\s*boot|euro\s*sprint"
-    r"|1460|jadon|chuck\s*70|run\s*star|echo\s*clog|mega\s*crush|pollex|salehe|classic\s*clog|literide|boston|arizona"
-    # Puma hype only
-    r"|speedcat|palermo|mostro|suede\s*classic|mb\.?0[1-4]|lamelo|fenty"
+    r"|chuck\s*70|run\s*star|echo\s*clog|mega\s*crush|pollex|salehe|classic\s*clog|literide|boston|arizona"
+    # Puma hype only (NO Mostro, NO basketball MB.01-04)
+    r"|speedcat|palermo(?!\s+elevata)|suede\s*(?:xl|classic)|voyage\s*nitro|fenty"
     # Levi's iconic fits & jackets
     r"|501|502|505|510|511|512|514|541|550|555|559|568|578|ribcage|wedgie|baggy\s+dad|sherpa|trucker"
     # Calvin Klein / Armani / Lacoste / Hugo Boss hits (apparel, bags, caps — NO underwear!)
@@ -1016,12 +1101,12 @@ HYPE_MODEL_RE = re.compile(
 )
 
 ADIDAS_ORIGINALS_RE = re.compile(
-    r"\b(?:originals?|samba|gazelle|spezial|campus|sl\s*72|superstar|stan\s*smith|forum|ultraboost\s*1\.0|yeezy|response\s*cl|bad\s*bunny|fear\s*of\s*god|terrex)\b",
+    r"\b(?:originals?|samba|gazelle|spezial|campus|sl\s*72|superstar|stan\s*smith|forum\w*|tobacco|rivalry\s*low|ozweego|adimatic|ultraboost\s*1\.0|yeezy|response\s*cl|bad\s*bunny|wales\s*bonner|terrex)\b",
     re.IGNORECASE,
 )
 
 PUMA_HYPE_RE = re.compile(
-    r"\b(?:speedcat|palermo|mostro|suede|rs-?x|mb\.?0[1-4]|lamelo|salehe|fenty|scuderia\s*ferrari|porsche|bmw|lafrance)\b",
+    r"\b(?:speedcat|palermo(?!\s+elevata)|suede(?:\s+(?:xl|classic))?|rs-?x|salehe|fenty|scuderia\s*ferrari|porsche|bmw)\b",
     re.IGNORECASE,
 )
 
@@ -1029,7 +1114,8 @@ OUTLET_TRASH_RE = re.compile(
     r"\b(?:"
     r"runfalcon|run\s*falcon|galaxy\s*[567]|galaxy\s*og|lite\s*racer|grand\s*court|duramo|tensaur|advantage"
     r"|spiritain|intimidation|questar|breaknet|hoops\s*[34]|vl\s*court|swift\s*run|response\s*runner|coreracer|supernova\s*ease|starglide|technochaos"
-    r"|contempt\s*demi|electron|twitch\s*runner|court\s*lally|softride|enzo|viz\s*runner|rebound|caven|st\s*activate|fluff\s*flip|flip\s*flop|smash\s*v[23]|carina|vikky|tazon|flex\s*focus|replicatch|maxima\s*pro"
+    r"|adifom|superskate|zx\s*750|italia\s*70s|bw\s*army"
+    r"|mostro|rocket\s*league|cunning|palermo\s*elevata|contempt\s*demi|electron|twitch\s*runner|court\s*lally|softride|enzo|viz\s*runner|rebound|caven|st\s*activate|fluff\s*flip|flip\s*flop|smash\s*v[23]|carina|vikky|tazon|flex\s*focus|replicatch|maxima\s*pro"
     r"|downshifter|revolution\s*[567]|flex\s*experience|wearallday|quest\s*[45]|winflo|run\s*swift|charged\s*assert|charged\s*pursuit|surge\s*[34]"
     r"|capri|capris|crop\s*tank|sports\s*bra|maternity|leggings?"
     r")\b",
@@ -1075,12 +1161,12 @@ def _parse_shoe_size_num(label: str, is_women: bool = False) -> float | None:
     m_dual = re.search(r"\bM\s*(\d{1,2}(?:\.\d)?)\s*/\s*W\s*(\d{1,2}(?:\.\d)?)", s)
     if m_dual:
         return float(m_dual.group(2) if is_women else m_dual.group(1))
-    # Ignore EU-only numbers >= 35 unless US is explicitly present
+    # Ignore EU-only numbers >= 35 unless US is explicitly present; parse 1.0..18.0 so kids/micro sizes (e.g. "Size 3 M") get caught by dead_size_only!
     m_us = re.search(r"\b(?:US\s*)?(\d{1,2}(?:\.5)?)\b", s)
     if not m_us:
         return None
     val = float(m_us.group(1))
-    if 3.5 <= val <= 18.0:
+    if 1.0 <= val <= 18.0:
         return val
     return None
 
@@ -1321,6 +1407,27 @@ def estimate_ua_landed_cost(price_usd: float, category: str, title: str = "", us
     }
 
 
+REALISTIC_MAX_FOOTWEAR_MSRP: dict[str, float] = {
+    "Crocs": 85.0,
+    "Vans": 115.0,
+    "Converse": 115.0,
+    "Puma": 160.0,
+    "On Running": 210.0,
+    "Hoka": 210.0,
+    "Nike": 235.0,
+    "Jordan": 235.0,
+    "Adidas": 235.0,
+    "New Balance": 235.0,
+    "Asics": 235.0,
+    "Mizuno": 235.0,
+    "Salomon": 235.0,
+    "Under Armour": 210.0,
+}
+
+GENERIC_SLIDE_SANDAL_RE = re.compile(r"\b(?:slides?|sandals?|flip[\s-]?flops?)\b", re.IGNORECASE)
+HYPE_SLIDE_RE = re.compile(r"\b(?:yeezy|adilette\s*22|calm|recovery|ora|hopara)\b", re.IGNORECASE)
+
+
 def evaluate_resale_deal(
     title: str,
     brand: str | None,
@@ -1335,6 +1442,7 @@ def evaluate_resale_deal(
     extra_text: str = "",
     last_resort: bool = False,
     us_ship_usd: float | None = None,
+    ranking_mode: bool = False,
 ) -> dict:
     """
     Comprehensive UA Resale Sniper evaluator.
@@ -1360,11 +1468,19 @@ def evaluate_resale_deal(
             "landed": None,
         }
 
+    # 0a. Global stop words (Dr. Martens, basketball, NBA, cardholders, tiny junk, niche sport shoes, skirts/blouses/dresses)
+    if STOP_WORDS_REGEX.search(f"{title or ''} {product_type or ''}"):
+        return _reject("stop_word")
+
     # 0. Strictly block ALL youth / teen / kids items (titles, URLs, Shopify tags & sizes like YS-YXL / 4Y-7Y / 8-20)
     if is_youth_or_kids_item(title=title, url=url, sizes=sizes, extra_text=f"{product_type} {extra_text}", category=cat):
         return _reject("youth_or_kids")
 
-    # 0b. Strictly block pure road/marathon/carbon running shoes (keep lifestyle & Gore-Tex/Cordura trail ONLY!)
+    # 0b. Strictly block basketball shoes/slides, NBA/league fan apparel & pure road/marathon/carbon running shoes
+    if is_basketball_shoe(title=title, url=url, product_type=product_type):
+        return _reject("basketball_shoe")
+    if cat != "footwear" and is_nba_fan_apparel(title=title, url=url):
+        return _reject("nba_fan_merch")
     if cat == "footwear" and is_pure_running_shoe(title=title, url=url, product_type=product_type):
         return _reject("pure_running_shoe")
 
@@ -1374,7 +1490,7 @@ def evaluate_resale_deal(
         if any(dom in u_low for dom in BLOCKED_PAID_SHIPPING_DOMAINS):
             return _reject("blocked_paid_shipping_store")
 
-    # 1. Exclude low-margin mass-market brands in strict personal resale mode
+    # 1. Exclude low-margin / unwanted brands in strict personal resale mode
     if RESALE_STRICT_MODE and b_canon in RESALE_EXCLUDED_BRANDS:
         return _reject("excluded_brand")
 
@@ -1396,12 +1512,15 @@ def evaluate_resale_deal(
     is_last_resort = bool(last_resort or inferred_lr)
     eff_buy_usd = round(usd_val + eff_us_ship, 2)
 
-    # Compute effective discount from orig_price if not supplied
+    # Compute effective discount from orig_price & clamp inflated 3P marketplace MSRPs (e.g. ShopSimon $311 On / $173 Crocs)
+    orig_usd = price_to_usd(orig_price_str) if orig_price_str else None
     eff_disc = discount_pct
-    if (eff_disc is None or eff_disc <= 0) and orig_price_str:
-        orig_usd = price_to_usd(orig_price_str)
-        if orig_usd and orig_usd > usd_val:
-            eff_disc = int(round((orig_usd - usd_val) / orig_usd * 100))
+    max_msrp = REALISTIC_MAX_FOOTWEAR_MSRP.get(b_canon) if cat == "footwear" else None
+    if max_msrp and orig_usd and orig_usd > max_msrp * 1.12:
+        clamped_orig = max_msrp
+        eff_disc = int(round((clamped_orig - usd_val) / clamped_orig * 100)) if clamped_orig > usd_val else 0
+    elif (eff_disc is None or eff_disc <= 0) and orig_usd and orig_usd > usd_val:
+        eff_disc = int(round((orig_usd - usd_val) / orig_usd * 100))
 
     # 2. Hard customs ceiling (~€150 Ukraine duty-free limit)
     if usd_val > RESALE_CUSTOMS_MAX_USD:
@@ -1421,7 +1540,22 @@ def evaluate_resale_deal(
     is_steal = eff_buy_usd <= steal_usd
     is_hype = bool(HYPE_MODEL_RE.search(title or ""))
     is_gore_cordura = bool(GORE_CORDURA_RE.search(f"{title or ''} {url or ''}"))
-    is_trash = bool(OUTLET_TRASH_RE.search(title or "")) and not is_hype
+    is_trash = bool(OUTLET_TRASH_RE.search(title or ""))
+
+    if RESALE_STRICT_MODE and is_trash:
+        return _reject("outlet_trash")
+
+    # Strict footwear quality gates in personal resale mode
+    if RESALE_STRICT_MODE and cat == "footwear":
+        if b_canon == "Puma" and not (PUMA_HYPE_RE.search(title or "") or is_gore_cordura):
+            return _reject("puma_non_hype_footwear")
+        if b_canon == "Adidas" and not (ADIDAS_ORIGINALS_RE.search(title or "") or is_hype or is_gore_cordura):
+            return _reject("adidas_non_originals_footwear")
+        if b_canon == "Crocs" and eff_buy_usd > 45.0 and not re.search(r"\b(?:pollex|salehe|mega\s*crush)\b", title or "", re.I):
+            return _reject("crocs_overpriced")
+        if GENERIC_SLIDE_SANDAL_RE.search(title or ""):
+            if b_canon not in ("Crocs", "Birkenstock", "UGG") and not HYPE_SLIDE_RE.search(title or ""):
+                return _reject("generic_slide_sandal")
 
     # Explicit discount below threshold is rejected (unless ultra-steal price like $2–$10 brand tee or $15–$26 sneakers without MSRP)
     if eff_disc is not None and eff_disc < MIN_DISCOUNT_PCT:
@@ -1469,8 +1603,8 @@ def evaluate_resale_deal(
     elif b_canon in TIER1_RESALE_BRANDS:
         score += 18
     elif b_canon == "Puma":
-        # Puma deprioritized in UA: allow only hype models (Speedcat/Palermo/LaMelo/Fenty) or ultra-steal apparel >=60% off
-        if PUMA_HYPE_RE.search(title or ""):
+        # Puma deprioritized in UA: allow only hype models (Speedcat/Palermo/Suede/Fenty) or GTX trail or ultra-steal apparel >=60% off
+        if PUMA_HYPE_RE.search(title or "") or is_gore_cordura:
             score += 14
         elif cat in ("hoodie_pants", "outerwear", "tops_shorts") and is_steal and (eff_disc or 0) >= 60:
             score += 10
@@ -1515,21 +1649,25 @@ def evaluate_resale_deal(
         score -= 8
 
     # Size liquidity + Big-size (US 13-15) bonus + No-size-risk bag/cap bonus
+    # In ranking_mode, cap pre-loaded Shopify size bonuses so Nike/6pm/Zappos/Levi's (whose sizes load on PDP verify) aren't buried!
+    size_bonus = 0
     if cat == "bags":
         score += 12
     elif cat == "caps_hats":
         score += 10
     elif size_info.get("has_user_us13"):
-        score += 14
+        size_bonus += 14
     elif size_info.get("big_sizes"):
-        score += 10
+        size_bonus += 10
 
     if cat not in ("bags", "caps_hats"):
         gc = int(size_info.get("good_count") or 0)
         if gc >= 4:
-            score += 10
+            size_bonus += 10
         elif gc >= 2:
-            score += 5
+            size_bonus += 5
+
+    score += min(4, size_bonus) if ranking_mode else size_bonus
 
     # Colorway sellability
     if GOOD_COLOR_RE.search(title or ""):
@@ -1911,7 +2049,6 @@ OFFICIAL_BRAND_DOMAINS: dict[str, tuple[str, ...]] = {
     "timberland": ("timberland.com",),
     "carhartt": ("carhartt.com", "carhartt-wip.com"),
     "patagonia": ("patagonia.com",),
-    "dr. martens": ("drmartens.com",),
     "crocs": ("crocs.com",),
     "coach": ("coach.com", "coachoutlet.com"),
     "michael kors": ("michaelkors.com",),
@@ -5748,7 +5885,47 @@ async def save_posted_deal(
     return None
 
 
-def is_similar_product(title_a: str, title_b: str) -> bool:
+_SKU_NIKE_RE = re.compile(r"\b([A-Z]{2}\d{4}-\d{3})\b", re.IGNORECASE)
+_SKU_ADIDAS_RE = re.compile(r"\b([A-Z]{2}\d{4})\b", re.IGNORECASE)
+_SKU_PUMA_RE = re.compile(r"\b([34]\d{5}-\d{2}|[34]\d{7})\b")
+_SKU_DESIGNER_RE = re.compile(r"\b(4F\d{4}[A-Z](?:-[A-Z0-9]{3})?|30[A-Z0-9]{8}|[A-Z]\d{8})\b", re.IGNORECASE)
+_SKU_IGNORE_PREFIXES = ("SB", "US", "UK", "EU", "XL", "XS", "XX", "ID")
+_DEDUP_BOILERPLATE_WORDS = {
+    "mens", "men", "womens", "women", "wmns", "unisex", "shoes", "shoe", "sneakers", "sneaker",
+    "casual", "athletic", "trainers", "trainer", "running", "lace", "up", "slip", "on", "low", "top",
+    "black", "white", "grey", "gray", "blue", "brown", "beige", "purple", "pink", "red", "green", "tan",
+    "size", "new", "with", "in", "the",
+}
+
+
+def _extract_product_skus(title: str = "", url: str = "") -> set[str]:
+    """Extract unambiguous brand style codes/SKUs from title + URL path (ignoring Shoebacca SB#### batch tags)."""
+    path_slug = ""
+    if url:
+        try:
+            path_slug = urlparse(url.strip()).path.replace("/", " ").replace("_", " ")
+        except Exception:
+            path_slug = ""
+    blob = f"{title or ''} {path_slug}"
+    skus: set[str] = set()
+    for m in _SKU_NIKE_RE.findall(blob):
+        skus.add(m.upper())
+    for m in _SKU_ADIDAS_RE.findall(blob):
+        code = m.upper()
+        if not code.startswith(_SKU_IGNORE_PREFIXES):
+            skus.add(code)
+    for m in _SKU_PUMA_RE.findall(blob):
+        skus.add(m.replace("-", ""))
+    for m in _SKU_DESIGNER_RE.findall(blob):
+        skus.add(m.upper())
+    return skus
+
+
+def is_similar_product(title_a: str, title_b: str, url_a: str = "", url_b: str = "") -> bool:
+    skus_a = _extract_product_skus(title_a, url_a)
+    skus_b = _extract_product_skus(title_b, url_b)
+    if skus_a and skus_b and (skus_a & skus_b):
+        return True
     na = normalize_deal_title(title_a)
     nb = normalize_deal_title(title_b)
     if not na or not nb:
@@ -5762,6 +5939,13 @@ def is_similar_product(title_a: str, title_b: str) -> bool:
     if len(toks_a) >= 3 and len(toks_b) >= 3:
         overlap = len(toks_a & toks_b) / max(len(toks_a), len(toks_b))
         if overlap >= 0.72:
+            return True
+    # Catch cross-store duplicates where eBay/marketplace appends "Mens Black Sneakers Casual Shoes <SKU>"
+    core_a = {w for w in toks_a if w not in _DEDUP_BOILERPLATE_WORDS and not w.isdigit()}
+    core_b = {w for w in toks_b if w not in _DEDUP_BOILERPLATE_WORDS and not w.isdigit()}
+    if len(core_a) >= 4 and len(core_b) >= 4:
+        min_len = min(len(core_a), len(core_b))
+        if len(core_a & core_b) / min_len >= 0.85:
             return True
     return False
 
@@ -5800,7 +5984,7 @@ async def is_deal_already_posted(deal_id: str, title: str, brand: str = "", targ
         norm_target = normalize_url_for_dedup(target_link)
         for row in res_recent.data or []:
             same_url = bool(norm_target and row.get("url") and normalize_url_for_dedup(row["url"]) == norm_target)
-            same_model = bool(row.get("title") and is_similar_product(title, row["title"]))
+            same_model = bool(row.get("title") and is_similar_product(title, row["title"], url_a=target_link, url_b=row.get("url") or ""))
             if same_url or same_model:
                 prev_price = format_db_price(row.get("price"))
                 if is_price_drop(prev_price, new_price):
@@ -6259,7 +6443,6 @@ SHOPIFY_SALE_STORES: list[tuple[str, str, str, str, str | None]] = [
     ("ShopSimon • Marc Jacobs", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-marc-jacobs/products.json", "Marc Jacobs"),
     ("ShopSimon • Tommy Hilfiger", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-tommy-hilfiger/products.json", "Tommy Hilfiger"),
     ("ShopSimon • Crocs", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-crocs/products.json", "Crocs"),
-    ("ShopSimon • Dr. Martens", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-dr-martens/products.json", "Dr. Martens"),
     ("ShopSimon • Handbags", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/women-handbags/products.json", None),
     # Shoebacca.com ($0 FREE US shipping on every order, no minimum!)
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/clearance/products.json", None),
@@ -6292,7 +6475,7 @@ SIXPM_BRAND_SEARCHES = [
     "under armour", "michael kors", "asics", "on running", "mizuno", "hoka",
     "salomon", "armani exchange", "emporio armani", "lacoste", "hugo boss",
     "the north face", "ugg", "coach", "kate spade", "polo ralph lauren",
-    "timberland", "columbia", "crocs", "dr martens",
+    "timberland", "columbia", "crocs",
     "tommy hilfiger", "converse",
 ]
 FAST_SIXPM_BRANDS = [
@@ -6337,7 +6520,12 @@ async def scan_nike_sale() -> list[dict]:
                 title = clean_text(f"{copy.get('title') or ''} {copy.get('subTitle') or ''}")
                 if not title or STOP_WORDS_REGEX.search(title) or is_youth_or_kids_item(title=title, url=pdp):
                     continue
-                if detect_deal_category(title, url=pdp) == "footwear" and is_pure_running_shoe(title=title, url=pdp):
+                if is_basketball_shoe(title=title, url=pdp):
+                    continue
+                cat_nk = detect_deal_category(title, url=pdp)
+                if cat_nk != "footwear" and is_nba_fan_apparel(title=title, url=pdp):
+                    continue
+                if cat_nk == "footwear" and is_pure_running_shoe(title=title, url=pdp):
                     continue
                 brand = "Jordan" if re.search(r"\b(?:jordan|jumpman)\b", title, re.I) else "Nike"
                 imgs = p.get("colorwayImages") or p.get("images") or {}
@@ -6543,7 +6731,11 @@ async def scan_shopify_stores_sale(
                         # Block ALL youth/teen items across title, URL, Shopify tags & variant sizes!
                         if is_youth_or_kids_item(title=title_with_color, url=prod_url, sizes=sizes, extra_text=f"{prod_type} {tags_str}", category=cat):
                             continue
-                        # Block pure road/marathon running shoes (lifestyle & Gore-Tex/Cordura trail ONLY!)
+                        # Block basketball shoes/slides, NBA fan merch & pure road/marathon running shoes
+                        if is_basketball_shoe(title=title_with_color, url=prod_url, product_type=prod_type):
+                            continue
+                        if cat != "footwear" and is_nba_fan_apparel(title=title_with_color, url=prod_url):
+                            continue
                         if cat == "footwear" and is_pure_running_shoe(title=title_with_color, url=prod_url, product_type=prod_type):
                             continue
 
@@ -6682,7 +6874,7 @@ ZAPPOS_NO_DRESS_SHOE_BRANDS = {
     "Zara", "Mango", "Massimo Dutti", "H&M", "Gap", "Old Navy",
 }
 ATHLETIC_SHOE_HINT_RE = re.compile(
-    r"\b(?:sneaker|sneakers|runner|runners|running|trainer|trainers|athletic|jogger|slide|slides|clog|clogs|boot|boots)\b",
+    r"\b(?:sneaker|sneakers|runner|runners|running|trainer|trainers|athletic|jogger|clog|clogs|boot|boots)\b",
     re.IGNORECASE,
 )
 
@@ -6737,7 +6929,12 @@ async def scan_zappos_family_sale(
                         full_url = f"https://{base_host}{rel_url}" if rel_url.startswith("/") else rel_url
                         if is_youth_or_kids_item(title=full_title, url=full_url, extra_text=prod_type):
                             continue
-                        if (prod_type == "shoes" or detect_deal_category(full_title, url=full_url, product_type=prod_type) == "footwear") and is_pure_running_shoe(
+                        if is_basketball_shoe(title=full_title, url=full_url, product_type=prod_type):
+                            continue
+                        cat_zp = detect_deal_category(full_title, url=full_url, product_type=prod_type)
+                        if prod_type != "shoes" and cat_zp != "footwear" and is_nba_fan_apparel(title=full_title, url=full_url):
+                            continue
+                        if (prod_type == "shoes" or cat_zp == "footwear") and is_pure_running_shoe(
                             title=full_title, url=full_url, product_type=prod_type
                         ):
                             continue
@@ -7534,7 +7731,6 @@ async def scan_rakuten_api(include_products: bool | None = None) -> list[dict]:
 
 EBAY_OFFICIAL_SELLERS: list[tuple[str, str, str | None, int]] = [
     ("joesnewbalanceoutlet", "eBay • Joe's NB Outlet", "New Balance", 2),
-    ("official_shoebacca", "eBay • Shoebacca Official", None, 2),
     ("adidas_official", "eBay • Adidas Official", "Adidas", 2),
     ("asicsamerica", "eBay • ASICS Official", "Asics", 1),
     ("officialcolumbiasportswear", "eBay • Columbia Official", "Columbia", 1),
@@ -7546,7 +7742,6 @@ EBAY_OFFICIAL_SELLERS: list[tuple[str, str, str | None, int]] = [
 # High-velocity $0-shipping eBay official outlets polled every 10 min with sort=newlyListed (1-10 min after drop!)
 FAST_EBAY_SELLERS: list[tuple[str, str, str | None, int]] = [
     ("joesnewbalanceoutlet", "eBay • Joe's NB Outlet", "New Balance", 1),
-    ("official_shoebacca", "eBay • Shoebacca Official", None, 1),
     ("adidas_official", "eBay • Adidas Official", "Adidas", 1),
     ("asicsamerica", "eBay • ASICS Official", "Asics", 1),
 ]
@@ -7698,9 +7893,13 @@ async def scan_ebay_browse_api(
                         if not disc or disc < MIN_DISCOUNT_PCT or disc > 92:
                             continue
 
-                    # Early filter on youth/teen, pure running shoes & dead micro single-size titles (KEEP US 13-15!)
+                    # Early filter on youth/teen, basketball/NBA, pure running shoes & dead micro single-size titles (KEEP US 13-15!)
                     cat = detect_deal_category(title)
                     if is_youth_or_kids_item(title=title, category=cat):
+                        continue
+                    if is_basketball_shoe(title=title):
+                        continue
+                    if cat != "footwear" and is_nba_fan_apparel(title=title):
                         continue
                     if cat == "footwear" and is_pure_running_shoe(title=title):
                         continue
@@ -7764,8 +7963,19 @@ _IN_FLIGHT_DEAL_IDS: set[str] = set()
 _BRAND_RESCAN_TS: dict[str, float] = {}
 
 
+def _root_store_key(store: str, url: str = "") -> str:
+    """Group multi-collection storefronts (16 ShopSimon collections, Shoebacca) under one root store key for fair slot caps."""
+    s = (store or "").strip().lower()
+    u = (url or "").strip().lower()
+    if s.startswith("shopsimon") or "shop.simon.com" in u:
+        return "shopsimon"
+    if "shoebacca" in s or "shoebacca.com" in u:
+        return "shoebacca"
+    return s
+
+
 def _rank_direct_deal_for_resale(d: dict) -> tuple[int, int, int]:
-    """Compute sort key prioritizing highest UA Resale Score, then hype/big-size, then discount %."""
+    """Compute sort key prioritizing highest UA Resale Score without unfair Shopify pre-loaded size bias."""
     ev = evaluate_resale_deal(
         title=d.get("title") or "",
         brand=d.get("brand"),
@@ -7778,6 +7988,7 @@ def _rank_direct_deal_for_resale(d: dict) -> tuple[int, int, int]:
         store=d.get("store") or "",
         product_type=d.get("product_type") or "",
         last_resort=bool(d.get("last_resort")),
+        ranking_mode=True,
     )
     d["_resale_score"] = ev["score"]
     d["_resale_ok"] = ev["ok"]
@@ -7818,9 +8029,14 @@ async def _publish_ranked_direct_batch(
         did = d.get("deal_id") or ""
         if did in _IN_FLIGHT_DEAL_IDS:
             continue
-        st_key = (d.get("store") or "").lower()
+        st_key = _root_store_key(d.get("store") or "", d.get("url") or "")
         br_key = (d.get("brand") or "").lower()
-        if store_posted[st_key] >= max_per_store or brand_posted[br_key] >= max_per_brand:
+        store_cap = max_per_store
+        if st_key == "shopsimon":
+            store_cap = min(max_per_store, 3 if max_total <= 8 else 4)
+        elif st_key == "shoebacca":
+            store_cap = min(max_per_store, 2 if max_total <= 8 else 3)
+        if store_posted[st_key] >= store_cap or brand_posted[br_key] >= max_per_brand:
             continue
         _IN_FLIGHT_DEAL_IDS.add(did)
         try:
@@ -8019,7 +8235,6 @@ SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
     "salomon",
     "shoebacca",
     "dsw",
-    "dr. martens",
     "crocs",
 )
 
