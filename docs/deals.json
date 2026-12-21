@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-21T18:58:13.566745+00:00",
-  "count": 50,
+  "count": 22,
   "promos": [
     {
       "brand": "Gap",
@@ -23,17 +23,6 @@
   ],
   "deals": [
     {
-      "id": 6093,
-      "title": "Puma Suede Mayu SlipOn Canvas Womens White Sneakers Casual Shoes 38559502",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407299346930",
-      "discount_pct": 67,
-      "image_url": "https://i.ebayimg.com/images/g/4iQAAeSwt~prAW0f/s-l1600.jpg",
-      "price": "$24.95",
-      "orig_price": "$75.00",
-      "created_at": "2026-12-21T17:34:01.030144+00:00"
-    },
-    {
       "id": 6092,
       "title": "Nike Club Sherpa Coaches Jacket",
       "brand": "Nike",
@@ -45,39 +34,6 @@
       "created_at": "2026-12-21T17:33:55.65961+00:00"
     },
     {
-      "id": 6090,
-      "title": "adidas Yeezy 500 High Mens Beige Casual Boots IF7549",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407446551470",
-      "discount_pct": 73,
-      "image_url": "https://i.ebayimg.com/images/g/fYMAAeSwckBrKTKH/s-l1600.jpg",
-      "price": "$79.95",
-      "orig_price": "$300.00",
-      "created_at": "2026-12-21T16:47:42.517369+00:00"
-    },
-    {
-      "id": 6089,
-      "title": "Asics Men's GEL-Renma",
-      "brand": "Asics",
-      "url": "https://www.6pm.com/p/asics-mens-gel-renma-midnight-white/product/9514682/color/107091",
-      "discount_pct": 75,
-      "image_url": "https://m.media-amazon.com/images/I/61KLUgbpKEL._SX700_.jpg",
-      "price": "$21.25",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-21T16:29:08.114716+00:00"
-    },
-    {
-      "id": 6088,
-      "title": "Asics Matcontrol 3",
-      "brand": "Asics",
-      "url": "https://www.6pm.com/p/asics-matcontrol-3-white-classic-red/product/9877302/color/62281",
-      "discount_pct": 75,
-      "image_url": "https://m.media-amazon.com/images/I/71mp6fZQLVL._SX700_.jpg",
-      "price": "$21.25",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-21T16:29:02.543823+00:00"
-    },
-    {
       "id": 6085,
       "title": "Calvin Klein Sculpted Monogram Shoulder Bag",
       "brand": "Calvin Klein",
@@ -87,17 +43,6 @@
       "price": "$54.50",
       "orig_price": "$109.00",
       "created_at": "2026-12-21T15:39:22.427219+00:00"
-    },
-    {
-      "id": 6084,
-      "title": "Calvin Klein Monogram Jacquard Long Zip Wallet",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/accessories/wallets/monogram-jacquard-long-zip-wallet/4F1268G-YUU.html?journey=Tier_0000036",
-      "discount_pct": 50,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F1268G_YUU_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$39.50",
-      "orig_price": "$79.00",
-      "created_at": "2026-12-21T15:39:17.614444+00:00"
     },
     {
       "id": 6083,
@@ -142,17 +87,6 @@
       "price": "$19.95",
       "orig_price": "$70.00",
       "created_at": "2026-12-21T12:57:47.428002+00:00"
-    },
-    {
-      "id": 6076,
-      "title": "Levi's 578™ Baggy Corduroy Men's Jeans",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/jeans/loose/578TM-baggy-corduroy-mens-jeans/p/A47500156",
-      "discount_pct": 40,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MB_A4750-0156_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$65.98",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-21T12:01:50.726131+00:00"
     },
     {
       "id": 6069,
@@ -210,61 +144,6 @@
       "created_at": "2026-12-21T04:30:32.123035+00:00"
     },
     {
-      "id": 6033,
-      "title": "Nike Men's Shox R4 Shoes (white)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/mens-shox-r4-shoes",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/1ac14b1367a144c28b30f095c34051bf.png?v=1775523933",
-      "price": "$92.97",
-      "orig_price": "$155.00",
-      "created_at": "2026-12-21T04:30:28.235211+00:00"
-    },
-    {
-      "id": 6029,
-      "title": "Levi's 501® Original Fit High-Rise Women's Shorts",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/women/shorts/501-original-fit-high-rise-womens-shorts/p/563270550",
-      "discount_pct": 60,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WB_56327-0550_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$29.98",
-      "orig_price": "$75.00",
-      "created_at": "2026-12-21T04:30:08.265499+00:00"
-    },
-    {
-      "id": 6027,
-      "title": "Michael Kors Teddi Large Textured Shoulder Bag (black loden)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/teddi-large-textured-shoulder-bag",
-      "discount_pct": 71,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/f03168b299ce4eca9bd3d21ad44d6cb3.jpg?v=1787618094",
-      "price": "$87.20",
-      "orig_price": "$299.50",
-      "created_at": "2026-12-21T03:44:12.523283+00:00"
-    },
-    {
-      "id": 6026,
-      "title": "Hoka Mafate Speed 2 Sneakers in Cosmic Grey/Alabaster | Women Low-Top",
-      "brand": "Hoka",
-      "url": "https://shop.simon.com/products/hoka-mafate-speed-2-sneakers-in-cosmic-grey-alabaster-women-low-top",
-      "discount_pct": 42,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/77e7a066638844b19b89f717fcf850b9.jpg?v=1794593898",
-      "price": "$98.00",
-      "orig_price": "$170.00",
-      "created_at": "2026-12-21T03:44:08.307854+00:00"
-    },
-    {
-      "id": 6001,
-      "title": "Nike Phoenix Fleece Crewneck Sweatshirt In Black / White",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/phoenix-fleece-crewneck-sweatshirt-in-black-white",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/3fe2b7e6db76461d92578ce8526cef35.jpg?v=1787611925",
-      "price": "$42.00",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-21T01:24:30.34292+00:00"
-    },
-    {
       "id": 6000,
       "title": "Nike Mens NSW M90 Short Sleeve Swoosh World T-shirt (multi/white)",
       "brand": "Nike",
@@ -298,17 +177,6 @@
       "created_at": "2026-12-21T00:37:40.847261+00:00"
     },
     {
-      "id": 5987,
-      "title": "Calvin Klein Viscose Knit Sweater T-Shirt (white)",
-      "brand": "Calvin Klein",
-      "url": "https://shop.simon.com/products/calvin-klein-viscose-knit-sweater-t-shirt",
-      "discount_pct": 64,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/f2582f129b244f88bb3082917df39e93.jpg?v=1778277558",
-      "price": "$31.98",
-      "orig_price": "$89.00",
-      "created_at": "2026-12-21T00:37:36.316973+00:00"
-    },
-    {
       "id": 5983,
       "title": "Nike Air Force 1 Low Retro White / Pink - Gum Yellow DM0576-101 Men's",
       "brand": "Nike",
@@ -318,17 +186,6 @@
       "price": "$80.00",
       "orig_price": "$150.00",
       "created_at": "2026-12-21T00:37:15.854578+00:00"
-    },
-    {
-      "id": 5981,
-      "title": "Michael Kors Stretch Cotton Twill Cargo Pants (duffle black)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/stretch-cotton-twill-cargo-pants-1",
-      "discount_pct": 70,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/fd1561557cec4ffa94d5885f337fcfa7.jpg?v=1785749166",
-      "price": "$44.85",
-      "orig_price": "$149.50",
-      "created_at": "2026-12-21T00:37:05.098097+00:00"
     },
     {
       "id": 5980,
@@ -342,50 +199,6 @@
       "created_at": "2026-12-21T00:36:59.449558+00:00"
     },
     {
-      "id": 5971,
-      "title": "Levi's Baggy Dad Jorts",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/women/shorts/baggy-dad-jorts/p/000MJ0009",
-      "discount_pct": 60,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WB_000MJ-0009_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$29.98",
-      "orig_price": "$75.00",
-      "created_at": "2026-12-21T00:32:33.735569+00:00"
-    },
-    {
-      "id": 5969,
-      "title": "Michael Kors Bryant Medium Pebbled Leather Wallet (black)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/bryant-medium-pebbled-leather-wallet-1",
-      "discount_pct": 55,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/31f483235e584d849d2cdf6987c18b37.jpg?v=1780913838",
-      "price": "$45.00",
-      "orig_price": "$99.50",
-      "created_at": "2026-12-20T23:50:31.221734+00:00"
-    },
-    {
-      "id": 5968,
-      "title": "Marc Jacobs The Camo Jacquard Small Tote Bag (blue multi)",
-      "brand": "Marc Jacobs",
-      "url": "https://shop.simon.com/products/the-camo-jacquard-small-tote-bag",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/52b7372364ee4906b40e419a4673ac41.jpg?v=1782155303",
-      "price": "$147.50",
-      "orig_price": "$295.00",
-      "created_at": "2026-12-20T23:50:25.891416+00:00"
-    },
-    {
-      "id": 5957,
-      "title": "Michael Kors Nolita Large Suede Bucket Tote Bag (black deep red)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/nolita-large-suede-bucket-tote-bag",
-      "discount_pct": 72,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/9b9cd50282c34adaba19dbc00b6f6610.jpg?v=1780915153",
-      "price": "$101.40",
-      "orig_price": "$359.50",
-      "created_at": "2026-12-20T23:49:12.191168+00:00"
-    },
-    {
       "id": 5951,
       "title": "Crocs Unisex Classic Two-Strap Slide Sandals - Bone",
       "brand": "Crocs",
@@ -395,17 +208,6 @@
       "price": "$18.59",
       "orig_price": "$39.99",
       "created_at": "2026-12-20T22:47:37.319284+00:00"
-    },
-    {
-      "id": 5947,
-      "title": "Tommy Hilfiger Men's Regular Fit Embroidered Stripe Logo Polo (black)",
-      "brand": "Tommy Hilfiger",
-      "url": "https://shop.simon.com/products/tommy-hilfiger-mens-regular-fit-embroidered-stripe-logo-polo",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/9bbee61170564346857fe2f9a00f0834_927cf947-dda1-4f55-a2b7-4c7bb50223bc.jpg?v=1727123490",
-      "price": "$37.25",
-      "orig_price": "$74.50",
-      "created_at": "2026-12-20T22:47:12.419556+00:00"
     },
     {
       "id": 5936,
@@ -419,39 +221,6 @@
       "created_at": "2026-12-20T22:14:24.289884+00:00"
     },
     {
-      "id": 5930,
-      "title": "Armani Exchange All Over Logo Polo",
-      "brand": "Armani Exchange",
-      "url": "https://www.zappos.com/p/armani-exchange-all-over-logo-polo-wind-chime-sloped-pa/product/10008487/color/1110690",
-      "discount_pct": 55,
-      "image_url": "https://m.media-amazon.com/images/I/81UFz4OTXSL._SX700_.jpg",
-      "price": "$31.50",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-20T22:13:55.931736+00:00"
-    },
-    {
-      "id": 5929,
-      "title": "Armani Exchange Ombre Logo Tee",
-      "brand": "Armani Exchange",
-      "url": "https://www.zappos.com/p/armani-exchange-ombre-logo-tee-chimera/product/10060030/color/1112684",
-      "discount_pct": 55,
-      "image_url": "https://m.media-amazon.com/images/I/71KPyMJUikL._SX700_.jpg",
-      "price": "$29.25",
-      "orig_price": "$65.00",
-      "created_at": "2026-12-20T22:13:47.538255+00:00"
-    },
-    {
-      "id": 5921,
-      "title": "Marc Jacobs The Everyday Top Zip Wallet (sky blue black)",
-      "brand": "Marc Jacobs",
-      "url": "https://shop.simon.com/products/the-everyday-top-zip-wallet",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/739e68c2948b4707b5ada9f5812ce817.jpg?v=1782155500",
-      "price": "$64.00",
-      "orig_price": "$128.00",
-      "created_at": "2026-12-20T22:12:35.082097+00:00"
-    },
-    {
       "id": 5920,
       "title": "Michael Kors Basso Quilted Puffer Jacket (amazon green heather grey)",
       "brand": "Michael Kors",
@@ -461,17 +230,6 @@
       "price": "$79.20",
       "orig_price": "$278.00",
       "created_at": "2026-12-20T22:12:26.821369+00:00"
-    },
-    {
-      "id": 5917,
-      "title": "Mizuno Sweep 6",
-      "brand": "Mizuno",
-      "url": "https://www.6pm.com/p/mizuno-sweep-6-black-white/product/9814434/color/151",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/71wLUo20G5L._SX700_.jpg",
-      "price": "$34.49",
-      "orig_price": "$114.99",
-      "created_at": "2026-12-20T22:08:57.134328+00:00"
     },
     {
       "id": 5913,
@@ -496,28 +254,6 @@
       "created_at": "2026-12-20T22:07:15.595266+00:00"
     },
     {
-      "id": 5911,
-      "title": "Crocs Micro Classic Tote (white taupe)",
-      "brand": "Crocs",
-      "url": "https://shop.simon.com/products/crocs-micro-classic-tote",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/3cb75df1b54a4c03b2943f5c4f2c1f3a.jpg?v=1793386509",
-      "price": "$34.99",
-      "orig_price": "$69.99",
-      "created_at": "2026-12-20T22:07:09.197512+00:00"
-    },
-    {
-      "id": 5910,
-      "title": "UGG Classic Klamath Mini Suede Classic Boot (brown)",
-      "brand": "UGG",
-      "url": "https://shop.simon.com/products/ugg-classic-klamath-mini-suede-classic-boot-1",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/7775731c5b0f4bd9957df8e72f6e0a0f.jpg?v=1732588281",
-      "price": "$125.98",
-      "orig_price": "$250.00",
-      "created_at": "2026-12-20T22:07:03.870549+00:00"
-    },
-    {
       "id": 5905,
       "title": "Jordan Brooklyn Women's Graphic T-Shirt",
       "brand": "Jordan",
@@ -527,50 +263,6 @@
       "price": "$15.73",
       "orig_price": "$35",
       "created_at": "2026-12-20T22:06:27.275086+00:00"
-    },
-    {
-      "id": 5900,
-      "title": "Michael Kors Nolita Medium Nubuck Shoulder Bag",
-      "brand": "Michael Kors",
-      "url": "https://www.michaelkors.com/nolita-medium-nubuck-shoulder-bag/30F5GY5M2L.html?astc=true&dwvar_30F5GY5M2L_color=3740&priceStatusType=md",
-      "discount_pct": 68,
-      "image_url": "https://assets.michaelkors.com/transform/ECOM_Image_Medium/8268c808-b1e9-4b79-8885-412deefc1b2d/30F5GY5M2L-243-3740_1-tif",
-      "price": "$95.40",
-      "orig_price": "$299.50",
-      "created_at": "2026-12-20T21:59:18.640552+00:00"
-    },
-    {
-      "id": 5899,
-      "title": "Michael Kors Nolita Large Suede Bucket Tote Bag",
-      "brand": "Michael Kors",
-      "url": "https://www.michaelkors.com/nolita-large-suede-bucket-tote-bag/30T6AUEM8S.html?astc=true&dwvar_30T6AUEM8S_color=0001&priceStatusType=md",
-      "discount_pct": 72,
-      "image_url": "https://assets.michaelkors.com/transform/ECOM_Image_Medium/cf8efdb0-5043-4e53-8bd2-330b1234fdb3/30T6AUEM8S-001-0001_1-tif",
-      "price": "$101.40",
-      "orig_price": "$359.50",
-      "created_at": "2026-12-20T21:59:14.640839+00:00"
-    },
-    {
-      "id": 5888,
-      "title": "Coach Outlet Nolita 19 In Signature Canvas (gold/sand/chalk)",
-      "brand": "Coach",
-      "url": "https://shop.simon.com/products/coach-outlet-nolita-19-in-signature-canvas-1",
-      "discount_pct": 42,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/298e4d451c944b9392ea4f0baf1f64aa.webp?v=1781124056",
-      "price": "$109.00",
-      "orig_price": "$188.00",
-      "created_at": "2026-12-20T21:57:55.801726+00:00"
-    },
-    {
-      "id": 5886,
-      "title": "On Cloudhorizon Waterproof",
-      "brand": "On Running",
-      "url": "https://www.zappos.com/p/on-cloudhorizon-waterproof-black-black/product/9918241/color/183092",
-      "discount_pct": 50,
-      "image_url": "https://m.media-amazon.com/images/I/71IIDD7NcdL._SX700_.jpg",
-      "price": "$100.00",
-      "orig_price": "$200.00",
-      "created_at": "2026-12-20T21:57:44.583766+00:00"
     }
   ]
 }

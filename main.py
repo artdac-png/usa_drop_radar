@@ -81,13 +81,13 @@ CROSS_SEARCH_INTERVAL = int(os.getenv("CROSS_SEARCH_INTERVAL", "21600"))
 CROSS_SEARCH_SERPER_TTL = int(os.getenv("CROSS_SEARCH_SERPER_TTL", "86400"))
 EMAIL_CHECK_INTERVAL = int(os.getenv("EMAIL_CHECK_INTERVAL", "180"))
 MIN_DISCOUNT_PCT = int(os.getenv("MIN_DISCOUNT_PCT", "35"))
-MAX_PRICE_NO_DISCOUNT_USD = float(os.getenv("MAX_PRICE_NO_DISCOUNT_USD", "75"))
+MAX_PRICE_NO_DISCOUNT_USD = float(os.getenv("MAX_PRICE_NO_DISCOUNT_USD", "45"))
 SNIPER_FILTER_ENABLED = os.getenv("SNIPER_FILTER_ENABLED", "1") == "1"
 RESALE_STRICT_MODE = os.getenv("RESALE_STRICT_MODE", "1") == "1"
 RESALE_MIN_SCORE = int(os.getenv("RESALE_MIN_SCORE", "54"))
 RESALE_LAST_RESORT_MIN_SCORE = int(os.getenv("RESALE_LAST_RESORT_MIN_SCORE", "68"))
 RESALE_CUSTOMS_MAX_USD = float(os.getenv("RESALE_CUSTOMS_MAX_USD", "152"))
-RESALE_EXPENSIVE_GATE_USD = float(os.getenv("RESALE_EXPENSIVE_GATE_USD", "85"))
+RESALE_EXPENSIVE_GATE_USD = float(os.getenv("RESALE_EXPENSIVE_GATE_USD", "62"))
 UA_AIR_RATE_PER_KG = float(os.getenv("UA_AIR_RATE_PER_KG", "8.19"))
 USER_SHOE_SIZE_US = os.getenv("USER_SHOE_SIZE_US", "13").strip()
 UA_PRICE_CHECK_ENABLED = os.getenv("UA_PRICE_CHECK_ENABLED", "1") == "1"
@@ -309,14 +309,17 @@ EXCLUDE_STOP_WORDS = [
     "baseball cleat", "baseball cleats", "lacrosse cleat", "track spike", "track spikes", "spike", "spikes", "cloudspike",
     "golf shoe", "golf shoes", "spikeless golf", "bowling shoe", "cycling shoe", "turf shoe",
     "firm ground", "artificial ground", "indoor soccer", "futsal",
-    # Basketball & niche sports footwear/equipment excluded per user preference
-    "basketball", "mostro",
+    # Basketball, Yeezy & niche sports footwear/equipment excluded per user preference
+    "basketball", "mostro", "yeezy", "yzy", "qntm", "foam runner", "foam rnnr", "knit runner", "knit rnr", "bsktbl",
     "tennis", "barricade", "courtjam", "avacourt", "ubersonic", "defiant speed", "vapor pro", "vapor lite",
     "gp challenge", "court ff", "gel-resolution", "solution speed", "gel-dedicate", "wave exceed", "wave enforce",
     "soccer", "turf", "mahomes", "copa mundial", "copa pure", "predator", "mercurial", "tiempo",
     "phantom gx", "phantom luna", "ultra ultimate", "future ultimate", "king ultimate",
     "dropset", "metcon", "romaleos", "savaleos", "adipower", "powerlift", "taekwondo",
     "wrestling", "boxing", "track shoe", "track shoes", "rival sprint", "rival distance", "rival multi", "volleyball",
+    "pickleball", "matcontrol", "matflex", "snapdown", "aggressor", "dan gable", "jb elite", "gel-renma",
+    "upcourt", "gel-rocket", "gel-tactic", "netburner", "sky elite", "softball", "baseball",
+    "wave lightning", "wave momentum", "wave luminous", "wave dimension", "cyclone speed", "suede mayu",
     # Cardholders & tiny low-resale accessories
     "cardholder", "cardholders", "card holder", "card holders", "card case", "card cases",
     "key fob", "keychain", "key chain", "keyring", "key ring", "coin purse", "coin pouch",
@@ -782,17 +785,25 @@ def price_to_usd(price_str: str | None) -> float | None:
 
 CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
     # (name, regex, sweet_max_usd, super_deal_max_usd, steal_usd)
-    # Bags & backpacks separated from tiny accessories so Coach / MK / Guess / TNF bags aren't killed by a $15 cap!
+    # Realistic UA resale buy caps (after $8.19/kg air shipping): real steals only, no $50+ Levi's or $90+ regular sneakers!
+    (
+        "wallets",
+        re.compile(
+            r"\b(?:wallets?|wristlets?|clutches?)\b",
+            re.I,
+        ),
+        25.0, 32.0, 16.0,
+    ),
     (
         "bags",
         re.compile(
             r"\b(?:handbags?|tote\s*bags?|totes?|crossbody|cross\s*body|shoulder\s*bags?|satchels?|backpacks?"
             r"|duffel\s*bags?|duffle\s*bags?|sling\s*bags?|belt\s*bags?|waistpacks?|fanny\s*packs?|messenger\s*bags?"
-            r"|bucket\s*bags?|hobo\s*bags?|clutches?|wristlets?|wallets?|purses?|pouches?"
+            r"|bucket\s*bags?|hobo\s*bags?|purses?|pouches?"
             r"|gym\s*bags?|rucksacks?|borealis|jester|kanken|tabby|nolita|rowan|klare|mercer|jet\s*set|hustle\s*\d)\b",
             re.I,
         ),
-        78.0, 148.0, 35.0,
+        58.0, 85.0, 32.0,
     ),
     (
         "outerwear",
@@ -802,14 +813,14 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
             r"|trucker|sherpa|down\s+hood|nuptse|mcmurdo|detroit|active\s+jac|chore\s+coat|rain\s+jacket|trench)\b",
             re.I,
         ),
-        78.0, 152.0, 38.0,
+        55.0, 92.0, 32.0,
     ),
     (
         "footwear",
         re.compile(
             r"\b(?:shoes?|sneakers?|trainers?|boots?|slides?|sandals?|clogs?|runners?|footwear"
             r"|air\s*max|air\s*force|af1|dunk|p-?6000|vomero|pegasus|shox|cortez|jordan\s*\d+|janoski|killshot|blazer|field\s*general|acg"
-            r"|ultraboost|ultra\s*boost|samba|gazelle|spezial|campus\s*00s?|sl\s*72|superstar|stan\s*smith|forum|tobacco|yeezy|response\s*cl|terrex|adizero"
+            r"|ultraboost|ultra\s*boost|samba|gazelle|spezial|campus\s*00s?|sl\s*72|superstar|stan\s*smith|forum|tobacco|response\s*cl|terrex|adizero"
             r"|speedcat|palermo|suede\s*(?:xl|classic)|hovr"
             r"|gel-[a-z0-9]+|kayano|gt-?2160|ex89|japan\s*s|skyhand|nimbus|cumulus|novablast|superblast|metaspeed"
             r"|530|550|574|580|610|327|740|480|373|9060|990\w*|991|992|993|2002r|1906\w*|t500|rc42|wrpd|1080|fresh\s*foam|fuelcell|hierro"
@@ -819,17 +830,7 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
             r"|tasman|tazz|ultra\s*mini|classic\s*mini|lowmel|neumel|6-?inch|chuck\s*70|run\s*star|crocs|birkenstock|boston)\b",
             re.I,
         ),
-        72.0, 138.0, 36.0,
-    ),
-    (
-        "hoodie_pants",
-        re.compile(
-            r"\b(?:hoodies?|hoody|fleece|sweatshirts?|pullovers?|crewnecks?|joggers?|pants?|jeans?|denim"
-            r"|sweatpants?|tracksuits?|track\s*pants?|sweaters?|knits?|cardigans?|chinos|cargo"
-            r"|501|502|505|510|511|512|514|541|550|555|559|568|578|ribcage|wedgie)\b",
-            re.I,
-        ),
-        38.0, 68.0, 20.0,
+        62.0, 88.0, 36.0,
     ),
     (
         "caps_hats",
@@ -838,17 +839,34 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
             r"|trucker\s+hats?|snapbacks?|beanies?|knit\s+hats?|hats?|caps?(?!\s*(?:sleeve|toe)))(?!\w)",
             re.I,
         ),
-        18.0, 24.0, 11.0,
+        14.0, 18.0, 9.0,
     ),
     (
         "minor_accessories",
         re.compile(r"\b(?:socks?|quarter\s*(?:socks?|pack)|no-?show|crew\s+socks?|ankle\s+socks?|belts?|gloves?|scarf|scarves|\d-?pack\s+(?:quarter|crew|ankle|no-?show))\b", re.I),
-        14.0, 18.0, 9.0,
+        10.0, 13.0, 7.0,
     ),
     (
         "tops_shorts",
-        re.compile(r"\b(?:tees?|t-?shirts?|shirts?|polos?|shorts?)\b", re.I),
-        18.0, 45.0, 10.0,
+        re.compile(r"\b(?:tees?|t-?shirts?|shirts?|polos?|shorts?|jorts?)\b", re.I),
+        16.0, 24.0, 10.0,
+    ),
+    (
+        "jeans",
+        re.compile(
+            r"\b(?:jeans?|denim|501|502|505|510|511|512|514|541|550|555|559|568|578|ribcage|wedgie|baggy\s+dad)\b",
+            re.I,
+        ),
+        25.0, 32.0, 18.0,
+    ),
+    (
+        "hoodie_pants",
+        re.compile(
+            r"\b(?:hoodies?|hoody|fleece|sweatshirts?|pullovers?|crewnecks?|joggers?|pants?"
+            r"|sweatpants?|tracksuits?|track\s*pants?|sweaters?|knits?|cardigans?|chinos|cargo)\b",
+            re.I,
+        ),
+        28.0, 38.0, 18.0,
     ),
 ]
 
@@ -1071,7 +1089,7 @@ HYPE_MODEL_RE = re.compile(
     # New Balance (Lifestyle & Gore-Tex/Cordura Trail ONLY — pure running excluded!)
     r"|9060|2002r|1906\w*|990\w*|991|992|993|530|550|574|580|610|327|740|480|t500|rc42|wrpd|made\s+in\s+(?:usa|uk)"
     # Adidas Originals & Terrex Trail-Lifestyle
-    r"|samba|gazelle|spezial|campus\s*00s?|campus|sl\s*72|sl72|superstar|stan\s*smith|forum\w*|tobacco|rivalry\s*low|ozweego|adimatic|ultraboost\s*1\.0|yeezy|response\s*cl"
+    r"|samba|gazelle|spezial|campus\s*00s?|campus|sl\s*72|sl72|superstar|stan\s*smith|forum\w*|tobacco|rivalry\s*low|ozweego|adimatic|ultraboost\s*1\.0|response\s*cl"
     r"|bad\s*bunny|fear\s*of\s*god\s+essentials|wales\s*bonner|terrex"
     # Under Armour top lifestyle/training apparel & bags
     r"|project\s*rock|heatgear|coldgear|armour\s*fleece|rival\s*fleece|unstoppable|hustle\s*\d"
@@ -1101,7 +1119,7 @@ HYPE_MODEL_RE = re.compile(
 )
 
 ADIDAS_ORIGINALS_RE = re.compile(
-    r"\b(?:originals?|samba|gazelle|spezial|campus|sl\s*72|superstar|stan\s*smith|forum\w*|tobacco|rivalry\s*low|ozweego|adimatic|ultraboost\s*1\.0|yeezy|response\s*cl|bad\s*bunny|wales\s*bonner|terrex)\b",
+    r"\b(?:originals?|samba|gazelle|spezial|campus|sl\s*72|superstar|stan\s*smith|forum\w*|tobacco|rivalry\s*low|ozweego|adimatic|ultraboost\s*1\.0|response\s*cl|bad\s*bunny|wales\s*bonner|terrex)\b",
     re.IGNORECASE,
 )
 
@@ -1109,6 +1127,30 @@ PUMA_HYPE_RE = re.compile(
     r"\b(?:speedcat|palermo(?!\s+elevata)|suede(?:\s+(?:xl|classic))?|rs-?x|salehe|fenty|scuderia\s*ferrari|porsche|bmw)\b",
     re.IGNORECASE,
 )
+
+ASICS_LIFESTYLE_RE = re.compile(
+    r"\b(?:kayano\s*(?:14|5|20)|gel-?nyc|gel-?1130|gt-?2160|gel-?quantum|gel-?terrain|gel-?sonoma|gel-?lyte|gel-?kahana|ex89|japan\s*s|skyhand|ub\d)\b",
+    re.IGNORECASE,
+)
+
+MIZUNO_LIFESTYLE_RE = re.compile(
+    r"\b(?:wave\s*prophecy|wave\s*mujin|wave\s*rider\s*(?:beta|10)|sky\s*medal|contender|mxr)\b",
+    re.IGNORECASE,
+)
+
+# High-MSRP ($160+) icons allowed in the $62-$88 footwear tier at >=50% off
+PREMIUM_HIGH_MSRP_FOOTWEAR_RE = re.compile(
+    r"\b(?:990\w*|991|992|993|9060|2002r|1906\w*|made\s+in\s+(?:usa|uk)"
+    r"|xt-?6|xt-?4|acs\s*pro|mafate|tor\s*ultra|kaha|anacapa|cloudtilt|cloudhorizon|cloudrock"
+    r"|kayano\s*14|gel-?nyc|wave\s*prophecy|wave\s*mujin|tasman|tazz|ultra\s*mini|lowmel|6-?inch"
+    r"|air\s*max\s*95|vomero\s*(?:5|roam)|jordan\s*(?:1|3|4|11)\b|air\s*jordan\s*(?:1|3|4|11)\b)\b",
+    re.IGNORECASE,
+)
+
+PREMIUM_APPAREL_BRANDS: set[str] = {
+    "Polo Ralph Lauren", "Lacoste", "Hugo Boss", "Armani Exchange", "Emporio Armani",
+    "The North Face", "Patagonia", "Arc'teryx", "Carhartt", "Fear of God", "Stussy",
+}
 
 OUTLET_TRASH_RE = re.compile(
     r"\b(?:"
@@ -1187,7 +1229,7 @@ def analyze_resale_sizes(
     title_low = f"{title or ''} {url or ''}"
     is_women = bool(WOMEN_HINT_RE.search(title_low)) and not bool(MEN_HINT_RE.search(title_low))
 
-    if category in ("bags", "caps_hats", "minor_accessories"):
+    if category in ("bags", "wallets", "caps_hats", "minor_accessories"):
         return {
             "has_sizes": bool(norm_sizes),
             "good_count": max(1, len(norm_sizes)),
@@ -1345,6 +1387,8 @@ def estimate_item_weight_kg(category: str, title: str = "") -> float:
         if any(k in t_low for k in ("polo", "oxford", "button", "flannel", "jersey", "shorts")):
             return 0.32
         return 0.25
+    if category == "jeans":
+        return 0.65
     if category == "hoodie_pants":
         if any(k in t_low for k in ("shorts", "crop", "bralette", "tank")):
             return 0.30
@@ -1357,6 +1401,8 @@ def estimate_item_weight_kg(category: str, title: str = "") -> float:
         if any(k in t_low for k in ("puffer", "down", "parka", "nuptse", "mcmurdo", "winter", "coat")):
             return 1.20
         return 0.90
+    if category == "wallets":
+        return 0.25
     if category == "bags":
         if any(k in t_low for k in ("wallet", "cardholder", "card holder", "wristlet", "clutch", "pouch", "belt bag", "fanny", "waistpack")):
             return 0.25
@@ -1425,7 +1471,7 @@ REALISTIC_MAX_FOOTWEAR_MSRP: dict[str, float] = {
 }
 
 GENERIC_SLIDE_SANDAL_RE = re.compile(r"\b(?:slides?|sandals?|flip[\s-]?flops?)\b", re.IGNORECASE)
-HYPE_SLIDE_RE = re.compile(r"\b(?:yeezy|adilette\s*22|calm|recovery|ora|hopara)\b", re.IGNORECASE)
+HYPE_SLIDE_RE = re.compile(r"\b(?:adilette\s*22|calm|recovery|ora|hopara)\b", re.IGNORECASE)
 
 
 def evaluate_resale_deal(
@@ -1531,7 +1577,7 @@ def evaluate_resale_deal(
         return _reject("dead_size_only")
 
     # 4. Lookup category price rules
-    sweet_max, super_max, steal_usd = 65.0, 130.0, 25.0
+    sweet_max, super_max, steal_usd = 25.0, 35.0, 14.0
     for c_name, _pat, s_max, sup_max, st_usd in CATEGORY_PRICE_RULES:
         if c_name == cat:
             sweet_max, super_max, steal_usd = s_max, sup_max, st_usd
@@ -1545,17 +1591,23 @@ def evaluate_resale_deal(
     if RESALE_STRICT_MODE and is_trash:
         return _reject("outlet_trash")
 
-    # Strict footwear quality gates in personal resale mode
+    # Strict footwear & brand-category quality gates in personal resale mode
     if RESALE_STRICT_MODE and cat == "footwear":
         if b_canon == "Puma" and not (PUMA_HYPE_RE.search(title or "") or is_gore_cordura):
             return _reject("puma_non_hype_footwear")
         if b_canon == "Adidas" and not (ADIDAS_ORIGINALS_RE.search(title or "") or is_hype or is_gore_cordura):
             return _reject("adidas_non_originals_footwear")
-        if b_canon == "Crocs" and eff_buy_usd > 45.0 and not re.search(r"\b(?:pollex|salehe|mega\s*crush)\b", title or "", re.I):
+        if b_canon == "Asics" and not (ASICS_LIFESTYLE_RE.search(title or "") or is_gore_cordura):
+            return _reject("asics_non_lifestyle_footwear")
+        if b_canon == "Mizuno" and not (MIZUNO_LIFESTYLE_RE.search(title or "") or is_gore_cordura):
+            return _reject("mizuno_non_lifestyle_footwear")
+        if b_canon == "Crocs" and eff_buy_usd > 42.0 and not re.search(r"\b(?:pollex|salehe|mega\s*crush)\b", title or "", re.I):
             return _reject("crocs_overpriced")
         if GENERIC_SLIDE_SANDAL_RE.search(title or ""):
             if b_canon not in ("Crocs", "Birkenstock", "UGG") and not HYPE_SLIDE_RE.search(title or ""):
                 return _reject("generic_slide_sandal")
+    if RESALE_STRICT_MODE and cat in ("bags", "wallets") and b_canon == "Crocs":
+        return _reject("crocs_non_footwear")
 
     # Explicit discount below threshold is rejected (unless ultra-steal price like $2–$10 brand tee or $15–$26 sneakers without MSRP)
     if eff_disc is not None and eff_disc < MIN_DISCOUNT_PCT:
@@ -1564,17 +1616,17 @@ def evaluate_resale_deal(
     if eff_disc is None and not is_steal and eff_buy_usd > MAX_PRICE_NO_DISCOUNT_USD:
         return _reject("no_discount_too_pricey")
 
-    # Branded caps/hats (Hugo Boss, Lacoste, Armani, CK, Nike, NB, UA, Polo...) — easy one-size UA flip at <=$24 w/ >=45% off or <=$11 steal
+    # Branded caps/hats (Hugo Boss, Lacoste, Armani, CK, Nike, NB, UA, Polo...) — easy one-size UA flip at <=$18 w/ >=45% off or <=$9 steal
     if cat == "caps_hats":
         if b_canon not in BRANDED_CAP_BRANDS:
             return _reject("cap_non_priority_brand")
-        if (eff_disc is None or eff_disc < 45) and eff_buy_usd > 11.0:
+        if (eff_disc is None or eff_disc < 45) and eff_buy_usd > 9.0:
             return _reject("cap_low_discount")
 
-    # Minor accessories (socks/belts/gloves) require >=55% off OR ultra-steal <= $10 on priority brand
+    # Minor accessories (socks/belts/gloves) require >=55% off OR ultra-steal <= $7 on priority brand
     if cat == "minor_accessories":
         if (eff_disc is None or eff_disc < MIN_ACCESSORY_DISCOUNT_PCT) and not (
-            eff_buy_usd <= 10.0 and (b_canon in SUPER_CORE_UA_BRANDS or b_canon in TIER1_RESALE_BRANDS)
+            eff_buy_usd <= 7.0 and (b_canon in SUPER_CORE_UA_BRANDS or b_canon in TIER1_RESALE_BRANDS)
         ):
             return _reject("minor_accessory_low_discount")
 
@@ -1582,14 +1634,33 @@ def evaluate_resale_deal(
     if eff_buy_usd > super_max:
         return _reject("over_category_super_cap")
 
-    # Above sweet_max or expensive gate ($85+): ONLY super-discounts (>=55%) OR hype/GTX models (>=40%) OR Tier-1 bags (>=45%)
+    # Above sweet_max or expensive gate ($62+): strict category-aware super-deal gates (no $50 Levi's or $80 -40% sneakers!)
     if eff_buy_usd > RESALE_EXPENSIVE_GATE_USD or eff_buy_usd > sweet_max:
-        super_ok = (
-            (eff_disc is not None and eff_disc >= 55)
-            or ((is_hype or is_gore_cordura) and (eff_disc is None or eff_disc >= 40))
-            or (cat == "bags" and b_canon in TIER1_BAG_BRANDS and (eff_disc is not None and eff_disc >= 45))
-            or (bool(size_info.get("big_sizes")) and (is_hype or is_gore_cordura) and (eff_disc is None or eff_disc >= 38))
-        )
+        d_req = eff_disc or 0
+        if cat == "jeans":
+            is_prem_jeans = b_canon in PREMIUM_APPAREL_BRANDS or bool(re.search(r"\b(?:selvedge|made\s*&\s*crafted|vintage\s+clothing)\b", title or "", re.I))
+            super_ok = (d_req >= 65) or (is_prem_jeans and d_req >= 55)
+        elif cat == "tops_shorts":
+            is_polo_shirt = bool(re.search(r"\b(?:polo|oxford|button[\s-]?down|flannel)\b", title or "", re.I))
+            super_ok = is_polo_shirt and (b_canon in PREMIUM_APPAREL_BRANDS or b_canon in ("Tommy Hilfiger", "Calvin Klein")) and d_req >= 60
+        elif cat == "hoodie_pants":
+            super_ok = (d_req >= 60) and (is_hype or b_canon in PREMIUM_APPAREL_BRANDS)
+        elif cat == "wallets":
+            super_ok = (b_canon in TIER1_BAG_BRANDS) and (d_req >= 60)
+        elif cat == "bags":
+            super_ok = (b_canon in TIER1_BAG_BRANDS) and (d_req >= 60)
+        elif cat == "outerwear":
+            is_prem_outer = is_gore_cordura or bool(re.search(r"\b(?:nuptse|mcmurdo|down\s+sweater|nano\s+puff|puffer|parka)\b", title or "", re.I))
+            super_ok = (d_req >= 60) or (is_prem_outer and d_req >= 55)
+        elif cat == "footwear":
+            is_prem_shoe = is_gore_cordura or bool(PREMIUM_HIGH_MSRP_FOOTWEAR_RE.search(title or ""))
+            super_ok = (
+                (d_req >= 55 and (is_hype or is_gore_cordura))
+                or (d_req >= 50 and is_prem_shoe)
+                or (bool(size_info.get("big_sizes")) and (is_hype or is_gore_cordura) and d_req >= 50)
+            )
+        else:
+            super_ok = d_req >= 65
         if not super_ok:
             return _reject("expensive_not_super_deal")
 
@@ -1606,7 +1677,7 @@ def evaluate_resale_deal(
         # Puma deprioritized in UA: allow only hype models (Speedcat/Palermo/Suede/Fenty) or GTX trail or ultra-steal apparel >=60% off
         if PUMA_HYPE_RE.search(title or "") or is_gore_cordura:
             score += 14
-        elif cat in ("hoodie_pants", "outerwear", "tops_shorts") and is_steal and (eff_disc or 0) >= 60:
+        elif cat in ("hoodie_pants", "outerwear", "tops_shorts", "jeans") and is_steal and (eff_disc or 0) >= 60:
             score += 10
         else:
             score += 0
@@ -1636,7 +1707,7 @@ def evaluate_resale_deal(
     elif d_val >= 35:
         score += 3
 
-    # ROI / Low-entry-cost bonus (user loves low investment + high % profit, e.g. $2-$10 tees, $15-$35 shoes/bags!)
+    # ROI / Low-entry-cost bonus (user loves low investment + high % profit, e.g. $2-$10 tees, $15-$25 jeans, $25-$45 shoes/bags!)
     if is_steal:
         score += 20
     elif eff_buy_usd <= sweet_max:
@@ -1653,14 +1724,14 @@ def evaluate_resale_deal(
     size_bonus = 0
     if cat == "bags":
         score += 12
-    elif cat == "caps_hats":
+    elif cat in ("wallets", "caps_hats"):
         score += 10
     elif size_info.get("has_user_us13"):
         size_bonus += 14
     elif size_info.get("big_sizes"):
         size_bonus += 10
 
-    if cat not in ("bags", "caps_hats"):
+    if cat not in ("bags", "wallets", "caps_hats"):
         gc = int(size_info.get("good_count") or 0)
         if gc >= 4:
             size_bonus += 10
@@ -1691,6 +1762,8 @@ def evaluate_resale_deal(
         badges.append(f"👟 BIG SIZE (US {', '.join(size_info['big_sizes'][:3])})")
     if cat == "bags":
         badges.append("👜 СУМКА/РЮКЗАК (БЕЗ РАЗМЕРОВ)")
+    elif cat == "wallets":
+        badges.append("👛 КОШЕЛЁК (БЕЗ РАЗМЕРОВ)")
     elif cat == "caps_hats":
         badges.append("🧢 КЕПКА/ШАПКА (ONE SIZE)")
 
@@ -6742,7 +6815,7 @@ async def scan_shopify_stores_sale(
                         sz_info = analyze_resale_sizes(sizes, title=title_with_color, category=cat)
                         if sz_info.get("dead_size_only"):
                             continue
-                        if len(avail_vars) < 2 and id_prefix != "relaygoods" and cat not in ("bags", "caps_hats") and not sz_info.get("no_size_risk"):
+                        if len(avail_vars) < 2 and id_prefix != "relaygoods" and cat not in ("bags", "wallets", "caps_hats") and not sz_info.get("no_size_risk"):
                             if not (sz_info.get("big_sizes") or best_disc >= 55):
                                 continue
 

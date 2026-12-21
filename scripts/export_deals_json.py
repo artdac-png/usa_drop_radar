@@ -59,7 +59,9 @@ JUNK_TITLE_RE = re.compile(
     r"|mb\.?\s*0[1-5]|lamelo|all-?pro\s*nitro|scoot\s*(?:zero|henderson)|stewie\s*[1-4]|curry\s*(?:\d+|flow|splash)|two\s*wxy|kawhi\s*[1-4]"
     # Niche sport & pure running / outlet weirdos
     r"|tennis|barricade|courtjam|avacourt|ubersonic|soccer|turf|mahomes|dropset|metcon|romaleos|taekwondo|track\s+shoes?|rival\s+sprint|volleyball"
+    r"|pickleball|matcontrol|matflex|snapdown|aggressor|dan\s+gable|jb\s+elite|gel-?renma|upcourt|gel-?rocket|gel-?tactic|netburner|sky\s+elite|softball|baseball|sweep\s*\d|wave\s+lightning|wave\s+momentum|suede\s+mayu"
     r"|ultra\s*boost\s*(?:light|5x?|2[123])|alphaboost|pureboost|puma\s+transport|transport\s+running"
+    r"|yeezy|yzy|qntm|foam\s*r(?:unner|nnr)|knit\s*r(?:unner|nr)|bsktbl"
     r"|mostro|rocket\s+league|cunning|palermo\s+elevata|adifom|superskate|zx\s*750|italia\s*70s|bw\s*army"
     # Cardholders & tiny junk accessories
     r"|card\s*holders?|cardholders?|card\s*cases?|key\s*fobs?|keychains?|key\s*chains?|coin\s*(?:purse|pouch)|lanyards?"
@@ -204,16 +206,32 @@ def is_non_us(title: str, url: str, brand: str = "", price=None, orig_price=None
         return True
     if brand_low == "jordan" and re.search(r"\b(?:becca|hipster|bikini|swim|bottom|bra)\b", title, re.IGNORECASE):
         return True
+    if brand_low == "crocs" and re.search(r"\b(?:tote|bag|backpack)\b", title, re.IGNORECASE):
+        return True
     if ("zappos.com" in host or "6pm.com" in host) and brand_low in ZAPPOS_DRESS_BRANDS:
         if not NON_DRESS_HINT_RE.search(f"{title} {slug_text}"):
             return True
-    # Guard against inflated 3P marketplace MSRPs on ShopSimon (e.g. $137/$311 On Cloudnova, $85/$173 Crocs)
+    # Guard against inflated 3P marketplace MSRPs & overpriced non-steals (e.g. $50+ Levi's jeans, $40+ wallets, $90+ regular shoes/bags)
     p_val = _parse_usd_float(price)
     o_val = _parse_usd_float(orig_price)
-    if brand_low == "crocs" and p_val and p_val > 45.0 and not re.search(r"\b(?:pollex|salehe|mega\s*crush)\b", title, re.I):
-        return True
-    if brand_low == "on running" and p_val and o_val and o_val > 235.0 and p_val > 125.0:
-        return True
+    if p_val:
+        t_low = title.lower()
+        if brand_low == "crocs" and p_val > 42.0 and not re.search(r"\b(?:pollex|salehe|mega\s*crush)\b", t_low):
+            return True
+        if brand_low == "on running" and o_val and o_val > 235.0 and p_val > 125.0:
+            return True
+        if re.search(r"\b(?:wallets?|wristlets?|clutches?)\b", t_low) and p_val > 32.0:
+            return True
+        if re.search(r"\b(?:handbags?|tote\s*bags?|totes?|crossbody|shoulder\s*bags?|satchels?|backpacks?|purses?|nolita|tabby|rowan|klare|mercer|jet\s*set)\b", t_low) and p_val > 85.0:
+            return True
+        if re.search(r"\b(?:tees?|t-?shirts?|polos?|shorts?|jorts?)\b", t_low) and p_val > 24.0:
+            return True
+        if re.search(r"\b(?:jeans?|denim)\b", t_low) and not re.search(r"\b(?:jacket|coat|trucker|sherpa|shorts?|jorts?)\b", t_low) and p_val > 32.0:
+            return True
+        if re.search(r"\b(?:hoodies?|sweatshirts?|crewnecks?|joggers?|sweatpants?|track\s*pants?|pants?)\b", t_low) and p_val > 38.0:
+            return True
+        if re.search(r"\b(?:shoes?|sneakers?|trainers?|boots?|clogs?|runners?|footwear|air\s*force|air\s*max|dunk|shox|samba|campus|forum|superstar|stan\s*smith|mafate|cloudhorizon)\b", t_low) and p_val > 88.0:
+            return True
     return False
 
 
