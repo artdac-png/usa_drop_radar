@@ -883,7 +883,7 @@ def is_already_posted(deal_id: str, title: str, brand: str, url: str, new_price:
         norm_u = bot_main.normalize_url_for_dedup(url)
         for row in recent:
             same_u = bool(norm_u and row.get("url") and bot_main.normalize_url_for_dedup(row["url"]) == norm_u)
-            same_t = bool(row.get("title") and bot_main.is_similar_product(title, row["title"]))
+            same_t = bool(row.get("title") and bot_main.is_similar_product(title, row["title"], url_a=url, url_b=row.get("url") or ""))
             if same_u or same_t:
                 prev_price = bot_main.format_db_price(row.get("price"))
                 if bot_main.is_price_drop(prev_price, new_price):
