@@ -830,7 +830,7 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
             r"|tasman|tazz|ultra\s*mini|classic\s*mini|lowmel|neumel|6-?inch|chuck\s*70|run\s*star|crocs|birkenstock|boston)\b",
             re.I,
         ),
-        62.0, 88.0, 36.0,
+        62.0, 100.0, 36.0,
     ),
     (
         "caps_hats",
