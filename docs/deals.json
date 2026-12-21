@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-21T08:55:23.369024+00:00",
+  "updated_at": "2026-12-21T15:39:41.897475+00:00",
   "count": 90,
   "promos": [
-    {
-      "brand": "Lacoste",
-      "code": "APP15",
-      "pct": 15,
-      "expires_at": "2026-12-21T21:58:07.506859+00:00"
-    },
     {
       "brand": "Gap",
       "code": "GIVE",
       "pct": 10,
-      "expires_at": "2026-12-21T20:16:47.264412+00:00"
+      "expires_at": "2026-12-22T15:36:48.523853+00:00"
     },
     {
       "brand": "Puma",
       "code": "JOLLY",
       "pct": 30,
-      "expires_at": "2026-12-21T20:15:52.390062+00:00"
+      "expires_at": "2026-12-22T15:36:43.660341+00:00"
+    },
+    {
+      "brand": "Lacoste",
+      "code": "APP15",
+      "pct": 15,
+      "expires_at": "2026-12-21T21:58:07.506859+00:00"
     },
     {
       "brand": "Under Armour",
@@ -34,6 +34,215 @@
     }
   ],
   "deals": [
+    {
+      "id": 6087,
+      "title": "Coach Rexy 10th Birthday Pool Slide With Sticker Print",
+      "brand": "Coach",
+      "url": "https://www.coach.com/products/rexy-10th-birthday-pool-slide-with-sticker-print/CEG78-BLC.html?frp=CEG78+BLC++12++D",
+      "discount_pct": 70,
+      "image_url": "https://coach.scene7.com/is/image/Coach/ceg78_blc_a0?$desktopProductTile$",
+      "price": "$34.50",
+      "orig_price": "$115",
+      "created_at": "2026-12-21T15:39:34.439701+00:00"
+    },
+    {
+      "id": 6086,
+      "title": "Calvin Klein Allover Monogram Key Fob and Card Case",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/sale/women/accessories/allover-monogram-key-fob-and-card-case/4F1101G-2XB.html?journey=Tier_0000010",
+      "discount_pct": 65,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F1101G_2XB_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$27.65",
+      "orig_price": "$79.00",
+      "created_at": "2026-12-21T15:39:28.051455+00:00"
+    },
+    {
+      "id": 6085,
+      "title": "Calvin Klein Sculpted Monogram Shoulder Bag",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/bags/sculpted-monogram-shoulder-bag/4F3908G-3JH.html?journey=Tier_0000036",
+      "discount_pct": 50,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3908G_3JH_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$54.50",
+      "orig_price": "$109.00",
+      "created_at": "2026-12-21T15:39:22.427219+00:00"
+    },
+    {
+      "id": 6084,
+      "title": "Calvin Klein Monogram Jacquard Long Zip Wallet",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/wallets/monogram-jacquard-long-zip-wallet/4F1268G-YUU.html?journey=Tier_0000036",
+      "discount_pct": 50,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F1268G_YUU_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$39.50",
+      "orig_price": "$79.00",
+      "created_at": "2026-12-21T15:39:17.614444+00:00"
+    },
+    {
+      "id": 6083,
+      "title": "Calvin Klein Monogram Jacquard Shoulder Bag",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/bags/monogram-jacquard-shoulder-bag/4F3770G-YUU.html?journey=new-to-sale",
+      "discount_pct": 50,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3770G_YUU_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$59.50",
+      "orig_price": "$119.00",
+      "created_at": "2026-12-21T15:39:11.469834+00:00"
+    },
+    {
+      "id": 6082,
+      "title": "Calvin Klein Allover Emblem Logo Small Tote Bag with Pouch",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/bags/allover-emblem-logo-small-tote-bag-with-pouch/4F3267G-2XB.html?journey=Tier_0000010",
+      "discount_pct": 60,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3267G_2XB_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$55.60",
+      "orig_price": "$139.00",
+      "created_at": "2026-12-21T15:39:05.501566+00:00"
+    },
+    {
+      "id": 6081,
+      "title": "adidas Ultraboost Ultra Boost 5 Gtx Running Shoe Womens Size 10 M Sneakers Athle",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407448117805",
+      "discount_pct": 50,
+      "image_url": "https://i.ebayimg.com/images/g/v4kAAeSwHetrKTuu/s-l1600.jpg",
+      "price": "$99.95",
+      "orig_price": "$200.00",
+      "created_at": "2026-12-21T14:56:33.076009+00:00"
+    },
+    {
+      "id": 6080,
+      "title": "adidas Tobacco Gruen Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/tobacco-gruen-lace-up-sneakers-gx6940",
+      "discount_pct": 68,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/GX6940_1l.jpg?v=1796334965",
+      "price": "$34.95",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-21T13:43:55.662449+00:00"
+    },
+    {
+      "id": 6079,
+      "title": "Puma Cloudspun High Waist Wide Leg Pants Womens Size L Casual Athletic Bottoms",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407410829393",
+      "discount_pct": 72,
+      "image_url": "https://i.ebayimg.com/images/g/g-YAAeSwrZ5rEsh0/s-l1600.jpg",
+      "price": "$19.95",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-21T12:57:47.428002+00:00"
+    },
+    {
+      "id": 6078,
+      "title": "Puma Speedcat Lace Up Mens Size 3 M Sneakers Casual Shoes 417302-03",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407438692814",
+      "discount_pct": 63,
+      "image_url": "https://i.ebayimg.com/images/g/WQwAAeSwES9rI0-2/s-l1600.jpg",
+      "price": "$29.95",
+      "orig_price": "$80.00",
+      "created_at": "2026-12-21T12:57:41.109124+00:00"
+    },
+    {
+      "id": 6076,
+      "title": "Levi's 578™ Baggy Corduroy Men's Jeans",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/men/jeans/loose/578TM-baggy-corduroy-mens-jeans/p/A47500156",
+      "discount_pct": 40,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MB_A4750-0156_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$65.98",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-21T12:01:50.726131+00:00"
+    },
+    {
+      "id": 6073,
+      "title": "adidas Superskate Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/superskate-high-top-sneakers-jp8607",
+      "discount_pct": 65,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JP8607_1l.jpg?v=1796498055",
+      "price": "$34.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-21T10:40:10.076784+00:00"
+    },
+    {
+      "id": 6072,
+      "title": "adidas Taekwondo Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/taekwondo-lace-up-sneakers-js4526",
+      "discount_pct": 45,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JS4526_1l.jpg?v=1796433983",
+      "price": "$54.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-21T10:40:04.426139+00:00"
+    },
+    {
+      "id": 6071,
+      "title": "adidas Dropset 3 Training Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/dropset-3-training-shoes-id8628",
+      "discount_pct": 54,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/ID8628_1l.jpg?v=1796482857",
+      "price": "$59.95",
+      "orig_price": "$130.00",
+      "created_at": "2026-12-21T10:39:59.030294+00:00"
+    },
+    {
+      "id": 6070,
+      "title": "adidas Trae Young 2.0 Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/trae-2-basketball-shoes-h06483",
+      "discount_pct": 71,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/H06483_1l.jpg?v=1796337404",
+      "price": "$39.95",
+      "orig_price": "$140.00",
+      "created_at": "2026-12-21T09:54:07.794751+00:00"
+    },
+    {
+      "id": 6069,
+      "title": "Nike Mens Air Reflective T-Shirt (black/gold)",
+      "brand": "Nike",
+      "url": "https://shop.simon.com/products/nike-mens-air-reflective-t-shirt-2",
+      "discount_pct": 70,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/bbb54432dd3d43bf84a57d292c4be989.png?v=1793365118",
+      "price": "$10.50",
+      "orig_price": "$35.00",
+      "created_at": "2026-12-21T09:54:02.553746+00:00"
+    },
+    {
+      "id": 6068,
+      "title": "Puma Mostro Ecstasy Slip On Womens Purple Sneakers Casual Shoes 40099305",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407445011084",
+      "discount_pct": 69,
+      "image_url": "https://i.ebayimg.com/images/g/0BoAAeSwbX5rJ0cF/s-l1600.jpg",
+      "price": "$39.95",
+      "orig_price": "$130.00",
+      "created_at": "2026-12-21T09:53:56.365086+00:00"
+    },
+    {
+      "id": 6067,
+      "title": "adidas Barricade 13 Tennis Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/barricade-13-tennis-shoes-ih2963",
+      "discount_pct": 63,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/IH2963_1l.jpg?v=1796352377",
+      "price": "$59.95",
+      "orig_price": "$160.00",
+      "created_at": "2026-12-21T09:08:08.098222+00:00"
+    },
+    {
+      "id": 6066,
+      "title": "adidas Terrex Trailmaker 2.0 Mid GoreTex Hiking Womens Brown Sneakers Athletic",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307181537",
+      "discount_pct": 57,
+      "image_url": "https://i.ebayimg.com/images/g/brsAAeSwHERq~Lsi/s-l1600.jpg",
+      "price": "$59.95",
+      "orig_price": "$140.00",
+      "created_at": "2026-12-21T09:07:59.858359+00:00"
+    },
     {
       "id": 6065,
       "title": "adidas Jabbar Hi Mens Black Sneakers Casual Shoes IH3170-A",
@@ -99,94 +308,6 @@
       "price": "$39.95",
       "orig_price": "$120.00",
       "created_at": "2026-12-21T07:35:55.763256+00:00"
-    },
-    {
-      "id": 6059,
-      "title": "adidas ZX 750 Woven Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/zx-750-woven-lace-up-sneakers-if8420",
-      "discount_pct": 68,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/IF8420_1l.jpg?v=1796344183",
-      "price": "$34.95",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-21T07:35:51.862215+00:00"
-    },
-    {
-      "id": 6058,
-      "title": "Women's adidas Tricot 3-Stripes Track Pants (black / white)",
-      "brand": "Adidas",
-      "url": "https://shop.simon.com/products/womens-adidas-tricot-3-stripes-track-pants",
-      "discount_pct": 64,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/1e07c91ed0304d8f956647d3ec3b7892.jpg?v=1741100130",
-      "price": "$16.00",
-      "orig_price": "$45.00",
-      "created_at": "2026-12-21T07:35:47.430456+00:00"
-    },
-    {
-      "id": 6057,
-      "title": "adidas Forum2000 Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/forum2000-lace-up-sneakers-jp8711",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JP8711_1l.jpg?v=1796490053",
-      "price": "$54.95",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-21T07:35:42.92857+00:00"
-    },
-    {
-      "id": 6056,
-      "title": "adidas Italia 70s Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/italia-70s-shoes-sb1158-js1325",
-      "discount_pct": 41,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/SB1158-JS1325_1l.jpg?v=1797528951",
-      "price": "$64.95",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-21T06:49:52.014479+00:00"
-    },
-    {
-      "id": 6055,
-      "title": "adidas BW Army Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/bw-army-shoes-sb1158-hq9264",
-      "discount_pct": 42,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/SB1158-HQ9264_1l.jpg?v=1797621785",
-      "price": "$69.95",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-21T06:49:47.796766+00:00"
-    },
-    {
-      "id": 6054,
-      "title": "adidas Adi Dassler AdiFOM TRXN Sneaker",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/adifom-trxn-training-shoes-ig7920",
-      "discount_pct": 63,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/IG7920_1l.jpg?v=1796401009",
-      "price": "$44.95",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-21T06:49:44.014408+00:00"
-    },
-    {
-      "id": 6053,
-      "title": "adidas D.O.N. Issue 6 Basketball Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/sm-d-o-n-issue-6-basketball-shoes-jp5402",
-      "discount_pct": 63,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JP5402_1l.jpg?v=1796328767",
-      "price": "$44.95",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-21T06:49:40.139358+00:00"
-    },
-    {
-      "id": 6052,
-      "title": "adidas Mahomes 2 Impact Flx Turf Training Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/mahomes-2-impact-flx-baseball-shoes-ie6551",
-      "discount_pct": 69,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/IE6551_1l.jpg?v=1796284488",
-      "price": "$49.95",
-      "orig_price": "$160.00",
-      "created_at": "2026-12-21T06:49:35.153574+00:00"
     },
     {
       "id": 6043,
@@ -409,17 +530,6 @@
       "created_at": "2026-12-21T01:24:57.572529+00:00"
     },
     {
-      "id": 6006,
-      "title": "Puma Suede Xl Lace Up Mens Grey Sneakers Casual Shoes 39520522",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407303054983",
-      "discount_pct": 65,
-      "image_url": "https://i.ebayimg.com/images/g/vowAAeSwE41q9fOP/s-l1600.jpg",
-      "price": "$29.95",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-21T01:24:53.526659+00:00"
-    },
-    {
       "id": 6005,
       "title": "Calvin Klein Tie Neck Top (pink)",
       "brand": "Calvin Klein",
@@ -517,17 +627,6 @@
       "price": "$8.99",
       "orig_price": "$35.00",
       "created_at": "2026-12-21T01:24:04.788153+00:00"
-    },
-    {
-      "id": 5995,
-      "title": "Puma Voyage NITRO 2 GTX Trail Running Shoes",
-      "brand": "Puma",
-      "url": "https://www.shoebacca.com/products/voyage-nitro-2-gtx-trail-running-shoes-37694502",
-      "discount_pct": 79,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/37694502_1l.jpg?v=1792739305",
-      "price": "$44.95",
-      "orig_price": "$210.00",
-      "created_at": "2026-12-21T01:24:00.764041+00:00"
     },
     {
       "id": 5994,
@@ -662,39 +761,6 @@
       "created_at": "2026-12-21T00:36:54.783098+00:00"
     },
     {
-      "id": 5977,
-      "title": "Nike Mens Dunk Low (black/silver/red)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-mens-dunk-low-4",
-      "discount_pct": 38,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/e978cd3813594f1f828e0cf9b0992955_74b4967e-ef9c-41b3-8079-6d0dd8e0612d.png?v=1793365767",
-      "price": "$79.99",
-      "orig_price": "$130.00",
-      "created_at": "2026-12-21T00:36:45.428441+00:00"
-    },
-    {
-      "id": 5975,
-      "title": "Puma MB.03 LF Slide Sandals",
-      "brand": "Puma",
-      "url": "https://www.shoebacca.com/products/mb-03-slide-sandals-39422308",
-      "discount_pct": 70,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/39422308_1l.jpg?v=1792847342",
-      "price": "$14.95",
-      "orig_price": "$50.00",
-      "created_at": "2026-12-21T00:36:37.113072+00:00"
-    },
-    {
-      "id": 5974,
-      "title": "Calvin Klein Matte Satin Midi Skirt (white)",
-      "brand": "Calvin Klein",
-      "url": "https://shop.simon.com/products/calvin-klein-matte-satin-midi-skirt",
-      "discount_pct": 82,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/cb6c875373bd486a9b45cb9be8709d37.jpg?v=1784593805",
-      "price": "$19.99",
-      "orig_price": "$109.00",
-      "created_at": "2026-12-21T00:36:32.373701+00:00"
-    },
-    {
       "id": 5971,
       "title": "Levi's Baggy Dad Jorts",
       "brand": "Levi's",
@@ -704,17 +770,6 @@
       "price": "$29.98",
       "orig_price": "$75.00",
       "created_at": "2026-12-21T00:32:33.735569+00:00"
-    },
-    {
-      "id": 5970,
-      "title": "Calvin Klein Matte Satin Top (white)",
-      "brand": "Calvin Klein",
-      "url": "https://shop.simon.com/products/calvin-klein-matte-satin-top",
-      "discount_pct": 74,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/2a5edf49f10b4b42bbe885809d6da906.jpg?v=1784583280",
-      "price": "$22.99",
-      "orig_price": "$89.00",
-      "created_at": "2026-12-20T23:50:35.91884+00:00"
     },
     {
       "id": 5969,
@@ -926,28 +981,6 @@
       "created_at": "2026-12-20T21:59:14.640839+00:00"
     },
     {
-      "id": 5896,
-      "title": "Calvin Klein Icon Cotton Stretch Limited Edition Trunk",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/underwear/men/trunks/icon-cotton-stretch-limited-edition-trunk/NB4687-4OQ.html?journey=Folder_0000097",
-      "discount_pct": 84,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/NB4687_4OQ_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$16.00",
-      "orig_price": "$100",
-      "created_at": "2026-12-20T21:58:58.386003+00:00"
-    },
-    {
-      "id": 5895,
-      "title": "Calvin Klein Graphic Monogram Microfiber Stretch Boxer Brief",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/underwear/men/boxer-briefs/graphic-monogram-microfiber-stretch-boxer-brief/NB4495-4N8.html?journey=Tier_0000010",
-      "discount_pct": 87,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/NB4495_4N8_main?wid=600&fmt=jpeg",
-      "price": "$12.80",
-      "orig_price": "$100",
-      "created_at": "2026-12-20T21:58:53.35689+00:00"
-    },
-    {
       "id": 5888,
       "title": "Coach Outlet Nolita 19 In Signature Canvas (gold/sand/chalk)",
       "brand": "Coach",
@@ -990,39 +1023,6 @@
       "price": "$51.00",
       "orig_price": "$129.50",
       "created_at": "2026-12-20T21:57:30.523261+00:00"
-    },
-    {
-      "id": 5883,
-      "title": "Tommy Hilfiger Men's Signature Flag Stripe Logo T-Shirt (optic white black)",
-      "brand": "Tommy Hilfiger",
-      "url": "https://shop.simon.com/products/tommy-hilfiger-mens-signature-flag-stripe-logo-t-shirt",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/11cbcbab5ec746b9acf7858840973d8a.jpg?v=1715851355",
-      "price": "$24.99",
-      "orig_price": "$49.50",
-      "created_at": "2026-12-20T21:57:23.259987+00:00"
-    },
-    {
-      "id": 5872,
-      "title": "Dr. Martens Long Marl Sock (black)",
-      "brand": "Dr. Martens",
-      "url": "https://shop.simon.com/products/long-marl-sock",
-      "discount_pct": 67,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/c9338216c45d4a22900b5417186415b2.jpg?v=1775091077",
-      "price": "$7.99",
-      "orig_price": "$24.00",
-      "created_at": "2026-12-20T21:52:25.417808+00:00"
-    },
-    {
-      "id": 5866,
-      "title": "Coach Outlet Corner Zip Wristlet (gold/black)",
-      "brand": "Coach",
-      "url": "https://shop.simon.com/products/coach-outlet-corner-zip-wristlet-11",
-      "discount_pct": 60,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/e9945a34c53f45cdabc0414df51afd75.webp?v=1781130151",
-      "price": "$35.00",
-      "orig_price": "$88.00",
-      "created_at": "2026-12-20T21:51:27.690479+00:00"
     }
   ]
 }
