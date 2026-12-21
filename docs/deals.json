@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-21T15:39:41.897475+00:00",
+  "updated_at": "2026-12-21T18:58:13.566745+00:00",
   "count": 90,
   "promos": [
     {
@@ -19,21 +19,64 @@
       "code": "APP15",
       "pct": 15,
       "expires_at": "2026-12-21T21:58:07.506859+00:00"
-    },
-    {
-      "brand": "Under Armour",
-      "code": "WINTER25",
-      "pct": 25,
-      "expires_at": "2026-12-21T17:22:19.249195+00:00"
-    },
-    {
-      "brand": "Nike",
-      "code": "FINISH",
-      "pct": 25,
-      "expires_at": "2026-12-21T17:22:13.159295+00:00"
     }
   ],
   "deals": [
+    {
+      "id": 6093,
+      "title": "Puma Suede Mayu SlipOn Canvas Womens White Sneakers Casual Shoes 38559502",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407299346930",
+      "discount_pct": 67,
+      "image_url": "https://i.ebayimg.com/images/g/4iQAAeSwt~prAW0f/s-l1600.jpg",
+      "price": "$24.95",
+      "orig_price": "$75.00",
+      "created_at": "2026-12-21T17:34:01.030144+00:00"
+    },
+    {
+      "id": 6092,
+      "title": "Nike Club Sherpa Coaches Jacket",
+      "brand": "Nike",
+      "url": "https://www.zappos.com/p/nike-club-sherpa-coaches-jacket-black-white/product/10036630/color/151",
+      "discount_pct": 50,
+      "image_url": "https://m.media-amazon.com/images/I/71OOzwFJGfL._SX700_.jpg",
+      "price": "$65.00",
+      "orig_price": "$130.00",
+      "created_at": "2026-12-21T17:33:55.65961+00:00"
+    },
+    {
+      "id": 6090,
+      "title": "adidas Yeezy 500 High Mens Beige Casual Boots IF7549",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407446551470",
+      "discount_pct": 73,
+      "image_url": "https://i.ebayimg.com/images/g/fYMAAeSwckBrKTKH/s-l1600.jpg",
+      "price": "$79.95",
+      "orig_price": "$300.00",
+      "created_at": "2026-12-21T16:47:42.517369+00:00"
+    },
+    {
+      "id": 6089,
+      "title": "Asics Men's GEL-Renma",
+      "brand": "Asics",
+      "url": "https://www.6pm.com/p/asics-mens-gel-renma-midnight-white/product/9514682/color/107091",
+      "discount_pct": 75,
+      "image_url": "https://m.media-amazon.com/images/I/61KLUgbpKEL._SX700_.jpg",
+      "price": "$21.25",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-21T16:29:08.114716+00:00"
+    },
+    {
+      "id": 6088,
+      "title": "Asics Matcontrol 3",
+      "brand": "Asics",
+      "url": "https://www.6pm.com/p/asics-matcontrol-3-white-classic-red/product/9877302/color/62281",
+      "discount_pct": 75,
+      "image_url": "https://m.media-amazon.com/images/I/71mp6fZQLVL._SX700_.jpg",
+      "price": "$21.25",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-21T16:29:02.543823+00:00"
+    },
     {
       "id": 6087,
       "title": "Coach Rexy 10th Birthday Pool Slide With Sticker Print",
@@ -299,17 +342,6 @@
       "created_at": "2026-12-21T07:35:59.710082+00:00"
     },
     {
-      "id": 6060,
-      "title": "adidas Alphaboost V2 Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/alphaboost-v2-running-shoes-ih0694",
-      "discount_pct": 67,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/IH0694_1l.jpg?v=1796359764",
-      "price": "$39.95",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-21T07:35:55.763256+00:00"
-    },
-    {
       "id": 6043,
       "title": "Puma Asap Rocky X Mostro Gabbia Light Mens Black Sneakers Casual Shoes 40444801",
       "brand": "Puma",
@@ -506,17 +538,6 @@
       "price": "$29.95",
       "orig_price": "$80.00",
       "created_at": "2026-12-21T02:11:00.577314+00:00"
-    },
-    {
-      "id": 6008,
-      "title": "Puma Palermo Elevata Nyc Graffiti Platform Womens White Sneakers Casual Shoes 4",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407307163053",
-      "discount_pct": 59,
-      "image_url": "https://i.ebayimg.com/images/g/XsQAAeSwRepq32Td/s-l1600.jpg",
-      "price": "$44.95",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-21T02:10:49.256015+00:00"
     },
     {
       "id": 6007,
@@ -748,17 +769,6 @@
       "price": "$84.99",
       "orig_price": "$199.50",
       "created_at": "2026-12-21T00:36:59.449558+00:00"
-    },
-    {
-      "id": 5979,
-      "title": "Nike Unisex Kyrie 8 Basketball Shoe In Black/white",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/unisex-kyrie-8-basketball-shoe-in-black-white",
-      "discount_pct": 74,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/24528b0cd34a4e27b13750aa468a2bb7.jpg?v=1750895171",
-      "price": "$71.00",
-      "orig_price": "$276.00",
-      "created_at": "2026-12-21T00:36:54.783098+00:00"
     },
     {
       "id": 5971,
@@ -1001,28 +1011,6 @@
       "price": "$100.00",
       "orig_price": "$200.00",
       "created_at": "2026-12-20T21:57:44.583766+00:00"
-    },
-    {
-      "id": 5885,
-      "title": "Michael Kors Laila Small Leather Pochette (black)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/laila-small-leather-pochette",
-      "discount_pct": 61,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/bfe952b3b14545e9bf8a3d9474a93916.jpg?v=1785749198",
-      "price": "$51.00",
-      "orig_price": "$129.50",
-      "created_at": "2026-12-20T21:57:36.637647+00:00"
-    },
-    {
-      "id": 5884,
-      "title": "Michael Kors Izzy Small Pebbled Leather Barrel Pochette (black prussin blue)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/izzy-small-pebbled-leather-barrel-pochette",
-      "discount_pct": 61,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/ffeb197f00244021ae55a58cbc49f283.jpg?v=1780914893",
-      "price": "$51.00",
-      "orig_price": "$129.50",
-      "created_at": "2026-12-20T21:57:30.523261+00:00"
     }
   ]
 }
