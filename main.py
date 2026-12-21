@@ -72,10 +72,11 @@ RAKUTEN_VERIFY_IN_GH = os.getenv("RAKUTEN_VERIFY_IN_GH", "0") == "1"
 EBAY_CLIENT_ID = os.getenv("EBAY_CLIENT_ID", "").strip()
 EBAY_CLIENT_SECRET = os.getenv("EBAY_CLIENT_SECRET", "").strip()
 
-RADAR_STANDARD_INTERVAL = int(os.getenv("RADAR_STANDARD_INTERVAL", "600"))
+RADAR_STANDARD_INTERVAL = int(os.getenv("RADAR_STANDARD_INTERVAL", "300"))
 RADAR_REDDIT_INTERVAL = int(os.getenv("RADAR_REDDIT_INTERVAL", "900"))
 DIRECT_RADAR_INTERVAL = int(os.getenv("DIRECT_RADAR_INTERVAL", "2700"))
-FAST_FLASH_INTERVAL = int(os.getenv("FAST_FLASH_INTERVAL", "600"))
+FAST_FLASH_INTERVAL = int(os.getenv("FAST_FLASH_INTERVAL", "180"))
+FAST_RSS_INTERVAL = int(os.getenv("FAST_RSS_INTERVAL", "240"))
 TRACKER_INTERVAL = int(os.getenv("TRACKER_INTERVAL", "10800"))
 CROSS_SEARCH_INTERVAL = int(os.getenv("CROSS_SEARCH_INTERVAL", "21600"))
 CROSS_SEARCH_SERPER_TTL = int(os.getenv("CROSS_SEARCH_SERPER_TTL", "86400"))
@@ -362,44 +363,59 @@ STOP_WORDS_REGEX = re.compile(
     re.IGNORECASE,
 )
 
-# 100% USA RSS sources focused on high-margin sneakers, apparel & bags for UA resale
+PRICE_GLITCH_RE = re.compile(
+    r"\b(?:price\s*mistake|pricing\s*error|price\s*error|glitch|stackable|stacks?\s+with|double\s+stack|extra\s+(?:50|60|70|75)%)\b",
+    re.IGNORECASE,
+)
+
+# High-velocity Slickdeals newest + price-mistake/glitch RSS feeds (polled every FAST_RSS_INTERVAL = 4 min)
+FAST_RSS_SOURCES = [
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=nike+OR+jordan+OR+adidas+OR+new+balance+OR+levis+OR+calvin+klein&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=asics+OR+hoka+OR+salomon+OR+on+running+OR+mizuno+OR+under+armour+OR+puma&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=michael+kors+OR+coach+OR+hugo+boss+OR+lacoste+OR+armani+OR+north+face+OR+ugg+OR+crocs&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=6pm+OR+shopsimon+OR+shoebacca+OR+zappos+OR+joes+new+balance+OR+nordstrom+rack&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=price+mistake+OR+glitch+OR+extra+50+OR+extra+60+OR+extra+70&rss=1"},
+]
+
+# 100% USA RSS sources focused on high-margin sneakers, apparel & bags for UA resale (sort=newest to catch early drops & price mistakes!)
 STANDARD_RSS_SOURCES = [
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=levis+nike+calvin+klein+new+balance+adidas+under+armour+asics+on+running+mizuno+michael+kors+armani+lacoste+hugo+boss&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=shoebacca&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=levis&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nike&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=jordan&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=calvin+klein&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=new+balance&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=joes+new+balance&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=adidas&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=under+armour&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=michael+kors&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=asics&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=on+running&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=mizuno&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=hoka&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=salomon&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=armani&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=lacoste&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=hugo+boss&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=north+face&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=ugg&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=coach+outlet&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=polo+ralph+lauren&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=timberland&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=columbia&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=crocs&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=patagonia&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=tommy+hilfiger&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=converse&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=6pm&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=shopsimon&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=zappos&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=sierra&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=nordstrom+rack&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&q=rei&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=levis+nike+calvin+klein+new+balance+adidas+under+armour+asics+on+running+mizuno+michael+kors+armani+lacoste+hugo+boss&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=shoebacca&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=levis&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=nike&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=jordan&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=calvin+klein&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=new+balance&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=joes+new+balance&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=adidas&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=under+armour&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=michael+kors&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=asics&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=on+running&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=mizuno&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=hoka&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=salomon&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=armani&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=lacoste&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=hugo+boss&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=north+face&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=ugg&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=coach+outlet&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=polo+ralph+lauren&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=timberland&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=columbia&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=crocs&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=patagonia&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=tommy+hilfiger&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=converse&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=6pm&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=shopsimon&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=zappos&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=sierra&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=nordstrom+rack&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=rei&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://www.dealnews.com/c196/Clothing-Accessories/?rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://www.dealnews.com/c202/Clothing-Accessories/Shoes/?rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://sneakersteal.com/feed/"},
@@ -3799,7 +3815,8 @@ async def cmd_resale(message: types.Message, state: FSMContext):
         f"• Супер-приоритет UA (#1): <code>{esc(', '.join(sorted(SUPER_CORE_UA_BRANDS)))}</code>\n"
         f"• Доставка в UA (авиа): <b>${UA_AIR_RATE_PER_KG:.2f}/кг</b> по точному весу без минимального порога (кроссовки = 1.0 кг)\n"
         "• Только взрослое (М/Ж, 0% детского/подросткового) • Только Lifestyle и трейл на Gore-Tex/Cordura (чисто беговые исключены)\n"
-        f"• Быстрый Fast-Lane радар: каждые <b>{FAST_FLASH_INTERVAL // 60} мин</b> (eBay Official, 6pm New Arrivals, Levi's авто-корзина, ShopSimon, Shoebacca — $0 шип по США)\n"
+        f"• Быстрый Fast-Lane радар: каждые <b>{FAST_FLASH_INTERVAL // 60} мин</b> (eBay Official, ShopSimon, Shoebacca + Nike/6pm/Levi's каждые 6 мин — $0 шип по США)\n"
+        f"• Slickdeals newest & глюки цен: каждые <b>{FAST_RSS_INTERVAL // 60} мин</b> (price mistakes / stackable promo)\n"
         f"• Почта (Early Access промо): каждые <b>{EMAIL_CHECK_INTERVAL // 60} мин</b> + мгновенный авто-рескан бренда\n"
         f"• Лимит закупки (без пошлины €150): <b>до ${RESALE_CUSTOMS_MAX_USD:.0f}</b>\n"
         f"• Порог «супер-акций» (&gt;${RESALE_EXPENSIVE_GATE_USD:.0f}): только скидки ≥55% или хитовые модели ≥40%\n"
@@ -6318,7 +6335,10 @@ async def process_entry(entry, flag: str):
     )
 
     price_with_multi = format_price_multi(price)
-    badges_line = f"{' • '.join(resale['badges'])}\n" if resale.get("badges") else ""
+    rss_badges = list(resale.get("badges") or [])
+    if PRICE_GLITCH_RE.search(f"{title} {summary}") and "🚨 ГЛЮК / СТЕК ПРОМО" not in rss_badges:
+        rss_badges.insert(0, "🚨 ГЛЮК / СТЕК ПРОМО")
+    badges_line = f"{' • '.join(rss_badges)}\n" if rss_badges else ""
     score_tag = f" | ⭐ {resale['score']}/100" if resale.get("score") else ""
     disc_badge = f"🔥 <b>Скидка -{effective_discount}%</b>{score_tag}\n" if (effective_discount and effective_discount > 0) else (f"⚡ <b>Resale Score: {resale['score']}/100</b>\n" if resale.get("score") else "")
     drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {esc(prev_price)})!</b>\n" if prev_price else ""
@@ -6488,6 +6508,17 @@ async def run_radar_standard():
         await asyncio.sleep(RADAR_STANDARD_INTERVAL)
 
 
+async def run_fast_rss_radar():
+    """High-velocity 4-minute Slickdeals newest & price-mistake/glitch RSS radar."""
+    await asyncio.sleep(15)
+    while True:
+        try:
+            await scan_and_post(FAST_RSS_SOURCES)
+        except Exception as e:
+            logger.error("⚠️ Ошибка быстрого RSS-радара: %s", e)
+        await asyncio.sleep(FAST_RSS_INTERVAL)
+
+
 NIKE_SALE_PAGES = [
     "https://www.nike.com/w/mens-sale-shoes-3yaepznik1zy7ok?sortBy=priceAsc",
     "https://www.nike.com/w/mens-sale-shoes-3yaepznik1zy7ok",
@@ -6495,6 +6526,10 @@ NIKE_SALE_PAGES = [
     "https://www.nike.com/w/mens-sale-clothing-3yaepz6ymx6znik1?sortBy=priceAsc",
     "https://www.nike.com/w/womens-sale-clothing-3yaepz5e1x6z6ymx6?sortBy=priceAsc",
     "https://www.nike.com/w/sale-accessories-equipment-3yaepzawwpw?sortBy=priceAsc",
+]
+NIKE_FAST_SALE_PAGES = [
+    "https://www.nike.com/w/mens-sale-shoes-3yaepznik1zy7ok?sortBy=newest",
+    "https://www.nike.com/w/womens-sale-shoes-3yaepz5e1x6zy7ok?sortBy=newest",
 ]
 
 # (store_name, id_prefix, base_url, collection_json_base_url, default_brand)
@@ -6558,8 +6593,8 @@ FAST_SIXPM_BRANDS = [
 ]
 
 
-async def scan_nike_sale() -> list[dict]:
-    """Scan Nike US sale walls with Wall API pagination (3 pages/wall) and apply active Nike promo BEFORE discount filtering."""
+async def scan_nike_sale(fast_only: bool = False) -> list[dict]:
+    """Scan Nike US sale walls with Wall API pagination (3 pages/wall); fast_only=True checks page 1 newest shoes."""
     deals: list[dict] = []
     seen_urls: set[str] = set()
     now_ts = time.time()
@@ -6615,11 +6650,13 @@ async def scan_nike_sale() -> list[dict]:
                     "url": pdp,
                     "image_url": img_url,
                     "sizes": [],
+                    "is_fresh_drop": fast_only,
                 })
 
     try:
+        target_pages = NIKE_FAST_SALE_PAGES if fast_only else NIKE_SALE_PAGES
         async with AsyncSession() as s:
-            for page_url in NIKE_SALE_PAGES:
+            for page_url in target_pages:
                 try:
                     r = await s.get(page_url, impersonate="chrome", timeout=15)
                     if r.status_code != 200:
@@ -6631,9 +6668,9 @@ async def scan_nike_sale() -> list[dict]:
                     wall = data.get("props", {}).get("pageProps", {}).get("initialState", {}).get("Wall", {})
                     _collect_groupings(wall.get("productGroupings") or [])
 
-                    # Paginate 2 extra pages via Nike Product Wall API (24 * 3 = 72 products per wall)
+                    # Paginate 2 extra pages via Nike Product Wall API (24 * 3 = 72 products per wall); fast_only checks newest page 1 only
                     next_rel = (wall.get("pageData") or {}).get("next") or ""
-                    for _pg in range(2):
+                    for _pg in range(0 if fast_only else 2):
                         if not next_rel:
                             break
                         api_url = next_rel if next_rel.startswith("http") else f"https://api.nike.com{next_rel}"
@@ -6827,6 +6864,17 @@ async def scan_shopify_stores_sale(
                         seen_keys.add(dedup_key)
                         imgs = p.get("images") or []
                         img_url = imgs[0].get("src") if imgs and isinstance(imgs[0], dict) else None
+                        is_fresh = False
+                        pub_raw = (p.get("published_at") or p.get("created_at") or "").strip()
+                        if pub_raw:
+                            try:
+                                pub_dt = datetime.fromisoformat(pub_raw.replace("Z", "+00:00"))
+                                if pub_dt.tzinfo is None:
+                                    pub_dt = pub_dt.replace(tzinfo=timezone.utc)
+                                if (datetime.now(timezone.utc) - pub_dt).total_seconds() <= 1800:
+                                    is_fresh = True
+                            except ValueError:
+                                pass
                         deals.append({
                             "deal_id": f"direct:{dedup_key}",
                             "store": store_name,
@@ -6840,7 +6888,7 @@ async def scan_shopify_stores_sale(
                             "sizes": sizes,
                             "product_type": prod_type,
                             "verified_live": True,  # Shopify JSON live inventory already verified!
-                            "is_fresh_drop": fresh_tag,
+                            "is_fresh_drop": fresh_tag or is_fresh,
                             "last_resort": (id_prefix == "relaygoods"),
                         })
                 except Exception as e:
@@ -7224,6 +7272,11 @@ async def publish_direct_deal(deal: dict) -> bool:
     orig_part = f" (было {esc(deal['orig_price'])})" if deal.get("orig_price") else ""
     disc_num = eval_disc or 0
     display_badges = list(resale.get("badges") or [])
+    if deal.get("is_price_glitch"):
+        if deal.get("flash_drop_from"):
+            display_badges.insert(0, f"🚨 РЕЗКИЙ СБРОС -{deal.get('flash_drop_pct')}% (было {deal['flash_drop_from']})")
+        else:
+            display_badges.insert(0, "🚨 МОЛНИЯ / СУПЕР-СБРОС")
     if deal.get("is_fresh_drop") and "⚡ СВЕЖИЙ ЗАВОЗ" not in display_badges:
         display_badges.insert(0, "⚡ СВЕЖИЙ ЗАВОЗ")
     badges_line = f"{' • '.join(display_badges)}\n" if display_badges else ""
@@ -8047,8 +8100,32 @@ def _root_store_key(store: str, url: str = "") -> str:
     return s
 
 
-def _rank_direct_deal_for_resale(d: dict) -> tuple[int, int, int]:
-    """Compute sort key prioritizing highest UA Resale Score without unfair Shopify pre-loaded size bias."""
+_PRICE_SNAPSHOT_CACHE: dict[str, tuple[float, float]] = {}
+
+
+def _annotate_price_drop_or_glitch(d: dict) -> None:
+    """Detect sudden >=25% (>= $5) in-memory price drops or extreme >=75% <= $25 steals and flag as glitch."""
+    did = d.get("deal_id") or ""
+    cur_usd = price_to_usd(d.get("price"))
+    if not did or cur_usd is None or cur_usd <= 0:
+        return
+    prev = _PRICE_SNAPSHOT_CACHE.get(did)
+    if prev and cur_usd <= prev[0] * 0.75 and (prev[0] - cur_usd) >= 5.0:
+        d["is_price_glitch"] = True
+        d["flash_drop_from"] = f"${prev[0]:.2f}"
+        d["flash_drop_pct"] = int(round((prev[0] - cur_usd) / prev[0] * 100))
+    if (d.get("discount_pct") or 0) >= 75 and cur_usd <= 25.0:
+        d["is_price_glitch"] = True
+    _PRICE_SNAPSHOT_CACHE[did] = (cur_usd, time.time())
+    if len(_PRICE_SNAPSHOT_CACHE) > 15000:
+        oldest_keys = sorted(_PRICE_SNAPSHOT_CACHE.items(), key=lambda kv: kv[1][1])[:3000]
+        for k, _ in oldest_keys:
+            _PRICE_SNAPSHOT_CACHE.pop(k, None)
+
+
+def _rank_direct_deal_for_resale(d: dict) -> tuple[int, int, int, int]:
+    """Compute sort key prioritizing price drops/glitches, then highest UA Resale Score without Shopify size bias."""
+    _annotate_price_drop_or_glitch(d)
     ev = evaluate_resale_deal(
         title=d.get("title") or "",
         brand=d.get("brand"),
@@ -8067,6 +8144,7 @@ def _rank_direct_deal_for_resale(d: dict) -> tuple[int, int, int]:
     d["_resale_ok"] = ev["ok"]
     return (
         1 if ev["ok"] else 0,
+        1 if d.get("is_price_glitch") else 0,
         ev["score"],
         d.get("discount_pct") or 0,
     )
@@ -8078,7 +8156,7 @@ async def _publish_ranked_direct_batch(
     max_per_store: int = MAX_DIRECT_PER_STORE,
     max_per_brand: int = MAX_DIRECT_PER_BRAND,
 ) -> tuple[int, int]:
-    """Notify personal tracker matches, rank batch by UA Resale Score, and publish top non-duplicate steals."""
+    """Notify personal tracker matches, rank batch by price-glitch + UA Resale Score, and publish top non-duplicate steals."""
     for d in all_deals:
         await notify_tracked_item_matches(
             title=d.get("title") or "",
@@ -8097,7 +8175,11 @@ async def _publish_ranked_direct_batch(
     store_posted: Counter[str] = Counter()
     brand_posted: Counter[str] = Counter()
     for d in qualified:
-        if posted >= max_total:
+        is_glitch = bool(d.get("is_price_glitch"))
+        effective_max = (max_total + 2) if is_glitch else max_total
+        if posted >= effective_max:
+            if not is_glitch:
+                continue
             break
         did = d.get("deal_id") or ""
         if did in _IN_FLIGHT_DEAL_IDS:
@@ -8109,7 +8191,7 @@ async def _publish_ranked_direct_batch(
             store_cap = min(max_per_store, 3 if max_total <= 8 else 4)
         elif st_key == "shoebacca":
             store_cap = min(max_per_store, 2 if max_total <= 8 else 3)
-        if store_posted[st_key] >= store_cap or brand_posted[br_key] >= max_per_brand:
+        if not is_glitch and (store_posted[st_key] >= store_cap or brand_posted[br_key] >= max_per_brand):
             continue
         _IN_FLIGHT_DEAL_IDS.add(did)
         try:
@@ -8176,39 +8258,47 @@ async def _trigger_brand_flash_rescan(brand: str) -> None:
 
 
 async def run_fast_flash_radar():
-    """10-minute high-speed Fast-Lane radar ($0/$50-shipping US stores ONLY) catching fresh drops before buyers strip sizes."""
+    """High-speed Fast-Lane radar (3m eBay/Shopify, 6m 6pm/Levi's/Nike newest, 9m Nike promo watch) catching fresh drops before buyers strip sizes."""
     await asyncio.sleep(25)
     cycle = 0
     while True:
         try:
             cycle += 1
-            tasks = [
-                scan_ebay_browse_api(newly_listed=True, sellers_override=FAST_EBAY_SELLERS),
-                scan_zappos_family_sale(
+            ebay_task = scan_ebay_browse_api(newly_listed=True, sellers_override=FAST_EBAY_SELLERS)
+            shop_task = scan_shopify_stores_sale(
+                stores_subset=FAST_SHOPIFY_STORES,
+                limit_per_store=50,
+                use_cursor=False,
+                fresh_tag=True,
+            )
+            # Every 2nd cycle (~6 min) also poll 6pm New Arrivals, Levi's auto-cart, and Nike newest shoes page 1
+            if cycle % 2 == 1:
+                sixpm_task = scan_zappos_family_sale(
                     "www.6pm.com",
                     "6pm.com • NEW",
                     "6pm",
                     sort_mode="isNew/desc/",
                     terms_override=FAST_SIXPM_BRANDS,
                     fresh_tag=True,
-                ),
-                scan_shopify_stores_sale(
-                    stores_subset=FAST_SHOPIFY_STORES,
-                    limit_per_store=50,
-                    use_cursor=False,
-                    fresh_tag=True,
-                ),
-                scan_levis_sale(fast_only=True),
-            ]
-            # Every 3rd fast cycle (~30 min) also check Nike promo banner for instant Flash Sale start detection
-            nike_fresh_deals: list[dict] = []
+                )
+                levis_task = scan_levis_sale(fast_only=True)
+                nike_fast_task = scan_nike_sale(fast_only=True)
+                ebay_new, shop_new, sixpm_new, levis_new, nike_fast = await asyncio.gather(
+                    ebay_task, shop_task, sixpm_task, levis_task, nike_fast_task
+                )
+            else:
+                ebay_new, shop_new = await asyncio.gather(ebay_task, shop_task)
+                sixpm_new, levis_new, nike_fast = [], [], []
+
+            # Every 3rd fast cycle (~9 min) also check Nike promo banner for instant Flash Sale start detection
+            nike_promo_deals: list[dict] = []
             if cycle % 3 == 1:
                 old_nk_code = (ACTIVE_STORE_PROMOS.get("nike") or {}).get("code")
                 nk_p = await fetch_nike_active_promo()
                 if nk_p and nk_p.get("code") and nk_p.get("code") != old_nk_code:
-                    nike_fresh_deals = await scan_nike_sale()
+                    nike_promo_deals = await scan_nike_sale(fast_only=False)
 
-            ebay_new, sixpm_new, shop_new, levis_new = await asyncio.gather(*tasks)
+            nike_fresh_deals = nike_fast + nike_promo_deals
             all_fast = ebay_new + sixpm_new + shop_new + levis_new + nike_fresh_deals
             q_cnt, posted = await _publish_ranked_direct_batch(
                 all_fast,
@@ -8217,7 +8307,8 @@ async def run_fast_flash_radar():
                 max_per_brand=4,
             )
             logger.info(
-                "⚡ Fast-Lane радар (10м): всего %d -> прошли %d (eBayNew:%d, 6pmNew:%d, CoreShopify:%d, Levi's:%d, Nike:%d), опубликовано %d",
+                "⚡ Fast-Lane радар (%dм): всего %d -> прошли %d (eBayNew:%d, 6pmNew:%d, CoreShopify:%d, Levi's:%d, Nike:%d), опубликовано %d",
+                max(1, FAST_FLASH_INTERVAL // 60),
                 len(all_fast), q_cnt, len(ebay_new), len(sixpm_new), len(shop_new), len(levis_new), len(nike_fresh_deals), posted,
             )
         except Exception as e:
@@ -10113,13 +10204,14 @@ async def main():
     ]
     if CHANNEL_ID:
         tasks.append(asyncio.create_task(run_fast_flash_radar()))
+        tasks.append(asyncio.create_task(run_fast_rss_radar()))
         tasks.append(asyncio.create_task(run_radar_standard()))
         tasks.append(asyncio.create_task(run_radar_reddit()))
         tasks.append(asyncio.create_task(run_direct_store_radar()))
         if SERPER_API_KEY:
             tasks.append(asyncio.create_task(run_serper_shopping_radar()))
         tasks.append(asyncio.create_task(run_daily_digest_loop()))
-        logger.info("⚡ Fast-Lane флеш-радар запущен (интервал %d сек)", FAST_FLASH_INTERVAL)
+        logger.info("⚡ Fast-Lane флеш-радар запущен (интервал %d сек) | Fast RSS: %d сек", FAST_FLASH_INTERVAL, FAST_RSS_INTERVAL)
     else:
         logger.warning("⚠️ CHANNEL_ID не задан — публикация RSS-дропов в канал отключена.")
 
