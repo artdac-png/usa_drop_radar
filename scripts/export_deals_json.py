@@ -230,7 +230,7 @@ def is_non_us(title: str, url: str, brand: str = "", price=None, orig_price=None
             return True
         if re.search(r"\b(?:hoodies?|sweatshirts?|crewnecks?|joggers?|sweatpants?|track\s*pants?|pants?)\b", t_low) and p_val > 38.0:
             return True
-        if re.search(r"\b(?:shoes?|sneakers?|trainers?|boots?|clogs?|runners?|footwear|air\s*force|air\s*max|dunk|shox|samba|campus|forum|superstar|stan\s*smith|mafate|cloudhorizon)\b", t_low) and p_val > 88.0:
+        if re.search(r"\b(?:shoes?|sneakers?|trainers?|boots?|clogs?|runners?|footwear|air\s*force|air\s*max|dunk|shox|samba|campus|forum|superstar|stan\s*smith|mafate|cloudhorizon)\b", t_low) and p_val > 100.0:
             return True
     return False
 
