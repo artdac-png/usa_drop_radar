@@ -60,6 +60,7 @@ JUNK_TITLE_RE = re.compile(
     # Niche sport & pure running / outlet weirdos
     r"|tennis|barricade|courtjam|avacourt|ubersonic|soccer|turf|mahomes|dropset|metcon|romaleos|taekwondo|track\s+shoes?|rival\s+sprint|volleyball"
     r"|ultra\s*boost\s*(?:light|5x?|2[123])|alphaboost|pureboost|puma\s+transport|transport\s+running"
+    r"|yeezy|yzy|qntm|foam\s*r(?:unner|nnr)|knit\s*r(?:unner|nr)|bsktbl"
     r"|mostro|rocket\s+league|cunning|palermo\s+elevata|adifom|superskate|zx\s*750|italia\s*70s|bw\s*army"
     # Cardholders & tiny junk accessories
     r"|card\s*holders?|cardholders?|card\s*cases?|key\s*fobs?|keychains?|key\s*chains?|coin\s*(?:purse|pouch)|lanyards?"

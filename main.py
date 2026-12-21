@@ -309,8 +309,8 @@ EXCLUDE_STOP_WORDS = [
     "baseball cleat", "baseball cleats", "lacrosse cleat", "track spike", "track spikes", "spike", "spikes", "cloudspike",
     "golf shoe", "golf shoes", "spikeless golf", "bowling shoe", "cycling shoe", "turf shoe",
     "firm ground", "artificial ground", "indoor soccer", "futsal",
-    # Basketball & niche sports footwear/equipment excluded per user preference
-    "basketball", "mostro",
+    # Basketball, Yeezy & niche sports footwear/equipment excluded per user preference
+    "basketball", "mostro", "yeezy", "yzy", "qntm", "foam runner", "foam rnnr", "knit runner", "knit rnr", "bsktbl",
     "tennis", "barricade", "courtjam", "avacourt", "ubersonic", "defiant speed", "vapor pro", "vapor lite",
     "gp challenge", "court ff", "gel-resolution", "solution speed", "gel-dedicate", "wave exceed", "wave enforce",
     "soccer", "turf", "mahomes", "copa mundial", "copa pure", "predator", "mercurial", "tiempo",
@@ -809,7 +809,7 @@ CATEGORY_PRICE_RULES: list[tuple[str, re.Pattern[str], float, float, float]] = [
         re.compile(
             r"\b(?:shoes?|sneakers?|trainers?|boots?|slides?|sandals?|clogs?|runners?|footwear"
             r"|air\s*max|air\s*force|af1|dunk|p-?6000|vomero|pegasus|shox|cortez|jordan\s*\d+|janoski|killshot|blazer|field\s*general|acg"
-            r"|ultraboost|ultra\s*boost|samba|gazelle|spezial|campus\s*00s?|sl\s*72|superstar|stan\s*smith|forum|tobacco|yeezy|response\s*cl|terrex|adizero"
+            r"|ultraboost|ultra\s*boost|samba|gazelle|spezial|campus\s*00s?|sl\s*72|superstar|stan\s*smith|forum|tobacco|response\s*cl|terrex|adizero"
             r"|speedcat|palermo|suede\s*(?:xl|classic)|hovr"
             r"|gel-[a-z0-9]+|kayano|gt-?2160|ex89|japan\s*s|skyhand|nimbus|cumulus|novablast|superblast|metaspeed"
             r"|530|550|574|580|610|327|740|480|373|9060|990\w*|991|992|993|2002r|1906\w*|t500|rc42|wrpd|1080|fresh\s*foam|fuelcell|hierro"
@@ -1071,7 +1071,7 @@ HYPE_MODEL_RE = re.compile(
     # New Balance (Lifestyle & Gore-Tex/Cordura Trail ONLY — pure running excluded!)
     r"|9060|2002r|1906\w*|990\w*|991|992|993|530|550|574|580|610|327|740|480|t500|rc42|wrpd|made\s+in\s+(?:usa|uk)"
     # Adidas Originals & Terrex Trail-Lifestyle
-    r"|samba|gazelle|spezial|campus\s*00s?|campus|sl\s*72|sl72|superstar|stan\s*smith|forum\w*|tobacco|rivalry\s*low|ozweego|adimatic|ultraboost\s*1\.0|yeezy|response\s*cl"
+    r"|samba|gazelle|spezial|campus\s*00s?|campus|sl\s*72|sl72|superstar|stan\s*smith|forum\w*|tobacco|rivalry\s*low|ozweego|adimatic|ultraboost\s*1\.0|response\s*cl"
     r"|bad\s*bunny|fear\s*of\s*god\s+essentials|wales\s*bonner|terrex"
     # Under Armour top lifestyle/training apparel & bags
     r"|project\s*rock|heatgear|coldgear|armour\s*fleece|rival\s*fleece|unstoppable|hustle\s*\d"
@@ -1101,7 +1101,7 @@ HYPE_MODEL_RE = re.compile(
 )
 
 ADIDAS_ORIGINALS_RE = re.compile(
-    r"\b(?:originals?|samba|gazelle|spezial|campus|sl\s*72|superstar|stan\s*smith|forum\w*|tobacco|rivalry\s*low|ozweego|adimatic|ultraboost\s*1\.0|yeezy|response\s*cl|bad\s*bunny|wales\s*bonner|terrex)\b",
+    r"\b(?:originals?|samba|gazelle|spezial|campus|sl\s*72|superstar|stan\s*smith|forum\w*|tobacco|rivalry\s*low|ozweego|adimatic|ultraboost\s*1\.0|response\s*cl|bad\s*bunny|wales\s*bonner|terrex)\b",
     re.IGNORECASE,
 )
 
@@ -1425,7 +1425,7 @@ REALISTIC_MAX_FOOTWEAR_MSRP: dict[str, float] = {
 }
 
 GENERIC_SLIDE_SANDAL_RE = re.compile(r"\b(?:slides?|sandals?|flip[\s-]?flops?)\b", re.IGNORECASE)
-HYPE_SLIDE_RE = re.compile(r"\b(?:yeezy|adilette\s*22|calm|recovery|ora|hopara)\b", re.IGNORECASE)
+HYPE_SLIDE_RE = re.compile(r"\b(?:adilette\s*22|calm|recovery|ora|hopara)\b", re.IGNORECASE)
 
 
 def evaluate_resale_deal(

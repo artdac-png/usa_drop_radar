@@ -1,6 +1,6 @@
 {
   "updated_at": "2026-12-21T18:58:13.566745+00:00",
-  "count": 50,
+  "count": 49,
   "promos": [
     {
       "brand": "Gap",
@@ -43,17 +43,6 @@
       "price": "$65.00",
       "orig_price": "$130.00",
       "created_at": "2026-12-21T17:33:55.65961+00:00"
-    },
-    {
-      "id": 6090,
-      "title": "adidas Yeezy 500 High Mens Beige Casual Boots IF7549",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407446551470",
-      "discount_pct": 73,
-      "image_url": "https://i.ebayimg.com/images/g/fYMAAeSwckBrKTKH/s-l1600.jpg",
-      "price": "$79.95",
-      "orig_price": "$300.00",
-      "created_at": "2026-12-21T16:47:42.517369+00:00"
     },
     {
       "id": 6089,
