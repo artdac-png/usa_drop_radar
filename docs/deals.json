@@ -1,21 +1,231 @@
 {
-  "updated_at": "2026-12-22T21:58:21.583761+00:00",
+  "updated_at": "2026-12-22T22:44:49.717166+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Gap",
       "code": "GIVE",
       "pct": 10,
-      "expires_at": "2026-12-23T19:54:47.201388+00:00"
+      "expires_at": "2026-12-23T22:42:36.701927+00:00"
     },
     {
       "brand": "Puma",
       "code": "JOLLY",
       "pct": 30,
-      "expires_at": "2026-12-23T19:54:43.227894+00:00"
+      "expires_at": "2026-12-23T22:41:18.896066+00:00"
+    },
+    {
+      "brand": "Under Armour",
+      "code": "WINTER25",
+      "pct": 25,
+      "expires_at": "2026-12-23T22:06:51.487774+00:00"
+    },
+    {
+      "brand": "Nike",
+      "code": "FINISH",
+      "pct": 25,
+      "expires_at": "2026-12-23T22:06:48.007466+00:00"
     }
   ],
   "deals": [
+    {
+      "id": 6154,
+      "title": "adidas men DAYREADY OPEN HEM TRACKPANTS",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/157817741841",
+      "discount_pct": 69,
+      "image_url": "https://i.ebayimg.com/images/g/z4MAAeSwgcZrGFUH/s-l1600.jpg",
+      "price": "$14.00",
+      "orig_price": "$45.00",
+      "created_at": "2026-12-22T22:44:06.359313+00:00"
+    },
+    {
+      "id": 6153,
+      "title": "Coach Outlet Platform Sneaker (optic white)",
+      "brand": "Coach",
+      "url": "https://shop.simon.com/products/coach-outlet-platform-sneaker",
+      "discount_pct": 70,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/fa8ebba62d544002ab5714904d8f4e14_2d110243-440b-4be1-9e60-4ed339872ee2.webp?v=1718887395",
+      "price": "$56.40",
+      "orig_price": "$188.00",
+      "created_at": "2026-12-22T22:43:54.623416+00:00"
+    },
+    {
+      "id": 6152,
+      "title": "adidas men ADICOLOR CLASSIC BACKPACK",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/158151543310",
+      "discount_pct": 50,
+      "image_url": "https://i.ebayimg.com/images/g/ZbQAAeSwxdlrKG60/s-l1600.jpg",
+      "price": "$19.00",
+      "orig_price": "$38.00",
+      "created_at": "2026-12-22T22:43:46.643595+00:00"
+    },
+    {
+      "id": 6151,
+      "title": "Coach Outlet Coach 1941 Embroidered Trucker Hat (black light saddle)",
+      "brand": "Coach",
+      "url": "https://shop.simon.com/products/coach-outlet-coach-1941-embroidered-trucker-hat-1",
+      "discount_pct": 62,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/dd9975ec6e1e4d9093e5bc7d9fa4ca5f_ae5566dd-4ab8-4fea-b44b-5979aab4b1b5.webp?v=1727275720",
+      "price": "$49.00",
+      "orig_price": "$128.00",
+      "created_at": "2026-12-22T22:43:14.964456+00:00"
+    },
+    {
+      "id": 6150,
+      "title": "Columbia Paracutie II Windbreaker",
+      "brand": "Columbia",
+      "url": "https://www.nordstromrack.com/s/columbia-paracutie-ii-windbreaker/9298463",
+      "discount_pct": 75,
+      "image_url": "https://n.nordstrommedia.com/it/0eb6df19-0ef0-410b-86fe-5a1594ca8052.jpeg",
+      "price": "$20.23",
+      "orig_price": "$80.00",
+      "created_at": "2026-12-22T22:43:08.474522+00:00"
+    },
+    {
+      "id": 6149,
+      "title": "Crocs Overpuff Shorty Clog",
+      "brand": "Crocs",
+      "url": "https://www.nordstromrack.com/s/crocs-overpuff-shorty-clog-women/7829667",
+      "discount_pct": 75,
+      "image_url": "https://n.nordstrommedia.com/it/5e829ea2-487f-4b78-a827-dc99afce4b26.jpeg",
+      "price": "$22.48",
+      "orig_price": "$90.00",
+      "created_at": "2026-12-22T22:43:02.385969+00:00"
+    },
+    {
+      "id": 6148,
+      "title": "Tommy Hilfiger Lionel Micro Tie",
+      "brand": "Tommy Hilfiger",
+      "url": "https://www.nordstromrack.com/s/tommy-hilfiger-lionel-micro-solid/9164249",
+      "discount_pct": 84,
+      "image_url": "https://n.nordstrommedia.com/it/8054bb64-7176-4eaa-8f49-18a54e7a727b.jpeg",
+      "price": "$11.22",
+      "orig_price": "$69.50",
+      "created_at": "2026-12-22T22:42:56.18283+00:00"
+    },
+    {
+      "id": 6147,
+      "title": "Tommy Hilfiger Candice Diagonal Stripe Tie",
+      "brand": "Tommy Hilfiger",
+      "url": "https://www.nordstromrack.com/s/tommy-hilfiger-candice-diagonal-stripe-tie/9075454",
+      "discount_pct": 84,
+      "image_url": "https://n.nordstrommedia.com/it/a303b808-4050-4291-8706-47d78aca0742.jpeg",
+      "price": "$11.22",
+      "orig_price": "$69.50",
+      "created_at": "2026-12-22T22:42:47.004642+00:00"
+    },
+    {
+      "id": 6146,
+      "title": "Tommy Hilfiger Hayden Plaid Tie",
+      "brand": "Tommy Hilfiger",
+      "url": "https://www.nordstromrack.com/s/tommy-hilfiger-hayden-plaid-tie/8956356",
+      "discount_pct": 84,
+      "image_url": "https://n.nordstrommedia.com/it/b2722ff7-644a-439e-9f88-439052282a90.jpeg",
+      "price": "$11.22",
+      "orig_price": "$69.50",
+      "created_at": "2026-12-22T22:42:41.069587+00:00"
+    },
+    {
+      "id": 6145,
+      "title": "Michael Kors Faucon Micro Tie",
+      "brand": "Michael Kors",
+      "url": "https://www.nordstromrack.com/s/michael-kors-faucon-micro-tie/8770691",
+      "discount_pct": 84,
+      "image_url": "https://n.nordstrommedia.com/it/f23cfd60-8797-4bdf-bb3c-e5c5dbd67f91.jpeg",
+      "price": "$11.22",
+      "orig_price": "$69.50",
+      "created_at": "2026-12-22T22:42:32.456605+00:00"
+    },
+    {
+      "id": 6144,
+      "title": "Michael Kors Bertaud Stripe Tie",
+      "brand": "Michael Kors",
+      "url": "https://www.nordstromrack.com/s/michael-kors-bertaud-stripe-tie/8770670",
+      "discount_pct": 84,
+      "image_url": "https://n.nordstrommedia.com/it/0146ece8-d75b-43dc-93b3-3af05644c2be.jpeg",
+      "price": "$11.22",
+      "orig_price": "$69.50",
+      "created_at": "2026-12-22T22:42:23.369913+00:00"
+    },
+    {
+      "id": 6143,
+      "title": "Nike Astra Ultra Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-astra-ultra-sneaker-women/8036179",
+      "discount_pct": 82,
+      "image_url": "https://n.nordstrommedia.com/it/9d40206f-1cf5-4fae-a250-f40086ae36b2.jpeg",
+      "price": "$20.38",
+      "orig_price": "$115.00",
+      "created_at": "2026-12-22T22:42:15.821888+00:00"
+    },
+    {
+      "id": 6142,
+      "title": "Calvin Klein Anthony Solid Tie",
+      "brand": "Calvin Klein",
+      "url": "https://www.nordstromrack.com/s/calvin-klein-anthony-solid-tie/8956381",
+      "discount_pct": 84,
+      "image_url": "https://n.nordstrommedia.com/it/dc33ab60-b6f1-452e-98d3-67d7d534853e.jpeg",
+      "price": "$11.22",
+      "orig_price": "$69.50",
+      "created_at": "2026-12-22T22:42:06.125015+00:00"
+    },
+    {
+      "id": 6141,
+      "title": "Calvin Klein Benedict Floral Tie",
+      "brand": "Calvin Klein",
+      "url": "https://www.nordstromrack.com/s/calvin-klein-benedict-floral-tie/8830998",
+      "discount_pct": 84,
+      "image_url": "https://n.nordstrommedia.com/it/e206dcd5-e169-49d1-8c2d-ac40e1d9f596.jpeg",
+      "price": "$11.22",
+      "orig_price": "$69.50",
+      "created_at": "2026-12-22T22:41:58.957692+00:00"
+    },
+    {
+      "id": 6140,
+      "title": "Calvin Klein Marina Neat Tie",
+      "brand": "Calvin Klein",
+      "url": "https://www.nordstromrack.com/s/calvin-klein-marina-neat-tie/8830995",
+      "discount_pct": 84,
+      "image_url": "https://n.nordstrommedia.com/it/0a374294-34f7-4936-95d9-16fd3ddf7305.jpeg",
+      "price": "$11.22",
+      "orig_price": "$69.50",
+      "created_at": "2026-12-22T22:41:51.192861+00:00"
+    },
+    {
+      "id": 6139,
+      "title": "Calvin Klein Cotton Blend Pique Polo",
+      "brand": "Calvin Klein",
+      "url": "https://www.nordstromrack.com/s/calvin-klein-ss-yd-feeder-pique-johnny-mono/9200152",
+      "discount_pct": 79,
+      "image_url": "https://n.nordstrommedia.com/it/f48b7e7a-ef08-40a8-b565-02d61d226b41.jpeg",
+      "price": "$16.85",
+      "orig_price": "$79.00",
+      "created_at": "2026-12-22T22:41:42.453154+00:00"
+    },
+    {
+      "id": 6128,
+      "title": "adidas men Premise 2.0 Backpack",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960213449174",
+      "discount_pct": 56,
+      "image_url": "https://i.ebayimg.com/images/g/QqcAAeSwHbBrKImW/s-l1600.jpg",
+      "price": "$22.00",
+      "orig_price": "$50.00",
+      "created_at": "2026-12-22T22:09:22.830458+00:00"
+    },
+    {
+      "id": 6127,
+      "title": "On Cloudhorizon Waterproof",
+      "brand": "On Running",
+      "url": "https://www.zappos.com/p/on-cloudhorizon-waterproof-black-eclipse/product/9918241/color/484407",
+      "discount_pct": 60,
+      "image_url": "https://m.media-amazon.com/images/I/714dY2PHE6L._SX700_.jpg",
+      "price": "$80.00",
+      "orig_price": "$200.00",
+      "created_at": "2026-12-22T22:09:10.348703+00:00"
+    },
     {
       "id": 6125,
       "title": "Calvin Klein Allover Emblem Logo Bucket Bag with Pouch",
@@ -358,39 +568,6 @@
       "created_at": "2026-12-21T07:35:42.92857+00:00"
     },
     {
-      "id": 6051,
-      "title": "adidas Megaride Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/megaride-sneakers-ji1988",
-      "discount_pct": 76,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JI1988_1l.jpg?v=1796325152",
-      "price": "$39.95",
-      "orig_price": "$170.00",
-      "created_at": "2026-12-21T06:03:43.664713+00:00"
-    },
-    {
-      "id": 6050,
-      "title": "adidas Glenburn Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/glenburn-skate-shoes-hp3510",
-      "discount_pct": 47,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/HP3510_1l.jpg?v=1797668467",
-      "price": "$39.95",
-      "orig_price": "$75.00",
-      "created_at": "2026-12-21T06:03:38.205673+00:00"
-    },
-    {
-      "id": 6049,
-      "title": "adidas men Essentials 3 Sling Bag",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/158299446484",
-      "discount_pct": 50,
-      "image_url": "https://i.ebayimg.com/images/g/GcoAAeSw5lhq~iP7/s-l1600.jpg",
-      "price": "$24.00",
-      "orig_price": "$48.00",
-      "created_at": "2026-12-21T06:03:34.101818+00:00"
-    },
-    {
       "id": 6034,
       "title": "Nike Mens VW M90 Signature Loose T-Shirt (black/white)",
       "brand": "Nike",
@@ -477,17 +654,6 @@
       "price": "$51.00",
       "orig_price": "$129.50",
       "created_at": "2026-12-21T00:37:40.847261+00:00"
-    },
-    {
-      "id": 5983,
-      "title": "Nike Air Force 1 Low Retro White / Pink - Gum Yellow DM0576-101 Men's",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-air-force-1-low-retro-white-pink-gum-yellow-dm0576-101-mens",
-      "discount_pct": 47,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/eaujjwaw5q6qbrjtfui1.jpg?v=1785748153",
-      "price": "$80.00",
-      "orig_price": "$150.00",
-      "created_at": "2026-12-21T00:37:15.854578+00:00"
     },
     {
       "id": 5980,
@@ -609,17 +775,6 @@
       "price": "$29.95",
       "orig_price": "$120.00",
       "created_at": "2026-12-20T21:57:50.448357+00:00"
-    },
-    {
-      "id": 5886,
-      "title": "On Cloudhorizon Waterproof",
-      "brand": "On Running",
-      "url": "https://www.zappos.com/p/on-cloudhorizon-waterproof-black-black/product/9918241/color/183092",
-      "discount_pct": 50,
-      "image_url": "https://m.media-amazon.com/images/I/71IIDD7NcdL._SX700_.jpg",
-      "price": "$100.00",
-      "orig_price": "$200.00",
-      "created_at": "2026-12-20T21:57:44.583766+00:00"
     },
     {
       "id": 5885,
@@ -862,149 +1017,6 @@
       "price": "$43.98",
       "orig_price": "$110.00",
       "created_at": "2026-12-20T20:29:29.756465+00:00"
-    },
-    {
-      "id": 5752,
-      "title": "Asics Gel-Dedicate 8",
-      "brand": "Asics",
-      "url": "https://www.zappos.com/p/asics-gel-dedicate-8-white-cold-moss/product/9876975/color/1119547",
-      "discount_pct": 50,
-      "image_url": "https://m.media-amazon.com/images/I/71v+7LoBKHL._SX700_.jpg",
-      "price": "$39.97",
-      "orig_price": "$80.00",
-      "created_at": "2026-12-20T17:24:19.995044+00:00"
-    },
-    {
-      "id": 5669,
-      "title": "Levi's Corduroy '90s Sherpa Trucker Jacket",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/women/outerwear/corduroy-90s-sherpa-trucker-jacket/p/A44350081",
-      "discount_pct": 60,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WT_A4435-0081_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$43.98",
-      "orig_price": "$109.95",
-      "created_at": "2026-12-20T10:10:55.749696+00:00"
-    },
-    {
-      "id": 5616,
-      "title": "Levi's Jackson Relaxed Herringbone Worker",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/shirts/flannel-plaid-shirts/jackson-relaxed-herringbone-worker/p/195730307",
-      "discount_pct": 50,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_19573-0307_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$34.98",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-20T04:01:27.627579+00:00"
-    },
-    {
-      "id": 5522,
-      "title": "The North Face Men's Adventure Sunrise Hike Hoodie",
-      "brand": "The North Face",
-      "url": "https://www.backcountry.com/Store/catalog/search.jsp?q=The+North+Face+Men%27s+Adventure+Sunrise+Hike+Hoodie",
-      "discount_pct": 58,
-      "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRR4ys3wVAhHaIfe1kv0OhhSJRRJcxq52XPx10xc9X3lM5dUMyAj7UfZnhvIIcwwT9JYO72bGUj21O562iVSc8r4Ya6-7FJ5f4gXkMKWTQ7YW2-tL6fQWHMEQ",
-      "price": "$29.19",
-      "orig_price": "$70",
-      "created_at": "2026-12-19T19:28:41.683466+00:00"
-    },
-    {
-      "id": 5519,
-      "title": "Converse Chuck Taylor All Star Peached Canvas Low Top",
-      "brand": "Converse",
-      "url": "https://www.6pm.com/p/converse-chuck-taylor-all-star-peached-canvas-low-top-dried-earth-egret-black/product/10042820/color/1122757",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/71DVCIN4sLL._SX700_.jpg",
-      "price": "$19.50",
-      "orig_price": "$65.00",
-      "created_at": "2026-12-19T19:28:05.896328+00:00"
-    },
-    {
-      "id": 5515,
-      "title": "Asics GT-1000 14",
-      "brand": "Asics",
-      "url": "https://www.6pm.com/p/asics-gt-1000-14-black-lilac-hint/product/10023716/color/148645",
-      "discount_pct": 50,
-      "image_url": "https://m.media-amazon.com/images/I/71B8A3YdgVL._SX700_.jpg",
-      "price": "$54.97",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-19T19:23:40.722588+00:00"
-    },
-    {
-      "id": 5513,
-      "title": "New Balance 577 Perforated Walking Womens Black Sneakers Athletic Shoes WW577VK",
-      "brand": "New Balance",
-      "url": "https://www.ebay.com/itm/407299269056",
-      "discount_pct": 56,
-      "image_url": "https://i.ebayimg.com/images/g/1GUAAeSwVpZq-iX2/s-l1600.jpg",
-      "price": "$34.97",
-      "orig_price": "$79.99",
-      "created_at": "2026-12-19T19:23:25.048135+00:00"
-    },
-    {
-      "id": 5489,
-      "title": "Levi's 311 Shaping Capris",
-      "brand": "Levi's",
-      "url": "https://www.zappos.com/p/levis-womens-311-shaping-capris-white/product/9490229/color/14",
-      "discount_pct": 40,
-      "image_url": "https://m.media-amazon.com/images/I/611v+xs5DmL._SX700_.jpg",
-      "price": "$38.97",
-      "orig_price": "$64.95",
-      "created_at": "2026-12-19T17:04:34.118963+00:00"
-    },
-    {
-      "id": 5488,
-      "title": "Levi's 415 Classic Bootcut",
-      "brand": "Levi's",
-      "url": "https://www.zappos.com/p/levis-womens-415-classic-bootcut-soft-black/product/9893913/color/81667",
-      "discount_pct": 44,
-      "image_url": "https://m.media-amazon.com/images/I/61QxAxwsL8L._SX700_.jpg",
-      "price": "$38.97",
-      "orig_price": "$69.50",
-      "created_at": "2026-12-19T17:04:28.659469+00:00"
-    },
-    {
-      "id": 5479,
-      "title": "Hoka Skyward X",
-      "brand": "Hoka",
-      "url": "https://www.zappos.com/p/hoka-skyward-x-blanc-de-blanc-virtual-blue/product/9920036/color/1065085",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/61iZ+I+WAoL._SX700_.jpg",
-      "price": "$67.50",
-      "orig_price": "$225.00",
-      "created_at": "2026-12-19T17:03:36.928578+00:00"
-    },
-    {
-      "id": 5451,
-      "title": "Levi's Nolan Sherpa Full-Zip Sweater",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/outerwear/nolan-sherpa-full-zip-sweater/p/0084H0005",
-      "discount_pct": 60,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_0084H-0005_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$39.98",
-      "orig_price": "$99.00",
-      "created_at": "2026-12-19T15:59:23.238902+00:00"
-    },
-    {
-      "id": 5450,
-      "title": "Levi's Relaxed Corduroy Trucker Jacket",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/outerwear/jean-jackets/relaxed-corduroy-trucker-jacket/p/A57820118",
-      "discount_pct": 60,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_A5782-0118_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$43.98",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-19T15:59:17.480454+00:00"
-    },
-    {
-      "id": 5439,
-      "title": "Levi's Graphic Perfect T-Shirt",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/women/shirts/basic-t-shirts/graphic-perfect-t-shirt/p/173693509",
-      "discount_pct": 52,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WT_17369-3509_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$11.98",
-      "orig_price": "$24.95",
-      "created_at": "2026-12-19T15:33:26.951404+00:00"
     }
   ]
 }
