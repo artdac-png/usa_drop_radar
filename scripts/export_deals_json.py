@@ -66,6 +66,7 @@ JUNK_TITLE_RE = re.compile(
     # Cardholders & tiny junk accessories
     r"|card\s*holders?|cardholders?|card\s*cases?|key\s*fobs?|keychains?|key\s*chains?|coin\s*(?:purse|pouch)|lanyards?"
     r"|shoe\s*laces?|shoelaces?|flat\s*laces?|insoles?|leg\s*sleeves?|arm\s*sleeves?|shin\s*guards?|knee\s*pads?|headbands?|wristbands?"
+    r"|neck\s*ties?|bow\s*ties?|(?<!no-)(?<!no\s)ties?|tie\s*(?:bar|clip|pin|set)|pocket\s*squares?|cummerbunds?|cufflinks?|ascots?|cravats?|suspenders|handkerchiefs?"
     # NBA / team sports fan merch & novelty
     r"|nba|wnba|nfl|mlb|nhl|ncaa|name\s*&\s*number|name\s+and\s+number|foam\s+finger|swingman|jersey\s+shorts|finals\s+graphic"
     r"|nikola\s+jokic|jokic|kd2|knicks|nuggets|lakers|celtics|warriors|pride"

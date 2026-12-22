@@ -332,6 +332,9 @@ EXCLUDE_STOP_WORDS = [
     "leg sleeve", "leg sleeves", "arm sleeve", "arm sleeves", "calf sleeve", "compression sleeve",
     "knee pad", "knee pads", "elbow pad", "shin guard", "shin guards", "mouthguard",
     "headband", "wristband", "sweatband", "scrunchie",
+    "necktie", "neckties", "neck tie", "neck ties", "bowtie", "bowties", "bow tie", "bow ties",
+    "tie bar", "tie clip", "tie pin", "tie set", "pocket square", "pocket squares",
+    "cummerbund", "cufflink", "cufflinks", "ascot", "cravat", "suspenders", "handkerchief", "handkerchiefs",
     # NBA / team sports fan merch & low-demand novelty tees
     "nba", "wnba", "nfl", "mlb", "nhl", "ncaa", "name & number", "name and number", "foam finger",
     "swingman", "replica jersey", "game jersey", "player tee", "player t-shirt",
@@ -360,8 +363,10 @@ DRESS_PATTERN = (
     r"|drs(?=\s*\(|\s*$))"
 )
 
+TIE_PATTERN = r"(?<!no-)(?<!no\s)ties?"
+
 STOP_WORDS_REGEX = re.compile(
-    r"\b(?:" + "|".join(re.escape(w) for w in EXCLUDE_STOP_WORDS) + r"|" + DRESS_PATTERN + r")\b",
+    r"\b(?:" + "|".join(re.escape(w) for w in EXCLUDE_STOP_WORDS) + r"|" + DRESS_PATTERN + r"|" + TIE_PATTERN + r")\b",
     re.IGNORECASE,
 )
 
