@@ -76,7 +76,9 @@ RADAR_STANDARD_INTERVAL = int(os.getenv("RADAR_STANDARD_INTERVAL", "300"))
 RADAR_REDDIT_INTERVAL = int(os.getenv("RADAR_REDDIT_INTERVAL", "900"))
 DIRECT_RADAR_INTERVAL = int(os.getenv("DIRECT_RADAR_INTERVAL", "2700"))
 FAST_FLASH_INTERVAL = int(os.getenv("FAST_FLASH_INTERVAL", "180"))
-FAST_RSS_INTERVAL = int(os.getenv("FAST_RSS_INTERVAL", "240"))
+FAST_RSS_INTERVAL = int(os.getenv("FAST_RSS_INTERVAL", "360"))
+SLICKDEALS_BATCH_SIZE = int(os.getenv("SLICKDEALS_BATCH_SIZE", "5"))
+SLICKDEALS_COOLDOWN_SEC = int(os.getenv("SLICKDEALS_COOLDOWN_SEC", "900"))
 TRACKER_INTERVAL = int(os.getenv("TRACKER_INTERVAL", "10800"))
 CROSS_SEARCH_INTERVAL = int(os.getenv("CROSS_SEARCH_INTERVAL", "21600"))
 CROSS_SEARCH_SERPER_TTL = int(os.getenv("CROSS_SEARCH_SERPER_TTL", "86400"))
@@ -368,20 +370,17 @@ PRICE_GLITCH_RE = re.compile(
     re.IGNORECASE,
 )
 
-# High-velocity Slickdeals newest + price-mistake/glitch RSS feeds (polled every FAST_RSS_INTERVAL = 4 min)
+# High-velocity Slickdeals newest + popdeals + price-mistake RSS feeds (polled every FAST_RSS_INTERVAL = 6 min)
 FAST_RSS_SOURCES = [
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=nike+OR+jordan+OR+adidas+OR+new+balance+OR+levis+OR+calvin+klein&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=asics+OR+hoka+OR+salomon+OR+on+running+OR+mizuno+OR+under+armour+OR+puma&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=michael+kors+OR+coach+OR+hugo+boss+OR+lacoste+OR+armani+OR+north+face+OR+ugg+OR+crocs&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=6pm+OR+shopsimon+OR+shoebacca+OR+zappos+OR+joes+new+balance+OR+nordstrom+rack&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=price+mistake+OR+glitch+OR+extra+50+OR+extra+60+OR+extra+70&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=popdeals&searcharea=deals&searchin=first&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&forumchoice[]=9&q=shoes&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&forumchoice[]=9&q=jacket&rss=1"},
+    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&forumchoice[]=9&q=price+mistake&rss=1"},
 ]
 
 # 100% USA RSS sources focused on high-margin sneakers, apparel & bags for UA resale (sort=newest to catch early drops & price mistakes!)
 STANDARD_RSS_SOURCES = [
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=frontpage&searcharea=deals&searchin=first&rss=1"},
-    {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=levis+nike+calvin+klein+new+balance+adidas+under+armour+asics+on+running+mizuno+michael+kors+armani+lacoste+hugo+boss&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=shoebacca&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=levis&rss=1"},
     {"flag": "🇺🇸 [США / US]", "url": "https://slickdeals.net/newsearch.php?mode=search&searcharea=deals&searchin=first&sort=newest&q=nike&rss=1"},
@@ -776,8 +775,13 @@ def extract_discount_from_compare_price(title: str, summary: str, current_price_
         text,
         re.IGNORECASE,
     )
+    sale_base_matches = re.findall(
+        r"\b(?:on\s+sale\s+for|for)\s*(\$\d+(?:\.\d{1,2})?)\s*[-–]\s*(?:\$\d+(?:\.\d{1,2})?\s*off|extra\s+\d{1,2}%\s*off|\d{1,2}%\s*off)",
+        text,
+        re.IGNORECASE,
+    )
     best_pct = None
-    for ref_str in matches:
+    for ref_str in matches + sale_base_matches:
         ref_amt, ref_code = parse_price_amount(ref_str)
         if ref_amt and ref_code == cur_code and ref_amt > cur_amt:
             pct = int(round((ref_amt - cur_amt) / ref_amt * 100))
@@ -1505,6 +1509,7 @@ def evaluate_resale_deal(
     last_resort: bool = False,
     us_ship_usd: float | None = None,
     ranking_mode: bool = False,
+    is_rss_deal: bool = False,
 ) -> dict:
     """
     Comprehensive UA Resale Sniper evaluator.
@@ -1547,8 +1552,8 @@ def evaluate_resale_deal(
         return _reject("pure_running_shoe")
 
     # 0c. Block paid-shipping / $150+-threshold boutiques & pure-running stores in strict resale mode
-    if RESALE_STRICT_MODE and url:
-        u_low = url.lower()
+    if RESALE_STRICT_MODE and (url or store):
+        u_low = f"{url or ''} {store or ''}".lower()
         if any(dom in u_low for dom in BLOCKED_PAID_SHIPPING_DOMAINS):
             return _reject("blocked_paid_shipping_store")
 
@@ -1629,8 +1634,13 @@ def evaluate_resale_deal(
     if eff_disc is not None and eff_disc < MIN_DISCOUNT_PCT:
         if not (is_steal and eff_disc >= 25):
             return _reject("discount_too_low")
-    if eff_disc is None and not is_steal and eff_buy_usd > MAX_PRICE_NO_DISCOUNT_USD:
-        return _reject("no_discount_too_pricey")
+    if eff_disc is None and not is_steal:
+        if is_rss_deal:
+            rss_no_disc_cap = min(super_max, 78.0) if (cat == "footwear" and (is_hype or is_gore_cordura)) else max(MAX_PRICE_NO_DISCOUNT_USD, sweet_max)
+            if eff_buy_usd > rss_no_disc_cap:
+                return _reject("no_discount_too_pricey")
+        elif eff_buy_usd > MAX_PRICE_NO_DISCOUNT_USD:
+            return _reject("no_discount_too_pricey")
 
     # Branded caps/hats (Hugo Boss, Lacoste, Armani, CK, Nike, NB, UA, Polo...) — easy one-size UA flip at <=$18 w/ >=45% off or <=$9 steal
     if cat == "caps_hats":
@@ -1674,6 +1684,7 @@ def evaluate_resale_deal(
                 (d_req >= 55 and (is_hype or is_gore_cordura))
                 or (d_req >= 50 and is_prem_shoe)
                 or (bool(size_info.get("big_sizes")) and (is_hype or is_gore_cordura) and d_req >= 50)
+                or (is_rss_deal and eff_disc is None and (is_hype or is_gore_cordura) and eff_buy_usd <= 78.0)
             )
         else:
             super_ok = d_req >= 65
@@ -1712,7 +1723,14 @@ def evaluate_resale_deal(
 
     # Discount depth
     d_val = eff_disc or 0
-    if d_val >= 70:
+    if eff_disc is None and is_rss_deal:
+        if is_steal:
+            score += 16
+        elif eff_buy_usd <= sweet_max:
+            score += 10
+        elif is_hype or is_gore_cordura:
+            score += 12
+    elif d_val >= 70:
         score += 24
     elif d_val >= 60:
         score += 18
@@ -2328,7 +2346,7 @@ def format_promo_lines(price_str: str | None, promo: dict | None) -> list[str]:
 
 
 SHIPPING_THRESHOLD_PRICE_RE = re.compile(
-    r"(?:free\s+ship(?:ping)?\s+(?:w/|with|on|over|at|\+)\s*\$?\d+(?:\.\d{1,2})?\+?"
+    r"(?:free\s+(?:ship(?:ping)?|s&h)\s+(?:(?:w/|with|on|over|at|orders?\s+(?:of|over)?)\s+)?\$?\d+(?:\.\d{1,2})?\+?"
     r"|(?:w/|with|on|over|spend|orders?\s+of|orders?\s+over|min\.?)\s*\$\d+(?:\.\d{1,2})?\+?"
     r"|\$\d+(?:\.\d{1,2})?\+?\s+(?:order|orders|purchase|minimum|min\.?|shipping)"
     r"|\$\d+(?:\.\d{1,2})?\s+off\b)",
@@ -2337,24 +2355,51 @@ SHIPPING_THRESHOLD_PRICE_RE = re.compile(
 
 
 def extract_price(title: str, summary: str) -> str:
-    text = f"{title} {summary}"
-    spend_match = re.findall(r"(\d+%\s*(?:off|від|от)\s*(?:[\$\d\.\,€£\s]+|\$\d+\+?))", text, re.IGNORECASE)
-    if spend_match:
-        return f"🔥 СЕЙЛ ({spend_match[0].strip().upper()})"
-    bundle_match = re.findall(r"(\b(?:buy\s*)?\d+\s*(?:for|por)\s*[\$\d\.\,€£\s]+(?:\$\d+|\d+€|\d+£)?)", text, re.IGNORECASE)
-    if bundle_match:
-        return bundle_match[0].strip()
-    # Strip shipping thresholds ('free shipping w/ $50', 'orders over $39', '$20 off') before matching item price
     clean_t = SHIPPING_THRESHOLD_PRICE_RE.sub(" ", title or "")
     clean_s = SHIPPING_THRESHOLD_PRICE_RE.sub(" ", re.sub(r"<[^>]+>", " ", summary or ""))
     price_pattern = r"(\$\d+(?:\.\d{1,2})?|\b\d+(?:[.,]\d{1,2})?\s*€|€\s*\d+(?:[.,]\d{1,2})?|£\d+(?:\.\d{1,2})?)"
+    final_price_re = r"(?:=|->|→)\s*(\$\d+(?:\.\d{1,2})?)"
+
+    # 1. Explicit final price or concrete price in title always wins
+    m_final_t = re.search(final_price_re, clean_t)
+    if m_final_t:
+        return m_final_t.group(1)
     match_title = re.findall(price_pattern, clean_t)
     if match_title:
         return match_title[0]
+
+    # 2. If title itself is a sitewide % banner or fixed spend-% offer, avoid grabbing shipping threshold from summary
+    banner_t = re.search(r"^\s*(?:up\s+to\s+|extra\s+)?(\d{1,2}%\s*(?:off|від|от)\b)", title or "", re.IGNORECASE)
+    if banner_t:
+        return f"🔥 СЕЙЛ ({banner_t.group(1).strip().upper()})"
+    spend_re = r"(\d{1,2}%\s*(?:off|від|от)\s+(?:orders?\s+(?:of|over)\s+)?(?:\$\d+(?:\.\d{1,2})?\+?|\d+(?:[.,]\d{1,2})?\s*[€£]))"
+    spend_t = re.findall(spend_re, title or "", re.IGNORECASE)
+    if spend_t:
+        return f"🔥 СЕЙЛ ({spend_t[0].strip().upper()})"
+
+    # 3. Bundle offer in title
+    bundle_re = r"(\b(?:buy\s*)?\d+\s*(?:for|por)\s*(?:\$\d+(?:\.\d{1,2})?|\d+(?:[.,]\d{1,2})?\s*[€£]))"
+    bundle_t = re.findall(bundle_re, title or "", re.IGNORECASE)
+    if bundle_t:
+        return bundle_t[0].strip()
+
+    # 4. Concrete price in summary (prefer '= $XX.XX' final computed price)
     if clean_s:
+        m_final_s = re.search(final_price_re, clean_s)
+        if m_final_s:
+            return m_final_s.group(1)
         match_summary = re.findall(price_pattern, clean_s)
         if match_summary:
             return match_summary[0]
+
+    # 5. Fallback to spend / bundle / percentage banners across title + summary
+    text = f"{title} {clean_s}"
+    spend_match = re.findall(spend_re, text, re.IGNORECASE)
+    if spend_match:
+        return f"🔥 СЕЙЛ ({spend_match[0].strip().upper()})"
+    bundle_match = re.findall(bundle_re, text, re.IGNORECASE)
+    if bundle_match:
+        return bundle_match[0].strip()
     pct_match = re.findall(r"(\d+%\s*off|extra\s*\d+%)", text, re.IGNORECASE)
     if pct_match:
         return f"🔥 СЕЙЛ ({pct_match[0].strip().upper()})"
@@ -6175,12 +6220,31 @@ def is_rss_entry_too_old(entry, max_age_days: int = MAX_RSS_AGE_DAYS) -> bool:
         return False
 
 
+def _extract_slickdeals_merchant_domain(text: str) -> str | None:
+    if not text:
+        return None
+    visible = re.sub(r"<[^>]+>", " ", text)
+    visible = html.unescape(visible)
+    for raw_dom in re.findall(r"\[([a-z0-9][a-z0-9.-]*\.[a-z]{2,})\]", visible[:900], re.IGNORECASE):
+        dom = raw_dom.lower().strip(".")
+        if dom.startswith("www."):
+            dom = dom[4:]
+        if dom in ("slickdeals.net", "slickdealscdn.com") or dom.endswith(".slickdeals.net"):
+            continue
+        return dom
+    return None
+
+
 async def process_entry(entry, flag: str):
     if is_rss_entry_too_old(entry):
         return
     title = clean_text(getattr(entry, "title", ""))
     main_link = getattr(entry, "link", "")
     summary = getattr(entry, "summary", "")
+    content_html = ""
+    if hasattr(entry, "content") and entry.content:
+        content_html = entry.content[0].get("value", "") or ""
+    full_summary = f"{summary}\n{content_html}".strip() if content_html else summary
     if not title or not main_link:
         return
 
@@ -6188,15 +6252,32 @@ async def process_entry(entry, flag: str):
     if not brand:
         return
 
-    deal_id = getattr(entry, "id", main_link)
-    target_link = extract_best_link(summary, main_link)
+    raw_deal_id = str(getattr(entry, "id", "") or main_link)
+    is_slickdeals = "slickdeals.net" in (main_link or "").lower()
+    if is_slickdeals and "slickdeals" not in raw_deal_id.lower():
+        deal_id = f"slickdeals:{raw_deal_id}"
+    else:
+        deal_id = raw_deal_id
 
-    if is_non_us_deal(title, target_link, summary) or is_non_us_deal(title, main_link):
+    sd_thumb_score: int | None = None
+    if is_slickdeals:
+        m_thumb = re.search(r"Thumb\s+Score:\s*([+-]?\d+)", full_summary, re.IGNORECASE)
+        if m_thumb:
+            sd_thumb_score = int(m_thumb.group(1))
+            if sd_thumb_score < 0:
+                return
+
+    target_link = extract_best_link(full_summary, main_link)
+
+    if is_non_us_deal(title, target_link, full_summary) or is_non_us_deal(title, main_link):
+        return
+    merchant_dom = _extract_slickdeals_merchant_domain(full_summary) if is_slickdeals else None
+    if merchant_dom and is_non_us_deal(title, f"https://{merchant_dom}/"):
         return
 
-    discount_pct = extract_discount_pct(title, summary)
-    fixed_disc, fixed_cur = extract_discount_fixed(title, summary)
-    promo_code = extract_promo_code(title, summary)
+    discount_pct = extract_discount_pct(title, full_summary)
+    fixed_disc, fixed_cur = extract_discount_fixed(title, full_summary)
+    promo_code = extract_promo_code(title, full_summary)
 
     # Register RSS promo ONLY if the deal links directly to the brand's official store (never leak 3rd-party store codes)
     is_new_promo = False
@@ -6210,7 +6291,7 @@ async def process_entry(entry, flag: str):
             source="RSS",
         )
 
-    price = extract_price(title, summary)
+    price = extract_price(title, full_summary)
     already_posted, prev_price = await is_deal_already_posted(
         deal_id, title, brand=brand, target_link=target_link, new_price=price
     )
@@ -6222,11 +6303,12 @@ async def process_entry(entry, flag: str):
         if promo_obj:
             await notify_tracked_users_about_promo(brand, promo_obj)
 
-    compare_pct = extract_discount_from_compare_price(title, summary, price)
+    compare_pct = extract_discount_from_compare_price(title, full_summary, price)
     effective_discount = max([p for p in (discount_pct, compare_pct) if p is not None], default=None)
-    image_url = extract_hd_image(entry, summary)
+    image_url = extract_hd_image(entry, full_summary)
 
-    rss_store = urlparse(target_link).netloc.lower().replace("www.", "") or "RSS US"
+    link_host = urlparse(target_link).netloc.lower().replace("www.", "")
+    rss_store = merchant_dom if (merchant_dom and (not link_host or "slickdeals" in link_host)) else (link_host or "RSS US")
     await notify_tracked_item_matches(
         title=title,
         brand=brand,
@@ -6245,12 +6327,16 @@ async def process_entry(entry, flag: str):
         flag=flag,
         url=target_link,
         store=rss_store,
+        is_rss_deal=True,
     )
     if not resale["ok"]:
         return
 
     live_sizes: list[str] = []
-    live_status, live_price, page_html = await verify_url_live_http(target_link)
+    if "slickdeals.net" in (target_link or "").lower():
+        live_status, live_price, page_html = "blocked", None, None
+    else:
+        live_status, live_price, page_html = await verify_url_live_http(target_link)
     if live_status == "dead":
         remember_deal(deal_id, title)
         logger.info("⏭ Пропущен мёртвый/OOS RSS-лот: [%s] %s", brand, title[:60])
@@ -6285,6 +6371,7 @@ async def process_entry(entry, flag: str):
                     sizes=live_sizes or None,
                     url=target_link,
                     store=rss_store,
+                    is_rss_deal=True,
                 )
                 if not re_eval["ok"]:
                     remember_deal(deal_id, title)
@@ -6304,6 +6391,7 @@ async def process_entry(entry, flag: str):
                 sizes=live_sizes,
                 url=target_link,
                 store=rss_store,
+                is_rss_deal=True,
             )
             if not resale["ok"]:
                 remember_deal(deal_id, title)
@@ -6311,7 +6399,7 @@ async def process_entry(entry, flag: str):
                 return
 
     eff_price_usd = price_to_usd(price)
-    if promo_code and eff_price_usd and discount_pct and 5 <= discount_pct <= 70 and not extract_discount_from_compare_price(title, summary, price):
+    if promo_code and eff_price_usd and discount_pct and 5 <= discount_pct <= 70 and not extract_discount_from_compare_price(title, full_summary, price):
         pass  # RSS price usually already reflects promo code
     landed = resale.get("landed") or (estimate_ua_landed_cost(eff_price_usd, resale["category"], title) if eff_price_usd else None)
     ua_market = await lookup_ua_market_price(brand, title, target_link, landed_uah=landed["landed_uah"] if landed else None)
@@ -6336,12 +6424,18 @@ async def process_entry(entry, flag: str):
 
     price_with_multi = format_price_multi(price)
     rss_badges = list(resale.get("badges") or [])
-    if PRICE_GLITCH_RE.search(f"{title} {summary}") and "🚨 ГЛЮК / СТЕК ПРОМО" not in rss_badges:
+    if PRICE_GLITCH_RE.search(f"{title} {full_summary}") and "🚨 ГЛЮК / СТЕК ПРОМО" not in rss_badges:
         rss_badges.insert(0, "🚨 ГЛЮК / СТЕК ПРОМО")
+    if is_slickdeals and sd_thumb_score is not None and sd_thumb_score >= 10:
+        rss_badges.append(f"👍 Slickdeals +{sd_thumb_score}")
     badges_line = f"{' • '.join(rss_badges)}\n" if rss_badges else ""
     score_tag = f" | ⭐ {resale['score']}/100" if resale.get("score") else ""
     disc_badge = f"🔥 <b>Скидка -{effective_discount}%</b>{score_tag}\n" if (effective_discount and effective_discount > 0) else (f"⚡ <b>Resale Score: {resale['score']}/100</b>\n" if resale.get("score") else "")
     drop_note = f"📉 <b>ЦЕНА СТАЛА ЕЩЁ НИЖЕ (было {esc(prev_price)})!</b>\n" if prev_price else ""
+    source_line = ""
+    if is_slickdeals:
+        store_hint = f" • {esc(rss_store)}" if (rss_store and "slickdeals" not in rss_store and rss_store != "RSS US") else ""
+        source_line = f"\n🔎 <b>Источник:</b> Slickdeals{store_hint}"
     promo_line = f"\n🎟 <b>Промокод:</b> <code>{esc(promo_code)}</code>" if promo_code else ""
     econ_block = format_resale_economics_block(eff_price_usd, resale["category"], title, resale_eval=resale, ua_market=ua_market)
     sizes_block = f"\n{format_sizes_block(live_sizes)}" if live_sizes else ""
@@ -6351,7 +6445,7 @@ async def process_entry(entry, flag: str):
         f"{badges_line}"
         f"{disc_badge}"
         f"<b>DROP SIGNAL | {brand_to_hashtag(brand)}</b>\n"
-        f"{esc(flag)}\n\n"
+        f"{esc(flag)}{source_line}\n\n"
         f"<b>{esc(title)}</b>\n"
         f"💳 <b>Цена США:</b> {esc(price_with_multi)}"
         f"{promo_line}"
@@ -6424,55 +6518,108 @@ def _parse_reddit_json_entries(raw_json: str) -> list:
     return entries
 
 
+_SLICKDEALS_LOCK: asyncio.Lock | None = None
+_SLICKDEALS_LAST_REQ_TS: float = 0.0
+_SLICKDEALS_COOLDOWN_UNTIL: float = 0.0
+_STANDARD_SD_CURSOR: int = 0
+
+
+def _is_valid_rss_xml(text: str | None) -> bool:
+    if not text:
+        return False
+    head = text[:500].lower()
+    if "<html" in head or "<!doctype html" in head:
+        return False
+    return ("<item" in text) or ("<entry" in text) or ("<rss" in head) or ("<feed" in head)
+
+
 async def fetch_feed(source: dict):
+    global _SLICKDEALS_LOCK, _SLICKDEALS_LAST_REQ_TS, _SLICKDEALS_COOLDOWN_UNTIL
     url = source["url"]
     flag = source["flag"]
     raw_xml = ""
     is_reddit = "reddit.com/" in url.lower()
+    is_slickdeals = "slickdeals.net" in url.lower()
+    if is_slickdeals and time.time() < _SLICKDEALS_COOLDOWN_UNTIL:
+        return [], flag
+
+    last_status = 0
     try:
-        async with AsyncSession() as s:
-            hdrs = {"User-Agent": "USADropRadar/3.0 (personal deal monitor)"} if is_reddit else None
-            resp = await s.get(url, impersonate="chrome", headers=hdrs, timeout=15)
-            if resp.status_code == 200 and resp.text and "<html" not in resp.text[:400].lower():
-                raw_xml = resp.text
-            elif is_reddit:
-                # Try Reddit .json endpoint directly and via GAS proxy
-                json_url = re.sub(r"/\.rss/?$", "/new.json?limit=25", url)
-                try:
-                    rj = await s.get(json_url, headers={"User-Agent": "USADropRadar/3.0 (personal deal monitor)"}, timeout=15)
-                    if rj.status_code == 200 and rj.text.lstrip().startswith("{"):
-                        return _parse_reddit_json_entries(rj.text), flag
-                except Exception:
-                    pass
-                if GAS_PROXY_URL and http_session:
-                    for alt_u in (json_url, url):
-                        try:
-                            async with http_session.get(
-                                GAS_PROXY_URL,
-                                params={"url": alt_u, "raw": "1"},
-                                timeout=aiohttp.ClientTimeout(total=25),
-                            ) as g_resp:
-                                if g_resp.status == 200:
-                                    g_txt = await g_resp.text()
-                                    if g_txt.lstrip().startswith("{"):
-                                        parsed_r = _parse_reddit_json_entries(g_txt)
-                                        if parsed_r:
-                                            return parsed_r, flag
-                                    elif "<entry" in g_txt or "<item" in g_txt:
-                                        raw_xml = g_txt
-                                        break
-                        except Exception:
-                            pass
-            elif resp.status_code in (403, 429) and GAS_PROXY_URL and http_session:
-                async with http_session.get(
-                    GAS_PROXY_URL,
-                    params={"url": url, "raw": "1"},
-                    timeout=aiohttp.ClientTimeout(total=25),
-                ) as g_resp:
-                    if g_resp.status == 200:
-                        raw_xml = await g_resp.text()
-            else:
-                logger.debug("RSS %s вернул статус %d", url, resp.status_code)
+        async def _do_fetch() -> tuple[str, int, list | None]:
+            nonlocal last_status
+            local_xml = ""
+            async with AsyncSession() as s:
+                hdrs = {"User-Agent": "USADropRadar/3.0 (personal deal monitor)"} if is_reddit else None
+                resp = await s.get(url, impersonate="chrome", headers=hdrs, timeout=15)
+                last_status = resp.status_code
+                if resp.status_code == 200 and _is_valid_rss_xml(resp.text):
+                    local_xml = resp.text
+                elif is_reddit:
+                    # Try Reddit .json endpoint directly and via GAS proxy
+                    json_url = re.sub(r"/\.rss/?$", "/new.json?limit=25", url)
+                    try:
+                        rj = await s.get(json_url, headers={"User-Agent": "USADropRadar/3.0 (personal deal monitor)"}, timeout=15)
+                        if rj.status_code == 200 and rj.text.lstrip().startswith("{"):
+                            return "", rj.status_code, _parse_reddit_json_entries(rj.text)
+                    except Exception:
+                        pass
+                    if GAS_PROXY_URL and http_session:
+                        for alt_u in (json_url, url):
+                            try:
+                                async with http_session.get(
+                                    GAS_PROXY_URL,
+                                    params={"url": alt_u, "raw": "1"},
+                                    timeout=aiohttp.ClientTimeout(total=25),
+                                ) as g_resp:
+                                    if g_resp.status == 200:
+                                        g_txt = await g_resp.text()
+                                        if g_txt.lstrip().startswith("{"):
+                                            parsed_r = _parse_reddit_json_entries(g_txt)
+                                            if parsed_r:
+                                                return "", 200, parsed_r
+                                        elif _is_valid_rss_xml(g_txt):
+                                            local_xml = g_txt
+                                            break
+                            except Exception:
+                                pass
+                elif (resp.status_code in (403, 429) or (resp.status_code == 200 and not _is_valid_rss_xml(resp.text))) and GAS_PROXY_URL and http_session:
+                    async with http_session.get(
+                        GAS_PROXY_URL,
+                        params={"url": url, "raw": "1"},
+                        timeout=aiohttp.ClientTimeout(total=25),
+                    ) as g_resp:
+                        if g_resp.status == 200:
+                            g_txt = await g_resp.text()
+                            if _is_valid_rss_xml(g_txt):
+                                local_xml = g_txt
+                else:
+                    logger.debug("RSS %s вернул статус %d", url, resp.status_code)
+            return local_xml, last_status, None
+
+        if is_slickdeals:
+            if _SLICKDEALS_LOCK is None:
+                _SLICKDEALS_LOCK = asyncio.Lock()
+            async with _SLICKDEALS_LOCK:
+                if time.time() < _SLICKDEALS_COOLDOWN_UNTIL:
+                    return [], flag
+                wait_s = 2.0 - (time.time() - _SLICKDEALS_LAST_REQ_TS)
+                if wait_s > 0:
+                    await asyncio.sleep(wait_s)
+                _SLICKDEALS_LAST_REQ_TS = time.time()
+                raw_xml, last_status, reddit_entries = await _do_fetch()
+        else:
+            raw_xml, last_status, reddit_entries = await _do_fetch()
+
+        if reddit_entries is not None:
+            return reddit_entries, flag
+        if is_slickdeals and not raw_xml and last_status in (403, 429):
+            _SLICKDEALS_COOLDOWN_UNTIL = time.time() + SLICKDEALS_COOLDOWN_SEC
+            logger.warning(
+                "⚠️ Slickdeals RSS вернул %d (direct + fallback) — пауза %d мин (%s)",
+                last_status,
+                SLICKDEALS_COOLDOWN_SEC // 60,
+                url,
+            )
     except Exception as e:
         logger.debug("Ошибка загрузки RSS %s: %s", url, e)
 
@@ -6500,16 +6647,28 @@ async def scan_and_post(sources: list[dict]):
 
 
 async def run_radar_standard():
+    global _STANDARD_SD_CURSOR
     while True:
         try:
-            await scan_and_post(STANDARD_RSS_SOURCES)
+            sd_sources = [s for s in STANDARD_RSS_SOURCES if "slickdeals.net" in s["url"].lower()]
+            other_sources = [s for s in STANDARD_RSS_SOURCES if "slickdeals.net" not in s["url"].lower()]
+            batch_sd = (
+                [
+                    sd_sources[(_STANDARD_SD_CURSOR + i) % len(sd_sources)]
+                    for i in range(min(SLICKDEALS_BATCH_SIZE, len(sd_sources)))
+                ]
+                if sd_sources
+                else []
+            )
+            _STANDARD_SD_CURSOR = (_STANDARD_SD_CURSOR + len(batch_sd)) % max(1, len(sd_sources))
+            await scan_and_post(batch_sd + other_sources)
         except Exception as e:
             logger.error("⚠️ Ошибка стандартного радара: %s", e)
         await asyncio.sleep(RADAR_STANDARD_INTERVAL)
 
 
 async def run_fast_rss_radar():
-    """High-velocity 4-minute Slickdeals newest & price-mistake/glitch RSS radar."""
+    """High-velocity Slickdeals frontpage/popdeals & apparel/price-mistake RSS radar."""
     await asyncio.sleep(15)
     while True:
         try:
@@ -9981,6 +10140,7 @@ def _source_name_from_deal_id(deal_id: str | None) -> str:
         ("serper:", "Google Shopping US"),
         ("impact:", "Impact US"),
         ("slickdeals", "Slickdeals"),
+        ("thread-", "Slickdeals"),
         ("dealnews", "DealNews"),
         ("sneakersteal", "SneakerSteal"),
         ("reddit", "Reddit US"),
