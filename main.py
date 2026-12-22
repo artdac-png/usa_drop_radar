@@ -3873,9 +3873,9 @@ async def cmd_resale(message: types.Message, state: FSMContext):
         f"• Порог «супер-акций» (&gt;${RESALE_EXPENSIVE_GATE_USD:.0f}): только скидки ≥55% или хитовые модели ≥40%\n"
         f"• Приоритет размеров обуви: <b>US 8–15</b> (подсветка <b>🎯 US {esc(USER_SHOE_SIZE_US)}</b> и <b>👟 Big Size 13–15</b>)\n"
         f"• Сумки/рюкзаки до <b>$148</b> + брендовые кепки/шапки (Boss/Lacoste/Armani/CK/Nike) до <b>$24</b>\n"
-        f"• Прокси (5 ГБ): <b>умный Camoufox-режим (~3–4 МБ/прогон, лимит 8 МБ)</b> — только для проверенных Calvin Klein / Michael Kors / Hugo Boss / Coach / Armani (Rakuten выкл)\n"
+        f"• Прокси (5 ГБ): <b>умный Camoufox-режим (лимит 10 МБ)</b> — только для проверенных Calvin Klein / Tommy Hilfiger / Michael Kors / Hugo Boss / Coach (Rakuten выкл)\n"
         f"• Авто-проверка цен в UA (Serper): <b>{used_today}/{UA_PRICE_CHECK_DAILY_LIMIT}</b> сегодня\n"
-        f"• Прямые источники: <b>{len(SHOPIFY_SALE_STORES)}</b> ShopSimon/Shoebacca-коллекций, <b>{len(EBAY_OFFICIAL_SELLERS)}</b> eBay-аутлетов, Nike, Levi's, 6pm, Zappos, Serper, Slickdeals/Reddit\n\n"
+        f"• Прямые источники: <b>{len(SHOPIFY_SALE_STORES)}</b> ShopSimon/Shoebacca-коллекций, <b>{len(EBAY_OFFICIAL_SELLERS)}</b> eBay-аутлетов, Nike, Levi's, 6pm, Zappos, Nordstrom Rack, Crocs, Mizuno, Serper, Slickdeals/Reddit\n\n"
         "Запустить полный скан прямо сейчас: <code>/resale scan</code>",
         reply_markup=get_main_keyboard(),
     )
@@ -6716,6 +6716,7 @@ SHOPIFY_SALE_STORES: list[tuple[str, str, str, str, str | None]] = [
     ("ShopSimon • Marc Jacobs", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-marc-jacobs/products.json", "Marc Jacobs"),
     ("ShopSimon • Tommy Hilfiger", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-tommy-hilfiger/products.json", "Tommy Hilfiger"),
     ("ShopSimon • Crocs", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-crocs/products.json", "Crocs"),
+    ("ShopSimon • Coach Outlet", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-coach-outlet/products.json", "Coach"),
     ("ShopSimon • Handbags", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/women-handbags/products.json", None),
     # Shoebacca.com ($0 FREE US shipping on every order, no minimum!)
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/clearance/products.json", None),
@@ -7755,6 +7756,384 @@ async def scan_levis_sale(fast_only: bool = False) -> list[dict]:
     return deals
 
 
+CROCS_ALGOLIA_APP_ID = "JRQ5UG04DE"
+CROCS_ALGOLIA_API_KEY = "55963cfd7b24e911afb4e047b6552996"
+CROCS_ALGOLIA_INDEX = "production_crocs_us__products__default"
+CROCS_PAGE_CURSOR = 0
+_CROCS_NON_FOOTWEAR_RE = re.compile(
+    r"\b(?:jibbitz|charm|charms|sock|socks|bag|tote|backpack|pouch|hat|cap|beanie|lanyard|plush|blind\s*box|collectibles?|headband|stocking|\d+[\s-]*pack)\b",
+    re.IGNORECASE,
+)
+_CROCS_NON_FOOTWEAR_TYPE_RE = re.compile(
+    r"jibbitz|charm|bag|tote|backpack|pouch|headband|stocking|sock|hat|cap|beanie|accessor|apparel|plush|collectible",
+    re.IGNORECASE,
+)
+_CROCS_KIDS_SIZE_RE = re.compile(r"^[CJ]\d+", re.IGNORECASE)
+_CROCS_ADULT_SIZE_RE = re.compile(r"^[MW]\d+", re.IGNORECASE)
+
+
+async def scan_crocs_sale() -> list[dict]:
+    """Scan official Crocs US outlet & flash sale catalog via Algolia Search API (0% 403, 0 MB proxy)."""
+    global CROCS_PAGE_CURSOR
+    deals: list[dict] = []
+    seen_ids: set[str] = set()
+    sess = http_session or aiohttp.ClientSession()
+    close_after = http_session is None
+    headers = {
+        "X-Algolia-Application-Id": CROCS_ALGOLIA_APP_ID,
+        "X-Algolia-API-Key": CROCS_ALGOLIA_API_KEY,
+        "Content-Type": "application/json",
+    }
+    try:
+        for _ in range(3):
+            page = CROCS_PAGE_CURSOR
+            payload = {
+                "requests": [
+                    {
+                        "indexName": CROCS_ALGOLIA_INDEX,
+                        "params": (
+                            f"hitsPerPage=100&page={page}&facetFilters="
+                            '[["categoryIDs:outlet > outlet-men","categoryIDs:outlet > outlet-women","categoryIDs:promotions > flash-sale"]]'
+                        ),
+                    }
+                ]
+            }
+            try:
+                async with sess.post(
+                    f"https://{CROCS_ALGOLIA_APP_ID}-dsn.algolia.net/1/indexes/*/queries",
+                    json=payload,
+                    headers=headers,
+                    timeout=aiohttp.ClientTimeout(total=15),
+                ) as r:
+                    if r.status != 200:
+                        logger.warning("⚠️ Crocs Algolia HTTP %s (page=%d)", r.status, page)
+                        break
+                    data = await r.json()
+            except Exception as e:
+                logger.warning("⚠️ Crocs Algolia error (page=%d): %s", page, e)
+                break
+
+            res_list = data.get("results") or []
+            if not res_list:
+                break
+            r0 = res_list[0]
+            hits = r0.get("hits") or []
+            nb_pages = max(1, int(r0.get("nbPages") or 1))
+            CROCS_PAGE_CURSOR = (page + 1) % nb_pages
+
+            for h in hits:
+                pricing = h.get("pricing") or {}
+                if not pricing.get("onSale"):
+                    continue
+                prim_cat = str(h.get("primary_category_id") or "")
+                raw_types = h.get("ai_product_type") or []
+                type_blob = " ".join(str(x) for x in raw_types) if isinstance(raw_types, list) else str(raw_types)
+                if _CROCS_NON_FOOTWEAR_TYPE_RE.search(prim_cat) or _CROCS_NON_FOOTWEAR_TYPE_RE.search(type_blob):
+                    continue
+                raw_sale = pricing.get("price")
+                try:
+                    sale_val = float(raw_sale) if raw_sale is not None else (price_to_usd(str(pricing.get("salePriceLow") or "")) or 0.0)
+                except (TypeError, ValueError):
+                    sale_val = price_to_usd(str(pricing.get("salePriceLow") or "")) or 0.0
+
+                reg_str = str(pricing.get("regularPrice") or pricing.get("regularPriceHigh") or "")
+                reg_val = price_to_usd(reg_str) if reg_str else None
+                if not reg_val:
+                    raw_usd = (h.get("price") or {}).get("USD") if isinstance(h.get("price"), dict) else None
+                    try:
+                        reg_val = float(raw_usd) if raw_usd is not None else None
+                    except (TypeError, ValueError):
+                        reg_val = None
+                if sale_val <= 1.0 or not reg_val or reg_val <= sale_val:
+                    continue
+
+                disc = int(round((reg_val - sale_val) / reg_val * 100))
+                if disc <= 0 and pricing.get("discountPercentage"):
+                    try:
+                        disc = int(round(float(pricing["discountPercentage"])))
+                    except (TypeError, ValueError):
+                        disc = 0
+                if disc < MIN_DISCOUNT_PCT:
+                    continue
+
+                name = clean_text(h.get("name") or "")
+                if not name:
+                    continue
+                full_title = name if "crocs" in name.lower() else f"Crocs {name}"
+                rel_url = (h.get("url") or "").strip()
+                if not rel_url:
+                    continue
+                full_url = f"https://www.crocs.com{rel_url}" if rel_url.startswith("/") else rel_url
+                if _CROCS_NON_FOOTWEAR_RE.search(f"{full_title} {rel_url}"):
+                    continue
+                if STOP_WORDS_REGEX.search(full_title):
+                    continue
+
+                raw_sizes = h.get("refinementSizes") or []
+                adult_sizes = [
+                    str(sz).strip()
+                    for sz in raw_sizes
+                    if str(sz).strip() and _CROCS_ADULT_SIZE_RE.match(str(sz).strip()) and not _CROCS_KIDS_SIZE_RE.match(str(sz).strip())
+                ]
+                if not adult_sizes:
+                    continue
+                if is_youth_or_kids_item(
+                    title=full_title,
+                    url=full_url,
+                    sizes=adult_sizes,
+                    extra_text=str(h.get("gender") or ""),
+                    category="footwear",
+                ):
+                    continue
+
+                did = f"direct:crocs:{h.get('objectID') or normalize_url_for_dedup(full_url)}"
+                if did in seen_ids:
+                    continue
+                seen_ids.add(did)
+
+                img_url = h.get("image")
+                if not img_url and isinstance(h.get("colorVariations"), list) and h["colorVariations"]:
+                    img_url = (h["colorVariations"][0] or {}).get("image")
+                deals.append({
+                    "deal_id": did,
+                    "store": "Crocs.com",
+                    "brand": "Crocs",
+                    "title": full_title[:140],
+                    "price": f"${sale_val:.2f}",
+                    "orig_price": f"${reg_val:.2f}",
+                    "discount_pct": disc,
+                    "url": full_url,
+                    "image_url": img_url,
+                    "sizes": adult_sizes,
+                })
+    finally:
+        if close_after:
+            await sess.close()
+    return deals
+
+
+_MIZUNO_NON_LIFESTYLE_RE = re.compile(
+    r"\b(?:cleat|cleats|softball|baseball|golf|volleyball|soccer|bat|glove|mitt|helmet|pad|skirt|vis[eo]r)\b",
+    re.IGNORECASE,
+)
+
+
+async def scan_mizuno_sale() -> list[dict]:
+    """Scan official Mizuno USA sale/lifestyle catalog via Searchspring JSON API (0% 403, 0 MB proxy)."""
+    deals: list[dict] = []
+    seen_keys: set[str] = set()
+    queries = [
+        "siteId=hl1z5d&resultsFormat=native&resultsPerPage=100&bgfilter.ss_product_flag=SaleFlag",
+        "siteId=hl1z5d&resultsFormat=native&resultsPerPage=100&q=wave",
+        "siteId=hl1z5d&resultsFormat=native&resultsPerPage=60&q=sportstyle",
+    ]
+    sess = http_session or aiohttp.ClientSession()
+    close_after = http_session is None
+    try:
+        for qs in queries:
+            try:
+                async with sess.get(
+                    f"https://hl1z5d.a.searchspring.io/api/search/search.json?{qs}",
+                    headers={"User-Agent": "Mozilla/5.0"},
+                    timeout=aiohttp.ClientTimeout(total=15),
+                ) as r:
+                    if r.status != 200:
+                        continue
+                    data = await r.json()
+            except Exception as e:
+                logger.warning("⚠️ Mizuno Searchspring error (%s): %s", qs[:40], e)
+                continue
+
+            for item in data.get("results") or []:
+                try:
+                    sale_val = float(item.get("price") or 0)
+                    msrp_val = float(item.get("msrp") or 0)
+                except (TypeError, ValueError):
+                    continue
+                if sale_val <= 1.0 or msrp_val <= sale_val:
+                    continue
+                disc = int(round((msrp_val - sale_val) / msrp_val * 100))
+                if disc < MIN_DISCOUNT_PCT:
+                    continue
+
+                name = clean_text(item.get("name") or "")
+                full_url = (item.get("url") or "").strip()
+                if not name or not full_url:
+                    continue
+                full_title = name if "mizuno" in name.lower() else f"Mizuno {name}"
+                uid_key = str(item.get("uid") or item.get("sku") or normalize_url_for_dedup(full_url))
+                if uid_key in seen_keys or full_url in seen_keys:
+                    continue
+                if _MIZUNO_NON_LIFESTYLE_RE.search(f"{full_title} {full_url}"):
+                    continue
+                if STOP_WORDS_REGEX.search(full_title):
+                    continue
+                if is_youth_or_kids_item(title=full_title, url=full_url):
+                    continue
+                cat_mz = detect_deal_category(full_title, url=full_url)
+                if cat_mz == "footwear" and is_pure_running_shoe(title=full_title, url=full_url):
+                    continue
+
+                seen_keys.add(uid_key)
+                seen_keys.add(full_url)
+                img_url = item.get("imageUrl") or item.get("thumbnailImageUrl")
+                deals.append({
+                    "deal_id": f"direct:mizuno:{uid_key}",
+                    "store": "MizunoUSA.com",
+                    "brand": "Mizuno",
+                    "title": full_title[:140],
+                    "price": f"${sale_val:.2f}",
+                    "orig_price": f"${msrp_val:.2f}",
+                    "discount_pct": disc,
+                    "url": full_url,
+                    "image_url": img_url,
+                    "sizes": [],
+                })
+    finally:
+        if close_after:
+            await sess.close()
+    return deals
+
+
+NORDSTROM_RACK_CLEARANCE_URLS: list[str] = [
+    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByBrand=hoka&filterByBrand=on&filterByBrand=asics&filterByBrand=salomon&filterByBrand=the-north-face&filterByBrand=timberland&filterByBrand=under-armour",
+    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByBrand=nike&filterByBrand=new-balance&filterByBrand=adidas&filterByBrand=converse&filterByBrand=crocs&filterByBrand=columbia",
+    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByBrand=calvin-klein&filterByBrand=tommy-hilfiger&filterByBrand=lacoste&filterByBrand=michael-kors&filterByBrand=coach&filterByBrand=armani-exchange&filterByBrand=kate-spade-new-york",
+    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByBrand=ugg&filterByBrand=boss",
+]
+_NORDSTROM_RACK_EXCLUDED_BRANDS = {"Polo Ralph Lauren", "Marc Jacobs"}
+_FASHION_DRESS_SHOE_RE = re.compile(
+    r"\b(?:heel|heels|pump|pumps|stiletto|wedge|wedges|espadrille|espadrilles|mule|mules|loafer|loafers|oxford|oxfords|flat|flats)\b",
+    re.IGNORECASE,
+)
+
+
+async def scan_nordstromrack_sale() -> list[dict]:
+    """Scan Nordstrom Rack clearance batches via SSR __INITIAL_CONFIG__ JSON (0% 403, 0 MB proxy)."""
+    deals: list[dict] = []
+    seen_urls: set[str] = set()
+    min_disc_req = max(MIN_DISCOUNT_PCT, 40)
+    try:
+        async with AsyncSession() as s:
+            for batch_url in NORDSTROM_RACK_CLEARANCE_URLS:
+                try:
+                    r = await s.get(batch_url, impersonate="chrome", timeout=18)
+                    if r.status_code != 200:
+                        logger.warning("⚠️ NordstromRack HTTP %s (%s)", r.status_code, batch_url[:70])
+                        continue
+                    m = re.search(r"window\.__INITIAL_CONFIG__\s*=\s*(\{.*?\});?\s*</script>", r.text, re.S)
+                    if not m:
+                        continue
+                    cfg = json.loads(m.group(1))
+                    prods = (cfg.get("productResults") or {}).get("productsById") or {}
+                    for pid, pr in prods.items():
+                        if not isinstance(pr, dict):
+                            continue
+                        props = pr.get("propositions") or []
+                        p0 = props[0] if props and isinstance(props[0], dict) else {}
+                        if (p0.get("salability") or {}).get("status") != "SELLABLE":
+                            continue
+                        ship_qty = int((p0.get("availability") or {}).get("shipQuantity") or 0)
+                        if ship_qty <= 0:
+                            continue
+
+                        sale_raw = (p0.get("sellingRetailPriceRange") or {}).get("min")
+                        orig_raw = (
+                            (p0.get("compareAtRetailPriceRange") or {}).get("max")
+                            or (p0.get("baseRetailPriceRange") or {}).get("max")
+                        )
+                        try:
+                            sale_val = float(sale_raw) if sale_raw is not None else 0.0
+                        except (TypeError, ValueError):
+                            sale_val = 0.0
+                        try:
+                            orig_val = float(orig_raw) if orig_raw is not None else 0.0
+                        except (TypeError, ValueError):
+                            orig_val = 0.0
+                        if sale_val <= 1.0:
+                            continue
+
+                        if orig_val > sale_val:
+                            disc = int(round((orig_val - sale_val) / orig_val * 100))
+                        else:
+                            try:
+                                disc = int((p0.get("sellingRetailPercentageOffRange") or {}).get("max") or 0)
+                            except (TypeError, ValueError):
+                                disc = 0
+                        if disc < min_disc_req:
+                            continue
+
+                        alias = (pr.get("webPathAlias") or "").strip()
+                        if not alias:
+                            continue
+                        full_url = f"https://www.nordstromrack.com/s/{alias}/{pid}"
+                        if full_url in seen_urls:
+                            continue
+
+                        raw_brand = re.sub(r"[®™]+", "", clean_text(pr.get("labelDisplayName") or "")).strip()
+                        raw_title = clean_text(pr.get("copyProductTitle") or "")
+                        if not raw_title:
+                            continue
+                        full_title = (
+                            raw_title
+                            if (raw_brand and raw_brand.lower() in raw_title.lower())
+                            else f"{raw_brand} {raw_title}".strip()
+                        )
+                        if STOP_WORDS_REGEX.search(full_title) or STOP_WORDS_REGEX.search(alias.replace("-", " ")):
+                            continue
+
+                        brand = find_matched_brand(full_title)
+                        if not brand or brand in _NORDSTROM_RACK_EXCLUDED_BRANDS:
+                            continue
+                        if RESALE_STRICT_MODE and brand in RESALE_EXCLUDED_BRANDS:
+                            continue
+                        if is_youth_or_kids_item(title=full_title, url=full_url):
+                            continue
+                        if is_basketball_shoe(title=full_title, url=full_url):
+                            continue
+                        cat_nr = detect_deal_category(full_title, url=full_url)
+                        if cat_nr != "footwear" and is_nba_fan_apparel(title=full_title, url=full_url):
+                            continue
+                        if cat_nr == "footwear" and is_pure_running_shoe(title=full_title, url=full_url):
+                            continue
+                        if brand in ZAPPOS_NO_DRESS_SHOE_BRANDS and cat_nr == "footwear":
+                            if _FASHION_DRESS_SHOE_RE.search(full_title) or not ATHLETIC_SHOE_HINT_RE.search(full_title):
+                                continue
+
+                        img_url = None
+                        for cp in (pr.get("coreProducts") or []):
+                            for ch in (cp.get("coreChoices") or []):
+                                for sh in (ch.get("orderedShots") or []):
+                                    cand = sh.get("imageUrl")
+                                    if cand:
+                                        img_url = cand
+                                        break
+                                if img_url:
+                                    break
+                            if img_url:
+                                break
+
+                        seen_urls.add(full_url)
+                        deals.append({
+                            "deal_id": f"direct:nordstromrack:{pid}",
+                            "store": "NordstromRack.com",
+                            "brand": brand,
+                            "title": full_title[:140],
+                            "price": f"${sale_val:.2f}",
+                            "orig_price": f"${orig_val:.2f}" if orig_val > sale_val else None,
+                            "discount_pct": disc,
+                            "url": full_url,
+                            "image_url": img_url,
+                            "sizes": [],
+                        })
+                except Exception as e:
+                    logger.warning("⚠️ NordstromRack parse error (%s): %s", batch_url[:70], e)
+                await asyncio.sleep(0.4)
+    except Exception as e:
+        logger.warning("⚠️ NordstromRack scanner error: %s", e)
+    return deals
+
+
 RAKUTEN_EXCLUDED_KEYWORD_BRANDS = {"Zara", "H&M", "Massimo Dutti", "Gap", "Old Navy"}  # не продаются через Rakuten
 RAKUTEN_BRAND_KEYWORDS: list[str] = list(dict.fromkeys(
     canonical.lower().replace("'", "")
@@ -8486,17 +8865,23 @@ async def run_direct_store_radar():
     await asyncio.sleep(90)
     while True:
         try:
-            nike_deals, levis_deals, shopify_deals, sixpm_deals, zappos_deals, impact_deals, rakuten_deals, ebay_deals = await asyncio.gather(
+            nike_deals, levis_deals, shopify_deals, sixpm_deals, zappos_deals, crocs_deals, mizuno_deals, nr_deals, impact_deals, rakuten_deals, ebay_deals = await asyncio.gather(
                 scan_nike_sale(),
                 scan_levis_sale(),
                 scan_shopify_stores_sale(),
                 scan_zappos_family_sale("www.6pm.com", "6pm.com", "6pm"),
                 scan_zappos_family_sale("www.zappos.com", "Zappos.com", "zappos"),
+                scan_crocs_sale(),
+                scan_mizuno_sale(),
+                scan_nordstromrack_sale(),
                 scan_impact_api(),
                 scan_rakuten_api(),
                 scan_ebay_browse_api(),
             )
-            all_direct = nike_deals + levis_deals + shopify_deals + sixpm_deals + zappos_deals + impact_deals + rakuten_deals + ebay_deals
+            all_direct = (
+                nike_deals + levis_deals + shopify_deals + sixpm_deals + zappos_deals
+                + crocs_deals + mizuno_deals + nr_deals + impact_deals + rakuten_deals + ebay_deals
+            )
             q_cnt, posted = await _publish_ranked_direct_batch(
                 all_direct,
                 max_total=MAX_DIRECT_PER_CYCLE,
@@ -8504,8 +8889,8 @@ async def run_direct_store_radar():
                 max_per_brand=MAX_DIRECT_PER_BRAND,
             )
             logger.info(
-                "🛍 Прямой сканер US-магазинов: всего %d -> прошли Resale-фильтр %d (Nike:%d, Levi's:%d, ShopSimon/Shoebacca:%d, 6pm:%d, Zappos:%d, Impact:%d, eBay:%d), опубликовано %d",
-                len(all_direct), q_cnt, len(nike_deals), len(levis_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), len(impact_deals), len(ebay_deals), posted,
+                "🛍 Прямой сканер US-магазинов: всего %d -> прошли Resale-фильтр %d (Nike:%d, Levi's:%d, ShopSimon/Shoebacca:%d, 6pm:%d, Zappos:%d, Crocs:%d, Mizuno:%d, NordstromRack:%d, Impact:%d, eBay:%d), опубликовано %d",
+                len(all_direct), q_cnt, len(nike_deals), len(levis_deals), len(shopify_deals), len(sixpm_deals), len(zappos_deals), len(crocs_deals), len(mizuno_deals), len(nr_deals), len(impact_deals), len(ebay_deals), posted,
             )
         except Exception as e:
             logger.error("⚠️ Ошибка прямого сканера US-магазинов: %s", e)

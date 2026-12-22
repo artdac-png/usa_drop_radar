@@ -197,6 +197,131 @@ TARGETS = [
         "url": "https://us.puma.com/us/en/women/sale?sort=price-low-to-high",
         "wait_selector": "[data-test-id='product-list-item'], li[data-test-id]",
     },
+    # On Running Last Season (Stage 1A free Chromium, verified 69 cards)
+    {
+        "store": "On.com",
+        "prefix": "onrunning",
+        "brand_prefix": "On Running",
+        "promo_key": "on running",
+        "footwear_only": True,
+        "url": "https://www.on.com/en-us/shop/classics/mens/shoes",
+        "wait_selector": "a[href*='/products/'], article",
+    },
+    {
+        "store": "On.com",
+        "prefix": "onrunning",
+        "brand_prefix": "On Running",
+        "promo_key": "on running",
+        "footwear_only": True,
+        "url": "https://www.on.com/en-us/shop/classics/womens/shoes",
+        "wait_selector": "a[href*='/products/'], article",
+    },
+    # Tommy Hilfiger (PVH sibling of CalvinKlein.us -> unlocked via Stage 1B Camoufox + US proxy)
+    {
+        "store": "TommyHilfiger.com",
+        "prefix": "tommyhilfiger",
+        "brand_prefix": "Tommy Hilfiger",
+        "promo_key": "tommy hilfiger",
+        "url": "https://usa.tommy.com/en/sale/mens-sale/clothing",
+        "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
+    },
+    {
+        "store": "TommyHilfiger.com",
+        "prefix": "tommyhilfiger",
+        "brand_prefix": "Tommy Hilfiger",
+        "promo_key": "tommy hilfiger",
+        "url": "https://usa.tommy.com/en/sale/womens-sale",
+        "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
+    },
+    # Backcountry (multi-brand outdoor outlet: TNF, Salomon, Hoka, On Running, Columbia; Stage 1A free Chromium on US runners)
+    {
+        "store": "Backcountry.com",
+        "prefix": "backcountry",
+        "brand_prefix": "",
+        "promo_key": "backcountry",
+        "footwear_only": True,
+        "url": "https://www.backcountry.com/rc/mens-footwear-on-sale",
+        "wait_selector": "[data-id*='product'], [class*='product-card'], [class*='ProductCard'], article",
+    },
+    {
+        "store": "Backcountry.com",
+        "prefix": "backcountry",
+        "brand_prefix": "",
+        "promo_key": "backcountry",
+        "footwear_only": True,
+        "url": "https://www.backcountry.com/rc/womens-footwear-on-sale",
+        "wait_selector": "[data-id*='product'], [class*='product-card'], [class*='ProductCard'], article",
+    },
+    {
+        "store": "Backcountry.com",
+        "prefix": "backcountry",
+        "brand_prefix": "",
+        "promo_key": "backcountry",
+        "url": "https://www.backcountry.com/rc/shop-all-outlet",
+        "wait_selector": "[data-id*='product'], [class*='product-card'], [class*='ProductCard'], article",
+    },
+    # Foot Locker (multi-brand sneakers; Stage 1A free Chromium on US runners, 0 MB proxy)
+    {
+        "store": "FootLocker.com",
+        "prefix": "footlocker",
+        "brand_prefix": "",
+        "promo_key": "footlocker",
+        "footwear_only": True,
+        "url": "https://www.footlocker.com/category/sale/shoes.html",
+        "wait_selector": ".ProductCard, [class*='ProductCard'], li.product-container, article",
+    },
+    # Stage 1A free US-runner probes (0 MB proxy — intentionally excluded from PROXY_ALLOW_RETRY_PREFIXES)
+    {
+        "store": "TheNorthFace.com",
+        "prefix": "thenorthface",
+        "brand_prefix": "The North Face",
+        "promo_key": "the north face",
+        "url": "https://www.thenorthface.com/en-us/c/sale-829803",
+        "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
+    },
+    {
+        "store": "Salomon.com",
+        "prefix": "salomon",
+        "brand_prefix": "Salomon",
+        "promo_key": "salomon",
+        "footwear_only": True,
+        "url": "https://www.salomon.com/en-us/c/promotions/outlet/shoes",
+        "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
+    },
+    {
+        "store": "ASICS.com",
+        "prefix": "asics",
+        "brand_prefix": "Asics",
+        "promo_key": "asics",
+        "footwear_only": True,
+        "url": "https://www.asics.com/us/en-us/clearance/c/aa60000000/",
+        "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
+    },
+    {
+        "store": "Hoka.com",
+        "prefix": "hoka",
+        "brand_prefix": "Hoka",
+        "promo_key": "hoka",
+        "footwear_only": True,
+        "url": "https://www.hoka.com/en/us/sale/",
+        "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
+    },
+    {
+        "store": "Sierra.com",
+        "prefix": "sierra",
+        "brand_prefix": "",
+        "promo_key": "sierra",
+        "url": "https://www.sierra.com/the-north-face~b~1440/clearance~1/",
+        "wait_selector": ".productThumbnailContainer, [class*='product-card'], article",
+    },
+    {
+        "store": "Nordstrom.com",
+        "prefix": "nordstrom",
+        "brand_prefix": "",
+        "promo_key": "nordstrom",
+        "url": "https://www.nordstrom.com/browse/sale/all?filterByBrand=nike&filterByBrand=new-balance&filterByBrand=on&filterByBrand=hoka&filterByBrand=the-north-face",
+        "wait_selector": "article, [data-element='product-module'], [class*='product-card']",
+    },
 ]
 
 # Personal Men's Tall athletic pants targets (DM only to ADMIN_USER_ID, never posted to public channel)
@@ -221,11 +346,11 @@ TALL_BROWSER_TARGETS = [
     },
 ]
 
-# Smart Camoufox + US_PROXY_URL mode (~3-4 MB/run -> 5 GB lasts 10-14+ months at 4 runs/day!).
+# Smart Camoufox + US_PROXY_URL mode (bounded MB/run -> 5 GB lasts many months at 4 runs/day!).
 # Empirical test (run 50684997663) proved Camoufox unlocks CalvinKlein.us (32 cards), MichaelKors.com (36 cards),
-# HugoBoss.com (23 cards), CoachOutlet.com (16 cards), while Joe's NB / NB / Adidas / UA / Lacoste / UGG / Timberland /
-# Columbia / KateSpade return 0 cards or 403 even via Camoufox -> NEVER burn proxy MBs on those!
-PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "8"))
+# HugoBoss.com (23 cards), CoachOutlet.com (16 cards), while ArmaniExchange returned 0 cards even via Camoufox.
+# TommyHilfiger.com shares PVH/SFCC stack with CalvinKlein.us, so replace armaniexchange with tommyhilfiger.
+PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "10"))
 PROXY_BLOCKED_DOMAINS: tuple[str, ...] = (
     "google-analytics.com", "googletagmanager.com", "doubleclick.net", "googlesyndication.com",
     "facebook.net", "facebook.com/tr", "connect.facebook.net", "analytics.tiktok.com",
@@ -236,20 +361,24 @@ PROXY_BLOCKED_DOMAINS: tuple[str, ...] = (
     "youtube.com", "ytimg.com", "vimeo.com", "quantummetric.com", "fullstory.com",
     "contentsquare.net", "medallia.com", "onetrust.com", "cookielaw.org",
 )
-# Only allow Stage 1B Camoufox proxy retry for official stores proven to yield live cards via Camoufox
+# Only allow Stage 1B Camoufox proxy retry for official stores proven to yield live cards via Camoufox (plus PVH sibling Tommy Hilfiger)
 PROXY_ALLOW_RETRY_PREFIXES: set[str] = {
-    "calvinklein", "michaelkors", "hugoboss", "coachoutlet", "armaniexchange",
+    "calvinklein", "tommyhilfiger", "michaelkors", "hugoboss", "coachoutlet",
 }
 PROXY_TARGETS: list[dict] = []
 
 STORE_PROMO_CONFIG = {
     "calvin klein": {"cf": "calvinklein.us", "cart": "https://www.calvinklein.us/en/cart"},
+    "tommy hilfiger": {"cf": "usa.tommy.com", "cart": "https://usa.tommy.com/en/cart"},
     "under armour": {"cf": "underarmour.com", "cart": "https://www.underarmour.com/en-us/cart"},
     "michael kors": {"cf": "michaelkors.com", "cart": "https://www.michaelkors.com/checkout/shoppingCart.jsp"},
     "lacoste": {"cf": "lacoste.com", "cart": "https://www.lacoste.com/us/cart"},
     "armani exchange": {"cf": "armaniexchange.com", "cart": "https://www.armaniexchange.com/us/cart"},
     "hugo boss": {"cf": "hugoboss.com", "cart": "https://www.hugoboss.com/us/cart"},
     "puma": {"cf": "us.puma.com", "cart": "https://us.puma.com/us/en/cart"},
+    "on running": {"cf": "on.com", "cart": "https://www.on.com/en-us/checkout"},
+    "backcountry": {"cf": "backcountry.com", "cart": "https://www.backcountry.com/cart"},
+    "footlocker": {"cf": "footlocker.com", "cart": "https://www.footlocker.com/cart"},
     "columbia": {"cf": "columbia.com", "cart": "https://www.columbia.com/cart"},
     "timberland": {"cf": "timberland.com", "cart": "https://www.timberland.com/en-us/cart"},
     "coachoutlet": {"cf": "coachoutlet.com", "cart": "https://www.coachoutlet.com/cart"},
@@ -320,7 +449,7 @@ EXTRACT_CARDS_JS = """
     "li.s-item, .brwrvr__item-card, .productThumbnailContainer, [data-id*='product'], [data-test-id='product-list-item'], [data-testid*='product-card'], [data-auto-id*='product-card'], article, [data-element='product-module'], .ok-card, .product-tile, .product-cell, .product-card, .ProductCard, [class*='product-card'], [class*='ProductCard'], li.product-item"
   ));
   if (cards.length === 0) {
-    const links = document.querySelectorAll("a[href*='/itm/'], a[href*='~p~'], a[href*='/s/'], a[href*='/p/'], a[href*='/pd/'], a[href*='/prd/'], a[href*='/product/'], a[href*='product.do'], a[href*='.html']");
+    const links = document.querySelectorAll("a[href*='/itm/'], a[href*='~p~'], a[href*='/s/'], a[href*='/p/'], a[href*='/pd/'], a[href*='/prd/'], a[href*='/product/'], a[href*='/products/'], a[href*='product.do'], a[href*='.html']");
     const parents = new Set();
     for (const a of links) {
       const box = a.closest("article, li, section, div");
@@ -330,7 +459,7 @@ EXTRACT_CARDS_JS = """
   }
   const isProductHref = (h) => /\\/(?:pd|p|prd|product|products|itm|s)\\/|~p~|product\\.do\\?.*pid=|\\/[A-Z0-9]{6}\\.html/i.test(h);
   for (const card of cards) {
-    const a = card.querySelector("a[href*='/product/'], a[href*='/pd/'], a[href*='~p~'], a[href*='/s/'], a[href*='product.do'], a[href*='/itm/']") || card.querySelector("a[href]") || (card.tagName === "A" ? card : null);
+    const a = card.querySelector("a[href*='/products/'], a[href*='/product/'], a[href*='/pd/'], a[href*='~p~'], a[href*='/s/'], a[href*='product.do'], a[href*='/itm/']") || card.querySelector("a[href]") || (card.tagName === "A" ? card : null);
     if (!a) continue;
     const href = a.href;
     if (!href || seen.has(href) || href.includes("/itm/123456")) continue;
@@ -426,6 +555,7 @@ BAD_PROMO_CODES = {
     "NULL", "NONE", "UNDEFINED", "OFFER", "SITEWIDE", "VERIFIED", "POPULAR", "EXCLUSIVE",
     "LIMITED", "PERCENT", "CODES", "HERE", "WORKED", "EXPIRED", "ACTIVE", "COPYCODE",
     "PUMA", "GAP", "OLD", "NAVY", "NIKE", "ADIDAS", "FOOT", "LOCKER", "SAUCONY", "FACTORY",
+    "FOR", "COACH", "TOMMY", "ON", "NORTH", "FACE", "BACKCOUNTRY",
 }
 
 
@@ -498,7 +628,7 @@ _CARD_NOISE_PREFIX_RE = re.compile(
     r"new\s+to\s+sale|to\s+sale|further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)"
     r"|shop\s+now|final\s+sale|clearance|limited[\s-]?time|just\s+in|trending|sponsored"
     r"|selling\s+fast|matching\s+set|top\s+rated|just\s+dropped|new(?:\s+arrival)?|best\s*sell(?:er|ing)"
-    r"|online\s+exclusive|limited\s+edition|member\s+exclusive|extra\s+\d+%[^|•]+"
+    r"|online\s+exclusive|limited\s+edition|member\s+exclusive|last\s+season|extra\s+\d+%[^|•]+"
     r"|save\s+\d+%|select\s+colors?|\+\s*\d+\s*(?:colors?|more)?"
     r"|\d+\s+colors?|(?:[1-9]\s+){2,8}[1-9]"
     r")\b[\s\-|•,:]*",
@@ -507,10 +637,11 @@ _CARD_NOISE_PREFIX_RE = re.compile(
 
 
 def _strip_card_ui_noise(text: str) -> str:
-    s = re.sub(r"\$\d+(?:\.\d{2})?.*", "", text or "").strip(" -|•,:")
+    s = re.sub(r",?\s*(?:current|original)\s+price\b.*", "", text or "", flags=re.IGNORECASE)
+    s = re.sub(r"\$\d+(?:\.\d{2})?.*", "", s).strip(" -|•,:")
     # Strip repeated inline promo/CTA buttons anywhere in the title string
     s = re.sub(
-        r"\b(?:further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)|new\s+to\s+sale|to\s+sale)\b",
+        r"\b(?:further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)|new\s+to\s+sale|to\s+sale|last\s+season)\b",
         " ",
         s,
         flags=re.IGNORECASE,
@@ -526,7 +657,7 @@ def _strip_card_ui_noise(text: str) -> str:
             break
         s = updated
     # Strip trailing leftover price labels (e.g. "... Shoulder Bag Was" when "$299.50" was stripped)
-    s = re.sub(r"(?:\s+\b(?:was|now|orig(?:inal)?|sale|reg(?:ular)?|from)\b)+\s*$", "", s, flags=re.IGNORECASE).strip(" -|•,:")
+    s = re.sub(r"(?:\s+\b(?:was|now|orig(?:inal)?|sale|reg(?:ular)?|from|current\s+price|original\s+price)\b)+\s*$", "", s, flags=re.IGNORECASE).strip(" -|•,:")
     # Collapse accidental consecutive duplicate words (e.g. "Crocs Crocs", "Premium Premium")
     s = re.sub(r"\b([A-Za-z][A-Za-z'&-]{1,20})\s+\1\b", r"\1", s, flags=re.IGNORECASE)
     s = re.sub(r"\s+", " ", s).strip(" -|•,:")
@@ -904,10 +1035,11 @@ def _is_product_sample_url(url: str) -> bool:
 
 
 def _resolve_card_image_url(image_url: str | None, product_url: str) -> str | None:
-    """Ensure clean JPEG photo URLs (especially CalvinKlein.us lazy-loaded cards via deterministic Scene7 SKU URL)."""
+    """Ensure clean JPEG photo URLs (CalvinKlein.us & TommyHilfiger.com lazy-loaded cards via deterministic Scene7 SKU URLs)."""
     img = (image_url or "").strip()
-    if img and "calvinklein.scene7.com" in img.lower():
-        if "fmt=webp" in img.lower():
+    img_low = img.lower()
+    if img and ("calvinklein.scene7.com" in img_low or "shoptommy.scene7.com" in img_low):
+        if "fmt=webp" in img_low:
             img = re.sub(r"fmt=webp", "fmt=jpeg", img, flags=re.IGNORECASE)
         elif "?" not in img:
             img = f"{img}?wid=600&fmt=jpeg"
@@ -915,12 +1047,18 @@ def _resolve_card_image_url(image_url: str | None, product_url: str) -> str | No
     if img:
         return img
     u = (product_url or "").strip()
-    if "calvinklein.us" in u.lower():
+    u_low = u.lower()
+    scene7_host = (
+        "https://calvinklein.scene7.com/is/image/CalvinKlein"
+        if "calvinklein.us" in u_low
+        else ("https://shoptommy.scene7.com/is/image/ShopTommy" if "usa.tommy.com" in u_low else None)
+    )
+    if scene7_host:
         m_sku = re.search(r"/([A-Z0-9]{4,10})-([A-Z0-9]{2,5})\.html(?:\?|$)", u, re.IGNORECASE)
         if m_sku:
             style_code = m_sku.group(1).upper()
             color_code = m_sku.group(2).upper()
-            return f"https://calvinklein.scene7.com/is/image/CalvinKlein/{style_code}_{color_code}_main?wid=600&fmt=jpeg"
+            return f"{scene7_host}/{style_code}_{color_code}_main?wid=600&fmt=jpeg"
     return None
 
 
