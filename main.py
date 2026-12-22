@@ -1630,6 +1630,12 @@ def evaluate_resale_deal(
     if RESALE_STRICT_MODE and cat in ("bags", "wallets") and b_canon == "Crocs":
         return _reject("crocs_non_footwear")
 
+    # On RSS (Slickdeals/Reddit), a low % (<35%) usually means an extra promo/card discount on top of clearance
+    # (e.g. "extra 25% off already included", "5% off w/ RedCard"), NOT total discount off MSRP.
+    if is_rss_deal and eff_disc is not None and eff_disc < MIN_DISCOUNT_PCT:
+        if is_steal or eff_buy_usd <= sweet_max or (cat == "footwear" and (is_hype or is_gore_cordura) and eff_buy_usd <= 78.0):
+            eff_disc = None
+
     # Explicit discount below threshold is rejected (unless ultra-steal price like $2–$10 brand tee or $15–$26 sneakers without MSRP)
     if eff_disc is not None and eff_disc < MIN_DISCOUNT_PCT:
         if not (is_steal and eff_disc >= 25):
