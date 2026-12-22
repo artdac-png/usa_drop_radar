@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T12:37:01.293823+00:00",
+  "updated_at": "2026-12-22T16:47:02.874469+00:00",
   "count": 90,
   "promos": [
     {
@@ -28,6 +28,28 @@
     }
   ],
   "deals": [
+    {
+      "id": 6118,
+      "title": "Women's adidas Essentials 3-Stripes Lifestyle Woven Bomber Jacket (black / white)",
+      "brand": "Adidas",
+      "url": "https://shop.simon.com/products/womens-adidas-essentials-3-stripes-lifestyle-woven-bomber-jacket",
+      "discount_pct": 55,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/10bcb6ceca9d40dc83c955f98fbf6ee5.jpg?v=1741100738",
+      "price": "$29.00",
+      "orig_price": "$65.00",
+      "created_at": "2026-12-22T13:15:08.552673+00:00"
+    },
+    {
+      "id": 6117,
+      "title": "Nike Mens Football NSW T-Shirt (pink/white)",
+      "brand": "Nike",
+      "url": "https://shop.simon.com/products/nike-mens-football-nsw-t-shirt-5",
+      "discount_pct": 70,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/315d512532a94d1ab55b7dc427a4c321_d0aaf208-c008-4852-b5cc-a93ae4616fcb.png?v=1793385951",
+      "price": "$12.60",
+      "orig_price": "$42.00",
+      "created_at": "2026-12-22T13:15:02.460573+00:00"
+    },
     {
       "id": 6116,
       "title": "Calvin Klein Allover Emblem Logo Backpack",
@@ -370,17 +392,6 @@
       "created_at": "2026-12-21T06:03:19.951863+00:00"
     },
     {
-      "id": 6046,
-      "title": "adidas Run 70S Lace Up Mens Grey Sneakers Casual Shoes JH6257",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307162739",
-      "discount_pct": 50,
-      "image_url": "https://i.ebayimg.com/images/g/LN4AAeSwX9pq9hlw/s-l1600.jpg",
-      "price": "$34.95",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-21T05:17:21.23968+00:00"
-    },
-    {
       "id": 6034,
       "title": "Nike Mens VW M90 Signature Loose T-Shirt (black/white)",
       "brand": "Nike",
@@ -489,17 +500,6 @@
       "price": "$84.99",
       "orig_price": "$199.50",
       "created_at": "2026-12-21T00:36:59.449558+00:00"
-    },
-    {
-      "id": 5977,
-      "title": "Nike Mens Dunk Low (black/silver/red)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-mens-dunk-low-4",
-      "discount_pct": 38,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/e978cd3813594f1f828e0cf9b0992955_74b4967e-ef9c-41b3-8079-6d0dd8e0612d.png?v=1793365767",
-      "price": "$79.99",
-      "orig_price": "$130.00",
-      "created_at": "2026-12-21T00:36:45.428441+00:00"
     },
     {
       "id": 5963,
