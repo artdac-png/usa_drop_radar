@@ -1,7 +1,19 @@
 {
-  "updated_at": "2026-12-21T18:58:13.566745+00:00",
-  "count": 22,
+  "updated_at": "2026-12-22T01:26:10.759509+00:00",
+  "count": 88,
   "promos": [
+    {
+      "brand": "Under Armour",
+      "code": "WINTER25",
+      "pct": 25,
+      "expires_at": "2026-12-22T19:02:10.683025+00:00"
+    },
+    {
+      "brand": "Nike",
+      "code": "FINISH",
+      "pct": 25,
+      "expires_at": "2026-12-22T19:02:06.618244+00:00"
+    },
     {
       "brand": "Gap",
       "code": "GIVE",
@@ -13,15 +25,75 @@
       "code": "JOLLY",
       "pct": 30,
       "expires_at": "2026-12-22T15:36:43.660341+00:00"
-    },
-    {
-      "brand": "Lacoste",
-      "code": "APP15",
-      "pct": 15,
-      "expires_at": "2026-12-21T21:58:07.506859+00:00"
     }
   ],
   "deals": [
+    {
+      "id": 6104,
+      "title": "Michael Kors Outlet Jet Set Small Signature Logo Camera Crossbody Bag (lt crm multi)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/jet-set-small-signature-logo-camera-crossbody-bag-3",
+      "discount_pct": 83,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/32800bacde4f4a82a009511d41eafef7.jpg?v=1780914041",
+      "price": "$39.20",
+      "orig_price": "$228.00",
+      "created_at": "2026-12-21T22:44:30.845548+00:00"
+    },
+    {
+      "id": 6102,
+      "title": "Nike Killshot 2 Women's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/killshot-2-womens-shoes-3z3Nnb/FZ5630-001",
+      "discount_pct": 55,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b40686f1-b286-49b3-87a2-bd8892ee5ebb/W+KILLSHOT+2.png",
+      "price": "$44.98",
+      "orig_price": "$100",
+      "created_at": "2026-12-21T21:12:37.65788+00:00"
+    },
+    {
+      "id": 6101,
+      "title": "adidas Gazelle ADV Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/gazelle-adv-lace-up-sneakers-hq7547",
+      "discount_pct": 65,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/HQ7547_1l.jpg?v=1797668309",
+      "price": "$34.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-21T20:26:37.448553+00:00"
+    },
+    {
+      "id": 6100,
+      "title": "Nike Air Max 95 \"Big Bubble\" Women's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/air-max-95-big-bubble-womens-shoes-C8qkmu3G/IV2378-649",
+      "discount_pct": 60,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8f37b068-8c57-4346-8369-9a59ec28c9e2/W+NIKE+AIR+MAX+95+BB.png",
+      "price": "$71.98",
+      "orig_price": "$180",
+      "created_at": "2026-12-21T19:39:16.969323+00:00"
+    },
+    {
+      "id": 6099,
+      "title": "Nike Dunk Low Women's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/dunk-low-womens-shoes-ppQwKZ/IM6572-104",
+      "discount_pct": 60,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/255dc927-6fb8-48c4-a45e-2b6b86f0d921/W+NIKE+DUNK+LOW.png",
+      "price": "$47.98",
+      "orig_price": "$120",
+      "created_at": "2026-12-21T19:39:09.554794+00:00"
+    },
+    {
+      "id": 6098,
+      "title": "Nike Shox Z Calistra Women's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/shox-z-calistra-womens-shoes-TiRPfYLl/IR5510-600",
+      "discount_pct": 65,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/f4046fd4-3b91-47ab-a584-064ce22fd670/W+NIKE+SHOX+Z+CALISTRA.png",
+      "price": "$47.23",
+      "orig_price": "$135",
+      "created_at": "2026-12-21T19:39:02.86419+00:00"
+    },
     {
       "id": 6092,
       "title": "Nike Club Sherpa Coaches Jacket",
@@ -133,6 +205,94 @@
       "created_at": "2026-12-21T07:35:59.710082+00:00"
     },
     {
+      "id": 6058,
+      "title": "Women's adidas Tricot 3-Stripes Track Pants (black / white)",
+      "brand": "Adidas",
+      "url": "https://shop.simon.com/products/womens-adidas-tricot-3-stripes-track-pants",
+      "discount_pct": 64,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/1e07c91ed0304d8f956647d3ec3b7892.jpg?v=1741100130",
+      "price": "$16.00",
+      "orig_price": "$45.00",
+      "created_at": "2026-12-21T07:35:47.430456+00:00"
+    },
+    {
+      "id": 6057,
+      "title": "adidas Forum2000 Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/forum2000-lace-up-sneakers-jp8711",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JP8711_1l.jpg?v=1796490053",
+      "price": "$54.95",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-21T07:35:42.92857+00:00"
+    },
+    {
+      "id": 6051,
+      "title": "adidas Megaride Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/megaride-sneakers-ji1988",
+      "discount_pct": 76,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JI1988_1l.jpg?v=1796325152",
+      "price": "$39.95",
+      "orig_price": "$170.00",
+      "created_at": "2026-12-21T06:03:43.664713+00:00"
+    },
+    {
+      "id": 6050,
+      "title": "adidas Glenburn Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/glenburn-skate-shoes-hp3510",
+      "discount_pct": 47,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/HP3510_1l.jpg?v=1797668467",
+      "price": "$39.95",
+      "orig_price": "$75.00",
+      "created_at": "2026-12-21T06:03:38.205673+00:00"
+    },
+    {
+      "id": 6049,
+      "title": "adidas men Essentials 3 Sling Bag",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/158299446484",
+      "discount_pct": 50,
+      "image_url": "https://i.ebayimg.com/images/g/GcoAAeSw5lhq~iP7/s-l1600.jpg",
+      "price": "$24.00",
+      "orig_price": "$48.00",
+      "created_at": "2026-12-21T06:03:34.101818+00:00"
+    },
+    {
+      "id": 6047,
+      "title": "adidas Forum Low Cl Mens Orange Sneakers Casual Shoes JS1098",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307253195",
+      "discount_pct": 65,
+      "image_url": "https://i.ebayimg.com/images/g/FPoAAeSw9F5rA7EQ/s-l1600.jpg",
+      "price": "$34.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-21T06:03:19.951863+00:00"
+    },
+    {
+      "id": 6046,
+      "title": "adidas Run 70S Lace Up Mens Grey Sneakers Casual Shoes JH6257",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307162739",
+      "discount_pct": 50,
+      "image_url": "https://i.ebayimg.com/images/g/LN4AAeSwX9pq9hlw/s-l1600.jpg",
+      "price": "$34.95",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-21T05:17:21.23968+00:00"
+    },
+    {
+      "id": 6045,
+      "title": "adidas Lightblaze Mens Blue Sneakers Casual Shoes JR3463",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/407307217060",
+      "discount_pct": 65,
+      "image_url": "https://i.ebayimg.com/images/g/u5kAAeSwmuZrBVYX/s-l1600.jpg",
+      "price": "$34.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-21T05:17:17.150617+00:00"
+    },
+    {
       "id": 6034,
       "title": "Nike Mens VW M90 Signature Loose T-Shirt (black/white)",
       "brand": "Nike",
@@ -144,6 +304,39 @@
       "created_at": "2026-12-21T04:30:32.123035+00:00"
     },
     {
+      "id": 6033,
+      "title": "Nike Men's Shox R4 Shoes (white)",
+      "brand": "Nike",
+      "url": "https://shop.simon.com/products/mens-shox-r4-shoes",
+      "discount_pct": 40,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/1ac14b1367a144c28b30f095c34051bf.png?v=1775523933",
+      "price": "$92.97",
+      "orig_price": "$155.00",
+      "created_at": "2026-12-21T04:30:28.235211+00:00"
+    },
+    {
+      "id": 6026,
+      "title": "Hoka Mafate Speed 2 Sneakers in Cosmic Grey/Alabaster | Women Low-Top",
+      "brand": "Hoka",
+      "url": "https://shop.simon.com/products/hoka-mafate-speed-2-sneakers-in-cosmic-grey-alabaster-women-low-top",
+      "discount_pct": 42,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/77e7a066638844b19b89f717fcf850b9.jpg?v=1794593898",
+      "price": "$98.00",
+      "orig_price": "$170.00",
+      "created_at": "2026-12-21T03:44:08.307854+00:00"
+    },
+    {
+      "id": 6006,
+      "title": "Puma Suede Xl Lace Up Mens Grey Sneakers Casual Shoes 39520522",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407303054983",
+      "discount_pct": 65,
+      "image_url": "https://i.ebayimg.com/images/g/vowAAeSwE41q9fOP/s-l1600.jpg",
+      "price": "$29.95",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-21T01:24:53.526659+00:00"
+    },
+    {
       "id": 6000,
       "title": "Nike Mens NSW M90 Short Sleeve Swoosh World T-shirt (multi/white)",
       "brand": "Nike",
@@ -153,6 +346,17 @@
       "price": "$14.99",
       "orig_price": "$47.00",
       "created_at": "2026-12-21T01:24:24.694167+00:00"
+    },
+    {
+      "id": 5995,
+      "title": "Puma Voyage NITRO 2 GTX Trail Running Shoes",
+      "brand": "Puma",
+      "url": "https://www.shoebacca.com/products/voyage-nitro-2-gtx-trail-running-shoes-37694502",
+      "discount_pct": 79,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/37694502_1l.jpg?v=1792739305",
+      "price": "$44.95",
+      "orig_price": "$210.00",
+      "created_at": "2026-12-21T01:24:00.764041+00:00"
     },
     {
       "id": 5994,
@@ -197,6 +401,28 @@
       "price": "$84.99",
       "orig_price": "$199.50",
       "created_at": "2026-12-21T00:36:59.449558+00:00"
+    },
+    {
+      "id": 5977,
+      "title": "Nike Mens Dunk Low (black/silver/red)",
+      "brand": "Nike",
+      "url": "https://shop.simon.com/products/nike-mens-dunk-low-4",
+      "discount_pct": 38,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/e978cd3813594f1f828e0cf9b0992955_74b4967e-ef9c-41b3-8079-6d0dd8e0612d.png?v=1793365767",
+      "price": "$79.99",
+      "orig_price": "$130.00",
+      "created_at": "2026-12-21T00:36:45.428441+00:00"
+    },
+    {
+      "id": 5963,
+      "title": "Puma Palermo Weathered Lace Up Sneakers",
+      "brand": "Puma",
+      "url": "https://www.shoebacca.com/products/palermo-weathered-lace-up-sneakers-40172202",
+      "discount_pct": 56,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/40172202_1l.jpg?v=1792729244",
+      "price": "$34.95",
+      "orig_price": "$80.00",
+      "created_at": "2026-12-20T23:49:56.516384+00:00"
     },
     {
       "id": 5951,
@@ -263,6 +489,512 @@
       "price": "$15.73",
       "orig_price": "$35",
       "created_at": "2026-12-20T22:06:27.275086+00:00"
+    },
+    {
+      "id": 5896,
+      "title": "Calvin Klein Icon Cotton Stretch Limited Edition Trunk",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/underwear/men/trunks/icon-cotton-stretch-limited-edition-trunk/NB4687-4OQ.html?journey=Folder_0000097",
+      "discount_pct": 84,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/NB4687_4OQ_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$16.00",
+      "orig_price": "$100",
+      "created_at": "2026-12-20T21:58:58.386003+00:00"
+    },
+    {
+      "id": 5895,
+      "title": "Calvin Klein Graphic Monogram Microfiber Stretch Boxer Brief",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/underwear/men/boxer-briefs/graphic-monogram-microfiber-stretch-boxer-brief/NB4495-4N8.html?journey=Tier_0000010",
+      "discount_pct": 87,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/NB4495_4N8_main?wid=600&fmt=jpeg",
+      "price": "$12.80",
+      "orig_price": "$100",
+      "created_at": "2026-12-20T21:58:53.35689+00:00"
+    },
+    {
+      "id": 5887,
+      "title": "Puma Slipstream Lo Hidden Beast Lace Up Sneakers",
+      "brand": "Puma",
+      "url": "https://www.shoebacca.com/products/slipstream-lo-hidden-beast-lace-up-sneakers-38839101",
+      "discount_pct": 75,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/38839101_1l.jpg?v=1793114991",
+      "price": "$29.95",
+      "orig_price": "$120.00",
+      "created_at": "2026-12-20T21:57:50.448357+00:00"
+    },
+    {
+      "id": 5886,
+      "title": "On Cloudhorizon Waterproof",
+      "brand": "On Running",
+      "url": "https://www.zappos.com/p/on-cloudhorizon-waterproof-black-black/product/9918241/color/183092",
+      "discount_pct": 50,
+      "image_url": "https://m.media-amazon.com/images/I/71IIDD7NcdL._SX700_.jpg",
+      "price": "$100.00",
+      "orig_price": "$200.00",
+      "created_at": "2026-12-20T21:57:44.583766+00:00"
+    },
+    {
+      "id": 5885,
+      "title": "Michael Kors Laila Small Leather Pochette (black)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/laila-small-leather-pochette",
+      "discount_pct": 61,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/bfe952b3b14545e9bf8a3d9474a93916.jpg?v=1785749198",
+      "price": "$51.00",
+      "orig_price": "$129.50",
+      "created_at": "2026-12-20T21:57:36.637647+00:00"
+    },
+    {
+      "id": 5884,
+      "title": "Michael Kors Izzy Small Pebbled Leather Barrel Pochette (black prussin blue)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/izzy-small-pebbled-leather-barrel-pochette",
+      "discount_pct": 61,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/ffeb197f00244021ae55a58cbc49f283.jpg?v=1780914893",
+      "price": "$51.00",
+      "orig_price": "$129.50",
+      "created_at": "2026-12-20T21:57:30.523261+00:00"
+    },
+    {
+      "id": 5875,
+      "title": "Puma Palermo Moda Velvet Dream Lace Up Womens Size 7.5 M Sneakers Casual Shoes",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407446551991",
+      "discount_pct": 53,
+      "image_url": "https://i.ebayimg.com/images/g/tvkAAeSwdO5rKEyi/s-l1600.jpg",
+      "price": "$44.95",
+      "orig_price": "$95.00",
+      "created_at": "2026-12-20T21:53:53.368403+00:00"
+    },
+    {
+      "id": 5871,
+      "title": "Puma Palermo Lady Court Lace Up Sneakers",
+      "brand": "Puma",
+      "url": "https://www.shoebacca.com/products/palermo-lady-court-lace-up-sneakers-39725301",
+      "discount_pct": 60,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/39725301_1l.jpg?v=1788933062",
+      "price": "$39.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-20T21:52:16.514288+00:00"
+    },
+    {
+      "id": 5869,
+      "title": "Puma BMW M Motorsport X Extent NITRO Lace Up Sneakers",
+      "brand": "Puma",
+      "url": "https://www.shoebacca.com/products/bmw-mms-extent-nitro-lace-up-sneakers-30770302",
+      "discount_pct": 75,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/30770302_1l.jpg?v=1795902419",
+      "price": "$34.95",
+      "orig_price": "$140.00",
+      "created_at": "2026-12-20T21:52:01.350811+00:00"
+    },
+    {
+      "id": 5864,
+      "title": "Puma Sherpa Logo Scuff Slippers",
+      "brand": "Puma",
+      "url": "https://www.shoebacca.com/products/sherpa-logo-scuff-slippers-384943-01",
+      "discount_pct": 66,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/384943-01_1l.jpg?v=1789372317",
+      "price": "$16.95",
+      "orig_price": "$50.00",
+      "created_at": "2026-12-20T21:51:11.523919+00:00"
+    },
+    {
+      "id": 5853,
+      "title": "New Balance 1906 UTILITY - ECLIPSE/ MINTFLASH",
+      "brand": "New Balance",
+      "url": "https://undefeated.com/products/new-balance-1906-utility-eclipse-mintflash",
+      "discount_pct": 40,
+      "image_url": "https://cdn.shopify.com/s/files/1/0282/5850/files/footwear_new-balance_1906-utility_U1906NG.view_1.jpg?v=1791837258",
+      "price": "$96.00",
+      "orig_price": "$160.00",
+      "created_at": "2026-12-20T21:27:14.814867+00:00"
+    },
+    {
+      "id": 5851,
+      "title": "Carhartt WIP NIMBUS PULLOVER (DRAGON)",
+      "brand": "Carhartt",
+      "url": "https://www.privatesneakers.com/products/carhartt-nimbus-pullover-dragon",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0359/3348/7148/files/27-11-2018_carhartt_nimbuspulloverjacket_dragon_i014046-03m00_ka_1.jpg?v=1705346931",
+      "price": "$35.00",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-20T21:27:06.590059+00:00"
+    },
+    {
+      "id": 5849,
+      "title": "W CARHARTT WIP SWEATSHIRT WHITE",
+      "brand": "Carhartt",
+      "url": "https://www.privatesneakers.com/products/w-carhartt-sweatshirt",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0359/3348/7148/files/M047952_1.jpg?v=1704987632",
+      "price": "$25.00",
+      "orig_price": "$50.00",
+      "created_at": "2026-12-20T21:26:56.789156+00:00"
+    },
+    {
+      "id": 5848,
+      "title": "Converse PATTA X CHUCK 70 HI \"NATURAL IVY\"",
+      "brand": "Converse",
+      "url": "https://www.socialstatuspgh.com/products/patta-x-chuck-70-hi-natural-ivy",
+      "discount_pct": 40,
+      "image_url": "https://cdn.shopify.com/s/files/1/0262/2475/files/CHUCKXPATTABEIGE-1.jpg?v=1733843344",
+      "price": "$66.00",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-20T21:26:52.729451+00:00"
+    },
+    {
+      "id": 5837,
+      "title": "2PC Air Jordan Lunch Backpack - 18L (White/Black)",
+      "brand": "Jordan",
+      "url": "https://www.shopwss.com/products/9a0775-f00-jordan-2pc-air-jordan-lunch-backpack-18l-white-black",
+      "discount_pct": 40,
+      "image_url": "https://cdn.shopify.com/s/files/1/0069/3442/9751/files/9A0775F00_1.jpg?v=1719600682",
+      "price": "$33.00",
+      "orig_price": "$55.00",
+      "created_at": "2026-12-20T21:25:27.675292+00:00"
+    },
+    {
+      "id": 5831,
+      "title": "Mizuno Pro Fp Low Tpu",
+      "brand": "Mizuno",
+      "url": "https://www.6pm.com/p/mizuno-pro-fp-low-tpu-white-black/product/9974373/color/65817",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/618oeskk4RL._SX700_.jpg",
+      "price": "$36.00",
+      "orig_price": "$120.00",
+      "created_at": "2026-12-20T21:23:58.597644+00:00"
+    },
+    {
+      "id": 5824,
+      "title": "Asics Mens Gel-Cumulus 16 Shoes",
+      "brand": "Asics",
+      "url": "https://extrabutterny.com/products/asics-womens-gel-cumulus-16-shoes-1203a733-105",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0236/4333/files/1203A733-105-1.jpg?v=1775592389",
+      "price": "$70.00",
+      "orig_price": "$140.00",
+      "created_at": "2026-12-20T21:03:12.805732+00:00"
+    },
+    {
+      "id": 5823,
+      "title": "Jordan Brooklyn Fleece Oversized Open Hem Mens Pants (Black/Sail)",
+      "brand": "Jordan",
+      "url": "https://www.shoepalace.com/products/jordan-ib7238-010-brooklyn-fleece-oversized-open-hem-mens-pants-black-sail",
+      "discount_pct": 57,
+      "image_url": "https://cdn.shopify.com/s/files/1/0852/3376/files/101f13984073704fba92fe804498485a.jpg?v=1759271919",
+      "price": "$29.97",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-20T21:03:04.272739+00:00"
+    },
+    {
+      "id": 5822,
+      "title": "Puma PALERMO OG \"LIGHT MINT/ORCHID SHADOW\"",
+      "brand": "Puma",
+      "url": "https://www.socialstatuspgh.com/products/palermo-og-light-mint-orchid-shadow",
+      "discount_pct": 40,
+      "image_url": "https://cdn.shopify.com/s/files/1/0262/2475/files/PALERMOGRNPNK-1.jpg?v=1690385837",
+      "price": "$60.00",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-20T21:02:50.149856+00:00"
+    },
+    {
+      "id": 5821,
+      "title": "Jordan Brand Air Jordan 1 Mid SE - Metallic Gold/Black",
+      "brand": "Jordan",
+      "url": "https://sneakerpolitics.com/products/air-jordan-1-mid-se-metallic-gold-black",
+      "discount_pct": 40,
+      "image_url": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_DC1419-700_PHSLH000-2000.jpg?v=1791310493",
+      "price": "$84.00",
+      "orig_price": "$140.00",
+      "created_at": "2026-12-20T21:02:41.794474+00:00"
+    },
+    {
+      "id": 5820,
+      "title": "Carhartt WIP GOODWIN TRACK JACKET CARDINAL",
+      "brand": "Carhartt",
+      "url": "https://www.privatesneakers.com/products/carhartt-wip-goodwin-track-jacket-cardinal",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0359/3348/7148/files/unnamed_a806c8e6-6e78-430c-ba4b-7b09f7692d6a.jpg?v=1797369531",
+      "price": "$30.00",
+      "orig_price": "$60.00",
+      "created_at": "2026-12-20T21:02:28.469046+00:00"
+    },
+    {
+      "id": 5819,
+      "title": "Carhartt WIP SCRIPT COACH JACKET SOFT ALOE",
+      "brand": "Carhartt",
+      "url": "https://www.privatesneakers.com/products/carhartt-wip-script-coach-jacket-soft-aloe",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0359/3348/7148/files/unnamed_e73abc71-26db-4bfe-afa8-c30d0766cd59.jpg?v=1797369481",
+      "price": "$30.00",
+      "orig_price": "$60.00",
+      "created_at": "2026-12-20T21:02:11.51386+00:00"
+    },
+    {
+      "id": 5818,
+      "title": "Air Jordan 1 Retro High OG Psychic Blue Womens Lifestyle Shoe - Pale Ivory/Psychic Blue/Coconut Milk",
+      "brand": "Jordan",
+      "url": "https://shopnicekicks.com/products/jordan-fd2596-102-air-jordan-1-retro-high-og-psychic-blue-womens-lifestyle-shoe-pale-ivory-psychic-blue-coconut-milk",
+      "discount_pct": 62,
+      "image_url": "https://cdn.shopify.com/s/files/1/0219/2362/files/84c0b0d6cadff0ca99e77927fa9f82a0.jpg?v=1772668870",
+      "price": "$69.98",
+      "orig_price": "$185.00",
+      "created_at": "2026-12-20T21:02:06.144188+00:00"
+    },
+    {
+      "id": 5817,
+      "title": "Puma PALERMO OG \"SILVER SKY/CAYENNE PEPPER\"",
+      "brand": "Puma",
+      "url": "https://www.socialstatuspgh.com/products/palermo-og-silver-sky-cayenne-pepper",
+      "discount_pct": 40,
+      "image_url": "https://cdn.shopify.com/s/files/1/0262/2475/files/PALERMOBLUORG-1.jpg?v=1690385677",
+      "price": "$60.00",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-20T21:01:58.564514+00:00"
+    },
+    {
+      "id": 5811,
+      "title": "Asics GT-2160 - WHITE / RASPBERRY",
+      "brand": "Asics",
+      "url": "https://www.lapstoneandhammer.com/products/1203a275_121",
+      "discount_pct": 56,
+      "image_url": "https://cdn.shopify.com/s/files/1/0852/0048/files/1203A275_121_1.jpg?v=1781722142",
+      "price": "$60.00",
+      "orig_price": "$135.00",
+      "created_at": "2026-12-20T21:01:16.85203+00:00"
+    },
+    {
+      "id": 5803,
+      "title": "Levi's Embroidered Badge Vintage Relaxed Graphic T-Shirt",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/men/shirts/embroidered-badge-vintage-relaxed-graphic-t-shirt/p/873730176",
+      "discount_pct": 50,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_87373-0176_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$14.98",
+      "orig_price": "$30.00",
+      "created_at": "2026-12-20T20:30:08.381785+00:00"
+    },
+    {
+      "id": 5802,
+      "title": "Levi's Original Garment Dye T-Shirt",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/men/shirts/basic-t-shirts/levis-original-garment-dye-t-shirt/p/005GX0021",
+      "discount_pct": 50,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_005GX-0021_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$14.98",
+      "orig_price": "$30.00",
+      "created_at": "2026-12-20T20:30:03.09136+00:00"
+    },
+    {
+      "id": 5801,
+      "title": "Puma Rebound V6 Low Lace Up Mens Size 13 M Sneakers Casual Shoes 39232802",
+      "brand": "Puma",
+      "url": "https://www.ebay.com/itm/407307021919",
+      "discount_pct": 54,
+      "image_url": "https://i.ebayimg.com/images/g/3WMAAeSwAd5rBuRi/s-l1600.jpg",
+      "price": "$29.95",
+      "orig_price": "$65.00",
+      "created_at": "2026-12-20T20:29:57.798299+00:00"
+    },
+    {
+      "id": 5797,
+      "title": "Levi's Relaxed Trucker Jacket",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/men/outerwear/jean-jackets/relaxed-trucker-jacket/p/A57820123",
+      "discount_pct": 60,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_A5782-0123_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$35.98",
+      "orig_price": "$89.95",
+      "created_at": "2026-12-20T20:29:35.286349+00:00"
+    },
+    {
+      "id": 5796,
+      "title": "Levi's Sunrise Corduroy Jacket",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/men/outerwear/jean-jackets/sunrise-corduroy-jacket/p/A48200030",
+      "discount_pct": 60,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_A4820-0030_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$43.98",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-20T20:29:29.756465+00:00"
+    },
+    {
+      "id": 5752,
+      "title": "Asics Gel-Dedicate 8",
+      "brand": "Asics",
+      "url": "https://www.zappos.com/p/asics-gel-dedicate-8-white-cold-moss/product/9876975/color/1119547",
+      "discount_pct": 50,
+      "image_url": "https://m.media-amazon.com/images/I/71v+7LoBKHL._SX700_.jpg",
+      "price": "$39.97",
+      "orig_price": "$80.00",
+      "created_at": "2026-12-20T17:24:19.995044+00:00"
+    },
+    {
+      "id": 5669,
+      "title": "Levi's Corduroy '90s Sherpa Trucker Jacket",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/women/outerwear/corduroy-90s-sherpa-trucker-jacket/p/A44350081",
+      "discount_pct": 60,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WT_A4435-0081_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$43.98",
+      "orig_price": "$109.95",
+      "created_at": "2026-12-20T10:10:55.749696+00:00"
+    },
+    {
+      "id": 5616,
+      "title": "Levi's Jackson Relaxed Herringbone Worker",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/men/shirts/flannel-plaid-shirts/jackson-relaxed-herringbone-worker/p/195730307",
+      "discount_pct": 50,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_19573-0307_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$34.98",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-20T04:01:27.627579+00:00"
+    },
+    {
+      "id": 5522,
+      "title": "The North Face Men's Adventure Sunrise Hike Hoodie",
+      "brand": "The North Face",
+      "url": "https://www.backcountry.com/Store/catalog/search.jsp?q=The+North+Face+Men%27s+Adventure+Sunrise+Hike+Hoodie",
+      "discount_pct": 58,
+      "image_url": "https://encrypted-tbn0.gstatic.com/shopping?q=tbn:ANd9GcRR4ys3wVAhHaIfe1kv0OhhSJRRJcxq52XPx10xc9X3lM5dUMyAj7UfZnhvIIcwwT9JYO72bGUj21O562iVSc8r4Ya6-7FJ5f4gXkMKWTQ7YW2-tL6fQWHMEQ",
+      "price": "$29.19",
+      "orig_price": "$70",
+      "created_at": "2026-12-19T19:28:41.683466+00:00"
+    },
+    {
+      "id": 5519,
+      "title": "Converse Chuck Taylor All Star Peached Canvas Low Top",
+      "brand": "Converse",
+      "url": "https://www.6pm.com/p/converse-chuck-taylor-all-star-peached-canvas-low-top-dried-earth-egret-black/product/10042820/color/1122757",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/71DVCIN4sLL._SX700_.jpg",
+      "price": "$19.50",
+      "orig_price": "$65.00",
+      "created_at": "2026-12-19T19:28:05.896328+00:00"
+    },
+    {
+      "id": 5515,
+      "title": "Asics GT-1000 14",
+      "brand": "Asics",
+      "url": "https://www.6pm.com/p/asics-gt-1000-14-black-lilac-hint/product/10023716/color/148645",
+      "discount_pct": 50,
+      "image_url": "https://m.media-amazon.com/images/I/71B8A3YdgVL._SX700_.jpg",
+      "price": "$54.97",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-19T19:23:40.722588+00:00"
+    },
+    {
+      "id": 5513,
+      "title": "New Balance 577 Perforated Walking Womens Black Sneakers Athletic Shoes WW577VK",
+      "brand": "New Balance",
+      "url": "https://www.ebay.com/itm/407299269056",
+      "discount_pct": 56,
+      "image_url": "https://i.ebayimg.com/images/g/1GUAAeSwVpZq-iX2/s-l1600.jpg",
+      "price": "$34.97",
+      "orig_price": "$79.99",
+      "created_at": "2026-12-19T19:23:25.048135+00:00"
+    },
+    {
+      "id": 5489,
+      "title": "Levi's 311 Shaping Capris",
+      "brand": "Levi's",
+      "url": "https://www.zappos.com/p/levis-womens-311-shaping-capris-white/product/9490229/color/14",
+      "discount_pct": 40,
+      "image_url": "https://m.media-amazon.com/images/I/611v+xs5DmL._SX700_.jpg",
+      "price": "$38.97",
+      "orig_price": "$64.95",
+      "created_at": "2026-12-19T17:04:34.118963+00:00"
+    },
+    {
+      "id": 5488,
+      "title": "Levi's 415 Classic Bootcut",
+      "brand": "Levi's",
+      "url": "https://www.zappos.com/p/levis-womens-415-classic-bootcut-soft-black/product/9893913/color/81667",
+      "discount_pct": 44,
+      "image_url": "https://m.media-amazon.com/images/I/61QxAxwsL8L._SX700_.jpg",
+      "price": "$38.97",
+      "orig_price": "$69.50",
+      "created_at": "2026-12-19T17:04:28.659469+00:00"
+    },
+    {
+      "id": 5479,
+      "title": "Hoka Skyward X",
+      "brand": "Hoka",
+      "url": "https://www.zappos.com/p/hoka-skyward-x-blanc-de-blanc-virtual-blue/product/9920036/color/1065085",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/61iZ+I+WAoL._SX700_.jpg",
+      "price": "$67.50",
+      "orig_price": "$225.00",
+      "created_at": "2026-12-19T17:03:36.928578+00:00"
+    },
+    {
+      "id": 5451,
+      "title": "Levi's Nolan Sherpa Full-Zip Sweater",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/men/outerwear/nolan-sherpa-full-zip-sweater/p/0084H0005",
+      "discount_pct": 60,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_0084H-0005_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$39.98",
+      "orig_price": "$99.00",
+      "created_at": "2026-12-19T15:59:23.238902+00:00"
+    },
+    {
+      "id": 5450,
+      "title": "Levi's Relaxed Corduroy Trucker Jacket",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/men/outerwear/jean-jackets/relaxed-corduroy-trucker-jacket/p/A57820118",
+      "discount_pct": 60,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_A5782-0118_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$43.98",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-19T15:59:17.480454+00:00"
+    },
+    {
+      "id": 5439,
+      "title": "Levi's Graphic Perfect T-Shirt",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/women/shirts/basic-t-shirts/graphic-perfect-t-shirt/p/173693509",
+      "discount_pct": 52,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WT_17369-3509_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$11.98",
+      "orig_price": "$24.95",
+      "created_at": "2026-12-19T15:33:26.951404+00:00"
+    },
+    {
+      "id": 5357,
+      "title": "Under Armour Infinite",
+      "brand": "Under Armour",
+      "url": "https://www.6pm.com/p/under-armour-infinite-white-white-metallic-silver/product/9955172/color/6719",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/61bU05c5Y-L._SX700_.jpg",
+      "price": "$33.00",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-19T13:49:15.004545+00:00"
+    },
+    {
+      "id": 5347,
+      "title": "Hoka Speedgoat 6 GTX",
+      "brand": "Hoka",
+      "url": "https://www.6pm.com/p/hoka-speedgoat-6-gtx-black-outer-orbit/product/9958301/color/1084865",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/71wItIbslpL._AC_SR768,1024_.jpg",
+      "price": "$51.00",
+      "orig_price": "$170.00",
+      "created_at": "2026-12-19T13:10:00.075346+00:00"
+    },
+    {
+      "id": 5327,
+      "title": "Levi's Red Tab Relaxed Garment Dye Long-Sleeve Thermal",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/men/shirts/basic-t-shirts/red-tab-relaxed-garment-dye-long-sleeve-thermal/p/009NP0006",
+      "discount_pct": 49,
+      "image_url": "https://lsco.scene7.com/is/image/lsco/009NP0006-front-pdp?$grid_desktop_full$",
+      "price": "$24.98",
+      "orig_price": "$49.00",
+      "created_at": "2026-12-19T11:37:37.727295+00:00"
     }
   ]
 }
