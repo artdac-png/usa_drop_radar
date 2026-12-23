@@ -118,8 +118,6 @@ TALL_BRANDS: set[str] = {
     "New Balance",
     "The North Face",
     "Columbia",
-    "Champion",
-    "American Tall",
     "Gap",
     "Old Navy",
 }
@@ -10417,149 +10415,6 @@ async def scan_tall_zappos_family_pants(
         return []
 
 
-TALL_SHOPIFY_COLLECTIONS: list[tuple[str, str, str, str, str]] = [
-    ("Champion.com", "Champion", "champion", "https://www.champion.com", "https://www.champion.com/collections/joggers/products.json?limit=100"),
-    ("Champion.com", "Champion", "champion", "https://www.champion.com", "https://www.champion.com/collections/sweatpants/products.json?limit=100"),
-    ("Champion.com", "Champion", "champion", "https://www.champion.com", "https://www.champion.com/collections/all-pants/products.json?limit=100"),
-    ("AmericanTall.com", "American Tall", "americantall", "https://americantall.com", "https://americantall.com/collections/tall-mens-athleticwear-sale/products.json?limit=100"),
-    ("AmericanTall.com", "American Tall", "americantall", "https://americantall.com", "https://americantall.com/collections/25-off-mens-activewear/products.json?limit=100"),
-    ("AmericanTall.com", "American Tall", "americantall", "https://americantall.com", "https://americantall.com/collections/tall-mens-best-sellers-sale/products.json?limit=100"),
-]
-
-
-def _extract_shopify_tall_variant(title: str, options: list[str], enforce_black: bool) -> tuple[str | None, bool]:
-    """Return (canonical 'M Tall'/'L Tall' or None, color_ok) for a Shopify variant's option values."""
-    clean_opts = [re.sub(r"\s+", " ", str(o or "").strip()) for o in options if o and str(o).strip()]
-    if not clean_opts:
-        return None, False
-
-    matched_canon: str | None = None
-    used_indices: set[int] = set()
-
-    # 1. Check single option labels like 'MT', 'LT', 'M Tall', 'L Tall'
-    for idx, opt in enumerate(clean_opts):
-        norm = normalize_tall_size(opt)
-        if norm in ("M TALL", "L TALL"):
-            matched_canon = "M Tall" if norm == "M TALL" else "L Tall"
-            used_indices.add(idx)
-            break
-
-    # 2. Check adjacent pairs like ('M', 'Tall') or ('Tall', 'L')
-    if matched_canon is None:
-        for idx in range(len(clean_opts) - 1):
-            pair = f"{clean_opts[idx]} {clean_opts[idx + 1]}"
-            if re.search(r"\b(?:semi|extra|x)[-\s/]*tall\b", pair, re.I):
-                continue
-            norm = normalize_tall_size(pair)
-            if norm in ("M TALL", "L TALL"):
-                matched_canon = "M Tall" if norm == "M TALL" else "L Tall"
-                used_indices.update({idx, idx + 1})
-                break
-
-    if matched_canon is None:
-        return None, False
-
-    if not enforce_black:
-        return matched_canon, True
-
-    color_parts = [clean_opts[i] for i in range(len(clean_opts)) if i not in used_indices]
-    color_text = " ".join(color_parts).strip()
-    if color_text:
-        return matched_canon, is_tall_black_color(title=title, color_text=color_text, only_black=True)
-    return matched_canon, is_tall_black_color(title=title, only_black=True)
-
-
-async def scan_tall_shopify_pants(
-    only_black: bool | None = None,
-    max_price_usd: float | None = None,
-) -> list[dict]:
-    """Scan Champion & American Tall Shopify JSON collections for in-stock M Tall / L Tall athletic pants."""
-    enforce_black = TALL_ONLY_BLACK if only_black is None else only_black
-    price_cap = TALL_MAX_PRICE_USD if max_price_usd is None else float(max_price_usd)
-    grouped: dict[str, dict] = {}
-    try:
-        async with AsyncSession() as s:
-            for store_name, brand, slug, host, col_url in TALL_SHOPIFY_COLLECTIONS:
-                try:
-                    r = await s.get(col_url, impersonate="chrome", timeout=15)
-                    if r.status_code != 200:
-                        continue
-                    products = (r.json() or {}).get("products") or []
-                except Exception as e:
-                    logger.debug("Tall Shopify error (%s): %s", col_url[:70], e)
-                    continue
-
-                for prod in products:
-                    title = clean_text(str(prod.get("title") or ""))
-                    handle = str(prod.get("handle") or "").strip()
-                    if not title or not handle:
-                        continue
-                    if not is_tall_athletic_pants(title, handle):
-                        continue
-
-                    dkey = f"tall:shopify:{slug}:{handle}"
-                    img_url = None
-                    imgs = prod.get("images") or []
-                    if imgs and isinstance(imgs[0], dict):
-                        img_url = imgs[0].get("src")
-
-                    for v in prod.get("variants") or []:
-                        if v.get("available") is not True:
-                            continue
-                        opts = [v.get("option1"), v.get("option2"), v.get("option3")]
-                        canon_sz, color_ok = _extract_shopify_tall_variant(title, opts, enforce_black)
-                        if not canon_sz or not color_ok:
-                            continue
-                        try:
-                            v_price = float(v.get("price") or 0)
-                        except (TypeError, ValueError):
-                            v_price = 0.0
-                        if v_price <= 3.0:
-                            continue
-                        eff_usd, promo = compute_tall_effective_price(v_price, brand, store_name)
-                        if eff_usd > price_cap:
-                            continue
-                        try:
-                            cmp_raw = float(v.get("compare_at_price") or 0)
-                        except (TypeError, ValueError):
-                            cmp_raw = 0.0
-                        orig_val = cmp_raw if cmp_raw > v_price else None
-
-                        entry = grouped.get(dkey)
-                        if entry is None:
-                            disc = int(round((orig_val - eff_usd) / orig_val * 100)) if (orig_val and orig_val > eff_usd) else None
-                            grouped[dkey] = {
-                                "deal_key": dkey,
-                                "store": store_name,
-                                "brand": brand,
-                                "title": title[:140],
-                                "base_usd": v_price,
-                                "eff_usd": eff_usd,
-                                "orig_usd": orig_val,
-                                "discount_pct": disc,
-                                "promo": promo,
-                                "url": f"{host}/products/{handle}",
-                                "image_url": img_url,
-                                "confirmed_sizes": [canon_sz],
-                            }
-                        else:
-                            if canon_sz not in entry["confirmed_sizes"]:
-                                entry["confirmed_sizes"].append(canon_sz)
-                                entry["confirmed_sizes"].sort(key=lambda x: 0 if x == "M Tall" else 1)
-                            if eff_usd < entry["eff_usd"]:
-                                entry["base_usd"] = v_price
-                                entry["eff_usd"] = eff_usd
-                                entry["promo"] = promo
-                                if orig_val and orig_val > eff_usd:
-                                    entry["orig_usd"] = orig_val
-                                    entry["discount_pct"] = int(round((orig_val - eff_usd) / orig_val * 100))
-                await asyncio.sleep(0.3)
-        return list(grouped.values())
-    except Exception as e:
-        logger.warning("⚠️ Tall Shopify scan error: %s", e)
-        return []
-
-
 def build_tall_dm_message(deal: dict) -> tuple[str, InlineKeyboardMarkup]:
     brand = deal.get("brand") or "Sport"
     title = deal.get("title") or "Tall Pants"
@@ -10637,12 +10492,11 @@ async def run_tall_pants_scan(
     if use_serper:
         _TALL_LAST_SERPER_TS = now_ts
 
-    task_names = ["Nike", "Old Navy", "6pm/Zappos", "Champion/AT", "eBay", "Rakuten"]
+    task_names = ["Nike", "Old Navy", "6pm/Zappos", "eBay", "Rakuten"]
     tasks = [
         scan_tall_nike_pants(only_black=eff_only_black, max_price_usd=eff_max_price),
         scan_tall_oldnavy_api_pants(only_black=eff_only_black, max_price_usd=eff_max_price),
         scan_tall_zappos_family_pants(only_black=eff_only_black, max_price_usd=eff_max_price),
-        scan_tall_shopify_pants(only_black=eff_only_black, max_price_usd=eff_max_price),
         scan_tall_ebay_pants(only_black=eff_only_black, max_price_usd=eff_max_price),
         scan_tall_rakuten_pants(only_black=eff_only_black, max_price_usd=eff_max_price),
     ]
@@ -10803,7 +10657,7 @@ async def _execute_tall_scan_reply(
 
     status = await target_msg.answer(
         f"📏 Ищу спортивные штаны <b>M Tall / L Tall</b> ({color_label}, до <b>{price_label}</b>{reset_label}) "
-        "по Nike, Old Navy, 6pm/Zappos, Champion, American Tall, eBay, Columbia, Adidas, UA, Puma, NB, TNF, Gap..."
+        "по Nike, Old Navy, 6pm/Zappos, eBay, Columbia, Adidas, UA, Puma, NB, TNF, Gap..."
     )
     found, sent, stats = await run_tall_pants_scan(
         uid,
@@ -10839,7 +10693,7 @@ async def btn_tall_menu(message: types.Message, state: FSMContext):
         return
     await message.answer(
         "📏 <b>Личный Tall-радар — спортивные штаны и джоггеры (M Tall / L Tall)</b>\n\n"
-        "Источники: Nike, Old Navy, 6pm/Zappos, Champion, American Tall, eBay, Columbia, Adidas, UA, Puma, NB, TNF, Gap.\n"
+        "Источники: Nike, Old Navy, 6pm/Zappos, eBay, Columbia, Adidas, UA, Puma, NB, TNF, Gap.\n"
         "Выбери режим поиска кнопкой ниже или введи вручную, например <code>/tall all 80 reset</code>:",
         reply_markup=build_tall_menu_keyboard(),
     )
