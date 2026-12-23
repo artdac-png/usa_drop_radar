@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-22T22:44:49.717166+00:00",
+  "updated_at": "2026-12-23T02:21:02.750672+00:00",
   "count": 90,
   "promos": [
     {
@@ -28,6 +28,138 @@
     }
   ],
   "deals": [
+    {
+      "id": 6166,
+      "title": "Nike Dri-FIT Tech Windrunner Jacket",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-dri-fit-tech-windrunner-jacket/9321389",
+      "discount_pct": 73,
+      "image_url": "https://n.nordstrommedia.com/it/32dfa5f7-c7f7-498e-a3be-9e90dee09f2a.jpeg",
+      "price": "$39.35",
+      "orig_price": "$145.00",
+      "created_at": "2026-12-23T02:01:37.11763+00:00"
+    },
+    {
+      "id": 6165,
+      "title": "adidas Primeknit Z-N-E Sweatshirt",
+      "brand": "Adidas",
+      "url": "https://www.nordstromrack.com/s/primeknit-z-n-e-sweatshirt/8150352",
+      "discount_pct": 88,
+      "image_url": "https://n.nordstrommedia.com/it/ae705240-8864-4cb1-bc81-62b722325377.jpeg",
+      "price": "$11.24",
+      "orig_price": "$90.00",
+      "created_at": "2026-12-23T02:01:30.326475+00:00"
+    },
+    {
+      "id": 6164,
+      "title": "adidas Forum Low Lace Up Sneakers",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/forum-low-lace-up-sneakers-fy7755",
+      "discount_pct": 55,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/FY7755_1l.jpg?v=1796369299",
+      "price": "$44.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-23T01:15:35.54141+00:00"
+    },
+    {
+      "id": 6163,
+      "title": "Air Force 1 '07 Women's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/air-force-1-07-womens-shoes-PqdxJw/IR5450-600",
+      "discount_pct": 55,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/82d27a44-5d42-49df-8602-1eae134754ee/W+AIR+FORCE+1+%2707.png",
+      "price": "$56.23",
+      "orig_price": "$125",
+      "created_at": "2026-12-23T00:57:56.681874+00:00"
+    },
+    {
+      "id": 6162,
+      "title": "adidas House of Tiro T-Shirt",
+      "brand": "Adidas",
+      "url": "https://www.nordstromrack.com/s/adidas-house-of-tiro-t-shirt/9025469",
+      "discount_pct": 84,
+      "image_url": "https://n.nordstrommedia.com/it/8869b146-d53c-48ec-be6a-3a17444b4d69.jpeg",
+      "price": "$4.68",
+      "orig_price": "$30.00",
+      "created_at": "2026-12-23T00:29:34.389034+00:00"
+    },
+    {
+      "id": 6161,
+      "title": "Columbia Vertisol Trail Running Shoe",
+      "brand": "Columbia",
+      "url": "https://www.nordstromrack.com/s/columbia-vertisol-trail-running-shoe/9220293",
+      "discount_pct": 70,
+      "image_url": "https://n.nordstrommedia.com/it/747103d4-e328-4baf-ab32-f250cc9cd2c0.jpeg",
+      "price": "$24.36",
+      "orig_price": "$80.00",
+      "created_at": "2026-12-22T23:43:40.17437+00:00"
+    },
+    {
+      "id": 6160,
+      "title": "Columbia Spire Valley Print Water Repellent Windbreaker",
+      "brand": "Columbia",
+      "url": "https://www.nordstromrack.com/s/columbia-spire-valley-print-water-repellent-windbreaker/8850657",
+      "discount_pct": 74,
+      "image_url": "https://n.nordstrommedia.com/it/cf8e1eb3-7bed-4021-8910-e86dea3a10f9.jpeg",
+      "price": "$17.98",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-22T23:43:32.704333+00:00"
+    },
+    {
+      "id": 6159,
+      "title": "Kate Spade New York nina metallic shoulder bag",
+      "brand": "Kate Spade",
+      "url": "https://www.nordstromrack.com/s/kate-spade-new-york-nina-metallic-shoulder-bag/8372495",
+      "discount_pct": 85,
+      "image_url": "https://n.nordstrommedia.com/it/692f4e3a-7a0c-4524-94f0-c22a89f906d1.jpeg",
+      "price": "$53.61",
+      "orig_price": "$369.00",
+      "created_at": "2026-12-22T22:57:25.205618+00:00"
+    },
+    {
+      "id": 6158,
+      "title": "Nike Woven Cargo Pants",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-woven-cargo-pants/7500056",
+      "discount_pct": 72,
+      "image_url": "https://n.nordstrommedia.com/it/1ceb9e3b-0a4c-435b-ba09-bf3f3011ada7.jpeg",
+      "price": "$20.79",
+      "orig_price": "$75.00",
+      "created_at": "2026-12-22T22:57:17.854682+00:00"
+    },
+    {
+      "id": 6157,
+      "title": "New Balance Minimus TR BOA Sneaker - Multiple Widths Available",
+      "brand": "New Balance",
+      "url": "https://www.nordstromrack.com/s/new-balance-minimus-tr-boa-sneaker-multiple-widths-available-women/8737883",
+      "discount_pct": 77,
+      "image_url": "https://n.nordstrommedia.com/it/4262655d-4adb-46e0-bb51-899788a4aede.jpeg",
+      "price": "$37.49",
+      "orig_price": "$159.99",
+      "created_at": "2026-12-22T22:57:10.921708+00:00"
+    },
+    {
+      "id": 6156,
+      "title": "Nike Futura Essential Puffer Jacket",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-nkb-futura-essential-hvwt-puff/9200622",
+      "discount_pct": 74,
+      "image_url": "https://n.nordstrommedia.com/it/83db48aa-b600-428d-9745-9443362ea2a3.jpeg",
+      "price": "$22.47",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-22T22:56:58.104442+00:00"
+    },
+    {
+      "id": 6155,
+      "title": "Under Armour UA Vanish Woven 6-Inch Athletic Shorts",
+      "brand": "Under Armour",
+      "url": "https://www.nordstromrack.com/s/under-armour-ua-vanish-woven-6-inch-athletic-shorts/8957176",
+      "discount_pct": 71,
+      "image_url": "https://n.nordstrommedia.com/it/0d73f432-af4c-4b98-ad71-80dbb557226b.jpeg",
+      "price": "$14.61",
+      "orig_price": "$50.00",
+      "created_at": "2026-12-22T22:56:33.818741+00:00"
+    },
     {
       "id": 6154,
       "title": "adidas men DAYREADY OPEN HEM TRACKPANTS",
@@ -95,61 +227,6 @@
       "created_at": "2026-12-22T22:43:02.385969+00:00"
     },
     {
-      "id": 6148,
-      "title": "Tommy Hilfiger Lionel Micro Tie",
-      "brand": "Tommy Hilfiger",
-      "url": "https://www.nordstromrack.com/s/tommy-hilfiger-lionel-micro-solid/9164249",
-      "discount_pct": 84,
-      "image_url": "https://n.nordstrommedia.com/it/8054bb64-7176-4eaa-8f49-18a54e7a727b.jpeg",
-      "price": "$11.22",
-      "orig_price": "$69.50",
-      "created_at": "2026-12-22T22:42:56.18283+00:00"
-    },
-    {
-      "id": 6147,
-      "title": "Tommy Hilfiger Candice Diagonal Stripe Tie",
-      "brand": "Tommy Hilfiger",
-      "url": "https://www.nordstromrack.com/s/tommy-hilfiger-candice-diagonal-stripe-tie/9075454",
-      "discount_pct": 84,
-      "image_url": "https://n.nordstrommedia.com/it/a303b808-4050-4291-8706-47d78aca0742.jpeg",
-      "price": "$11.22",
-      "orig_price": "$69.50",
-      "created_at": "2026-12-22T22:42:47.004642+00:00"
-    },
-    {
-      "id": 6146,
-      "title": "Tommy Hilfiger Hayden Plaid Tie",
-      "brand": "Tommy Hilfiger",
-      "url": "https://www.nordstromrack.com/s/tommy-hilfiger-hayden-plaid-tie/8956356",
-      "discount_pct": 84,
-      "image_url": "https://n.nordstrommedia.com/it/b2722ff7-644a-439e-9f88-439052282a90.jpeg",
-      "price": "$11.22",
-      "orig_price": "$69.50",
-      "created_at": "2026-12-22T22:42:41.069587+00:00"
-    },
-    {
-      "id": 6145,
-      "title": "Michael Kors Faucon Micro Tie",
-      "brand": "Michael Kors",
-      "url": "https://www.nordstromrack.com/s/michael-kors-faucon-micro-tie/8770691",
-      "discount_pct": 84,
-      "image_url": "https://n.nordstrommedia.com/it/f23cfd60-8797-4bdf-bb3c-e5c5dbd67f91.jpeg",
-      "price": "$11.22",
-      "orig_price": "$69.50",
-      "created_at": "2026-12-22T22:42:32.456605+00:00"
-    },
-    {
-      "id": 6144,
-      "title": "Michael Kors Bertaud Stripe Tie",
-      "brand": "Michael Kors",
-      "url": "https://www.nordstromrack.com/s/michael-kors-bertaud-stripe-tie/8770670",
-      "discount_pct": 84,
-      "image_url": "https://n.nordstrommedia.com/it/0146ece8-d75b-43dc-93b3-3af05644c2be.jpeg",
-      "price": "$11.22",
-      "orig_price": "$69.50",
-      "created_at": "2026-12-22T22:42:23.369913+00:00"
-    },
-    {
       "id": 6143,
       "title": "Nike Astra Ultra Sneaker",
       "brand": "Nike",
@@ -159,39 +236,6 @@
       "price": "$20.38",
       "orig_price": "$115.00",
       "created_at": "2026-12-22T22:42:15.821888+00:00"
-    },
-    {
-      "id": 6142,
-      "title": "Calvin Klein Anthony Solid Tie",
-      "brand": "Calvin Klein",
-      "url": "https://www.nordstromrack.com/s/calvin-klein-anthony-solid-tie/8956381",
-      "discount_pct": 84,
-      "image_url": "https://n.nordstrommedia.com/it/dc33ab60-b6f1-452e-98d3-67d7d534853e.jpeg",
-      "price": "$11.22",
-      "orig_price": "$69.50",
-      "created_at": "2026-12-22T22:42:06.125015+00:00"
-    },
-    {
-      "id": 6141,
-      "title": "Calvin Klein Benedict Floral Tie",
-      "brand": "Calvin Klein",
-      "url": "https://www.nordstromrack.com/s/calvin-klein-benedict-floral-tie/8830998",
-      "discount_pct": 84,
-      "image_url": "https://n.nordstrommedia.com/it/e206dcd5-e169-49d1-8c2d-ac40e1d9f596.jpeg",
-      "price": "$11.22",
-      "orig_price": "$69.50",
-      "created_at": "2026-12-22T22:41:58.957692+00:00"
-    },
-    {
-      "id": 6140,
-      "title": "Calvin Klein Marina Neat Tie",
-      "brand": "Calvin Klein",
-      "url": "https://www.nordstromrack.com/s/calvin-klein-marina-neat-tie/8830995",
-      "discount_pct": 84,
-      "image_url": "https://n.nordstrommedia.com/it/0a374294-34f7-4936-95d9-16fd3ddf7305.jpeg",
-      "price": "$11.22",
-      "orig_price": "$69.50",
-      "created_at": "2026-12-22T22:41:51.192861+00:00"
     },
     {
       "id": 6139,
@@ -535,61 +579,6 @@
       "created_at": "2026-12-21T08:22:03.327418+00:00"
     },
     {
-      "id": 6061,
-      "title": "adidas Campus ADV Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/campus-90s-adv-shoes-jp8206",
-      "discount_pct": 35,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JP8206_1l.jpg?v=1796504238",
-      "price": "$64.95",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-21T07:35:59.710082+00:00"
-    },
-    {
-      "id": 6058,
-      "title": "Women's adidas Tricot 3-Stripes Track Pants (black / white)",
-      "brand": "Adidas",
-      "url": "https://shop.simon.com/products/womens-adidas-tricot-3-stripes-track-pants",
-      "discount_pct": 64,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/1e07c91ed0304d8f956647d3ec3b7892.jpg?v=1741100130",
-      "price": "$16.00",
-      "orig_price": "$45.00",
-      "created_at": "2026-12-21T07:35:47.430456+00:00"
-    },
-    {
-      "id": 6057,
-      "title": "adidas Forum2000 Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/forum2000-lace-up-sneakers-jp8711",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JP8711_1l.jpg?v=1796490053",
-      "price": "$54.95",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-21T07:35:42.92857+00:00"
-    },
-    {
-      "id": 6034,
-      "title": "Nike Mens VW M90 Signature Loose T-Shirt (black/white)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-mens-vw-m90-signature-loose-t-shirt",
-      "discount_pct": 70,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/3431d27f7749498d925a65cf5dffdfbf.png?v=1793392103",
-      "price": "$14.10",
-      "orig_price": "$47.00",
-      "created_at": "2026-12-21T04:30:32.123035+00:00"
-    },
-    {
-      "id": 6033,
-      "title": "Nike Men's Shox R4 Shoes (white)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/mens-shox-r4-shoes",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/1ac14b1367a144c28b30f095c34051bf.png?v=1775523933",
-      "price": "$92.97",
-      "orig_price": "$155.00",
-      "created_at": "2026-12-21T04:30:28.235211+00:00"
-    },
-    {
       "id": 6026,
       "title": "Hoka Mafate Speed 2 Sneakers in Cosmic Grey/Alabaster | Women Low-Top",
       "brand": "Hoka",
@@ -612,17 +601,6 @@
       "created_at": "2026-12-21T01:24:53.526659+00:00"
     },
     {
-      "id": 6000,
-      "title": "Nike Mens NSW M90 Short Sleeve Swoosh World T-shirt (multi/white)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-mens-nsw-m90-short-sleeve-swoosh-world-t-shirt-4",
-      "discount_pct": 68,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/b9bc300f09d84c1d9cba992d9028a453_3c0f8205-cf0d-4b1b-b7d6-5252481bf779.png?v=1793673660",
-      "price": "$14.99",
-      "orig_price": "$47.00",
-      "created_at": "2026-12-21T01:24:24.694167+00:00"
-    },
-    {
       "id": 5995,
       "title": "Puma Voyage NITRO 2 GTX Trail Running Shoes",
       "brand": "Puma",
@@ -632,17 +610,6 @@
       "price": "$44.95",
       "orig_price": "$210.00",
       "created_at": "2026-12-21T01:24:00.764041+00:00"
-    },
-    {
-      "id": 5994,
-      "title": "Nike Women's Air Force 1 Retro Premium Shoes (brown pink)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/womens-air-force-1-retro-premium-shoes",
-      "discount_pct": 47,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/196f02faf4ac4d528220ca124e36dcbd.png?v=1777928426",
-      "price": "$65.97",
-      "orig_price": "$125.00",
-      "created_at": "2026-12-21T01:23:56.047079+00:00"
     },
     {
       "id": 5988,
@@ -1017,6 +984,39 @@
       "price": "$43.98",
       "orig_price": "$110.00",
       "created_at": "2026-12-20T20:29:29.756465+00:00"
+    },
+    {
+      "id": 5752,
+      "title": "Asics Gel-Dedicate 8",
+      "brand": "Asics",
+      "url": "https://www.zappos.com/p/asics-gel-dedicate-8-white-cold-moss/product/9876975/color/1119547",
+      "discount_pct": 50,
+      "image_url": "https://m.media-amazon.com/images/I/71v+7LoBKHL._SX700_.jpg",
+      "price": "$39.97",
+      "orig_price": "$80.00",
+      "created_at": "2026-12-20T17:24:19.995044+00:00"
+    },
+    {
+      "id": 5669,
+      "title": "Levi's Corduroy '90s Sherpa Trucker Jacket",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/women/outerwear/corduroy-90s-sherpa-trucker-jacket/p/A44350081",
+      "discount_pct": 60,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WT_A4435-0081_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$43.98",
+      "orig_price": "$109.95",
+      "created_at": "2026-12-20T10:10:55.749696+00:00"
+    },
+    {
+      "id": 5616,
+      "title": "Levi's Jackson Relaxed Herringbone Worker",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/men/shirts/flannel-plaid-shirts/jackson-relaxed-herringbone-worker/p/195730307",
+      "discount_pct": 50,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_19573-0307_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$34.98",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-20T04:01:27.627579+00:00"
     }
   ]
 }
