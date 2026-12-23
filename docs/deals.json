@@ -1,12 +1,24 @@
 {
-  "updated_at": "2026-12-23T17:18:03.052809+00:00",
+  "updated_at": "2026-12-23T18:35:23.353856+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Gap",
       "code": "GIVE",
       "pct": 10,
-      "expires_at": "2026-12-24T12:11:35.639061+00:00"
+      "expires_at": "2026-12-24T18:33:08.387609+00:00"
+    },
+    {
+      "brand": "Shoecarnival",
+      "code": "HOLIDAY25",
+      "pct": 25,
+      "expires_at": "2026-12-24T18:32:22.387321+00:00"
+    },
+    {
+      "brand": "Nordstrom Rack",
+      "code": "CLEAR_THE_RACK",
+      "pct": 25,
+      "expires_at": "2026-12-24T18:29:21.285544+00:00"
     },
     {
       "brand": "Puma",
@@ -28,6 +40,149 @@
     }
   ],
   "deals": [
+    {
+      "id": 6194,
+      "title": "Calvin Klein Hooded Windbreaker",
+      "brand": "Calvin Klein",
+      "url": "https://www.nordstromrack.com/s/calvin-klein-hooded-windbreaker/9229911",
+      "discount_pct": 75,
+      "image_url": "https://n.nordstrommedia.com/it/7e0e5352-4920-4b92-bd04-566fbe76c3f7.jpeg",
+      "price": "$37.49",
+      "orig_price": "$150.00",
+      "created_at": "2026-12-23T18:35:02.466023+00:00"
+    },
+    {
+      "id": 6193,
+      "title": "Under Armour Edge Sneaker",
+      "brand": "Under Armour",
+      "url": "https://www.nordstromrack.com/s/under-armour-edge-sneaker-men/8527399",
+      "discount_pct": 70,
+      "image_url": "https://n.nordstrommedia.com/it/97de5520-7aa4-4fae-b3c3-1ad9355ea918.jpeg",
+      "price": "$20.97",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-23T18:34:54.219352+00:00"
+    },
+    {
+      "id": 6192,
+      "title": "Under Armour Rival Fleece Oversized Crewneck Sweatshirt",
+      "brand": "Under Armour",
+      "url": "https://www.nordstromrack.com/s/under-armour-rival-fleece-oversized-crewneck-sweatshirt/8885785",
+      "discount_pct": 59,
+      "image_url": "https://n.nordstrommedia.com/it/a86aa70b-b790-43af-8191-984c146a42e2.jpeg",
+      "price": "$22.47",
+      "orig_price": "$55.00",
+      "created_at": "2026-12-23T18:34:46.878212+00:00"
+    },
+    {
+      "id": 6191,
+      "title": "Patagonia Retro Pile Shacket - Women's (Burnished Red Otter Brown)",
+      "brand": "Patagonia",
+      "url": "https://www.evo.com/products/253538-patagonia-retro-pile-shacket-women-s",
+      "discount_pct": 60,
+      "image_url": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1128165.jpg?v=1767734182",
+      "price": "$79.99",
+      "orig_price": "$199.00",
+      "created_at": "2026-12-23T18:34:40.983905+00:00"
+    },
+    {
+      "id": 6190,
+      "title": "Under Armour Rival Fleece Oversized Joggers",
+      "brand": "Under Armour",
+      "url": "https://www.nordstromrack.com/s/under-armour-rival-fleece-oversized-joggers/8885797",
+      "discount_pct": 65,
+      "image_url": "https://n.nordstrommedia.com/it/adb4f30c-c04b-44ae-a333-98615aa8ffd6.jpeg",
+      "price": "$22.48",
+      "orig_price": "$65.00",
+      "created_at": "2026-12-23T18:34:23.100024+00:00"
+    },
+    {
+      "id": 6187,
+      "title": "Under Armour Infinite Sneaker",
+      "brand": "Under Armour",
+      "url": "https://www.nordstromrack.com/s/under-armour-infinite-sneaker-women/8585872",
+      "discount_pct": 80,
+      "image_url": "https://n.nordstrommedia.com/it/98882f73-447b-4151-80df-0c610be49a6f.jpeg",
+      "price": "$22.48",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-23T18:33:46.140317+00:00"
+    },
+    {
+      "id": 6186,
+      "title": "UGG Gender Inclusive Tasman Crafted Regenerate Genuine Shearling Lined Slipper",
+      "brand": "UGG",
+      "url": "https://www.nordstromrack.com/s/ugg-gender-inclusive-tasman-crafted-regenerate-genuine-shearling-lined-slipper/7558001",
+      "discount_pct": 63,
+      "image_url": "https://n.nordstrommedia.com/it/f5056d95-c104-48ec-8995-91e5a5424cea.jpeg",
+      "price": "$60.28",
+      "orig_price": "$165.00",
+      "created_at": "2026-12-23T18:30:13.0998+00:00"
+    },
+    {
+      "id": 6185,
+      "title": "UGG Classic Ultra Mini Plains Genuine Calf Hair Boot",
+      "brand": "UGG",
+      "url": "https://www.nordstromrack.com/s/ugg-ultra-mini-classic-boot-women/9276344",
+      "discount_pct": 64,
+      "image_url": "https://n.nordstrommedia.com/it/185fd6d1-003b-4d34-9a31-4aef2a8afaac.jpeg",
+      "price": "$61.86",
+      "orig_price": "$170.00",
+      "created_at": "2026-12-23T18:30:08.115182+00:00"
+    },
+    {
+      "id": 6184,
+      "title": "UGG Women's Lo Lowmel Sneaker",
+      "brand": "UGG",
+      "url": "https://www.nordstromrack.com/s/ugg-lo-lowmel-sneaker-women/7979333",
+      "discount_pct": 74,
+      "image_url": "https://n.nordstrommedia.com/it/f6f728b3-29b0-4efd-a3dd-50b42dd439b0.jpeg",
+      "price": "$37.48",
+      "orig_price": "$145.00",
+      "created_at": "2026-12-23T18:30:01.199931+00:00"
+    },
+    {
+      "id": 6182,
+      "title": "Kate Spade New York ellie faux fur small tote bag",
+      "brand": "Kate Spade",
+      "url": "https://www.nordstromrack.com/s/kate-spade-new-york-ellie-faux-fur-small-tote-bag/8608379",
+      "discount_pct": 82,
+      "image_url": "https://n.nordstrommedia.com/it/51976518-83f9-4f24-947a-e1880333f7ab.jpeg",
+      "price": "$73.11",
+      "orig_price": "$399.00",
+      "created_at": "2026-12-23T18:28:40.666556+00:00"
+    },
+    {
+      "id": 6181,
+      "title": "Nike Court Shot Low Top Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/court-shot-low-top-sneaker-men/7812319",
+      "discount_pct": 81,
+      "image_url": "https://n.nordstrommedia.com/it/50db2e31-0095-43ec-9d84-f6a09e845b57.jpeg",
+      "price": "$14.99",
+      "orig_price": "$80.00",
+      "created_at": "2026-12-23T18:28:17.82159+00:00"
+    },
+    {
+      "id": 6180,
+      "title": "Nike Tour Five-Pocket Slim Golf Pants",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-tour-five-pocket-slim-golf-pants/7783241",
+      "discount_pct": 89,
+      "image_url": "https://n.nordstrommedia.com/it/f8ef8445-3eee-44e3-83b3-a3131545fe1c.jpeg",
+      "price": "$11.24",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-23T18:28:09.017867+00:00"
+    },
+    {
+      "id": 6178,
+      "title": "Converse Gender Inclusive Chuck 70 Flocked Leopard Print Canvas High Top Sneaker",
+      "brand": "Converse",
+      "url": "https://www.nordstromrack.com/s/gender-inclusive-chuck-70-flocked-leopard-print-canvas-high-top-sneaker/8853195",
+      "discount_pct": 77,
+      "image_url": "https://n.nordstrommedia.com/it/d5a6c129-4c04-4fde-a376-6e6ce61e4c01.jpeg",
+      "price": "$24.36",
+      "orig_price": "$105.00",
+      "created_at": "2026-12-23T18:04:55.411897+00:00"
+    },
     {
       "id": 6176,
       "title": "Columbia Pardon My Hooded Jacket",
@@ -203,17 +358,6 @@
       "price": "$37.49",
       "orig_price": "$159.99",
       "created_at": "2026-12-22T22:57:10.921708+00:00"
-    },
-    {
-      "id": 6156,
-      "title": "Nike Futura Essential Puffer Jacket",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-nkb-futura-essential-hvwt-puff/9200622",
-      "discount_pct": 74,
-      "image_url": "https://n.nordstrommedia.com/it/83db48aa-b600-428d-9745-9443362ea2a3.jpeg",
-      "price": "$22.47",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-22T22:56:58.104442+00:00"
     },
     {
       "id": 6155,
@@ -612,17 +756,6 @@
       "created_at": "2026-12-21T12:57:47.428002+00:00"
     },
     {
-      "id": 6069,
-      "title": "Nike Mens Air Reflective T-Shirt (black/gold)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-mens-air-reflective-t-shirt-2",
-      "discount_pct": 70,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/bbb54432dd3d43bf84a57d292c4be989.png?v=1793365118",
-      "price": "$10.50",
-      "orig_price": "$35.00",
-      "created_at": "2026-12-21T09:54:02.553746+00:00"
-    },
-    {
       "id": 6066,
       "title": "adidas Terrex Trailmaker 2.0 Mid GoreTex Hiking Womens Brown Sneakers Athletic",
       "brand": "Adidas",
@@ -788,17 +921,6 @@
       "created_at": "2026-12-20T21:58:58.386003+00:00"
     },
     {
-      "id": 5895,
-      "title": "Calvin Klein Graphic Monogram Microfiber Stretch Boxer Brief",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/underwear/men/boxer-briefs/graphic-monogram-microfiber-stretch-boxer-brief/NB4495-4N8.html?journey=Tier_0000010",
-      "discount_pct": 87,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/NB4495_4N8_main?wid=600&fmt=jpeg",
-      "price": "$12.80",
-      "orig_price": "$100",
-      "created_at": "2026-12-20T21:58:53.35689+00:00"
-    },
-    {
       "id": 5887,
       "title": "Puma Slipstream Lo Hidden Beast Lace Up Sneakers",
       "brand": "Puma",
@@ -907,116 +1029,6 @@
       "price": "$66.00",
       "orig_price": "$110.00",
       "created_at": "2026-12-20T21:26:52.729451+00:00"
-    },
-    {
-      "id": 5837,
-      "title": "2PC Air Jordan Lunch Backpack - 18L (White/Black)",
-      "brand": "Jordan",
-      "url": "https://www.shopwss.com/products/9a0775-f00-jordan-2pc-air-jordan-lunch-backpack-18l-white-black",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0069/3442/9751/files/9A0775F00_1.jpg?v=1719600682",
-      "price": "$33.00",
-      "orig_price": "$55.00",
-      "created_at": "2026-12-20T21:25:27.675292+00:00"
-    },
-    {
-      "id": 5831,
-      "title": "Mizuno Pro Fp Low Tpu",
-      "brand": "Mizuno",
-      "url": "https://www.6pm.com/p/mizuno-pro-fp-low-tpu-white-black/product/9974373/color/65817",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/618oeskk4RL._SX700_.jpg",
-      "price": "$36.00",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-20T21:23:58.597644+00:00"
-    },
-    {
-      "id": 5824,
-      "title": "Asics Mens Gel-Cumulus 16 Shoes",
-      "brand": "Asics",
-      "url": "https://extrabutterny.com/products/asics-womens-gel-cumulus-16-shoes-1203a733-105",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0236/4333/files/1203A733-105-1.jpg?v=1775592389",
-      "price": "$70.00",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-20T21:03:12.805732+00:00"
-    },
-    {
-      "id": 5823,
-      "title": "Jordan Brooklyn Fleece Oversized Open Hem Mens Pants (Black/Sail)",
-      "brand": "Jordan",
-      "url": "https://www.shoepalace.com/products/jordan-ib7238-010-brooklyn-fleece-oversized-open-hem-mens-pants-black-sail",
-      "discount_pct": 57,
-      "image_url": "https://cdn.shopify.com/s/files/1/0852/3376/files/101f13984073704fba92fe804498485a.jpg?v=1759271919",
-      "price": "$29.97",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-20T21:03:04.272739+00:00"
-    },
-    {
-      "id": 5821,
-      "title": "Jordan Brand Air Jordan 1 Mid SE - Metallic Gold/Black",
-      "brand": "Jordan",
-      "url": "https://sneakerpolitics.com/products/air-jordan-1-mid-se-metallic-gold-black",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0214/7974/files/AURORA_DC1419-700_PHSLH000-2000.jpg?v=1791310493",
-      "price": "$84.00",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-20T21:02:41.794474+00:00"
-    },
-    {
-      "id": 5820,
-      "title": "Carhartt WIP GOODWIN TRACK JACKET CARDINAL",
-      "brand": "Carhartt",
-      "url": "https://www.privatesneakers.com/products/carhartt-wip-goodwin-track-jacket-cardinal",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0359/3348/7148/files/unnamed_a806c8e6-6e78-430c-ba4b-7b09f7692d6a.jpg?v=1797369531",
-      "price": "$30.00",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-20T21:02:28.469046+00:00"
-    },
-    {
-      "id": 5819,
-      "title": "Carhartt WIP SCRIPT COACH JACKET SOFT ALOE",
-      "brand": "Carhartt",
-      "url": "https://www.privatesneakers.com/products/carhartt-wip-script-coach-jacket-soft-aloe",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0359/3348/7148/files/unnamed_e73abc71-26db-4bfe-afa8-c30d0766cd59.jpg?v=1797369481",
-      "price": "$30.00",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-20T21:02:11.51386+00:00"
-    },
-    {
-      "id": 5818,
-      "title": "Air Jordan 1 Retro High OG Psychic Blue Womens Lifestyle Shoe - Pale Ivory/Psychic Blue/Coconut Milk",
-      "brand": "Jordan",
-      "url": "https://shopnicekicks.com/products/jordan-fd2596-102-air-jordan-1-retro-high-og-psychic-blue-womens-lifestyle-shoe-pale-ivory-psychic-blue-coconut-milk",
-      "discount_pct": 62,
-      "image_url": "https://cdn.shopify.com/s/files/1/0219/2362/files/84c0b0d6cadff0ca99e77927fa9f82a0.jpg?v=1772668870",
-      "price": "$69.98",
-      "orig_price": "$185.00",
-      "created_at": "2026-12-20T21:02:06.144188+00:00"
-    },
-    {
-      "id": 5811,
-      "title": "Asics GT-2160 - WHITE / RASPBERRY",
-      "brand": "Asics",
-      "url": "https://www.lapstoneandhammer.com/products/1203a275_121",
-      "discount_pct": 56,
-      "image_url": "https://cdn.shopify.com/s/files/1/0852/0048/files/1203A275_121_1.jpg?v=1781722142",
-      "price": "$60.00",
-      "orig_price": "$135.00",
-      "created_at": "2026-12-20T21:01:16.85203+00:00"
-    },
-    {
-      "id": 5803,
-      "title": "Levi's Embroidered Badge Vintage Relaxed Graphic T-Shirt",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/shirts/embroidered-badge-vintage-relaxed-graphic-t-shirt/p/873730176",
-      "discount_pct": 50,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_87373-0176_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$14.98",
-      "orig_price": "$30.00",
-      "created_at": "2026-12-20T20:30:08.381785+00:00"
     }
   ]
 }
