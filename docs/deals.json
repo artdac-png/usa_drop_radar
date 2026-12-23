@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T19:38:07.495111+00:00",
+  "updated_at": "2026-12-23T22:56:57.997142+00:00",
   "count": 90,
   "promos": [
     {
@@ -19,27 +19,196 @@
       "code": "CLEAR_THE_RACK",
       "pct": 25,
       "expires_at": "2026-12-24T18:29:21.285544+00:00"
-    },
-    {
-      "brand": "Puma",
-      "code": "JOLLY",
-      "pct": 30,
-      "expires_at": "2026-12-23T22:41:18.896066+00:00"
-    },
-    {
-      "brand": "Under Armour",
-      "code": "WINTER25",
-      "pct": 25,
-      "expires_at": "2026-12-23T22:06:51.487774+00:00"
-    },
-    {
-      "brand": "Nike",
-      "code": "FINISH",
-      "pct": 25,
-      "expires_at": "2026-12-23T22:06:48.007466+00:00"
     }
   ],
   "deals": [
+    {
+      "id": 6219,
+      "title": "Nike Metro Tek Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/metro-tek-sneaker-men/8448193",
+      "discount_pct": 76,
+      "image_url": "https://n.nordstrommedia.com/it/afbcf8ee-2a1b-4418-8205-c7ee24b0ba95.jpeg",
+      "price": "$20.38",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-23T22:46:22.100131+00:00"
+    },
+    {
+      "id": 6218,
+      "title": "Nike V5 RNR Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/v5-rnr-sneaker-women/7966380",
+      "discount_pct": 76,
+      "image_url": "https://n.nordstrommedia.com/it/e35c081a-39da-4c26-bdad-14d0dbb86ca3.jpeg",
+      "price": "$22.78",
+      "orig_price": "$95.00",
+      "created_at": "2026-12-23T22:46:15.380807+00:00"
+    },
+    {
+      "id": 6217,
+      "title": "Nike Sportswear Club Pocket Fleece Joggers",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/sportswear-club-pocket-fleece-joggers/5753818",
+      "discount_pct": 76,
+      "image_url": "https://n.nordstrommedia.com/it/eeba1994-a9bd-465e-89e7-0069b4090f3f.jpeg",
+      "price": "$14.22",
+      "orig_price": "$60.00",
+      "created_at": "2026-12-23T22:46:09.935624+00:00"
+    },
+    {
+      "id": 6216,
+      "title": "Nike Uplift SC Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/uplift-sc-sneaker-men/7960469",
+      "discount_pct": 79,
+      "image_url": "https://n.nordstrommedia.com/it/1aa7e0bd-b23f-452a-9f53-4ca82934a92a.jpeg",
+      "price": "$14.68",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-23T22:46:03.895634+00:00"
+    },
+    {
+      "id": 6215,
+      "title": "adidas Gazelle Indoor Sneaker",
+      "brand": "Adidas",
+      "url": "https://www.nordstromrack.com/s/adidas-gazelle-indoor-sneaker-women/8427882",
+      "discount_pct": 85,
+      "image_url": "https://n.nordstrommedia.com/it/a0c189b2-0417-4795-bad4-aff4396bcc24.jpeg",
+      "price": "$17.98",
+      "orig_price": "$120.00",
+      "created_at": "2026-12-23T22:45:55.523183+00:00"
+    },
+    {
+      "id": 6214,
+      "title": "Nike Field General SE Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-field-general-se-sneaker-women/8031919",
+      "discount_pct": 83,
+      "image_url": "https://n.nordstrommedia.com/it/9af338b2-412d-45a4-9d02-3616e7e4e04e.jpeg",
+      "price": "$18.74",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-23T22:45:47.483059+00:00"
+    },
+    {
+      "id": 6213,
+      "title": "Kate Spade New York liv pebble leather convertible shoulder bag",
+      "brand": "Kate Spade",
+      "url": "https://www.nordstromrack.com/s/kate-spade-new-york-liv-pebble-leather-convertible-shoulder-bag/8520882",
+      "discount_pct": 81,
+      "image_url": "https://n.nordstrommedia.com/it/9a7e67e7-83a1-4382-840c-959437f809bf.jpeg",
+      "price": "$56.22",
+      "orig_price": "$298.00",
+      "created_at": "2026-12-23T21:40:56.882502+00:00"
+    },
+    {
+      "id": 6212,
+      "title": "UGG Tazz Sun Stitch Slipper",
+      "brand": "UGG",
+      "url": "https://www.nordstromrack.com/s/ugg-tazz-sun-stitch-slipper-women/8700249",
+      "discount_pct": 64,
+      "image_url": "https://n.nordstrommedia.com/it/4ffaa59d-8fe7-4413-86c8-64f7f7a3703b.jpeg",
+      "price": "$59.97",
+      "orig_price": "$165.00",
+      "created_at": "2026-12-23T21:21:42.134674+00:00"
+    },
+    {
+      "id": 6211,
+      "title": "UGG Tasman Lug Sole Clog",
+      "brand": "UGG",
+      "url": "https://www.nordstromrack.com/s/ugg-tasman-lug-sole-clog-men/8119524",
+      "discount_pct": 66,
+      "image_url": "https://n.nordstrommedia.com/it/59ec5e7b-0cce-4471-b6b8-7370670070e9.jpeg",
+      "price": "$47.97",
+      "orig_price": "$140.00",
+      "created_at": "2026-12-23T21:08:43.0717+00:00"
+    },
+    {
+      "id": 6210,
+      "title": "Nike Air Max 90 Women's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/air-max-90-womens-shoes-2ZsM2w/DH8010-002",
+      "discount_pct": 55,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/80b8277d-ede8-4885-9c37-2fe1cdf341aa/WMNS+AIR+MAX+90.png",
+      "price": "$60.73",
+      "orig_price": "$135",
+      "created_at": "2026-12-23T21:02:12.017815+00:00"
+    },
+    {
+      "id": 6209,
+      "title": "Nike Air Superfly Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/air-superfly-sneaker-women/7910186",
+      "discount_pct": 81,
+      "image_url": "https://n.nordstrommedia.com/it/2e346161-26ed-4222-b360-e2f9f34b28b2.jpeg",
+      "price": "$23.24",
+      "orig_price": "$125.00",
+      "created_at": "2026-12-23T20:54:44.915434+00:00"
+    },
+    {
+      "id": 6208,
+      "title": "New Balance 237 Sneaker",
+      "brand": "New Balance",
+      "url": "https://www.nordstromrack.com/s/new-balance-237-sneaker-women/8488353",
+      "discount_pct": 82,
+      "image_url": "https://n.nordstrommedia.com/it/07dc8a97-1341-4363-ba4d-efb3dba7c46c.jpeg",
+      "price": "$14.99",
+      "orig_price": "$84.99",
+      "created_at": "2026-12-23T20:54:37.667385+00:00"
+    },
+    {
+      "id": 6207,
+      "title": "Nike Air Max Bia Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-air-max-bia-sneaker-women/8450109",
+      "discount_pct": 82,
+      "image_url": "https://n.nordstrommedia.com/it/66d695af-7e2b-471e-82d3-5ae2e3f9d5c7.jpeg",
+      "price": "$17.09",
+      "orig_price": "$95.00",
+      "created_at": "2026-12-23T20:54:31.227258+00:00"
+    },
+    {
+      "id": 6206,
+      "title": "Nike LD-1000 Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/ld-1000-sneaker-women/7968040",
+      "discount_pct": 82,
+      "image_url": "https://n.nordstrommedia.com/it/e6be2130-fc52-45cb-98d9-b858bc7a592e.jpeg",
+      "price": "$18.74",
+      "orig_price": "$105.00",
+      "created_at": "2026-12-23T20:54:23.371433+00:00"
+    },
+    {
+      "id": 6205,
+      "title": "Nike Pacific Low Top Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-pacific-low-top-sneaker-women/7967102",
+      "discount_pct": 87,
+      "image_url": "https://n.nordstrommedia.com/it/078f062f-6a52-459f-a983-6a7fe811653f.jpeg",
+      "price": "$10.11",
+      "orig_price": "$80.00",
+      "created_at": "2026-12-23T20:54:16.321451+00:00"
+    },
+    {
+      "id": 6204,
+      "title": "New Balance Women's 574 Sneaker",
+      "brand": "New Balance",
+      "url": "https://www.nordstromrack.com/s/new-balance-574-sneaker-women/6424090",
+      "discount_pct": 79,
+      "image_url": "https://n.nordstrommedia.com/it/5ca4f692-e4af-4c0f-a35f-67485fbb00e6.jpeg",
+      "price": "$20.61",
+      "orig_price": "$99.99",
+      "created_at": "2026-12-23T20:54:06.789534+00:00"
+    },
+    {
+      "id": 6203,
+      "title": "UGG Lowmel Plains Sneaker",
+      "brand": "UGG",
+      "url": "https://www.nordstromrack.com/s/ugg-lowmel-plains-sneaker-women/8619913",
+      "discount_pct": 64,
+      "image_url": "https://n.nordstrommedia.com/it/e73aa04e-4996-42c9-b232-e7a7df9369fc.jpeg",
+      "price": "$53.97",
+      "orig_price": "$150.00",
+      "created_at": "2026-12-23T20:30:00.271024+00:00"
+    },
     {
       "id": 6202,
       "title": "New Balance Gender Inclusive 408 Running Shoe",
@@ -217,28 +386,6 @@
       "created_at": "2026-12-23T18:28:40.666556+00:00"
     },
     {
-      "id": 6181,
-      "title": "Nike Court Shot Low Top Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/court-shot-low-top-sneaker-men/7812319",
-      "discount_pct": 81,
-      "image_url": "https://n.nordstrommedia.com/it/50db2e31-0095-43ec-9d84-f6a09e845b57.jpeg",
-      "price": "$14.99",
-      "orig_price": "$80.00",
-      "created_at": "2026-12-23T18:28:17.82159+00:00"
-    },
-    {
-      "id": 6180,
-      "title": "Nike Tour Five-Pocket Slim Golf Pants",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-tour-five-pocket-slim-golf-pants/7783241",
-      "discount_pct": 89,
-      "image_url": "https://n.nordstrommedia.com/it/f8ef8445-3eee-44e3-83b3-a3131545fe1c.jpeg",
-      "price": "$11.24",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-23T18:28:09.017867+00:00"
-    },
-    {
       "id": 6178,
       "title": "Converse Gender Inclusive Chuck 70 Flocked Leopard Print Canvas High Top Sneaker",
       "brand": "Converse",
@@ -316,17 +463,6 @@
       "created_at": "2026-12-23T12:12:28.578322+00:00"
     },
     {
-      "id": 6166,
-      "title": "Nike Dri-FIT Tech Windrunner Jacket",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-dri-fit-tech-windrunner-jacket/9321389",
-      "discount_pct": 73,
-      "image_url": "https://n.nordstrommedia.com/it/32dfa5f7-c7f7-498e-a3be-9e90dee09f2a.jpeg",
-      "price": "$39.35",
-      "orig_price": "$145.00",
-      "created_at": "2026-12-23T02:01:37.11763+00:00"
-    },
-    {
       "id": 6165,
       "title": "adidas Primeknit Z-N-E Sweatshirt",
       "brand": "Adidas",
@@ -347,17 +483,6 @@
       "price": "$44.95",
       "orig_price": "$100.00",
       "created_at": "2026-12-23T01:15:35.54141+00:00"
-    },
-    {
-      "id": 6163,
-      "title": "Air Force 1 '07 Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/air-force-1-07-womens-shoes-PqdxJw/IR5450-600",
-      "discount_pct": 55,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/82d27a44-5d42-49df-8602-1eae134754ee/W+AIR+FORCE+1+%2707.png",
-      "price": "$56.23",
-      "orig_price": "$125",
-      "created_at": "2026-12-23T00:57:56.681874+00:00"
     },
     {
       "id": 6162,
@@ -402,17 +527,6 @@
       "price": "$53.61",
       "orig_price": "$369.00",
       "created_at": "2026-12-22T22:57:25.205618+00:00"
-    },
-    {
-      "id": 6158,
-      "title": "Nike Woven Cargo Pants",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-woven-cargo-pants/7500056",
-      "discount_pct": 72,
-      "image_url": "https://n.nordstrommedia.com/it/1ceb9e3b-0a4c-435b-ba09-bf3f3011ada7.jpeg",
-      "price": "$20.79",
-      "orig_price": "$75.00",
-      "created_at": "2026-12-22T22:57:17.854682+00:00"
     },
     {
       "id": 6157,
@@ -503,17 +617,6 @@
       "created_at": "2026-12-22T22:43:02.385969+00:00"
     },
     {
-      "id": 6143,
-      "title": "Nike Astra Ultra Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-astra-ultra-sneaker-women/8036179",
-      "discount_pct": 82,
-      "image_url": "https://n.nordstrommedia.com/it/9d40206f-1cf5-4fae-a250-f40086ae36b2.jpeg",
-      "price": "$20.38",
-      "orig_price": "$115.00",
-      "created_at": "2026-12-22T22:42:15.821888+00:00"
-    },
-    {
       "id": 6139,
       "title": "Calvin Klein Cotton Blend Pique Polo",
       "brand": "Calvin Klein",
@@ -578,17 +681,6 @@
       "price": "$29.00",
       "orig_price": "$65.00",
       "created_at": "2026-12-22T13:15:08.552673+00:00"
-    },
-    {
-      "id": 6117,
-      "title": "Nike Mens Football NSW T-Shirt (pink/white)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-mens-football-nsw-t-shirt-5",
-      "discount_pct": 70,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/315d512532a94d1ab55b7dc427a4c321_d0aaf208-c008-4852-b5cc-a93ae4616fcb.png?v=1793385951",
-      "price": "$12.60",
-      "orig_price": "$42.00",
-      "created_at": "2026-12-22T13:15:02.460573+00:00"
     },
     {
       "id": 6116,
@@ -701,17 +793,6 @@
       "created_at": "2026-12-21T22:44:30.845548+00:00"
     },
     {
-      "id": 6102,
-      "title": "Nike Killshot 2 Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/killshot-2-womens-shoes-3z3Nnb/FZ5630-001",
-      "discount_pct": 55,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b40686f1-b286-49b3-87a2-bd8892ee5ebb/W+KILLSHOT+2.png",
-      "price": "$44.98",
-      "orig_price": "$100",
-      "created_at": "2026-12-21T21:12:37.65788+00:00"
-    },
-    {
       "id": 6101,
       "title": "adidas Gazelle ADV Shoes",
       "brand": "Adidas",
@@ -721,28 +802,6 @@
       "price": "$34.95",
       "orig_price": "$100.00",
       "created_at": "2026-12-21T20:26:37.448553+00:00"
-    },
-    {
-      "id": 6100,
-      "title": "Nike Air Max 95 \"Big Bubble\" Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/air-max-95-big-bubble-womens-shoes-C8qkmu3G/IV2378-649",
-      "discount_pct": 60,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8f37b068-8c57-4346-8369-9a59ec28c9e2/W+NIKE+AIR+MAX+95+BB.png",
-      "price": "$71.98",
-      "orig_price": "$180",
-      "created_at": "2026-12-21T19:39:16.969323+00:00"
-    },
-    {
-      "id": 6099,
-      "title": "Nike Dunk Low Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/dunk-low-womens-shoes-ppQwKZ/IM6572-104",
-      "discount_pct": 60,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/255dc927-6fb8-48c4-a45e-2b6b86f0d921/W+NIKE+DUNK+LOW.png",
-      "price": "$47.98",
-      "orig_price": "$120",
-      "created_at": "2026-12-21T19:39:09.554794+00:00"
     },
     {
       "id": 6085,
@@ -798,17 +857,6 @@
       "price": "$19.95",
       "orig_price": "$70.00",
       "created_at": "2026-12-21T12:57:47.428002+00:00"
-    },
-    {
-      "id": 6066,
-      "title": "adidas Terrex Trailmaker 2.0 Mid GoreTex Hiking Womens Brown Sneakers Athletic",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307181537",
-      "discount_pct": 57,
-      "image_url": "https://i.ebayimg.com/images/g/brsAAeSwHERq~Lsi/s-l1600.jpg",
-      "price": "$59.95",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-21T09:07:59.858359+00:00"
     },
     {
       "id": 6064,
@@ -963,72 +1011,6 @@
       "price": "$16.00",
       "orig_price": "$100",
       "created_at": "2026-12-20T21:58:58.386003+00:00"
-    },
-    {
-      "id": 5887,
-      "title": "Puma Slipstream Lo Hidden Beast Lace Up Sneakers",
-      "brand": "Puma",
-      "url": "https://www.shoebacca.com/products/slipstream-lo-hidden-beast-lace-up-sneakers-38839101",
-      "discount_pct": 75,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/38839101_1l.jpg?v=1793114991",
-      "price": "$29.95",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-20T21:57:50.448357+00:00"
-    },
-    {
-      "id": 5885,
-      "title": "Michael Kors Laila Small Leather Pochette (black)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/laila-small-leather-pochette",
-      "discount_pct": 61,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/bfe952b3b14545e9bf8a3d9474a93916.jpg?v=1785749198",
-      "price": "$51.00",
-      "orig_price": "$129.50",
-      "created_at": "2026-12-20T21:57:36.637647+00:00"
-    },
-    {
-      "id": 5884,
-      "title": "Michael Kors Izzy Small Pebbled Leather Barrel Pochette (black prussin blue)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/izzy-small-pebbled-leather-barrel-pochette",
-      "discount_pct": 61,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/ffeb197f00244021ae55a58cbc49f283.jpg?v=1780914893",
-      "price": "$51.00",
-      "orig_price": "$129.50",
-      "created_at": "2026-12-20T21:57:30.523261+00:00"
-    },
-    {
-      "id": 5875,
-      "title": "Puma Palermo Moda Velvet Dream Lace Up Womens Size 7.5 M Sneakers Casual Shoes",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407446551991",
-      "discount_pct": 53,
-      "image_url": "https://i.ebayimg.com/images/g/tvkAAeSwdO5rKEyi/s-l1600.jpg",
-      "price": "$44.95",
-      "orig_price": "$95.00",
-      "created_at": "2026-12-20T21:53:53.368403+00:00"
-    },
-    {
-      "id": 5871,
-      "title": "Puma Palermo Lady Court Lace Up Sneakers",
-      "brand": "Puma",
-      "url": "https://www.shoebacca.com/products/palermo-lady-court-lace-up-sneakers-39725301",
-      "discount_pct": 60,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/39725301_1l.jpg?v=1788933062",
-      "price": "$39.95",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-20T21:52:16.514288+00:00"
-    },
-    {
-      "id": 5869,
-      "title": "Puma BMW M Motorsport X Extent NITRO Lace Up Sneakers",
-      "brand": "Puma",
-      "url": "https://www.shoebacca.com/products/bmw-mms-extent-nitro-lace-up-sneakers-30770302",
-      "discount_pct": 75,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/30770302_1l.jpg?v=1795902419",
-      "price": "$34.95",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-20T21:52:01.350811+00:00"
     }
   ]
 }
