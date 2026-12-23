@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T12:12:56.188807+00:00",
+  "updated_at": "2026-12-23T17:18:03.052809+00:00",
   "count": 90,
   "promos": [
     {
@@ -28,6 +28,39 @@
     }
   ],
   "deals": [
+    {
+      "id": 6176,
+      "title": "Columbia Pardon My Hooded Jacket",
+      "brand": "Columbia",
+      "url": "https://www.nordstromrack.com/s/columbia-pardon-my-hooded-jacket/9202866",
+      "discount_pct": 76,
+      "image_url": "https://n.nordstrommedia.com/it/7facd8ba-027f-4c93-88f7-a0bb96ef209b.jpeg",
+      "price": "$24.36",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-23T15:47:15.959869+00:00"
+    },
+    {
+      "id": 6175,
+      "title": "Calvin Klein Zinya Flat",
+      "brand": "Calvin Klein",
+      "url": "https://www.nordstromrack.com/s/calvin-klein-zinya-flat-women/8792592",
+      "discount_pct": 77,
+      "image_url": "https://n.nordstrommedia.com/it/3ba33158-be00-4aec-90e6-6fa9de574732.jpeg",
+      "price": "$22.48",
+      "orig_price": "$99.00",
+      "created_at": "2026-12-23T15:47:06.717561+00:00"
+    },
+    {
+      "id": 6173,
+      "title": "New Balance Fresh Foam X 1440",
+      "brand": "New Balance",
+      "url": "https://www.6pm.com/p/new-balance-fresh-foam-x-1440-sea-salt-cork/product/9917158/color/1063008",
+      "discount_pct": 65,
+      "image_url": "https://m.media-amazon.com/images/I/71ineyTOCGL._SX700_.jpg",
+      "price": "$31.05",
+      "orig_price": "$89.99",
+      "created_at": "2026-12-23T13:29:27.427399+00:00"
+    },
     {
       "id": 6171,
       "title": "Tommy Hilfiger Athletic Department Logo Hoodie",
@@ -984,39 +1017,6 @@
       "price": "$14.98",
       "orig_price": "$30.00",
       "created_at": "2026-12-20T20:30:08.381785+00:00"
-    },
-    {
-      "id": 5802,
-      "title": "Levi's Original Garment Dye T-Shirt",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/shirts/basic-t-shirts/levis-original-garment-dye-t-shirt/p/005GX0021",
-      "discount_pct": 50,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_005GX-0021_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$14.98",
-      "orig_price": "$30.00",
-      "created_at": "2026-12-20T20:30:03.09136+00:00"
-    },
-    {
-      "id": 5797,
-      "title": "Levi's Relaxed Trucker Jacket",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/outerwear/jean-jackets/relaxed-trucker-jacket/p/A57820123",
-      "discount_pct": 60,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_A5782-0123_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$35.98",
-      "orig_price": "$89.95",
-      "created_at": "2026-12-20T20:29:35.286349+00:00"
-    },
-    {
-      "id": 5796,
-      "title": "Levi's Sunrise Corduroy Jacket",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/outerwear/jean-jackets/sunrise-corduroy-jacket/p/A48200030",
-      "discount_pct": 60,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_A4820-0030_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$43.98",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-20T20:29:29.756465+00:00"
     }
   ]
 }
