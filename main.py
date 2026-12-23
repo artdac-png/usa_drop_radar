@@ -352,6 +352,10 @@ EXCLUDE_STOP_WORDS = [
     "pet", "dog", "cat", "vitamin", "supplement", "protein", "diaper", "stroller", "tire",
     "battery", "charger", "cable", "router", "digital camera", "security camera", "dash camera", "action camera", "webcam", "camera lens", "lens", "drone", "guitar", "pedal",
     "dehumidifier", "frigidaire", "air filter", "appliance", "heater", "cooler", "fridge", "refrigerator", "washing", "dryer", "microwave", "oven", "blender",
+    "ski poles", "ski pole", "ski bindings", "ski binding", "snowboard", "snowboards",
+    "snowboard boot", "snowboard boots", "ski boot", "ski boots", "wakeboard", "surfboard",
+    "wetsuit", "goggles", "snow goggles", "ski goggles", "sleeping bag", "camp stove",
+    "kayak", "paddleboard", "bike frame", "bicycle", "cycling shoe", "cycling shoes",
 ]
 
 # Any dress (Dress, Dresses, Sweaterdress, Shirtdress, Minidress, Slip Dress, Nike "Tank DRS"...) — but keep men's
@@ -3880,7 +3884,7 @@ async def cmd_resale(message: types.Message, state: FSMContext):
         f"• Сумки/рюкзаки до <b>$148</b> + брендовые кепки/шапки (Boss/Lacoste/Armani/CK/Nike) до <b>$24</b>\n"
         f"• Прокси (5 ГБ): <b>умный Camoufox-режим (лимит 10 МБ)</b> — только для проверенных Calvin Klein / Tommy Hilfiger / Michael Kors / Hugo Boss / Coach (Rakuten выкл)\n"
         f"• Авто-проверка цен в UA (Serper): <b>{used_today}/{UA_PRICE_CHECK_DAILY_LIMIT}</b> сегодня\n"
-        f"• Прямые источники: <b>{len(SHOPIFY_SALE_STORES)}</b> ShopSimon/Shoebacca-коллекций, <b>{len(EBAY_OFFICIAL_SELLERS)}</b> eBay-аутлетов, Nike, Levi's, 6pm, Zappos, Nordstrom Rack, Crocs, Mizuno, Serper, Slickdeals/Reddit\n\n"
+        f"• Прямые источники: <b>{len(SHOPIFY_SALE_STORES)}</b> ShopSimon/Shoebacca/Evo-коллекций, <b>{len(EBAY_OFFICIAL_SELLERS)}</b> eBay-аутлетов, Nike, Levi's, 6pm, Zappos, Nordstrom Rack, Crocs, Mizuno, Serper, Slickdeals/Reddit\n\n"
         "Запустить полный скан прямо сейчас: <code>/resale scan</code>",
         reply_markup=get_main_keyboard(),
     )
@@ -6730,6 +6734,13 @@ SHOPIFY_SALE_STORES: list[tuple[str, str, str, str, str | None]] = [
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/mens-apparel/products.json", None),
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/womens-apparel/products.json", None),
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/accessories/products.json", None),
+    # Evo.com Outdoor/Streetwear Outlet ($0 US shipping $50+, 0% 403, live sizes!)
+    ("Evo • Sale", "evo", "https://www.evo.com", "https://www.evo.com/collections/sale/products.json", None),
+    ("Evo • The North Face", "evo", "https://www.evo.com", "https://www.evo.com/collections/the-north-face/products.json", "The North Face"),
+    ("Evo • Salomon", "evo", "https://www.evo.com", "https://www.evo.com/collections/salomon/products.json", "Salomon"),
+    ("Evo • Patagonia", "evo", "https://www.evo.com", "https://www.evo.com/collections/patagonia/products.json", "Patagonia"),
+    ("Evo • Nike", "evo", "https://www.evo.com", "https://www.evo.com/collections/nike/products.json", "Nike"),
+    ("Evo • Jackets", "evo", "https://www.evo.com", "https://www.evo.com/collections/jackets/products.json", None),
     # RelayGoods (last-resort ONLY: strict score >= 68, pure running auto-excluded, $7.95 US ship < $75 factored in!)
     ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/on-running-shoes/products.json", "On Running"),
     ("RelayGoods", "relaygoods", "https://relaygoods.com", "https://relaygoods.com/collections/mens-running-shoes/products.json", None),
@@ -6746,6 +6757,8 @@ FAST_SHOPIFY_STORES: list[tuple[str, str, str, str, str | None]] = [
     ("ShopSimon • Hugo Boss", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-hugo-boss/products.json", "Hugo Boss"),
     ("ShopSimon • The North Face", "shopsimon", "https://shop.simon.com", "https://shop.simon.com/collections/store-the-north-face/products.json", "The North Face"),
     ("Shoebacca.com", "shoebacca", "https://www.shoebacca.com", "https://www.shoebacca.com/collections/clearance/products.json", None),
+    ("Evo • The North Face", "evo", "https://www.evo.com", "https://www.evo.com/collections/the-north-face/products.json", "The North Face"),
+    ("Evo • Sale", "evo", "https://www.evo.com", "https://www.evo.com/collections/sale/products.json", None),
 ]
 SHOPIFY_PAGE_CURSOR: dict[str, int] = {}
 
@@ -8005,7 +8018,15 @@ NORDSTROM_RACK_CLEARANCE_URLS: list[str] = [
     "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByGenderAge=men&filterByGenderAge=women&filterByBrand=nike&filterByBrand=new-balance&filterByBrand=adidas&filterByBrand=converse&filterByBrand=crocs&filterByBrand=columbia",
     "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByGenderAge=men&filterByGenderAge=women&filterByBrand=calvin-klein&filterByBrand=tommy-hilfiger&filterByBrand=lacoste&filterByBrand=michael-kors&filterByBrand=coach&filterByBrand=armani-exchange&filterByBrand=kate-spade-new-york",
     "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByGenderAge=men&filterByGenderAge=women&filterByBrand=ugg&filterByBrand=boss",
+    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByGenderAge=men&filterByGenderAge=women&filterByProductType=shoes_sneakers&filterByBrand=nike&filterByBrand=adidas&filterByBrand=new-balance&filterByBrand=asics&filterByBrand=hoka&filterByBrand=on&filterByBrand=salomon&filterByBrand=ugg&filterByBrand=timberland&filterByBrand=converse&filterByBrand=crocs",
+    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByGenderAge=men&filterByGenderAge=women&filterByProductType=clothing_coats&filterByBrand=the-north-face&filterByBrand=columbia&filterByBrand=calvin-klein&filterByBrand=tommy-hilfiger&filterByBrand=nike&filterByBrand=adidas&filterByBrand=boss",
 ]
+NORDSTROM_RACK_FAST_URL = (
+    "https://www.nordstromrack.com/clearance?sort=Newest&filterByGenderAge=men&filterByGenderAge=women"
+    "&filterByBrand=nike&filterByBrand=adidas&filterByBrand=new-balance&filterByBrand=the-north-face"
+    "&filterByBrand=on&filterByBrand=hoka&filterByBrand=salomon&filterByBrand=calvin-klein"
+    "&filterByBrand=tommy-hilfiger&filterByBrand=ugg"
+)
 _NORDSTROM_RACK_EXCLUDED_BRANDS = {"Polo Ralph Lauren", "Marc Jacobs"}
 _FASHION_DRESS_SHOE_RE = re.compile(
     r"\b(?:heel|heels|pump|pumps|stiletto|wedge|wedges|espadrille|espadrilles|mule|mules|loafer|loafers|oxford|oxfords|flat|flats)\b",
@@ -8013,19 +8034,38 @@ _FASHION_DRESS_SHOE_RE = re.compile(
 )
 
 
-async def scan_nordstromrack_sale() -> list[dict]:
+async def scan_nordstromrack_sale(fast_only: bool = False) -> list[dict]:
     """Scan Nordstrom Rack clearance batches via SSR __INITIAL_CONFIG__ JSON (0% 403, 0 MB proxy)."""
     deals: list[dict] = []
     seen_urls: set[str] = set()
-    min_disc_req = max(MIN_DISCOUNT_PCT, 40)
+    min_disc_req = MIN_DISCOUNT_PCT if fast_only else max(MIN_DISCOUNT_PCT, 40)
+    target_urls = [NORDSTROM_RACK_FAST_URL] if fast_only else NORDSTROM_RACK_CLEARANCE_URLS
+    store_label = "NordstromRack.com • NEW" if fast_only else "NordstromRack.com"
+    ctr_checked = False
     try:
         async with AsyncSession() as s:
-            for batch_url in NORDSTROM_RACK_CLEARANCE_URLS:
+            for batch_url in target_urls:
                 try:
                     r = await s.get(batch_url, impersonate="chrome", timeout=18)
                     if r.status_code != 200:
                         logger.warning("⚠️ NordstromRack HTTP %s (%s)", r.status_code, batch_url[:70])
                         continue
+                    if not ctr_checked:
+                        ctr_checked = True
+                        m_ctr = re.search(r"EXTRA\s+(\d{1,2})%\s+OFF\s+CLEARANCE", r.text, re.IGNORECASE)
+                        if m_ctr:
+                            ctr_pct = int(m_ctr.group(1))
+                            if 10 <= ctr_pct <= 60:
+                                is_new = register_store_promo("Nordstrom Rack", "CLEAR_THE_RACK", pct=ctr_pct, source="авто в цене")
+                                if is_new and ctr_pct >= 20:
+                                    await notify_flash_sale_start(
+                                        "Nordstrom Rack",
+                                        f"Nordstrom Rack Clear The Rack: Extra -{ctr_pct}% на весь клиранс (уже учтено в цене)!",
+                                        pct=ctr_pct,
+                                        code="CLEAR_THE_RACK",
+                                        url="https://www.nordstromrack.com/clearance",
+                                        auto_cart=True,
+                                    )
                     m = re.search(r"window\.__INITIAL_CONFIG__\s*=\s*(\{.*?\});?\s*</script>", r.text, re.S)
                     if not m:
                         continue
@@ -8121,7 +8161,7 @@ async def scan_nordstromrack_sale() -> list[dict]:
                         seen_urls.add(full_url)
                         deals.append({
                             "deal_id": f"direct:nordstromrack:{pid}",
-                            "store": "NordstromRack.com",
+                            "store": store_label,
                             "brand": brand,
                             "title": full_title[:140],
                             "price": f"${sale_val:.2f}",
@@ -8832,12 +8872,13 @@ async def run_fast_flash_radar():
                 )
                 levis_task = scan_levis_sale(fast_only=True)
                 nike_fast_task = scan_nike_sale(fast_only=True)
-                ebay_new, shop_new, sixpm_new, levis_new, nike_fast = await asyncio.gather(
-                    ebay_task, shop_task, sixpm_task, levis_task, nike_fast_task
+                nr_fast_task = scan_nordstromrack_sale(fast_only=True)
+                ebay_new, shop_new, sixpm_new, levis_new, nike_fast, nr_new = await asyncio.gather(
+                    ebay_task, shop_task, sixpm_task, levis_task, nike_fast_task, nr_fast_task
                 )
             else:
                 ebay_new, shop_new = await asyncio.gather(ebay_task, shop_task)
-                sixpm_new, levis_new, nike_fast = [], [], []
+                sixpm_new, levis_new, nike_fast, nr_new = [], [], [], []
 
             # Every 3rd fast cycle (~9 min) also check Nike promo banner for instant Flash Sale start detection
             nike_promo_deals: list[dict] = []
@@ -8848,7 +8889,7 @@ async def run_fast_flash_radar():
                     nike_promo_deals = await scan_nike_sale(fast_only=False)
 
             nike_fresh_deals = nike_fast + nike_promo_deals
-            all_fast = ebay_new + sixpm_new + shop_new + levis_new + nike_fresh_deals
+            all_fast = ebay_new + sixpm_new + shop_new + levis_new + nike_fresh_deals + nr_new
             q_cnt, posted = await _publish_ranked_direct_batch(
                 all_fast,
                 max_total=MAX_FAST_PER_CYCLE,
@@ -8856,9 +8897,9 @@ async def run_fast_flash_radar():
                 max_per_brand=4,
             )
             logger.info(
-                "⚡ Fast-Lane радар (%dм): всего %d -> прошли %d (eBayNew:%d, 6pmNew:%d, CoreShopify:%d, Levi's:%d, Nike:%d), опубликовано %d",
+                "⚡ Fast-Lane радар (%dм): всего %d -> прошли %d (eBayNew:%d, 6pmNew:%d, CoreShopify:%d, Levi's:%d, Nike:%d, NRNew:%d), опубликовано %d",
                 max(1, FAST_FLASH_INTERVAL // 60),
-                len(all_fast), q_cnt, len(ebay_new), len(sixpm_new), len(shop_new), len(levis_new), len(nike_fresh_deals), posted,
+                len(all_fast), q_cnt, len(ebay_new), len(sixpm_new), len(shop_new), len(levis_new), len(nike_fresh_deals), len(nr_new), posted,
             )
         except Exception as e:
             logger.error("⚠️ Ошибка Fast-Lane радара: %s", e)
@@ -8955,6 +8996,12 @@ SERPER_ALLOWED_SOURCES: tuple[str, ...] = (
     "shoebacca",
     "dsw",
     "crocs",
+    "evo",
+    "al's",
+    "als sporting",
+    "steep & cheap",
+    "steepandcheap",
+    "shoe carnival",
 )
 
 CROSS_SEARCH_ALLOWED_SOURCES: tuple[str, ...] = SERPER_ALLOWED_SOURCES + (
@@ -9025,6 +9072,14 @@ def resolve_serper_link(source: str, title: str, raw_link: str) -> str:
         return f"https://www.jdsports.com/store/browse/search?q={q}"
     if "simon" in s:
         return f"https://shop.simon.com/search?q={q}"
+    if "evo" in s:
+        return f"https://www.evo.com/shop?text={q}"
+    if "al's" in s or "als sporting" in s:
+        return f"https://www.als.com/s?q={q}"
+    if "steep" in s:
+        return f"https://www.steepandcheap.com/Store/catalog/search.jsp?q={q}"
+    if "shoe carnival" in s:
+        return f"https://www.shoecarnival.com/search?q={q}"
     if "coach outlet" in s:
         return f"https://www.coachoutlet.com/search?q={q}"
     if "coach" in s:

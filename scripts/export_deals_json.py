@@ -60,6 +60,7 @@ JUNK_TITLE_RE = re.compile(
     # Niche sport & pure running / outlet weirdos
     r"|tennis|barricade|courtjam|avacourt|ubersonic|soccer|turf|mahomes|dropset|metcon|romaleos|taekwondo|track\s+shoes?|rival\s+sprint|volleyball"
     r"|pickleball|matcontrol|matflex|snapdown|aggressor|dan\s+gable|jb\s+elite|gel-?renma|upcourt|gel-?rocket|gel-?tactic|netburner|sky\s+elite|softball|baseball|sweep\s*\d|wave\s+lightning|wave\s+momentum|suede\s+mayu"
+    r"|ski\s+poles?|ski\s+bindings?|snowboards?|snowboard\s+boots?|ski\s+boots?|wakeboards?|surfboards?|wetsuits?|goggles|sleeping\s+bags?|camp\s+stoves?|kayaks?|paddleboards?|cycling\s+shoes?"
     r"|ultra\s*boost\s*(?:light|5x?|2[123])|alphaboost|pureboost|puma\s+transport|transport\s+running"
     r"|yeezy|yzy|qntm|foam\s*r(?:unner|nnr)|knit\s*r(?:unner|nr)|bsktbl"
     r"|mostro|rocket\s+league|cunning|palermo\s+elevata|adifom|superskate|zx\s*750|italia\s*70s|bw\s*army"

@@ -241,7 +241,7 @@ TARGETS = [
         "promo_key": "backcountry",
         "footwear_only": True,
         "url": "https://www.backcountry.com/rc/mens-footwear-on-sale",
-        "wait_selector": "[data-id*='product'], [class*='product-card'], [class*='ProductCard'], article",
+        "wait_selector": "[data-id='PLI'], [data-id='productCard'], [class*='product-card'], [class*='ProductCard'], article",
     },
     {
         "store": "Backcountry.com",
@@ -250,7 +250,7 @@ TARGETS = [
         "promo_key": "backcountry",
         "footwear_only": True,
         "url": "https://www.backcountry.com/rc/womens-footwear-on-sale",
-        "wait_selector": "[data-id*='product'], [class*='product-card'], [class*='ProductCard'], article",
+        "wait_selector": "[data-id='PLI'], [data-id='productCard'], [class*='product-card'], [class*='ProductCard'], article",
     },
     {
         "store": "Backcountry.com",
@@ -258,7 +258,95 @@ TARGETS = [
         "brand_prefix": "",
         "promo_key": "backcountry",
         "url": "https://www.backcountry.com/rc/shop-all-outlet",
-        "wait_selector": "[data-id*='product'], [class*='product-card'], [class*='ProductCard'], article",
+        "wait_selector": "[data-id='PLI'], [data-id='productCard'], [class*='product-card'], [class*='ProductCard'], article",
+    },
+    # Steep & Cheap (Backcountry's deep-clearance outlet, 50-75% off; Stage 1A free Chromium on US runners, 0 MB proxy)
+    {
+        "store": "SteepAndCheap.com",
+        "prefix": "steepandcheap",
+        "brand_prefix": "",
+        "promo_key": "steepandcheap",
+        "footwear_only": True,
+        "url": "https://www.steepandcheap.com/rc/mens-footwear-on-sale",
+        "wait_selector": "[data-id='PLI'], [data-id='productCard'], [class*='product-card'], [class*='ProductCard'], article",
+    },
+    {
+        "store": "SteepAndCheap.com",
+        "prefix": "steepandcheap",
+        "brand_prefix": "",
+        "promo_key": "steepandcheap",
+        "footwear_only": True,
+        "url": "https://www.steepandcheap.com/rc/womens-footwear-on-sale",
+        "wait_selector": "[data-id='PLI'], [data-id='productCard'], [class*='product-card'], [class*='ProductCard'], article",
+    },
+    {
+        "store": "SteepAndCheap.com",
+        "prefix": "steepandcheap",
+        "brand_prefix": "",
+        "promo_key": "steepandcheap",
+        "url": "https://www.steepandcheap.com/rc/mens-jackets-on-sale",
+        "wait_selector": "[data-id='PLI'], [data-id='productCard'], [class*='product-card'], [class*='ProductCard'], article",
+    },
+    # Al's Sporting Goods (verified 36-42 cards/page, 0% 403, 0 MB proxy)
+    {
+        "store": "Als.com",
+        "prefix": "als",
+        "brand_prefix": "",
+        "promo_key": "als",
+        "url": "https://www.als.com/sale",
+        "wait_selector": "article, [class*='product-card'], a[href$='/p']",
+    },
+    {
+        "store": "Als.com",
+        "prefix": "als",
+        "brand_prefix": "The North Face",
+        "promo_key": "the north face",
+        "url": "https://www.als.com/the-north-face?map=b",
+        "wait_selector": "article, [class*='product-card'], a[href$='/p']",
+    },
+    {
+        "store": "Als.com",
+        "prefix": "als",
+        "brand_prefix": "Salomon",
+        "promo_key": "salomon",
+        "url": "https://www.als.com/salomon?map=b",
+        "wait_selector": "article, [class*='product-card'], a[href$='/p']",
+    },
+    {
+        "store": "Als.com",
+        "prefix": "als",
+        "brand_prefix": "Hoka",
+        "promo_key": "hoka",
+        "footwear_only": True,
+        "url": "https://www.als.com/hoka?map=b",
+        "wait_selector": "article, [class*='product-card'], a[href$='/p']",
+    },
+    {
+        "store": "Als.com",
+        "prefix": "als",
+        "brand_prefix": "On Running",
+        "promo_key": "on running",
+        "footwear_only": True,
+        "url": "https://www.als.com/on?map=b",
+        "wait_selector": "article, [class*='product-card'], a[href$='/p']",
+    },
+    {
+        "store": "Als.com",
+        "prefix": "als",
+        "brand_prefix": "Columbia",
+        "promo_key": "columbia",
+        "url": "https://www.als.com/columbia?map=b",
+        "wait_selector": "article, [class*='product-card'], a[href$='/p']",
+    },
+    # Shoe Carnival (verified 24 cards, 0% 403, 0 MB proxy)
+    {
+        "store": "ShoeCarnival.com",
+        "prefix": "shoecarnival",
+        "brand_prefix": "",
+        "promo_key": "shoecarnival",
+        "footwear_only": True,
+        "url": "https://www.shoecarnival.com/clearance",
+        "wait_selector": "[data-testid*='product'], [class*='product-card'], article",
     },
     # Foot Locker (multi-brand sneakers; Stage 1A free Chromium on US runners, 0 MB proxy)
     {
@@ -446,10 +534,10 @@ EXTRACT_CARDS_JS = """
   const pagePromoText = (bannerParts.join(" | ") + " | " + bodyHead).slice(0, 4500);
 
   let cards = Array.from(document.querySelectorAll(
-    "li.s-item, .brwrvr__item-card, .productThumbnailContainer, [data-id*='product'], [data-test-id='product-list-item'], [data-testid*='product-card'], [data-auto-id*='product-card'], article, [data-element='product-module'], .ok-card, .product-tile, .product-cell, .product-card, .ProductCard, [class*='product-card'], [class*='ProductCard'], li.product-item"
+    "li.s-item, .brwrvr__item-card, .productThumbnailContainer, [data-id='PLI'], [data-id='product-card'], [data-id='productCard'], [data-id^='product-tile'], [data-test-id='product-list-item'], [data-testid*='product-card'], [data-auto-id*='product-card'], article, [data-element='product-module'], .ok-card, .product-tile, .product-cell, .product-card, .ProductCard, [class*='product-card'], [class*='ProductCard'], li.product-item"
   ));
-  if (cards.length === 0) {
-    const links = document.querySelectorAll("a[href*='/itm/'], a[href*='~p~'], a[href*='/s/'], a[href*='/p/'], a[href*='/pd/'], a[href*='/prd/'], a[href*='/product/'], a[href*='/products/'], a[href*='product.do'], a[href*='.html']");
+  if (cards.length <= 2) {
+    const links = document.querySelectorAll("a[href*='/itm/'], a[href*='~p~'], a[href*='/s/'], a[href*='/p/'], a[href$='/p'], a[href*='/p?'], a[href*='/pd/'], a[href*='/prd/'], a[href*='/product/'], a[href*='/products/'], a[href*='product.do'], a[href*='.html']");
     const parents = new Set();
     for (const a of links) {
       const box = a.closest("article, li, section, div");
@@ -457,7 +545,7 @@ EXTRACT_CARDS_JS = """
     }
     cards = Array.from(parents);
   }
-  const isProductHref = (h) => /\\/(?:pd|p|prd|product|products|itm|s)\\/|~p~|product\\.do\\?.*pid=|\\/[A-Z0-9]{6}\\.html/i.test(h);
+  const isProductHref = (h) => /\\/(?:pd|p|prd|product|products|itm|s)\\/|\\/p(?:\\?|$)|~p~|product\\.do\\?.*pid=|\\/[A-Z0-9]{6}\\.html/i.test(h);
   for (const card of cards) {
     const a = card.querySelector("a[href*='/products/'], a[href*='/product/'], a[href*='/pd/'], a[href*='~p~'], a[href*='/s/'], a[href*='product.do'], a[href*='/itm/']") || card.querySelector("a[href]") || (card.tagName === "A" ? card : null);
     if (!a) continue;
@@ -555,7 +643,7 @@ BAD_PROMO_CODES = {
     "NULL", "NONE", "UNDEFINED", "OFFER", "SITEWIDE", "VERIFIED", "POPULAR", "EXCLUSIVE",
     "LIMITED", "PERCENT", "CODES", "HERE", "WORKED", "EXPIRED", "ACTIVE", "COPYCODE",
     "PUMA", "GAP", "OLD", "NAVY", "NIKE", "ADIDAS", "FOOT", "LOCKER", "SAUCONY", "FACTORY",
-    "FOR", "COACH", "TOMMY", "ON", "NORTH", "FACE", "BACKCOUNTRY",
+    "FOR", "COACH", "TOMMY", "ON", "NORTH", "FACE", "BACKCOUNTRY", "ALS", "EVO", "STEEP", "CARNIVAL",
 }
 
 
@@ -626,11 +714,11 @@ def extract_extra_promo(text: str | None) -> dict | None:
 _CARD_NOISE_PREFIX_RE = re.compile(
     r"^(?:"
     r"new\s+to\s+sale|to\s+sale|further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)"
-    r"|shop\s+now|final\s+sale|clearance|limited[\s-]?time|just\s+in|trending|sponsored"
+    r"|shop\s+now|shop|final\s+sale|clearance|limited[\s-]?time|just\s+in|trending|sponsored|staff\s+pick"
     r"|selling\s+fast|matching\s+set|top\s+rated|just\s+dropped|new(?:\s+arrival)?|best\s*sell(?:er|ing)"
     r"|online\s+exclusive|limited\s+edition|member\s+exclusive|last\s+season|extra\s+\d+%[^|•]+"
-    r"|save\s+\d+%|select\s+colors?|\+\s*\d+\s*(?:colors?|more)?"
-    r"|\d+\s+colors?|(?:[1-9]\s+){2,8}[1-9]"
+    r"|save\s+\d+%|select\s+colors?|\+\s*\d+\s*(?:more\s+)?(?:colors?|more)?"
+    r"|\d+\s+(?:more\s+)?colors?|(?:[1-9]\s+){2,8}[1-9]"
     r")\b[\s\-|•,:]*",
     re.IGNORECASE,
 )
@@ -641,12 +729,13 @@ def _strip_card_ui_noise(text: str) -> str:
     s = re.sub(r"\$\d+(?:\.\d{2})?.*", "", s).strip(" -|•,:")
     # Strip repeated inline promo/CTA buttons anywhere in the title string
     s = re.sub(
-        r"\b(?:further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)|new\s+to\s+sale|to\s+sale|last\s+season)\b",
+        r"\b(?:further\s+reduced|add\s+to\s+(?:bag|cart)|quick\s+(?:view|add|shop)|new\s+to\s+sale|to\s+sale|last\s+season|staff\s+pick)\b",
         " ",
         s,
         flags=re.IGNORECASE,
     )
-    s = re.sub(r"\+\s*\d+\s*(?:colors?|more)\b", " ", s, flags=re.IGNORECASE)
+    s = re.sub(r"\+\s*\d+\s*(?:more\s+)?(?:colors?|more)\b", " ", s, flags=re.IGNORECASE)
+    s = re.sub(r"\b\d+\s+more\s+colors?\b", " ", s, flags=re.IGNORECASE)
     s = re.sub(r"(?:^|\s)\+\s*\d+(?=\s|$)", " ", s)
     # Strip swatch/carousel digit runs like "1 2 3 4 5"
     s = re.sub(r"(?:^|\s)(?:[1-9]\s+){2,8}[1-9](?=\s|$)", " ", s)
