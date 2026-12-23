@@ -429,6 +429,22 @@ TALL_BROWSER_TARGETS = [
         "prefix": "tall_oldnavy",
         "brand_prefix": "Old Navy",
         "promo_key": "oldnavy",
+        "url": "https://oldnavy.gap.com/browse/men/tall/activewear?cid=3056000&style=3056021",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "OldNavy.com",
+        "prefix": "tall_oldnavy",
+        "brand_prefix": "Old Navy",
+        "promo_key": "oldnavy",
+        "url": "https://oldnavy.gap.com/browse/men/tall/sweatshirts-and-sweatpants?cid=3056000&style=3056031",
+        "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
+    },
+    {
+        "store": "OldNavy.com",
+        "prefix": "tall_oldnavy",
+        "brand_prefix": "Old Navy",
+        "promo_key": "oldnavy",
         "url": "https://oldnavy.gap.com/browse/men/tall/pants?cid=3056000&style=3056024",
         "wait_selector": ".product-card, [class*='product-card'], a[href*='product.do']",
     },
@@ -1584,6 +1600,18 @@ def _with_gap_tall_vid(url: str) -> str:
         return url
 
 
+def _gapinc_style_key(url: str, promo_key: str) -> str:
+    """Collapse Gap Inc. color variant URLs sharing the same 6-digit style ID (pid[:-3])."""
+    try:
+        qs = parse_qs(urlparse(url).query)
+        pid = (qs.get("pid") or [""])[0].strip()
+        if pid.isdigit() and len(pid) >= 7:
+            return f"{promo_key}:{pid[:-3]}"
+    except Exception:
+        pass
+    return bot_main.normalize_url_for_dedup(url)
+
+
 EXTRACT_GAPINC_TALL_SIZES_JS = """
 () => {
   const tallInput = document.querySelector("input#pdp_variant_TALL, input[id='pdp_variant_TALL']");
@@ -1608,6 +1636,15 @@ EXTRACT_GAPINC_TALL_SIZES_JS = """
     if (m) selectedColor = m[1].trim();
   }
   const isBlack = blackRe.test(selectedColor);
+
+  const parsePrice = (selector) => {
+    const el = document.querySelector(selector);
+    if (!el) return null;
+    const m = (el.innerText || el.textContent || "").match(/\\$(\\d+(?:\\.\\d{1,2})?)/);
+    return m ? parseFloat(m[1]) : null;
+  };
+  const salePrice = parsePrice('.current-sale-price, .fds__core-web-purchase-price, [data-testid="pdp-title-price-wrapper"]');
+  const origPrice = parsePrice('.fds__pdp-price-purchase-strikethrough, [data-testid="pdp-markdown-title-price"]');
 
   const checkSize = (code) => {
     const inp = document.getElementById("pdp_buybox_dimension_" + code);
@@ -1635,6 +1672,8 @@ EXTRACT_GAPINC_TALL_SIZES_JS = """
     tallChecked,
     selectedColor,
     isBlack,
+    salePrice,
+    origPrice,
     breadcrumb,
     h1,
     m: checkSize("M"),
@@ -1673,7 +1712,8 @@ SELECT_GAPINC_BLACK_SWATCH_JS = """
 async def verify_gapinc_tall_pdp(page, url: str) -> dict:
     """
     Open a Gap / Old Navy product page with vid=2 and verify that:
-      1) Product breadcrumb/title is NOT pajamas/sleepwear/loungewear/jeans/chinos;
+      1) Product title/breadcrumb is NOT pajamas/sleepwear/loungewear/jeans/chinos
+         (allowing strong athletic h1 items like VintageSoft Joggers even if Gap's breadcrumb includes 'Lounge');
       2) If TALL_ONLY_BLACK is enabled, a Black colorway exists and is selected;
       3) Fit=Tall (#pdp_variant_TALL) actually exists on the PDP;
       4) Under Tall, M Tall and/or L Tall is actually present and in stock.
@@ -1690,9 +1730,18 @@ async def verify_gapinc_tall_pdp(page, url: str) -> dict:
         await page.wait_for_timeout(1200)
 
         info = await page.evaluate(EXTRACT_GAPINC_TALL_SIZES_JS)
-        pdp_meta_text = f"{info.get('breadcrumb') or ''} {info.get('h1') or ''}".strip()
-        if pdp_meta_text and bot_main.TALL_PANTS_EXCLUDE_RE.search(pdp_meta_text):
-            return {"has_tall": False, "sizes": [], "url": tall_url, "reason": "excluded category (pajama/lounge/non-athletic)"}
+        h1_text = (info.get("h1") or "").strip()
+        bc_text = (info.get("breadcrumb") or "").strip()
+        if h1_text and bot_main.TALL_PANTS_EXCLUDE_RE.search(h1_text):
+            return {"has_tall": False, "sizes": [], "url": tall_url, "reason": "excluded category (title)"}
+        if bc_text:
+            bc_re = (
+                bot_main.TALL_BREADCRUMB_HARD_EXCLUDE_RE
+                if (h1_text and bot_main.TALL_PANTS_ATHLETIC_STRONG_RE.search(h1_text))
+                else bot_main.TALL_PANTS_EXCLUDE_RE
+            )
+            if bc_re.search(bc_text):
+                return {"has_tall": False, "sizes": [], "url": tall_url, "reason": "excluded category (pajama/lounge/non-athletic)"}
         if not info.get("hasTall"):
             return {"has_tall": False, "sizes": [], "url": tall_url, "reason": "no Tall fit"}
 
@@ -1731,6 +1780,8 @@ async def verify_gapinc_tall_pdp(page, url: str) -> dict:
             "has_tall": True,
             "sizes": sizes,
             "color": info.get("selectedColor") or "",
+            "sale_price": info.get("salePrice"),
+            "orig_price": info.get("origPrice"),
             "url": _with_gap_tall_vid(info.get("finalUrl") or tall_url),
             "reason": "ok" if sizes else "M/L Tall OOS",
         }
@@ -2100,8 +2151,7 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
 
         # Stage 1D: Verify real Fit=Tall + in-stock M Tall / L Tall on Gap / Old Navy PDPs
         if tall_out is not None and tall_raw:
-            tall_candidates: list[dict] = []
-            seen_tall_norm: set[str] = set()
+            eligible_tall: list[dict] = []
             for d in tall_raw:
                 vp = verified_by_store.get(d.get("promo_key", ""))
                 if vp:
@@ -2118,22 +2168,79 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
                     continue
                 if not bot_main.is_tall_athletic_pants(d.get("title") or "", d.get("url") or ""):
                     continue
-                norm_u = bot_main.normalize_url_for_dedup(d.get("url") or "")
-                if not norm_u or norm_u in seen_tall_norm:
-                    continue
-                seen_tall_norm.add(norm_u)
                 d["eff_usd"] = eff_usd
+                eligible_tall.append(d)
+
+            # Prefer Black-looking cards and lowest price before collapsing color variants by 6-digit style ID
+            eligible_tall.sort(
+                key=lambda x: (
+                    0 if bot_main.is_tall_black_color(title=x.get("title") or "", url=x.get("url") or "", only_black=True) else 1,
+                    float(x.get("eff_usd") or 999),
+                )
+            )
+            tall_candidates: list[dict] = []
+            seen_tall_styles: set[str] = set()
+            for d in eligible_tall:
+                style_key = _gapinc_style_key(d.get("url") or "", d.get("promo_key", ""))
+                if not style_key or style_key in seen_tall_styles:
+                    continue
+                seen_tall_styles.add(style_key)
                 tall_candidates.append(d)
 
             tall_candidates.sort(key=lambda x: float(x.get("eff_usd") or 999))
             checked_tall = 0
             rejected_tall = 0
-            for d in tall_candidates[:18]:
+            for d in tall_candidates[:22]:
                 if len(tall_out) >= 10:
                     break
                 checked_tall += 1
                 vres = await verify_gapinc_tall_pdp(page, d["url"])
                 if vres.get("has_tall") and vres.get("sizes"):
+                    # Re-price using active Black colorway price from PDP (swatch switch can change price)
+                    pdp_sale = vres.get("sale_price")
+                    if pdp_sale is not None:
+                        try:
+                            pdp_sale_f = float(pdp_sale)
+                        except (TypeError, ValueError):
+                            pdp_sale_f = 0.0
+                        if pdp_sale_f > 3.0:
+                            d["cur_val"] = pdp_sale_f
+                            d["price"] = f"${pdp_sale_f:.2f}"
+                            vp = verified_by_store.get(d.get("promo_key", ""))
+                            if vp:
+                                d["promo"] = vp
+                                final_val = round(pdp_sale_f * (1.0 - vp["pct"] / 100.0), 2)
+                                d["final_price"] = f"${final_val:.2f}"
+                                d["eval_price"] = d["final_price"]
+                                d["eff_usd"] = final_val
+                            else:
+                                d["final_price"] = None
+                                d["eval_price"] = d["price"]
+                                d["eff_usd"] = pdp_sale_f
+                            if d.get("orig_val") and d["orig_val"] > d["eff_usd"]:
+                                d["discount_pct"] = int(round((d["orig_val"] - d["eff_usd"]) / d["orig_val"] * 100))
+                            if d["eff_usd"] > TALL_MAX_PRICE_USD:
+                                rejected_tall += 1
+                                logger.info(
+                                    "⏭️ [TALL] %s пропущен (black colorway > $%d: $%.2f): %s",
+                                    d.get("store"),
+                                    int(TALL_MAX_PRICE_USD),
+                                    d["eff_usd"],
+                                    (d.get("title") or "")[:55],
+                                )
+                                continue
+                    pdp_orig = vres.get("orig_price")
+                    if pdp_orig is not None:
+                        try:
+                            pdp_orig_f = float(pdp_orig)
+                        except (TypeError, ValueError):
+                            pdp_orig_f = 0.0
+                        if pdp_orig_f > float(d.get("cur_val") or 0):
+                            d["orig_val"] = pdp_orig_f
+                            d["orig_price"] = f"${pdp_orig_f:.2f}"
+                            if pdp_orig_f > float(d.get("eff_usd") or 0):
+                                d["discount_pct"] = int(round((pdp_orig_f - float(d["eff_usd"])) / pdp_orig_f * 100))
+
                     d["confirmed_sizes"] = vres["sizes"]
                     d["url"] = vres["url"]
                     tall_out.append(d)
@@ -2146,7 +2253,7 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
                         (d.get("title") or "")[:55],
                     )
             logger.info(
-                "📏 Tall PDP Verify (Gap/Old Navy): кандидатов %d | проверено %d -> ✅ M/L Tall в наличии: %d | ❌ отсеяно: %d",
+                "📏 Tall PDP Verify (Gap/Old Navy): кандидатов %d (уник. стилей) | проверено %d -> ✅ M/L Tall в наличии: %d | ❌ отсеяно: %d",
                 len(tall_candidates),
                 checked_tall,
                 len(tall_out),
