@@ -1041,13 +1041,13 @@ YOUTH_TEXT_RE = re.compile(
     r"(?:(?<!\w)(?:kids?'?s?|youth|yth|juniors?'?|jnr|jr\.?|boys?'?s?|girls?'?s?|teens?|tweens?"
     r"|toddlers?|infants?|newborn|child|children|preschool|pre-school|grade[\s-]?school"
     r"|big[\s-]?kids?'?|little[\s-]?kids?'?|older[\s-]?kids?'?|younger[\s-]?kids?'?"
-    r"|middle[\s-]?school|school[\s-]?uniform|crib|gs|ps|td|[2-6]t|6x"
+    r"|middle[\s-]?school|school[\s-]?uniform|crib|gs|ps|td|[2-6]t|6x|nkb|nkg|jdb|jdg"
     r"|baby(?:'s|\s+(?:boys?|girls?|shoes?|sneakers?|boots?|set|suit|bodysuit|onesie|romper|clothes|apparel|fleece|hoodie|jacket|socks?)))(?!\w))",
     re.IGNORECASE,
 )
 YOUTH_URL_RE = re.compile(
-    r"(?:/(?:kids?|youth|boys?|girls?|juniors?|toddlers?|infants?|grade[-_ ]?school|big[-_ ]?kids?|little[-_ ]?kids?|preschool|pre-school|teen)(?:/|-|_|\?|$)"
-    r"|[-_](?:gs|yth|youth|kids|boys|girls)[-_/.])",
+    r"(?:/(?:kids?|youth|boys?|girls?|juniors?|toddlers?|infants?|baby|newborn|child|grade[-_ ]?school|big[-_ ]?kids?|little[-_ ]?kids?|preschool|pre-school|teen|nkb|nkg|jdb|jdg)(?:/|-|_|\?|$)"
+    r"|[-_](?:gs|ps|td|yth|youth|kids?|boys?|girls?|toddlers?|infants?|baby|newborn|child|juniors?|preschool|pre-school|grade-school|little-kids?|big-kids?|teen|nkb|nkg|jdb|jdg)(?:[-_/.?]|$))",
     re.IGNORECASE,
 )
 YOUTH_APPAREL_RANGE_RE = re.compile(
@@ -8001,10 +8001,10 @@ async def scan_mizuno_sale() -> list[dict]:
 
 
 NORDSTROM_RACK_CLEARANCE_URLS: list[str] = [
-    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByBrand=hoka&filterByBrand=on&filterByBrand=asics&filterByBrand=salomon&filterByBrand=the-north-face&filterByBrand=timberland&filterByBrand=under-armour",
-    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByBrand=nike&filterByBrand=new-balance&filterByBrand=adidas&filterByBrand=converse&filterByBrand=crocs&filterByBrand=columbia",
-    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByBrand=calvin-klein&filterByBrand=tommy-hilfiger&filterByBrand=lacoste&filterByBrand=michael-kors&filterByBrand=coach&filterByBrand=armani-exchange&filterByBrand=kate-spade-new-york",
-    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByBrand=ugg&filterByBrand=boss",
+    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByGenderAge=men&filterByGenderAge=women&filterByBrand=hoka&filterByBrand=on&filterByBrand=asics&filterByBrand=salomon&filterByBrand=the-north-face&filterByBrand=timberland&filterByBrand=under-armour",
+    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByGenderAge=men&filterByGenderAge=women&filterByBrand=nike&filterByBrand=new-balance&filterByBrand=adidas&filterByBrand=converse&filterByBrand=crocs&filterByBrand=columbia",
+    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByGenderAge=men&filterByGenderAge=women&filterByBrand=calvin-klein&filterByBrand=tommy-hilfiger&filterByBrand=lacoste&filterByBrand=michael-kors&filterByBrand=coach&filterByBrand=armani-exchange&filterByBrand=kate-spade-new-york",
+    "https://www.nordstromrack.com/clearance?sort=PercentOff&filterByGenderAge=men&filterByGenderAge=women&filterByBrand=ugg&filterByBrand=boss",
 ]
 _NORDSTROM_RACK_EXCLUDED_BRANDS = {"Polo Ralph Lauren", "Marc Jacobs"}
 _FASHION_DRESS_SHOE_RE = re.compile(
@@ -8092,7 +8092,7 @@ async def scan_nordstromrack_sale() -> list[dict]:
                             continue
                         if RESALE_STRICT_MODE and brand in RESALE_EXCLUDED_BRANDS:
                             continue
-                        if is_youth_or_kids_item(title=full_title, url=full_url):
+                        if is_youth_or_kids_item(title=full_title, url=full_url, extra_text=alias.replace("-", " ")):
                             continue
                         if is_basketball_shoe(title=full_title, url=full_url):
                             continue

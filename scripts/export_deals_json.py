@@ -92,6 +92,10 @@ DRESS_TITLE_RE = re.compile(
     r"|drs(?=\s*\(|\s*$))",
     re.IGNORECASE,
 )
+YOUTH_EXPORT_RE = re.compile(
+    r"\b(?:kids?'?s?|youth|toddlers?|infants?|newborn|little[\s-]?kids?'?|big[\s-]?kids?'?|preschool|pre-school|grade[\s-]?school|boys?'?s?|girls?'?s?|juniors?'?|nkb|nkg|jdb|jdg|baby(?!\s*blue))\b",
+    re.IGNORECASE,
+)
 USD_PRICE_RE = re.compile(r"\$\d+(?:\.\d{1,2})?")
 _EXP_SKU_NIKE_RE = re.compile(r"\b([A-Z]{2}\d{4}-\d{3})\b", re.IGNORECASE)
 _EXP_SKU_ADIDAS_RE = re.compile(r"\b([A-Z]{2}\d{4})\b", re.IGNORECASE)
@@ -189,6 +193,8 @@ def is_non_us(title: str, url: str, brand: str = "", price=None, orig_price=None
         or JUNK_TITLE_RE.search(title)
         or JUNK_TITLE_RE.search(slug_text)
         or DRESS_TITLE_RE.search(title)
+        or YOUTH_EXPORT_RE.search(title)
+        or YOUTH_EXPORT_RE.search(slug_text)
         or MICRO_SHOE_SIZE_RE.search(title)
     ):
         return True
