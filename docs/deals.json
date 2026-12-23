@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-23T09:59:59.480519+00:00",
+  "updated_at": "2026-12-23T12:12:56.188807+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Gap",
       "code": "GIVE",
       "pct": 10,
-      "expires_at": "2026-12-23T22:42:36.701927+00:00"
+      "expires_at": "2026-12-24T12:11:35.639061+00:00"
     },
     {
       "brand": "Puma",
@@ -28,6 +28,39 @@
     }
   ],
   "deals": [
+    {
+      "id": 6171,
+      "title": "Tommy Hilfiger Athletic Department Logo Hoodie",
+      "brand": "Tommy Hilfiger",
+      "url": "https://usa.tommy.com/en/sale/mens-sale/clothing/athletic-department-logo-hoodie/XM08602-L6K.html?journey=Tier_18819388",
+      "discount_pct": 65,
+      "image_url": "https://shoptommy.scene7.com/is/image/ShopTommy/XM08602_L6K_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$34.82",
+      "orig_price": "$99.50",
+      "created_at": "2026-12-23T12:12:47.496336+00:00"
+    },
+    {
+      "id": 6170,
+      "title": "Calvin Klein Allover Monogram Square Zip Wallet",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/final-sale/allover-monogram-square-zip-wallet/4F1089G-2XA.html?journey=Tier_0000010",
+      "discount_pct": 65,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F1089G_2XA_main?wid=600&fmt=jpeg",
+      "price": "$24.15",
+      "orig_price": "$69.00",
+      "created_at": "2026-12-23T12:12:37.329238+00:00"
+    },
+    {
+      "id": 6169,
+      "title": "Calvin Klein Embossed Monogram Shoulder Bag",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/bags/embossed-monogram-shoulder-bag/4F3230G-3L2.html?journey=Folder_0000044",
+      "discount_pct": 60,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3230G_3L2_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$43.60",
+      "orig_price": "$109.00",
+      "created_at": "2026-12-23T12:12:28.578322+00:00"
+    },
     {
       "id": 6166,
       "title": "Nike Dri-FIT Tech Windrunner Jacket",
@@ -984,39 +1017,6 @@
       "price": "$43.98",
       "orig_price": "$110.00",
       "created_at": "2026-12-20T20:29:29.756465+00:00"
-    },
-    {
-      "id": 5752,
-      "title": "Asics Gel-Dedicate 8",
-      "brand": "Asics",
-      "url": "https://www.zappos.com/p/asics-gel-dedicate-8-white-cold-moss/product/9876975/color/1119547",
-      "discount_pct": 50,
-      "image_url": "https://m.media-amazon.com/images/I/71v+7LoBKHL._SX700_.jpg",
-      "price": "$39.97",
-      "orig_price": "$80.00",
-      "created_at": "2026-12-20T17:24:19.995044+00:00"
-    },
-    {
-      "id": 5669,
-      "title": "Levi's Corduroy '90s Sherpa Trucker Jacket",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/women/outerwear/corduroy-90s-sherpa-trucker-jacket/p/A44350081",
-      "discount_pct": 60,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WT_A4435-0081_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$43.98",
-      "orig_price": "$109.95",
-      "created_at": "2026-12-20T10:10:55.749696+00:00"
-    },
-    {
-      "id": 5616,
-      "title": "Levi's Jackson Relaxed Herringbone Worker",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/shirts/flannel-plaid-shirts/jackson-relaxed-herringbone-worker/p/195730307",
-      "discount_pct": 50,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_19573-0307_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$34.98",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-20T04:01:27.627579+00:00"
     }
   ]
 }
