@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-23T18:35:23.353856+00:00",
+  "updated_at": "2026-12-23T19:38:07.495111+00:00",
   "count": 90,
   "promos": [
+    {
+      "brand": "Shoecarnival",
+      "code": "HOLIDAY25",
+      "pct": 25,
+      "expires_at": "2026-12-24T19:36:11.634022+00:00"
+    },
     {
       "brand": "Gap",
       "code": "GIVE",
       "pct": 10,
       "expires_at": "2026-12-24T18:33:08.387609+00:00"
-    },
-    {
-      "brand": "Shoecarnival",
-      "code": "HOLIDAY25",
-      "pct": 25,
-      "expires_at": "2026-12-24T18:32:22.387321+00:00"
     },
     {
       "brand": "Nordstrom Rack",
@@ -40,6 +40,72 @@
     }
   ],
   "deals": [
+    {
+      "id": 6202,
+      "title": "New Balance Gender Inclusive 408 Running Shoe",
+      "brand": "New Balance",
+      "url": "https://www.nordstromrack.com/s/new-balance-gender-inclusive-408-running-shoe/8488411",
+      "discount_pct": 71,
+      "image_url": "https://n.nordstrommedia.com/it/b1db9369-7985-456b-88d2-f9ce47977880.jpeg",
+      "price": "$26.24",
+      "orig_price": "$89.99",
+      "created_at": "2026-12-23T19:31:27.510381+00:00"
+    },
+    {
+      "id": 6201,
+      "title": "Kate Spade New York krista metallic chain flap crossbody bag",
+      "brand": "Kate Spade",
+      "url": "https://www.nordstromrack.com/s/kate-spade-new-york-krista-metallic-chain-flap-crossbody-bag/8372491",
+      "discount_pct": 86,
+      "image_url": "https://n.nordstrommedia.com/it/616020b7-fd25-4fe5-9773-338b4c6f0ce4.jpeg",
+      "price": "$48.73",
+      "orig_price": "$349.00",
+      "created_at": "2026-12-23T19:14:40.687584+00:00"
+    },
+    {
+      "id": 6199,
+      "title": "Nike Charge Skate Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-charge-skate-sneaker-men/8770719",
+      "discount_pct": 75,
+      "image_url": "https://n.nordstrommedia.com/it/6285ab65-a398-41d4-bb2b-f8ff35a6371f.jpeg",
+      "price": "$17.53",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-23T19:14:04.134547+00:00"
+    },
+    {
+      "id": 6198,
+      "title": "UGG Classic Ultra Mini Wrap Tech Boot",
+      "brand": "UGG",
+      "url": "https://www.nordstromrack.com/s/ugg-classic-ultra-mini-wrap-tech-boot-men/8359292",
+      "discount_pct": 69,
+      "image_url": "https://n.nordstrommedia.com/it/9d358857-a2c3-4b26-9d8f-d6e8584f26b3.jpeg",
+      "price": "$71.97",
+      "orig_price": "$230.00",
+      "created_at": "2026-12-23T18:37:21.114376+00:00"
+    },
+    {
+      "id": 6197,
+      "title": "Nike Men's Club Brushed Fleece Sweatpants",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-club-brushed-fleece-sweatpants-regular-tall/8168599",
+      "discount_pct": 70,
+      "image_url": "https://n.nordstrommedia.com/it/dbd3e3b3-c431-4340-a05c-d655cb53930e.jpeg",
+      "price": "$19.66",
+      "orig_price": "$65.00",
+      "created_at": "2026-12-23T18:37:15.239962+00:00"
+    },
+    {
+      "id": 6196,
+      "title": "UGG Goldenstar Platform Sandal",
+      "brand": "UGG",
+      "url": "https://www.nordstromrack.com/s/goldenstar-platform-sandal-women/7684630",
+      "discount_pct": 62,
+      "image_url": "https://n.nordstrommedia.com/it/a3664341-ebec-4014-9c50-6219270d3427.jpeg",
+      "price": "$45.97",
+      "orig_price": "$120.00",
+      "created_at": "2026-12-23T18:37:08.32398+00:00"
+    },
     {
       "id": 6194,
       "title": "Calvin Klein Hooded Windbreaker",
@@ -679,28 +745,6 @@
       "created_at": "2026-12-21T19:39:09.554794+00:00"
     },
     {
-      "id": 6098,
-      "title": "Nike Shox Z Calistra Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/shox-z-calistra-womens-shoes-TiRPfYLl/IR5510-600",
-      "discount_pct": 65,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/f4046fd4-3b91-47ab-a584-064ce22fd670/W+NIKE+SHOX+Z+CALISTRA.png",
-      "price": "$47.23",
-      "orig_price": "$135",
-      "created_at": "2026-12-21T19:39:02.86419+00:00"
-    },
-    {
-      "id": 6092,
-      "title": "Nike Club Sherpa Coaches Jacket",
-      "brand": "Nike",
-      "url": "https://www.zappos.com/p/nike-club-sherpa-coaches-jacket-black-white/product/10036630/color/151",
-      "discount_pct": 50,
-      "image_url": "https://m.media-amazon.com/images/I/71OOzwFJGfL._SX700_.jpg",
-      "price": "$65.00",
-      "orig_price": "$130.00",
-      "created_at": "2026-12-21T17:33:55.65961+00:00"
-    },
-    {
       "id": 6085,
       "title": "Calvin Klein Sculpted Monogram Shoulder Bag",
       "brand": "Calvin Klein",
@@ -985,50 +1029,6 @@
       "price": "$34.95",
       "orig_price": "$140.00",
       "created_at": "2026-12-20T21:52:01.350811+00:00"
-    },
-    {
-      "id": 5853,
-      "title": "New Balance 1906 UTILITY - ECLIPSE/ MINTFLASH",
-      "brand": "New Balance",
-      "url": "https://undefeated.com/products/new-balance-1906-utility-eclipse-mintflash",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0282/5850/files/footwear_new-balance_1906-utility_U1906NG.view_1.jpg?v=1791837258",
-      "price": "$96.00",
-      "orig_price": "$160.00",
-      "created_at": "2026-12-20T21:27:14.814867+00:00"
-    },
-    {
-      "id": 5851,
-      "title": "Carhartt WIP NIMBUS PULLOVER (DRAGON)",
-      "brand": "Carhartt",
-      "url": "https://www.privatesneakers.com/products/carhartt-nimbus-pullover-dragon",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0359/3348/7148/files/27-11-2018_carhartt_nimbuspulloverjacket_dragon_i014046-03m00_ka_1.jpg?v=1705346931",
-      "price": "$35.00",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-20T21:27:06.590059+00:00"
-    },
-    {
-      "id": 5849,
-      "title": "W CARHARTT WIP SWEATSHIRT WHITE",
-      "brand": "Carhartt",
-      "url": "https://www.privatesneakers.com/products/w-carhartt-sweatshirt",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0359/3348/7148/files/M047952_1.jpg?v=1704987632",
-      "price": "$25.00",
-      "orig_price": "$50.00",
-      "created_at": "2026-12-20T21:26:56.789156+00:00"
-    },
-    {
-      "id": 5848,
-      "title": "Converse PATTA X CHUCK 70 HI \"NATURAL IVY\"",
-      "brand": "Converse",
-      "url": "https://www.socialstatuspgh.com/products/patta-x-chuck-70-hi-natural-ivy",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0262/2475/files/CHUCKXPATTABEIGE-1.jpg?v=1733843344",
-      "price": "$66.00",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-20T21:26:52.729451+00:00"
     }
   ]
 }
