@@ -1,7 +1,13 @@
 {
-  "updated_at": "2026-12-24T03:15:30.283092+00:00",
+  "updated_at": "2026-12-24T11:29:01.755045+00:00",
   "count": 90,
   "promos": [
+    {
+      "brand": "Calvin Klein",
+      "code": "MERRY5",
+      "pct": 20,
+      "expires_at": "2026-12-25T10:21:03.507187+00:00"
+    },
     {
       "brand": "Shoecarnival",
       "code": "HOLIDAY25",
@@ -22,6 +28,39 @@
     }
   ],
   "deals": [
+    {
+      "id": 6229,
+      "title": "Nike Mens Built Different Max 90 T-Shirt (black/yellow)",
+      "brand": "Nike",
+      "url": "https://shop.simon.com/products/nike-mens-built-different-max-90-t-shirt-2",
+      "discount_pct": 68,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/cc4ad53384ac43f89602d3861fe1c50c_12a9bb40-42aa-419f-9366-55af051a1031.png?v=1793692262",
+      "price": "$14.99",
+      "orig_price": "$47.00",
+      "created_at": "2026-12-24T08:24:40.095476+00:00"
+    },
+    {
+      "id": 6228,
+      "title": "Crocs InMotion LiteRide Flip",
+      "brand": "Crocs",
+      "url": "https://www.crocs.com/p/inmotion-literide-flip/211101.html",
+      "discount_pct": 50,
+      "image_url": "https://media.crocs.com/images/t_ok_card/f_auto%2Cq_auto/products/211101_410_ALT100/crocs-inmotion-literide-flip-navy-side-view",
+      "price": "$24.99",
+      "orig_price": "$49.99",
+      "created_at": "2026-12-24T08:24:33.354823+00:00"
+    },
+    {
+      "id": 6227,
+      "title": "Crocs Brooklyn 4U Cross Strap Sandal",
+      "brand": "Crocs",
+      "url": "https://www.crocs.com/p/brooklyn-4u-cross-strap-sandal/212254.html",
+      "discount_pct": 49,
+      "image_url": "https://media.crocs.com/images/t_ok_card/f_auto%2Cq_auto/products/212254_001_ALT100/crocs-brooklyn-4u-cross-strap-sandal-black-side-view",
+      "price": "$27.99",
+      "orig_price": "$54.99",
+      "created_at": "2026-12-24T07:38:38.80849+00:00"
+    },
     {
       "id": 6223,
       "title": "Nike Sportswear Tech Windrunner Jacket",
@@ -274,17 +313,6 @@
       "price": "$48.73",
       "orig_price": "$349.00",
       "created_at": "2026-12-23T19:14:40.687584+00:00"
-    },
-    {
-      "id": 6199,
-      "title": "Nike Charge Skate Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-charge-skate-sneaker-men/8770719",
-      "discount_pct": 75,
-      "image_url": "https://n.nordstrommedia.com/it/6285ab65-a398-41d4-bb2b-f8ff35a6371f.jpeg",
-      "price": "$17.53",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-23T19:14:04.134547+00:00"
     },
     {
       "id": 6198,
@@ -989,28 +1017,6 @@
       "price": "$11.98",
       "orig_price": "$39.95",
       "created_at": "2026-12-20T22:14:24.289884+00:00"
-    },
-    {
-      "id": 5920,
-      "title": "Michael Kors Basso Quilted Puffer Jacket (amazon green heather grey)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/basso-quilted-puffer-jacket",
-      "discount_pct": 72,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/558e00448a474b3fb7a3171ed2f25383.jpg?v=1795194860",
-      "price": "$79.20",
-      "orig_price": "$278.00",
-      "created_at": "2026-12-20T22:12:26.821369+00:00"
-    },
-    {
-      "id": 5913,
-      "title": "Under Armour Rival Fleece Gym Pants",
-      "brand": "Under Armour",
-      "url": "https://www.zappos.com/p/under-armour-rival-fleece-gym-pants-ultimate-black-white/product/10048851/color/1118117",
-      "discount_pct": 40,
-      "image_url": "https://m.media-amazon.com/images/I/71qLlDby00L._SX700_.jpg",
-      "price": "$36.00",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-20T22:07:22.224587+00:00"
     }
   ]
 }
