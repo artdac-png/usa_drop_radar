@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-23T22:56:57.997142+00:00",
+  "updated_at": "2026-12-24T03:15:30.283092+00:00",
   "count": 90,
   "promos": [
     {
@@ -22,6 +22,50 @@
     }
   ],
   "deals": [
+    {
+      "id": 6223,
+      "title": "Nike Sportswear Tech Windrunner Jacket",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/sportswear-tech-windrunner-jacket/7812232",
+      "discount_pct": 88,
+      "image_url": "https://n.nordstrommedia.com/it/ef755d35-cb79-4e02-b8e7-c761bfa22f7a.jpeg",
+      "price": "$14.99",
+      "orig_price": "$130.00",
+      "created_at": "2026-12-24T03:02:40.206957+00:00"
+    },
+    {
+      "id": 6222,
+      "title": "UGG Classic Ultra Mini New Heights Platform Boot",
+      "brand": "UGG",
+      "url": "https://www.nordstromrack.com/s/ugg-classic-ultra-mini-new-heights-platform-boot-women/7837762",
+      "discount_pct": 65,
+      "image_url": "https://n.nordstrommedia.com/it/b8ea97da-1acc-4011-8b62-0df8201065f6.jpeg",
+      "price": "$63.36",
+      "orig_price": "$180.00",
+      "created_at": "2026-12-24T02:37:47.829893+00:00"
+    },
+    {
+      "id": 6221,
+      "title": "Kate Spade New York small liv leather east/west shoulder bag",
+      "brand": "Kate Spade",
+      "url": "https://www.nordstromrack.com/s/kate-spade-new-york-small-liv-leather-east-west-shoulder-bag/8312974",
+      "discount_pct": 79,
+      "image_url": "https://n.nordstrommedia.com/it/041719ab-5f16-4a6c-b13d-680f6ad7a277.jpeg",
+      "price": "$53.61",
+      "orig_price": "$258.00",
+      "created_at": "2026-12-24T00:44:55.739522+00:00"
+    },
+    {
+      "id": 6220,
+      "title": "UGG Classic Mini Dipper Platform Boot",
+      "brand": "UGG",
+      "url": "https://www.nordstromrack.com/s/ugg-classic-mini-dipper-platform-boot-women/7837763",
+      "discount_pct": 60,
+      "image_url": "https://n.nordstrommedia.com/it/0fa2a184-dcbc-46b9-b050-b23148f8fe15.jpeg",
+      "price": "$67.47",
+      "orig_price": "$170.00",
+      "created_at": "2026-12-24T00:42:08.040656+00:00"
+    },
     {
       "id": 6219,
       "title": "Nike Metro Tek Sneaker",
@@ -252,17 +296,6 @@
       "price": "$71.97",
       "orig_price": "$230.00",
       "created_at": "2026-12-23T18:37:21.114376+00:00"
-    },
-    {
-      "id": 6197,
-      "title": "Nike Men's Club Brushed Fleece Sweatpants",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-club-brushed-fleece-sweatpants-regular-tall/8168599",
-      "discount_pct": 70,
-      "image_url": "https://n.nordstrommedia.com/it/dbd3e3b3-c431-4340-a05c-d655cb53930e.jpeg",
-      "price": "$19.66",
-      "orig_price": "$65.00",
-      "created_at": "2026-12-23T18:37:15.239962+00:00"
     },
     {
       "id": 6196,
@@ -978,39 +1011,6 @@
       "price": "$36.00",
       "orig_price": "$60.00",
       "created_at": "2026-12-20T22:07:22.224587+00:00"
-    },
-    {
-      "id": 5912,
-      "title": "UGG Tasman Track Jacket",
-      "brand": "UGG",
-      "url": "https://www.6pm.com/p/ugg-tasman-track-jacket-chestnut/product/10012379/color/278",
-      "discount_pct": 40,
-      "image_url": "https://m.media-amazon.com/images/I/71sSQoWSR3L._SX700_.jpg",
-      "price": "$76.80",
-      "orig_price": "$128.00",
-      "created_at": "2026-12-20T22:07:15.595266+00:00"
-    },
-    {
-      "id": 5905,
-      "title": "Jordan Brooklyn Women's Graphic T-Shirt",
-      "brand": "Jordan",
-      "url": "https://www.nike.com/t/jordan-brooklyn-womens-graphic-t-shirt-qB0Gm9Sm/IR0778-664",
-      "discount_pct": 55,
-      "image_url": "https://static.nike.com/a/images/t_default/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/64e5ee20-227a-4010-a5f9-39a617a8e726/W+J+BRK+SS+SHGF+GFX+TEE+FC.png",
-      "price": "$15.73",
-      "orig_price": "$35",
-      "created_at": "2026-12-20T22:06:27.275086+00:00"
-    },
-    {
-      "id": 5896,
-      "title": "Calvin Klein Icon Cotton Stretch Limited Edition Trunk",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/underwear/men/trunks/icon-cotton-stretch-limited-edition-trunk/NB4687-4OQ.html?journey=Folder_0000097",
-      "discount_pct": 84,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/NB4687_4OQ_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$16.00",
-      "orig_price": "$100",
-      "created_at": "2026-12-20T21:58:58.386003+00:00"
     }
   ]
 }
