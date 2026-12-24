@@ -1,24 +1,24 @@
 {
-  "updated_at": "2026-12-24T11:29:01.755045+00:00",
+  "updated_at": "2026-12-24T12:24:47.366382+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Calvin Klein",
       "code": "MERRY5",
-      "pct": 20,
-      "expires_at": "2026-12-25T10:21:03.507187+00:00"
-    },
-    {
-      "brand": "Shoecarnival",
-      "code": "HOLIDAY25",
-      "pct": 25,
-      "expires_at": "2026-12-24T19:36:11.634022+00:00"
+      "pct": 60,
+      "expires_at": "2026-12-25T12:22:31.446272+00:00"
     },
     {
       "brand": "Gap",
       "code": "GIVE",
       "pct": 10,
-      "expires_at": "2026-12-24T18:33:08.387609+00:00"
+      "expires_at": "2026-12-25T12:21:59.743828+00:00"
+    },
+    {
+      "brand": "Shoecarnival",
+      "code": "HOLIDAY25",
+      "pct": 25,
+      "expires_at": "2026-12-25T12:21:14.390863+00:00"
     },
     {
       "brand": "Nordstrom Rack",
@@ -28,6 +28,105 @@
     }
   ],
   "deals": [
+    {
+      "id": 6238,
+      "title": "Patagonia Nano Puff Jacket - Men's (1) Sale price",
+      "brand": "Patagonia",
+      "url": "https://www.als.com/patagonia-nano-puff-jacket-mens-10607459/p?_fromSales=true",
+      "discount_pct": 62,
+      "image_url": "https://alssports.vtexassets.com/arquivos/ids/3471776/10607459x1308576.jpg?v=638932503909130000",
+      "price": "$89.99",
+      "orig_price": "$239.00",
+      "created_at": "2026-12-24T12:24:33.221976+00:00"
+    },
+    {
+      "id": 6237,
+      "title": "Tommy Hilfiger Box Flag Logo T-Shirt",
+      "brand": "Tommy Hilfiger",
+      "url": "https://usa.tommy.com/en/sale/mens-sale/clothing/box-flag-logo-t-shirt/MW43390-C7F.html?journey=Tier_18819388",
+      "discount_pct": 65,
+      "image_url": "https://shoptommy.scene7.com/is/image/ShopTommy/MW43390_C7F_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$15.57",
+      "orig_price": "$44.50",
+      "created_at": "2026-12-24T12:24:28.260194+00:00"
+    },
+    {
+      "id": 6236,
+      "title": "Calvin Klein Monologo Fleece Relaxed Sweatshirt",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/apparel/tops/monologo-fleece-relaxed-sweatshirt/47H494G-UB1.html?journey=logo-women",
+      "discount_pct": 80,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/47H494G_UB1_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$17.00",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-24T12:24:23.181375+00:00"
+    },
+    {
+      "id": 6235,
+      "title": "Calvin Klein Rhinestone Monologo Fleece Sweatpants",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/apparel/bottoms/rhinestone-monologo-fleece-sweatpants/47J498G-P74.html?journey=womens-sweatshirts-sweatpants",
+      "discount_pct": 80,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/47J498G_P74_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$17.80",
+      "orig_price": "$89.00",
+      "created_at": "2026-12-24T12:24:18.24723+00:00"
+    },
+    {
+      "id": 6234,
+      "title": "Calvin Klein Sequin Script Logo Sweatshirt",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/apparel/tops/sequin-script-logo-sweatshirt/47J493G-TG4.html?journey=Tier_0000002",
+      "discount_pct": 80,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/47J493G_TG4_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$19.80",
+      "orig_price": "$99.00",
+      "created_at": "2026-12-24T12:24:12.284889+00:00"
+    },
+    {
+      "id": 6233,
+      "title": "Calvin Klein Classic Trucker Jacket",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/men/apparel/mens-outerwear/classic-trucker-jacket/40TM716-57L.html?rec=RECO_SF_newarrivals_PLP_sale:men:clothing",
+      "discount_pct": 60,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/40TM716_57L_main?wid=600&fmt=jpeg",
+      "price": "$43.60",
+      "orig_price": "$109.00",
+      "created_at": "2026-12-24T12:24:07.602811+00:00"
+    },
+    {
+      "id": 6232,
+      "title": "Calvin Klein Monogram Jacquard Tote Bag",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/bags/monogram-jacquard-tote-bag/4F4128G-YUU.html?journey=Tier_0000036",
+      "discount_pct": 60,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F4128G_YUU_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$51.60",
+      "orig_price": "$129.00",
+      "created_at": "2026-12-24T12:24:01.832526+00:00"
+    },
+    {
+      "id": 6231,
+      "title": "Nike Mens Dri-FIT DNA 8 Inch Shorts (black/white)",
+      "brand": "Nike",
+      "url": "https://shop.simon.com/products/nike-mens-dri-fit-dna-8-inch-shorts-6",
+      "discount_pct": 73,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/2974e0f5deec4e01a8af6859de51c62a_6f112151-bd56-422a-b87d-40c58d6a1834.png?v=1793684589",
+      "price": "$14.99",
+      "orig_price": "$55.00",
+      "created_at": "2026-12-24T12:14:32.910487+00:00"
+    },
+    {
+      "id": 6230,
+      "title": "Crocs Classic Fleece Lined Clog",
+      "brand": "Crocs",
+      "url": "https://www.nordstromrack.com/s/crocs-classic-fleece-lined-clog-women/8302957",
+      "discount_pct": 75,
+      "image_url": "https://n.nordstrommedia.com/it/2dcd62a9-02a5-4b2b-9c2a-54758bcf7115.jpeg",
+      "price": "$14.98",
+      "orig_price": "$60.00",
+      "created_at": "2026-12-24T12:14:25.638406+00:00"
+    },
     {
       "id": 6229,
       "title": "Nike Mens Built Different Max 90 T-Shirt (black/yellow)",
@@ -258,17 +357,6 @@
       "price": "$18.74",
       "orig_price": "$105.00",
       "created_at": "2026-12-23T20:54:23.371433+00:00"
-    },
-    {
-      "id": 6205,
-      "title": "Nike Pacific Low Top Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-pacific-low-top-sneaker-women/7967102",
-      "discount_pct": 87,
-      "image_url": "https://n.nordstrommedia.com/it/078f062f-6a52-459f-a983-6a7fe811653f.jpeg",
-      "price": "$10.11",
-      "orig_price": "$80.00",
-      "created_at": "2026-12-23T20:54:16.321451+00:00"
     },
     {
       "id": 6204,
@@ -799,17 +887,6 @@
       "created_at": "2026-12-22T12:36:35.095439+00:00"
     },
     {
-      "id": 6111,
-      "title": "Calvin Klein Classic Trucker Jacket",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/men/apparel/mens-outerwear/classic-trucker-jacket/40TM716-0XD.html?rec=RECO_SF_newarrivals_PLP_sale:men:clothing",
-      "discount_pct": 50,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/40TM716_0XD_main?wid=600&fmt=jpeg",
-      "price": "$54.50",
-      "orig_price": "$109.00",
-      "created_at": "2026-12-22T12:36:29.272544+00:00"
-    },
-    {
       "id": 6110,
       "title": "adidas men Terrex Anylander Rain.Rdy Hiking Shoes",
       "brand": "Adidas",
@@ -863,39 +940,6 @@
       "price": "$34.95",
       "orig_price": "$100.00",
       "created_at": "2026-12-21T20:26:37.448553+00:00"
-    },
-    {
-      "id": 6085,
-      "title": "Calvin Klein Sculpted Monogram Shoulder Bag",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/accessories/bags/sculpted-monogram-shoulder-bag/4F3908G-3JH.html?journey=Tier_0000036",
-      "discount_pct": 50,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3908G_3JH_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$54.50",
-      "orig_price": "$109.00",
-      "created_at": "2026-12-21T15:39:22.427219+00:00"
-    },
-    {
-      "id": 6083,
-      "title": "Calvin Klein Monogram Jacquard Shoulder Bag",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/accessories/bags/monogram-jacquard-shoulder-bag/4F3770G-YUU.html?journey=new-to-sale",
-      "discount_pct": 50,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3770G_YUU_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$59.50",
-      "orig_price": "$119.00",
-      "created_at": "2026-12-21T15:39:11.469834+00:00"
-    },
-    {
-      "id": 6082,
-      "title": "Calvin Klein Allover Emblem Logo Small Tote Bag with Pouch",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/accessories/bags/allover-emblem-logo-small-tote-bag-with-pouch/4F3267G-2XB.html?journey=Tier_0000010",
-      "discount_pct": 60,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3267G_2XB_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$55.60",
-      "orig_price": "$139.00",
-      "created_at": "2026-12-21T15:39:05.501566+00:00"
     },
     {
       "id": 6080,
@@ -973,50 +1017,6 @@
       "price": "$51.00",
       "orig_price": "$129.50",
       "created_at": "2026-12-21T00:37:40.847261+00:00"
-    },
-    {
-      "id": 5980,
-      "title": "Michael Kors Jet Set Medium Leather Crossbody Bag (heather grey)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/jet-set-medium-leather-crossbody-bag-2",
-      "discount_pct": 57,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/ca06bafb7ef6420cb5b58fe118039042.jpg?v=1788457076",
-      "price": "$84.99",
-      "orig_price": "$199.50",
-      "created_at": "2026-12-21T00:36:59.449558+00:00"
-    },
-    {
-      "id": 5963,
-      "title": "Puma Palermo Weathered Lace Up Sneakers",
-      "brand": "Puma",
-      "url": "https://www.shoebacca.com/products/palermo-weathered-lace-up-sneakers-40172202",
-      "discount_pct": 56,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/40172202_1l.jpg?v=1792729244",
-      "price": "$34.95",
-      "orig_price": "$80.00",
-      "created_at": "2026-12-20T23:49:56.516384+00:00"
-    },
-    {
-      "id": 5951,
-      "title": "Crocs Unisex Classic Two-Strap Slide Sandals - Bone",
-      "brand": "Crocs",
-      "url": "https://shop.simon.com/products/crocs-unisex-classic-two-strap-slide-sandals-bone-1",
-      "discount_pct": 54,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/def9jjeuv6aqvfq0vimy.jpg?v=1785951706",
-      "price": "$18.59",
-      "orig_price": "$39.99",
-      "created_at": "2026-12-20T22:47:37.319284+00:00"
-    },
-    {
-      "id": 5936,
-      "title": "Crocs Classic 2.0 Sandals",
-      "brand": "Crocs",
-      "url": "https://www.6pm.com/p/crocs-crocs-classic-2-0-sandals-dragon-fruit/product/9929309/color/144507",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/71CKTnWxl0L._SX700_.jpg",
-      "price": "$11.98",
-      "orig_price": "$39.95",
-      "created_at": "2026-12-20T22:14:24.289884+00:00"
     }
   ]
 }
