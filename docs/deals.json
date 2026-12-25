@@ -1,12 +1,12 @@
 {
-  "updated_at": "2026-12-25T13:48:04.105306+00:00",
+  "updated_at": "2026-12-25T19:22:01.730450+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Shoecarnival",
       "code": "HOLIDAY25",
       "pct": 25,
-      "expires_at": "2026-12-26T12:05:37.928251+00:00"
+      "expires_at": "2026-12-26T19:19:09.479985+00:00"
     },
     {
       "brand": "Gap",
@@ -16,6 +16,50 @@
     }
   ],
   "deals": [
+    {
+      "id": 6264,
+      "title": "adidas Gender Inclusive Handball Spezial Sneaker",
+      "brand": "Adidas",
+      "url": "https://www.nordstromrack.com/s/adidas-gender-inclusive-handball-spezial-sneaker/7369338",
+      "discount_pct": 79,
+      "image_url": "https://n.nordstrommedia.com/it/ce553c93-199c-4957-b1c0-6af12da8b766.jpeg",
+      "price": "$26.97",
+      "orig_price": "$130.00",
+      "created_at": "2026-12-25T17:38:48.665704+00:00"
+    },
+    {
+      "id": 6263,
+      "title": "Nike Flex Train Athletic Training Shoe",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-flex-train-athletic-training-shoe-men/8284548",
+      "discount_pct": 76,
+      "image_url": "https://n.nordstrommedia.com/it/1b09a716-9ab7-4a2c-ad4c-7a77dd22fa44.jpeg",
+      "price": "$19.18",
+      "orig_price": "$80.00",
+      "created_at": "2026-12-25T17:38:40.895662+00:00"
+    },
+    {
+      "id": 6262,
+      "title": "Nike Killshot 2 Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/killshot-2-sneaker-men/3208294",
+      "discount_pct": 80,
+      "image_url": "https://n.nordstrommedia.com/it/f6fbaa4b-53c9-4fcd-b342-3e094d35f73c.jpeg",
+      "price": "$19.97",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-25T17:38:33.503386+00:00"
+    },
+    {
+      "id": 6261,
+      "title": "UGG Tasman Crew Neck",
+      "brand": "UGG",
+      "url": "https://www.6pm.com/p/ugg-tasman-crew-neck-dark-wave/product/10012384/color/265272",
+      "discount_pct": 45,
+      "image_url": "https://m.media-amazon.com/images/I/71uMx1Wfx6L._SX700_.jpg",
+      "price": "$59.37",
+      "orig_price": "$107.95",
+      "created_at": "2026-12-25T17:20:59.477965+00:00"
+    },
     {
       "id": 6259,
       "title": "Calvin Klein I Love CK Graphic Twill Cap",
@@ -400,28 +444,6 @@
       "price": "$47.97",
       "orig_price": "$140.00",
       "created_at": "2026-12-23T21:08:43.0717+00:00"
-    },
-    {
-      "id": 6210,
-      "title": "Nike Air Max 90 Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/air-max-90-womens-shoes-2ZsM2w/DH8010-002",
-      "discount_pct": 55,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/80b8277d-ede8-4885-9c37-2fe1cdf341aa/WMNS+AIR+MAX+90.png",
-      "price": "$60.73",
-      "orig_price": "$135",
-      "created_at": "2026-12-23T21:02:12.017815+00:00"
-    },
-    {
-      "id": 6209,
-      "title": "Nike Air Superfly Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/air-superfly-sneaker-women/7910186",
-      "discount_pct": 81,
-      "image_url": "https://n.nordstrommedia.com/it/2e346161-26ed-4222-b360-e2f9f34b28b2.jpeg",
-      "price": "$23.24",
-      "orig_price": "$125.00",
-      "created_at": "2026-12-23T20:54:44.915434+00:00"
     },
     {
       "id": 6208,
@@ -941,17 +963,6 @@
       "created_at": "2026-12-21T20:26:37.448553+00:00"
     },
     {
-      "id": 6080,
-      "title": "adidas Tobacco Gruen Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/tobacco-gruen-lace-up-sneakers-gx6940",
-      "discount_pct": 68,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/GX6940_1l.jpg?v=1796334965",
-      "price": "$34.95",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-21T13:43:55.662449+00:00"
-    },
-    {
       "id": 6079,
       "title": "Puma Cloudspun High Waist Wide Leg Pants Womens Size L Casual Athletic Bottoms",
       "brand": "Puma",
@@ -994,17 +1005,6 @@
       "price": "$29.95",
       "orig_price": "$85.00",
       "created_at": "2026-12-21T01:24:53.526659+00:00"
-    },
-    {
-      "id": 5995,
-      "title": "Puma Voyage NITRO 2 GTX Trail Running Shoes",
-      "brand": "Puma",
-      "url": "https://www.shoebacca.com/products/voyage-nitro-2-gtx-trail-running-shoes-37694502",
-      "discount_pct": 79,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/37694502_1l.jpg?v=1792739305",
-      "price": "$44.95",
-      "orig_price": "$210.00",
-      "created_at": "2026-12-21T01:24:00.764041+00:00"
     }
   ]
 }
