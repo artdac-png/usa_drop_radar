@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T19:50:36.249826+00:00",
+  "updated_at": "2026-12-25T23:59:44.009305+00:00",
   "count": 90,
   "promos": [
     {
@@ -10,6 +10,17 @@
     }
   ],
   "deals": [
+    {
+      "id": 6267,
+      "title": "New Balance Gender Inclusive 204L Sneaker",
+      "brand": "New Balance",
+      "url": "https://www.nordstromrack.com/s/new-balance-gender-inclusive-204l-sneaker/8170254",
+      "discount_pct": 74,
+      "image_url": "https://n.nordstrommedia.com/it/680ce10f-c947-48b5-9f5e-e1ff60e1beaf.jpeg",
+      "price": "$31.48",
+      "orig_price": "$119.99",
+      "created_at": "2026-12-25T21:49:34.764665+00:00"
+    },
     {
       "id": 6264,
       "title": "adidas Gender Inclusive Handball Spezial Sneaker",
@@ -988,17 +999,6 @@
       "price": "$98.00",
       "orig_price": "$170.00",
       "created_at": "2026-12-21T03:44:08.307854+00:00"
-    },
-    {
-      "id": 6006,
-      "title": "Puma Suede Xl Lace Up Mens Grey Sneakers Casual Shoes 39520522",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407303054983",
-      "discount_pct": 65,
-      "image_url": "https://i.ebayimg.com/images/g/vowAAeSwE41q9fOP/s-l1600.jpg",
-      "price": "$29.95",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-21T01:24:53.526659+00:00"
     }
   ]
 }
