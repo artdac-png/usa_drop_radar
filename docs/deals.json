@@ -1,18 +1,18 @@
 {
-  "updated_at": "2026-12-25T06:00:12.230120+00:00",
+  "updated_at": "2026-12-25T12:09:20.494671+00:00",
   "count": 90,
   "promos": [
+    {
+      "brand": "Shoecarnival",
+      "code": "HOLIDAY25",
+      "pct": 25,
+      "expires_at": "2026-12-26T12:05:37.928251+00:00"
+    },
     {
       "brand": "Gap",
       "code": "GIVE",
       "pct": 10,
       "expires_at": "2026-12-25T19:33:02.097922+00:00"
-    },
-    {
-      "brand": "Shoecarnival",
-      "code": "HOLIDAY25",
-      "pct": 25,
-      "expires_at": "2026-12-25T19:32:17.274029+00:00"
     },
     {
       "brand": "Calvin Klein",
@@ -22,6 +22,72 @@
     }
   ],
   "deals": [
+    {
+      "id": 6259,
+      "title": "Calvin Klein I Love CK Graphic Twill Cap",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/hats/i-love-ck-graphic-twill-cap/4D5141G-UB1.html?journey=Tier_0000002",
+      "discount_pct": 84,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4D5141G_UB1_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$6.24",
+      "orig_price": "$39.00",
+      "created_at": "2026-12-25T12:09:01.001923+00:00"
+    },
+    {
+      "id": 6258,
+      "title": "Calvin Klein Allover Emblem Logo Bucket Bag with Pouch",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/final-sale/allover-emblem-logo-bucket-bag-with-pouch/4F3365G-2XB.html?journey=Folder_0000149",
+      "discount_pct": 86,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3365G_2XB_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$19.46",
+      "orig_price": "$139.00",
+      "created_at": "2026-12-25T12:08:57.186877+00:00"
+    },
+    {
+      "id": 6257,
+      "title": "Calvin Klein Metallic Monogram Camera Bag",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/bags/metallic-monogram-camera-bag/4F3907G-E7T.html?journey=Tier_0000036",
+      "discount_pct": 80,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3907G_E7T_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$15.80",
+      "orig_price": "$79.00",
+      "created_at": "2026-12-25T12:08:49.257756+00:00"
+    },
+    {
+      "id": 6256,
+      "title": "Calvin Klein Monogram Jacquard Shoulder Bag",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/bags/monogram-jacquard-shoulder-bag/4F3770G-YKH.html?journey=Tier_0000036",
+      "discount_pct": 80,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3770G_YKH_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$23.80",
+      "orig_price": "$119.00",
+      "created_at": "2026-12-25T12:08:42.671934+00:00"
+    },
+    {
+      "id": 6255,
+      "title": "Calvin Klein Allover Emblem Logo Tote Bag with Pouch",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/bags/allover-emblem-logo-tote-bag-with-pouch/4F3266G-2XB.html?journey=Folder_0000149",
+      "discount_pct": 84,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3266G_2XB_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$25.44",
+      "orig_price": "$159.00",
+      "created_at": "2026-12-25T12:08:34.459122+00:00"
+    },
+    {
+      "id": 6254,
+      "title": "Calvin Klein Mixed Media Hooded Puffer Jacket",
+      "brand": "Calvin Klein",
+      "url": "https://www.nordstromrack.com/s/calvin-klein-mixed-media-hooded-puffer/9296879",
+      "discount_pct": 83,
+      "image_url": "https://n.nordstrommedia.com/it/1ca0a475-b699-4662-a6da-1f4cd3c6219a.jpeg",
+      "price": "$39.35",
+      "orig_price": "$225.00",
+      "created_at": "2026-12-25T09:41:24.403705+00:00"
+    },
     {
       "id": 6251,
       "title": "Kate Spade New York rose belt bag",
@@ -142,39 +208,6 @@
       "price": "$17.00",
       "orig_price": "$85.00",
       "created_at": "2026-12-24T12:24:23.181375+00:00"
-    },
-    {
-      "id": 6235,
-      "title": "Calvin Klein Rhinestone Monologo Fleece Sweatpants",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/apparel/bottoms/rhinestone-monologo-fleece-sweatpants/47J498G-P74.html?journey=womens-sweatshirts-sweatpants",
-      "discount_pct": 80,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/47J498G_P74_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$17.80",
-      "orig_price": "$89.00",
-      "created_at": "2026-12-24T12:24:18.24723+00:00"
-    },
-    {
-      "id": 6234,
-      "title": "Calvin Klein Sequin Script Logo Sweatshirt",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/apparel/tops/sequin-script-logo-sweatshirt/47J493G-TG4.html?journey=Tier_0000002",
-      "discount_pct": 80,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/47J493G_TG4_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$19.80",
-      "orig_price": "$99.00",
-      "created_at": "2026-12-24T12:24:12.284889+00:00"
-    },
-    {
-      "id": 6233,
-      "title": "Calvin Klein Classic Trucker Jacket",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/men/apparel/mens-outerwear/classic-trucker-jacket/40TM716-57L.html?rec=RECO_SF_newarrivals_PLP_sale:men:clothing",
-      "discount_pct": 60,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/40TM716_57L_main?wid=600&fmt=jpeg",
-      "price": "$43.60",
-      "orig_price": "$109.00",
-      "created_at": "2026-12-24T12:24:07.602811+00:00"
     },
     {
       "id": 6231,
@@ -474,17 +507,6 @@
       "created_at": "2026-12-23T18:37:08.32398+00:00"
     },
     {
-      "id": 6194,
-      "title": "Calvin Klein Hooded Windbreaker",
-      "brand": "Calvin Klein",
-      "url": "https://www.nordstromrack.com/s/calvin-klein-hooded-windbreaker/9229911",
-      "discount_pct": 75,
-      "image_url": "https://n.nordstrommedia.com/it/7e0e5352-4920-4b92-bd04-566fbe76c3f7.jpeg",
-      "price": "$37.49",
-      "orig_price": "$150.00",
-      "created_at": "2026-12-23T18:35:02.466023+00:00"
-    },
-    {
       "id": 6193,
       "title": "Under Armour Edge Sneaker",
       "brand": "Under Armour",
@@ -606,17 +628,6 @@
       "created_at": "2026-12-23T15:47:15.959869+00:00"
     },
     {
-      "id": 6175,
-      "title": "Calvin Klein Zinya Flat",
-      "brand": "Calvin Klein",
-      "url": "https://www.nordstromrack.com/s/calvin-klein-zinya-flat-women/8792592",
-      "discount_pct": 77,
-      "image_url": "https://n.nordstrommedia.com/it/3ba33158-be00-4aec-90e6-6fa9de574732.jpeg",
-      "price": "$22.48",
-      "orig_price": "$99.00",
-      "created_at": "2026-12-23T15:47:06.717561+00:00"
-    },
-    {
       "id": 6173,
       "title": "New Balance Fresh Foam X 1440",
       "brand": "New Balance",
@@ -637,17 +648,6 @@
       "price": "$34.82",
       "orig_price": "$99.50",
       "created_at": "2026-12-23T12:12:47.496336+00:00"
-    },
-    {
-      "id": 6170,
-      "title": "Calvin Klein Allover Monogram Square Zip Wallet",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/final-sale/allover-monogram-square-zip-wallet/4F1089G-2XA.html?journey=Tier_0000010",
-      "discount_pct": 65,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F1089G_2XA_main?wid=600&fmt=jpeg",
-      "price": "$24.15",
-      "orig_price": "$69.00",
-      "created_at": "2026-12-23T12:12:37.329238+00:00"
     },
     {
       "id": 6165,
