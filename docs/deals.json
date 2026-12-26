@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-25T23:59:44.009305+00:00",
+  "updated_at": "2026-12-26T05:53:34.274283+00:00",
   "count": 90,
   "promos": [
     {
@@ -10,6 +10,39 @@
     }
   ],
   "deals": [
+    {
+      "id": 6270,
+      "title": "adidas Samba LT Sneaker",
+      "brand": "Adidas",
+      "url": "https://www.nordstromrack.com/s/adidas-samba-lt-sneaker-women/7896682",
+      "discount_pct": 67,
+      "image_url": "https://n.nordstrommedia.com/it/980525dc-bf51-42f7-b899-0a5d04212e6b.jpeg",
+      "price": "$45.97",
+      "orig_price": "$140.00",
+      "created_at": "2026-12-26T02:59:34.541634+00:00"
+    },
+    {
+      "id": 6269,
+      "title": "Nike Men's Club Fleece Pullover Hoodie",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/club-fleece-pullover-hoodie/8033012",
+      "discount_pct": 69,
+      "image_url": "https://n.nordstrommedia.com/it/1962f3fb-bca2-4390-868d-3e6e0ef899c6.jpeg",
+      "price": "$21.91",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-26T02:59:28.640576+00:00"
+    },
+    {
+      "id": 6268,
+      "title": "Nike Chill Rib Knit Pants",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/chill-rib-knit-pants/8450832",
+      "discount_pct": 78,
+      "image_url": "https://n.nordstrommedia.com/it/78c7aecb-0720-4f2a-9841-02007a9db09e.jpeg",
+      "price": "$16.87",
+      "orig_price": "$75.00",
+      "created_at": "2026-12-26T02:59:20.485698+00:00"
+    },
     {
       "id": 6267,
       "title": "New Balance Gender Inclusive 204L Sneaker",
@@ -385,17 +418,6 @@
       "created_at": "2026-12-23T22:46:09.935624+00:00"
     },
     {
-      "id": 6216,
-      "title": "Nike Uplift SC Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/uplift-sc-sneaker-men/7960469",
-      "discount_pct": 79,
-      "image_url": "https://n.nordstrommedia.com/it/1aa7e0bd-b23f-452a-9f53-4ca82934a92a.jpeg",
-      "price": "$14.68",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-23T22:46:03.895634+00:00"
-    },
-    {
       "id": 6215,
       "title": "adidas Gazelle Indoor Sneaker",
       "brand": "Adidas",
@@ -405,17 +427,6 @@
       "price": "$17.98",
       "orig_price": "$120.00",
       "created_at": "2026-12-23T22:45:55.523183+00:00"
-    },
-    {
-      "id": 6214,
-      "title": "Nike Field General SE Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-field-general-se-sneaker-women/8031919",
-      "discount_pct": 83,
-      "image_url": "https://n.nordstrommedia.com/it/9af338b2-412d-45a4-9d02-3616e7e4e04e.jpeg",
-      "price": "$18.74",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-23T22:45:47.483059+00:00"
     },
     {
       "id": 6213,
@@ -955,17 +966,6 @@
       "price": "$39.20",
       "orig_price": "$228.00",
       "created_at": "2026-12-21T22:44:30.845548+00:00"
-    },
-    {
-      "id": 6101,
-      "title": "adidas Gazelle ADV Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/gazelle-adv-lace-up-sneakers-hq7547",
-      "discount_pct": 65,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/HQ7547_1l.jpg?v=1797668309",
-      "price": "$34.95",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-21T20:26:37.448553+00:00"
     },
     {
       "id": 6079,
