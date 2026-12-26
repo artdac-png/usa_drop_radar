@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-26T18:05:27.766187+00:00",
+  "updated_at": "2026-12-26T21:50:22.389600+00:00",
   "count": 90,
   "promos": [
     {
@@ -10,6 +10,61 @@
     }
   ],
   "deals": [
+    {
+      "id": 6281,
+      "title": "Nike Court Vision Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-court-vision-sneaker-women/8601138",
+      "discount_pct": 71,
+      "image_url": "https://n.nordstrommedia.com/it/d9522535-ac74-4777-a05f-7270bbab45aa.jpeg",
+      "price": "$26.24",
+      "orig_price": "$90.00",
+      "created_at": "2026-12-26T21:40:48.54039+00:00"
+    },
+    {
+      "id": 6280,
+      "title": "New Balance Gender Neutral 471 Sneaker",
+      "brand": "New Balance",
+      "url": "https://www.nordstromrack.com/s/new-balance-gender-neutral-471-sneaker/8127011",
+      "discount_pct": 73,
+      "image_url": "https://n.nordstrommedia.com/it/667b3a4d-0959-429b-be82-70e1a045abad.jpeg",
+      "price": "$29.23",
+      "orig_price": "$109.99",
+      "created_at": "2026-12-26T21:40:42.101405+00:00"
+    },
+    {
+      "id": 6279,
+      "title": "Nike Initiator Running Shoe",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-initiator-running-shoe-men/7812387",
+      "discount_pct": 78,
+      "image_url": "https://n.nordstrommedia.com/it/734b4228-a3dd-4b7a-9283-6535f062d114.jpeg",
+      "price": "$18.74",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-26T21:40:35.278287+00:00"
+    },
+    {
+      "id": 6278,
+      "title": "New Balance 515H Running Sneaker",
+      "brand": "New Balance",
+      "url": "https://www.nordstromrack.com/s/new-balance-515h-running-sneaker-women/8855621",
+      "discount_pct": 79,
+      "image_url": "https://n.nordstrommedia.com/it/d832d492-686c-4299-b968-881ab363ea5b.jpeg",
+      "price": "$14.99",
+      "orig_price": "$69.99",
+      "created_at": "2026-12-26T21:40:29.089853+00:00"
+    },
+    {
+      "id": 6277,
+      "title": "Nike Terra Manta Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-terra-manta-sneaker-men/8176392",
+      "discount_pct": 83,
+      "image_url": "https://n.nordstrommedia.com/it/dc17cfd1-d2f4-471b-9b41-e78a8c278b7c.jpeg",
+      "price": "$14.24",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-26T21:40:21.518823+00:00"
+    },
     {
       "id": 6276,
       "title": "UGG Classic Mini Deconstructed Genuine Shearling Lined Boot",
@@ -308,17 +363,6 @@
       "created_at": "2026-12-24T16:50:47.512998+00:00"
     },
     {
-      "id": 6239,
-      "title": "Nike Mens Club Sport Shorts (obsidian/white)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-mens-club-sport-shorts-16",
-      "discount_pct": 73,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/e147b999014a417a89873c70a260117c_333883f5-193f-47c8-b8d8-34d10b42610d.png?v=1793685357",
-      "price": "$14.99",
-      "orig_price": "$55.00",
-      "created_at": "2026-12-24T13:00:30.047367+00:00"
-    },
-    {
       "id": 6238,
       "title": "Patagonia Nano Puff Jacket - Men's (1) Sale price",
       "brand": "Patagonia",
@@ -352,17 +396,6 @@
       "created_at": "2026-12-24T12:24:23.181375+00:00"
     },
     {
-      "id": 6231,
-      "title": "Nike Mens Dri-FIT DNA 8 Inch Shorts (black/white)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-mens-dri-fit-dna-8-inch-shorts-6",
-      "discount_pct": 73,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/2974e0f5deec4e01a8af6859de51c62a_6f112151-bd56-422a-b87d-40c58d6a1834.png?v=1793684589",
-      "price": "$14.99",
-      "orig_price": "$55.00",
-      "created_at": "2026-12-24T12:14:32.910487+00:00"
-    },
-    {
       "id": 6230,
       "title": "Crocs Classic Fleece Lined Clog",
       "brand": "Crocs",
@@ -372,17 +405,6 @@
       "price": "$14.98",
       "orig_price": "$60.00",
       "created_at": "2026-12-24T12:14:25.638406+00:00"
-    },
-    {
-      "id": 6229,
-      "title": "Nike Mens Built Different Max 90 T-Shirt (black/yellow)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-mens-built-different-max-90-t-shirt-2",
-      "discount_pct": 68,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/cc4ad53384ac43f89602d3861fe1c50c_12a9bb40-42aa-419f-9366-55af051a1031.png?v=1793692262",
-      "price": "$14.99",
-      "orig_price": "$47.00",
-      "created_at": "2026-12-24T08:24:40.095476+00:00"
     },
     {
       "id": 6228,
@@ -977,28 +999,6 @@
       "price": "$39.20",
       "orig_price": "$228.00",
       "created_at": "2026-12-21T22:44:30.845548+00:00"
-    },
-    {
-      "id": 6079,
-      "title": "Puma Cloudspun High Waist Wide Leg Pants Womens Size L Casual Athletic Bottoms",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407410829393",
-      "discount_pct": 72,
-      "image_url": "https://i.ebayimg.com/images/g/g-YAAeSwrZ5rEsh0/s-l1600.jpg",
-      "price": "$19.95",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-21T12:57:47.428002+00:00"
-    },
-    {
-      "id": 6064,
-      "title": "Crocs Classic Clog",
-      "brand": "Crocs",
-      "url": "https://www.6pm.com/p/crocs-classic-clog-blue-haze/product/7153812/color/10232",
-      "discount_pct": 49,
-      "image_url": "https://m.media-amazon.com/images/I/61ncYjgP2fL._SX700_.jpg",
-      "price": "$25.35",
-      "orig_price": "$49.99",
-      "created_at": "2026-12-21T08:22:03.327418+00:00"
     }
   ]
 }
