@@ -1,15 +1,81 @@
 {
-  "updated_at": "2026-12-26T13:03:37.153962+00:00",
+  "updated_at": "2026-12-26T18:04:38.021126+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Shoecarnival",
       "code": "HOLIDAY25",
       "pct": 25,
-      "expires_at": "2026-12-27T11:38:10.384022+00:00"
+      "expires_at": "2026-12-27T18:02:26.604649+00:00"
     }
   ],
   "deals": [
+    {
+      "id": 6276,
+      "title": "UGG Classic Mini Deconstructed Genuine Shearling Lined Boot",
+      "brand": "UGG",
+      "url": "https://www.nordstromrack.com/s/classic-mini-deconstructed-genuine-shearling-lined-boot/9067411",
+      "discount_pct": 66,
+      "image_url": "https://n.nordstrommedia.com/it/318bdaa0-fcd9-49c7-8f78-be9418679b11.jpeg",
+      "price": "$59.97",
+      "orig_price": "$175.00",
+      "created_at": "2026-12-26T18:01:13.69165+00:00"
+    },
+    {
+      "id": 6275,
+      "title": "UGG Classic Ultra Mini Biarritz Genuine Shearling Lined Bootie",
+      "brand": "UGG",
+      "url": "https://www.nordstromrack.com/s/ugg-classic-ultra-mini-biarritz-genuine-shearling-lined-bootie-women/8363887",
+      "discount_pct": 61,
+      "image_url": "https://n.nordstrommedia.com/it/084d966b-67d8-4269-985b-1a898c6c55d1.jpeg",
+      "price": "$74.99",
+      "orig_price": "$190.00",
+      "created_at": "2026-12-26T17:16:09.52814+00:00"
+    },
+    {
+      "id": 6274,
+      "title": "Nike Phoenix Fleece Dip Dye Sweatshirt",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-phoenix-fleece-dip-dye-sweatshirt/8612008",
+      "discount_pct": 62,
+      "image_url": "https://n.nordstrommedia.com/it/b6ce9704-bb84-4cda-8065-1c6eedad6a00.jpeg",
+      "price": "$32.64",
+      "orig_price": "$85.00",
+      "created_at": "2026-12-26T17:04:39.430203+00:00"
+    },
+    {
+      "id": 6273,
+      "title": "Nike C1TY Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-c1ty-sneaker-men/7903786",
+      "discount_pct": 75,
+      "image_url": "https://n.nordstrommedia.com/it/b94fb199-dfdf-4ad7-83a2-02703ff9e384.jpeg",
+      "price": "$26.24",
+      "orig_price": "$105.00",
+      "created_at": "2026-12-26T15:20:35.2595+00:00"
+    },
+    {
+      "id": 6272,
+      "title": "Nike Air Pegasus Wave Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/air-pegasus-wave-sneaker-men/7697413",
+      "discount_pct": 81,
+      "image_url": "https://n.nordstrommedia.com/it/afab4c3a-ee38-46bd-be73-c0f545f9cce2.jpeg",
+      "price": "$32.99",
+      "orig_price": "$170.00",
+      "created_at": "2026-12-26T15:20:28.938767+00:00"
+    },
+    {
+      "id": 6271,
+      "title": "Nike Shox Z SE Sneaker",
+      "brand": "Nike",
+      "url": "https://www.nordstromrack.com/s/nike-shox-z-se-sneaker-women/8453920",
+      "discount_pct": 82,
+      "image_url": "https://n.nordstrommedia.com/it/f6ff84f0-22e9-4c58-8e30-fd390f2008df.jpeg",
+      "price": "$26.24",
+      "orig_price": "$145.00",
+      "created_at": "2026-12-26T15:20:19.934964+00:00"
+    },
     {
       "id": 6270,
       "title": "adidas Samba LT Sneaker",
@@ -341,17 +407,6 @@
       "created_at": "2026-12-24T07:38:38.80849+00:00"
     },
     {
-      "id": 6223,
-      "title": "Nike Sportswear Tech Windrunner Jacket",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/sportswear-tech-windrunner-jacket/7812232",
-      "discount_pct": 88,
-      "image_url": "https://n.nordstrommedia.com/it/ef755d35-cb79-4e02-b8e7-c761bfa22f7a.jpeg",
-      "price": "$14.99",
-      "orig_price": "$130.00",
-      "created_at": "2026-12-24T03:02:40.206957+00:00"
-    },
-    {
       "id": 6222,
       "title": "UGG Classic Ultra Mini New Heights Platform Boot",
       "brand": "UGG",
@@ -383,39 +438,6 @@
       "price": "$67.47",
       "orig_price": "$170.00",
       "created_at": "2026-12-24T00:42:08.040656+00:00"
-    },
-    {
-      "id": 6219,
-      "title": "Nike Metro Tek Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/metro-tek-sneaker-men/8448193",
-      "discount_pct": 76,
-      "image_url": "https://n.nordstrommedia.com/it/afbcf8ee-2a1b-4418-8205-c7ee24b0ba95.jpeg",
-      "price": "$20.38",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-23T22:46:22.100131+00:00"
-    },
-    {
-      "id": 6218,
-      "title": "Nike V5 RNR Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/v5-rnr-sneaker-women/7966380",
-      "discount_pct": 76,
-      "image_url": "https://n.nordstrommedia.com/it/e35c081a-39da-4c26-bdad-14d0dbb86ca3.jpeg",
-      "price": "$22.78",
-      "orig_price": "$95.00",
-      "created_at": "2026-12-23T22:46:15.380807+00:00"
-    },
-    {
-      "id": 6217,
-      "title": "Nike Sportswear Club Pocket Fleece Joggers",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/sportswear-club-pocket-fleece-joggers/5753818",
-      "discount_pct": 76,
-      "image_url": "https://n.nordstrommedia.com/it/eeba1994-a9bd-465e-89e7-0069b4090f3f.jpeg",
-      "price": "$14.22",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-23T22:46:09.935624+00:00"
     },
     {
       "id": 6215,
@@ -614,17 +636,6 @@
       "price": "$61.86",
       "orig_price": "$170.00",
       "created_at": "2026-12-23T18:30:08.115182+00:00"
-    },
-    {
-      "id": 6184,
-      "title": "UGG Women's Lo Lowmel Sneaker",
-      "brand": "UGG",
-      "url": "https://www.nordstromrack.com/s/ugg-lo-lowmel-sneaker-women/7979333",
-      "discount_pct": 74,
-      "image_url": "https://n.nordstrommedia.com/it/f6f728b3-29b0-4efd-a3dd-50b42dd439b0.jpeg",
-      "price": "$37.48",
-      "orig_price": "$145.00",
-      "created_at": "2026-12-23T18:30:01.199931+00:00"
     },
     {
       "id": 6182,
@@ -988,17 +999,6 @@
       "price": "$25.35",
       "orig_price": "$49.99",
       "created_at": "2026-12-21T08:22:03.327418+00:00"
-    },
-    {
-      "id": 6026,
-      "title": "Hoka Mafate Speed 2 Sneakers in Cosmic Grey/Alabaster | Women Low-Top",
-      "brand": "Hoka",
-      "url": "https://shop.simon.com/products/hoka-mafate-speed-2-sneakers-in-cosmic-grey-alabaster-women-low-top",
-      "discount_pct": 42,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/77e7a066638844b19b89f717fcf850b9.jpg?v=1794593898",
-      "price": "$98.00",
-      "orig_price": "$170.00",
-      "created_at": "2026-12-21T03:44:08.307854+00:00"
     }
   ]
 }
