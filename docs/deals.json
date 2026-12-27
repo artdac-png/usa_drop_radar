@@ -1,15 +1,65 @@
 {
-  "updated_at": "2026-12-27T08:50:18.391469+00:00",
+  "updated_at": "2026-12-27T11:46:36.025158+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Shoecarnival",
       "code": "HOLIDAY25",
       "pct": 25,
-      "expires_at": "2026-12-27T18:02:26.604649+00:00"
+      "expires_at": "2026-12-28T11:44:55.853531+00:00"
+    },
+    {
+      "brand": "Nordstrom Rack",
+      "code": "CLEAR_THE_RACK",
+      "pct": 25,
+      "expires_at": "2026-12-28T11:15:47.309276+00:00"
     }
   ],
   "deals": [
+    {
+      "id": 6302,
+      "title": "Converse Chuck Taylor All Star Lift Platform Peached Canvas Low Top",
+      "brand": "Converse",
+      "url": "https://www.6pm.com/p/converse-chuck-taylor-all-star-lift-platform-peached-canvas-low-top-decade-pink-egret-black/product/10042806/color/1127764",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/61YTqO2iLuL._SX700_.jpg",
+      "price": "$24.00",
+      "orig_price": "$80.00",
+      "created_at": "2026-12-27T11:23:16.131926+00:00"
+    },
+    {
+      "id": 6301,
+      "title": "Nike Golf Air Max 270 G",
+      "brand": "Nike",
+      "url": "https://www.zappos.com/p/nike-golf-air-max-270-g-black-white-hot-punch/product/10031806/color/1122979",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/71sIpx1iQML._SX700_.jpg",
+      "price": "$51.00",
+      "orig_price": "$170.00",
+      "created_at": "2026-12-27T11:21:59.416842+00:00"
+    },
+    {
+      "id": 6300,
+      "title": "Levi's Corduroy Original Sherpa Trucker Jacket",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/women/outerwear/corduroy-original-sherpa-trucker-jacket/p/361360148",
+      "discount_pct": 60,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WT_36136-0148_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
+      "price": "$51.98",
+      "orig_price": "$130.00",
+      "created_at": "2026-12-27T11:16:39.17111+00:00"
+    },
+    {
+      "id": 6299,
+      "title": "Nike P-6000 Fade Men's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/p-6000-fade-mens-shoes-nX3hJMZg/IH4465-095",
+      "discount_pct": 57,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8710354e-ed8a-4a8e-bddb-6bff5caca2cc/NIKE+P-6000.png",
+      "price": "$53.23",
+      "orig_price": "$125",
+      "created_at": "2026-12-27T10:42:59.568496+00:00"
+    },
     {
       "id": 6298,
       "title": "Air Jordan 1 Mid Men's Shoes",
@@ -152,28 +202,6 @@
       "price": "$47.23",
       "orig_price": "$125",
       "created_at": "2026-12-27T05:16:37.973243+00:00"
-    },
-    {
-      "id": 6284,
-      "title": "Nike Air Max 90 Men's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/air-max-90-mens-shoes-bAZ6AeHT/IQ0289-010",
-      "discount_pct": 57,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/22896731-9ec6-4d95-8b58-97620b3be14f/NIKE+AIR+MAX+90.png",
-      "price": "$57.73",
-      "orig_price": "$135",
-      "created_at": "2026-12-27T05:10:03.254156+00:00"
-    },
-    {
-      "id": 6282,
-      "title": "Nike ReactX Rejuven8 Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/reactx-rejuven8-womens-shoes-d9QTC07e/HV5062-300",
-      "discount_pct": 69,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/057c1dda-66c5-455c-afdb-0d84835c4a0c/WMNS+NIKE+REACTX+REJUVEN8.png",
-      "price": "$23.23",
-      "orig_price": "$75",
-      "created_at": "2026-12-27T05:09:49.480457+00:00"
     },
     {
       "id": 6280,
@@ -977,28 +1005,6 @@
       "price": "$47.59",
       "orig_price": "$95.00",
       "created_at": "2026-12-22T12:36:39.971602+00:00"
-    },
-    {
-      "id": 6112,
-      "title": "Puma Palermo Bomber",
-      "brand": "Puma",
-      "url": "https://us.puma.com/us/en/pd/palermo-bomber-unisex-sneakers/401365?swatch=01",
-      "discount_pct": 55,
-      "image_url": "https://images.puma.com/image/upload/f_auto,q_auto,b_rgb:fafafa,w_300,h_300/global/401365/01/sv01/fnd/PNA/fmt/png/Palermo-Bomber-Unisex-Sneakers",
-      "price": "$35.69",
-      "orig_price": "$80.00",
-      "created_at": "2026-12-22T12:36:35.095439+00:00"
-    },
-    {
-      "id": 6110,
-      "title": "adidas men Terrex Anylander Rain.Rdy Hiking Shoes",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960324003562",
-      "discount_pct": 40,
-      "image_url": "https://i.ebayimg.com/images/g/EekAAeSwyq5rKOko/s-l1600.jpg",
-      "price": "$51.00",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-22T12:31:37.792258+00:00"
     }
   ]
 }
