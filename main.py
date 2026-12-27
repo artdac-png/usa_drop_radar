@@ -146,6 +146,7 @@ RECENT_TITLES_SET: set[str] = set()
 # Today's active store/brand promo codes (TTL = 24h), populated from RSS coupon feeds & store pages
 PROMO_TTL_SECONDS = 86400
 ACTIVE_STORE_PROMOS: dict[str, dict] = {}
+_NIKE_OFFICIAL_PROMO_ABSENT_TS: float = 0.0
 FLASH_SALE_ALERT_CACHE: dict[str, float] = {}
 NOTIFIED_PROMOS: set[tuple[int, str, str]] = set()
 _TRACKED_ITEMS_CACHE: dict[str, object] = {"ts": 0.0, "items": []}
@@ -2216,6 +2217,9 @@ def register_store_promo(
         return False
     key = brand.strip().lower()
     now = time.time()
+    if key in ("nike", "jordan") and (source or "").strip().lower() == "rss":
+        if (now - _NIKE_OFFICIAL_PROMO_ABSENT_TS) < 1800:
+            return False
     new_prio = _promo_source_priority(source)
     existing = ACTIVE_STORE_PROMOS.get(key)
     if existing and (now - existing["ts"]) < PROMO_TTL_SECONDS:
@@ -3038,14 +3042,20 @@ async def fetch_nike_sizes(page_html: str, url: str, session: AsyncSession) -> t
 
 async def fetch_nike_active_promo() -> dict | None:
     """Fetch Nike's official active promo code from nike.com promo banner / sale pages."""
+    global _NIKE_OFFICIAL_PROMO_ABSENT_TS
     candidate_urls = ["https://www.nike.com/w/sale-3yaep"]
+    home_ok = False
+    sale_ok = False
     try:
         async with AsyncSession() as s:
             # First discover active promo banner links from nike.com (e.g. Black Friday / Cyber Monday / Extra % Off)
             home = await s.get("https://www.nike.com/", impersonate="chrome", timeout=15)
             if home.status_code == 200:
+                if len(home.text or "") > 50000:
+                    home_ok = True
                 p = extract_page_promo(home.text)
                 if p:
+                    _NIKE_OFFICIAL_PROMO_ABSENT_TS = 0.0
                     is_new = register_store_promo("Nike", p["code"], pct=p.get("pct"), source="nike.com")
                     if is_new and (p.get("pct") or 0) >= 20:
                         await notify_flash_sale_start(
@@ -3067,8 +3077,11 @@ async def fetch_nike_active_promo() -> dict | None:
             for promo_url in candidate_urls[:4]:
                 resp = await s.get(promo_url, impersonate="chrome", timeout=15)
                 if resp.status_code == 200:
+                    if promo_url == "https://www.nike.com/w/sale-3yaep" and len(resp.text or "") > 50000:
+                        sale_ok = True
                     p = extract_page_promo(resp.text)
                     if p:
+                        _NIKE_OFFICIAL_PROMO_ABSENT_TS = 0.0
                         is_new = register_store_promo("Nike", p["code"], pct=p.get("pct"), source="nike.com")
                         logger.info("🎟 Найден официальный промокод Nike: %s (-%s%%)", p["code"], p.get("pct"))
                         if is_new and (p.get("pct") or 0) >= 20:
@@ -3080,6 +3093,18 @@ async def fetch_nike_active_promo() -> dict | None:
                                 url=promo_url,
                             )
                         return p
+            if home_ok and sale_ok:
+                _NIKE_OFFICIAL_PROMO_ABSENT_TS = time.time()
+                for bk in ("nike", "jordan"):
+                    existing = ACTIVE_STORE_PROMOS.get(bk)
+                    if existing and (
+                        (existing.get("code") or "").upper() == "FINISH"
+                        or (existing.get("source") or "").strip().lower() != "вручную"
+                    ):
+                        old_code = existing.get("code")
+                        ACTIVE_STORE_PROMOS.pop(bk, None)
+                        await delete_promo_from_db(bk)
+                        logger.info("🧹 Промокод %s (%s) удалён — на nike.com акция завершилась.", bk.title(), old_code)
     except Exception as e:
         logger.debug("Nike active promo check error: %s", e)
     return None
@@ -8101,6 +8126,12 @@ async def scan_nordstromrack_sale(fast_only: bool = False) -> list[dict]:
                                         url="https://www.nordstromrack.com/clearance",
                                         auto_cart=True,
                                     )
+                        elif len(r.text or "") > 50000:
+                            existing_nr = ACTIVE_STORE_PROMOS.get("nordstrom rack")
+                            if existing_nr and (existing_nr.get("code") or "").upper() == "CLEAR_THE_RACK":
+                                ACTIVE_STORE_PROMOS.pop("nordstrom rack", None)
+                                await delete_promo_from_db("nordstrom rack")
+                                logger.info("🧹 Промокод Nordstrom Rack (CLEAR_THE_RACK) удалён — акция завершилась.")
                     m = re.search(r"window\.__INITIAL_CONFIG__\s*=\s*(\{.*?\});?\s*</script>", r.text, re.S)
                     if not m:
                         continue
