@@ -1,15 +1,26 @@
 {
-  "updated_at": "2026-12-27T16:11:27.698284+00:00",
+  "updated_at": "2026-12-27T18:31:28.176283+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Shoecarnival",
       "code": "HOLIDAY25",
       "pct": 25,
-      "expires_at": "2026-12-28T11:44:55.853531+00:00"
+      "expires_at": "2026-12-28T18:29:01.393409+00:00"
     }
   ],
   "deals": [
+    {
+      "id": 6311,
+      "title": "Hoka Speedgoat 6 GTX",
+      "brand": "Hoka",
+      "url": "https://www.6pm.com/p/hoka-speedgoat-6-gtx-black-outer-orbit/product/9958312/color/1084865",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/71uqV7Mny5L._SX700_.jpg",
+      "price": "$51.00",
+      "orig_price": "$170.00",
+      "created_at": "2026-12-27T18:22:00.162624+00:00"
+    },
     {
       "id": 6310,
       "title": "Nike MC Trainer 4 Men's Training Shoes",
@@ -284,28 +295,6 @@
       "price": "$14.99",
       "orig_price": "$69.99",
       "created_at": "2026-12-26T21:40:29.089853+00:00"
-    },
-    {
-      "id": 6276,
-      "title": "UGG Classic Mini Deconstructed Genuine Shearling Lined Boot",
-      "brand": "UGG",
-      "url": "https://www.nordstromrack.com/s/classic-mini-deconstructed-genuine-shearling-lined-boot/9067411",
-      "discount_pct": 66,
-      "image_url": "https://n.nordstrommedia.com/it/318bdaa0-fcd9-49c7-8f78-be9418679b11.jpeg",
-      "price": "$59.97",
-      "orig_price": "$175.00",
-      "created_at": "2026-12-26T18:01:13.69165+00:00"
-    },
-    {
-      "id": 6275,
-      "title": "UGG Classic Ultra Mini Biarritz Genuine Shearling Lined Bootie",
-      "brand": "UGG",
-      "url": "https://www.nordstromrack.com/s/ugg-classic-ultra-mini-biarritz-genuine-shearling-lined-bootie-women/8363887",
-      "discount_pct": 61,
-      "image_url": "https://n.nordstrommedia.com/it/084d966b-67d8-4269-985b-1a898c6c55d1.jpeg",
-      "price": "$74.99",
-      "orig_price": "$190.00",
-      "created_at": "2026-12-26T17:16:09.52814+00:00"
     },
     {
       "id": 6261,
@@ -999,6 +988,17 @@
       "price": "$25.00",
       "orig_price": "$50.00",
       "created_at": "2026-12-20T21:26:56.789156+00:00"
+    },
+    {
+      "id": 5848,
+      "title": "Converse PATTA X CHUCK 70 HI \"NATURAL IVY\"",
+      "brand": "Converse",
+      "url": "https://www.socialstatuspgh.com/products/patta-x-chuck-70-hi-natural-ivy",
+      "discount_pct": 40,
+      "image_url": "https://cdn.shopify.com/s/files/1/0262/2475/files/CHUCKXPATTABEIGE-1.jpg?v=1733843344",
+      "price": "$66.00",
+      "orig_price": "$110.00",
+      "created_at": "2026-12-20T21:26:52.729451+00:00"
     }
   ]
 }
