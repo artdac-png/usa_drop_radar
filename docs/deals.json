@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-27T01:30:05.126532+00:00",
+  "updated_at": "2026-12-27T08:50:18.391469+00:00",
   "count": 90,
   "promos": [
     {
@@ -11,15 +11,169 @@
   ],
   "deals": [
     {
-      "id": 6281,
-      "title": "Nike Court Vision Sneaker",
+      "id": 6298,
+      "title": "Air Jordan 1 Mid Men's Shoes",
+      "brand": "Jordan",
+      "url": "https://www.nike.com/t/air-jordan-1-mid-mens-shoes-jsfK9Nss/DQ8426-405",
+      "discount_pct": 52,
+      "image_url": "https://static.nike.com/a/images/t_default/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/98c828e6-cd7e-4775-b143-176fdfbf7b56/AIR+JORDAN+1+MID.png",
+      "price": "$62.98",
+      "orig_price": "$130",
+      "created_at": "2026-12-27T06:53:30.545579+00:00"
+    },
+    {
+      "id": 6297,
+      "title": "Nike Calm 2.0 Men's Slides",
       "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-court-vision-sneaker-women/8601138",
-      "discount_pct": 71,
-      "image_url": "https://n.nordstrommedia.com/it/d9522535-ac74-4777-a05f-7270bbab45aa.jpeg",
-      "price": "$26.24",
-      "orig_price": "$90.00",
-      "created_at": "2026-12-26T21:40:48.54039+00:00"
+      "url": "https://www.nike.com/t/calm-2-mens-slides-IC47u696/IB0183-402",
+      "discount_pct": 52,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/230dd046-ae0d-4a29-91f0-1e932820a060/NIKE+CALM+SLIDE+2.0.png",
+      "price": "$26.23",
+      "orig_price": "$55",
+      "created_at": "2026-12-27T06:53:20.130609+00:00"
+    },
+    {
+      "id": 6296,
+      "title": "Nike Sprint Sister Women's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/sprint-sister-womens-shoes-gDTNLkbR/II6984-700",
+      "discount_pct": 70,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/26dd72d6-d2b9-44a8-a5cb-81ab1e9a5b01/W+NIKE+SPRINT+SISTER.png",
+      "price": "$28.48",
+      "orig_price": "$95",
+      "created_at": "2026-12-27T06:07:19.215252+00:00"
+    },
+    {
+      "id": 6295,
+      "title": "Nike Air Max 90 Premium Men's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/air-max-90-premium-mens-shoes-xVsNFxRK/IV6309-010",
+      "discount_pct": 62,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/345dc40a-9fd4-4ca4-8a44-8be10c71fa6c/AIR+MAX+90+PRM.png",
+      "price": "$54.73",
+      "orig_price": "$145",
+      "created_at": "2026-12-27T06:07:12.046611+00:00"
+    },
+    {
+      "id": 6294,
+      "title": "Nike Ace Dri-FIT Golf Visor",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/ace-dri-fit-golf-visor-9DnAF6cb/II1298-365",
+      "discount_pct": 65,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/2f25e0c6-949b-470c-b6b9-bfecf61aa8c5/U+NK+DF+ACE+VISOR+U+WB+P.png",
+      "price": "$10.48",
+      "orig_price": "$30",
+      "created_at": "2026-12-27T06:07:03.652132+00:00"
+    },
+    {
+      "id": 6293,
+      "title": "Nike Club Unstructured JDI Cap",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/club-unstructured-jdi-cap-Xr7txF/FB5370-137",
+      "discount_pct": 65,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/093bed15-51e3-438c-99ba-ddd28b5a4795/U+NK+CLUB+CAP+U+CB+JDI+L.png",
+      "price": "$10.48",
+      "orig_price": "$30",
+      "created_at": "2026-12-27T06:06:56.005855+00:00"
+    },
+    {
+      "id": 6292,
+      "title": "NOCTA Club Cap",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/nocta-club-cap-QdcgJz/HQ3534-222",
+      "discount_pct": 65,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/dfa8284c-e3d9-42f7-bacd-19a3074f4942/U+NRG+CLUB+CAP+CSUSCBGRD+NOCTA.png",
+      "price": "$10.48",
+      "orig_price": "$30",
+      "created_at": "2026-12-27T06:06:49.472718+00:00"
+    },
+    {
+      "id": 6291,
+      "title": "Nike Charge Suede Women's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/charge-suede-womens-shoes-N3HKcli2/IM4399-001",
+      "discount_pct": 69,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/aff38493-3fe6-440c-ba5a-97a556efcc23/W+NIKE+CHARGE+SUEDE.png",
+      "price": "$21.73",
+      "orig_price": "$70",
+      "created_at": "2026-12-27T05:20:37.871209+00:00"
+    },
+    {
+      "id": 6290,
+      "title": "Air Jordan Skyline Low Men's Shoes",
+      "brand": "Jordan",
+      "url": "https://www.nike.com/t/air-jordan-skyline-low-mens-shoes-giSYNSvH/IM2055-100",
+      "discount_pct": 54,
+      "image_url": "https://static.nike.com/a/images/t_default/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/0f3deb4d-f74a-4f77-88ed-5225b2347460/AIR+JORDAN+SKYLINE+LOW.png",
+      "price": "$46.48",
+      "orig_price": "$100",
+      "created_at": "2026-12-27T05:20:29.539621+00:00"
+    },
+    {
+      "id": 6288,
+      "title": "Air Jordan 1 Mid SE Men's Shoes",
+      "brand": "Jordan",
+      "url": "https://www.nike.com/t/air-jordan-1-mid-se-mens-shoes-0loP2Ekm/IR2271-100",
+      "discount_pct": 52,
+      "image_url": "https://static.nike.com/a/images/t_default/u_126ab356-44d8-4a06-89b4-fcdcc8df0245,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/5d4927d2-bf9c-409a-a6b5-0f85254da665/AIR+JORDAN+1+MID+SE.png",
+      "price": "$67.48",
+      "orig_price": "$140",
+      "created_at": "2026-12-27T05:20:21.811447+00:00"
+    },
+    {
+      "id": 6287,
+      "title": "Nike Air Max 95 Big Bubble Premium Men's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/air-max-95-big-bubble-premium-mens-shoes-RrmHX5n7/IV6425-060",
+      "discount_pct": 69,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3a67b0e9-2b9c-4966-a061-98d45ca407e6/NIKE+AIR+MAX+95+BIG+BUBBLE+PRM.png",
+      "price": "$58.48",
+      "orig_price": "$190",
+      "created_at": "2026-12-27T05:20:15.341671+00:00"
+    },
+    {
+      "id": 6286,
+      "title": "Nike Flex Train Men's Workout Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/flex-train-mens-workout-shoes-7HuyM0ew/HV9972-104",
+      "discount_pct": 69,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/88087608-7413-4644-a6ea-fbcb977eaa59/NIKE+FLEX+TRAIN.png",
+      "price": "$24.73",
+      "orig_price": "$80",
+      "created_at": "2026-12-27T05:20:07.311352+00:00"
+    },
+    {
+      "id": 6285,
+      "title": "Nike Air Force 1 '07 \"Plaid\" Women's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/air-force-1-07-plaid-womens-shoes-PqdxJw/IR5596-900",
+      "discount_pct": 62,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/a1b9d2b2-4f01-43ce-9118-658b28078c1b/W+AIR+FORCE+1+%2707.png",
+      "price": "$47.23",
+      "orig_price": "$125",
+      "created_at": "2026-12-27T05:16:37.973243+00:00"
+    },
+    {
+      "id": 6284,
+      "title": "Nike Air Max 90 Men's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/air-max-90-mens-shoes-bAZ6AeHT/IQ0289-010",
+      "discount_pct": 57,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/22896731-9ec6-4d95-8b58-97620b3be14f/NIKE+AIR+MAX+90.png",
+      "price": "$57.73",
+      "orig_price": "$135",
+      "created_at": "2026-12-27T05:10:03.254156+00:00"
+    },
+    {
+      "id": 6282,
+      "title": "Nike ReactX Rejuven8 Women's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/reactx-rejuven8-womens-shoes-d9QTC07e/HV5062-300",
+      "discount_pct": 69,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/057c1dda-66c5-455c-afdb-0d84835c4a0c/WMNS+NIKE+REACTX+REJUVEN8.png",
+      "price": "$23.23",
+      "orig_price": "$75",
+      "created_at": "2026-12-27T05:09:49.480457+00:00"
     },
     {
       "id": 6280,
@@ -33,17 +187,6 @@
       "created_at": "2026-12-26T21:40:42.101405+00:00"
     },
     {
-      "id": 6279,
-      "title": "Nike Initiator Running Shoe",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-initiator-running-shoe-men/7812387",
-      "discount_pct": 78,
-      "image_url": "https://n.nordstrommedia.com/it/734b4228-a3dd-4b7a-9283-6535f062d114.jpeg",
-      "price": "$18.74",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-26T21:40:35.278287+00:00"
-    },
-    {
       "id": 6278,
       "title": "New Balance 515H Running Sneaker",
       "brand": "New Balance",
@@ -53,17 +196,6 @@
       "price": "$14.99",
       "orig_price": "$69.99",
       "created_at": "2026-12-26T21:40:29.089853+00:00"
-    },
-    {
-      "id": 6277,
-      "title": "Nike Terra Manta Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-terra-manta-sneaker-men/8176392",
-      "discount_pct": 83,
-      "image_url": "https://n.nordstrommedia.com/it/dc17cfd1-d2f4-471b-9b41-e78a8c278b7c.jpeg",
-      "price": "$14.24",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-26T21:40:21.518823+00:00"
     },
     {
       "id": 6276,
@@ -88,50 +220,6 @@
       "created_at": "2026-12-26T17:16:09.52814+00:00"
     },
     {
-      "id": 6274,
-      "title": "Nike Phoenix Fleece Dip Dye Sweatshirt",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-phoenix-fleece-dip-dye-sweatshirt/8612008",
-      "discount_pct": 62,
-      "image_url": "https://n.nordstrommedia.com/it/b6ce9704-bb84-4cda-8065-1c6eedad6a00.jpeg",
-      "price": "$32.64",
-      "orig_price": "$85.00",
-      "created_at": "2026-12-26T17:04:39.430203+00:00"
-    },
-    {
-      "id": 6273,
-      "title": "Nike C1TY Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-c1ty-sneaker-men/7903786",
-      "discount_pct": 75,
-      "image_url": "https://n.nordstrommedia.com/it/b94fb199-dfdf-4ad7-83a2-02703ff9e384.jpeg",
-      "price": "$26.24",
-      "orig_price": "$105.00",
-      "created_at": "2026-12-26T15:20:35.2595+00:00"
-    },
-    {
-      "id": 6272,
-      "title": "Nike Air Pegasus Wave Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/air-pegasus-wave-sneaker-men/7697413",
-      "discount_pct": 81,
-      "image_url": "https://n.nordstrommedia.com/it/afab4c3a-ee38-46bd-be73-c0f545f9cce2.jpeg",
-      "price": "$32.99",
-      "orig_price": "$170.00",
-      "created_at": "2026-12-26T15:20:28.938767+00:00"
-    },
-    {
-      "id": 6271,
-      "title": "Nike Shox Z SE Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-shox-z-se-sneaker-women/8453920",
-      "discount_pct": 82,
-      "image_url": "https://n.nordstrommedia.com/it/f6ff84f0-22e9-4c58-8e30-fd390f2008df.jpeg",
-      "price": "$26.24",
-      "orig_price": "$145.00",
-      "created_at": "2026-12-26T15:20:19.934964+00:00"
-    },
-    {
       "id": 6270,
       "title": "adidas Samba LT Sneaker",
       "brand": "Adidas",
@@ -141,28 +229,6 @@
       "price": "$45.97",
       "orig_price": "$140.00",
       "created_at": "2026-12-26T02:59:34.541634+00:00"
-    },
-    {
-      "id": 6269,
-      "title": "Nike Men's Club Fleece Pullover Hoodie",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/club-fleece-pullover-hoodie/8033012",
-      "discount_pct": 69,
-      "image_url": "https://n.nordstrommedia.com/it/1962f3fb-bca2-4390-868d-3e6e0ef899c6.jpeg",
-      "price": "$21.91",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-26T02:59:28.640576+00:00"
-    },
-    {
-      "id": 6268,
-      "title": "Nike Chill Rib Knit Pants",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/chill-rib-knit-pants/8450832",
-      "discount_pct": 78,
-      "image_url": "https://n.nordstrommedia.com/it/78c7aecb-0720-4f2a-9841-02007a9db09e.jpeg",
-      "price": "$16.87",
-      "orig_price": "$75.00",
-      "created_at": "2026-12-26T02:59:20.485698+00:00"
     },
     {
       "id": 6267,
@@ -185,28 +251,6 @@
       "price": "$26.97",
       "orig_price": "$130.00",
       "created_at": "2026-12-25T17:38:48.665704+00:00"
-    },
-    {
-      "id": 6263,
-      "title": "Nike Flex Train Athletic Training Shoe",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/nike-flex-train-athletic-training-shoe-men/8284548",
-      "discount_pct": 76,
-      "image_url": "https://n.nordstrommedia.com/it/1b09a716-9ab7-4a2c-ad4c-7a77dd22fa44.jpeg",
-      "price": "$19.18",
-      "orig_price": "$80.00",
-      "created_at": "2026-12-25T17:38:40.895662+00:00"
-    },
-    {
-      "id": 6262,
-      "title": "Nike Killshot 2 Sneaker",
-      "brand": "Nike",
-      "url": "https://www.nordstromrack.com/s/killshot-2-sneaker-men/3208294",
-      "discount_pct": 80,
-      "image_url": "https://n.nordstrommedia.com/it/f6fbaa4b-53c9-4fcd-b342-3e094d35f73c.jpeg",
-      "price": "$19.97",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-25T17:38:33.503386+00:00"
     },
     {
       "id": 6261,
@@ -350,17 +394,6 @@
       "price": "$21.80",
       "orig_price": "$109.00",
       "created_at": "2026-12-24T19:35:12.836086+00:00"
-    },
-    {
-      "id": 6240,
-      "title": "Nike Shox R4 \"Brazil\" Men's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/shox-r4-brazil-mens-shoes-0PISn0m1/IO8134-001",
-      "discount_pct": 60,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/f766d454-c34d-4b6d-873a-8934b2960a10/NIKE+SHOX+R4.png",
-      "price": "$61.48",
-      "orig_price": "$155",
-      "created_at": "2026-12-24T16:50:47.512998+00:00"
     },
     {
       "id": 6238,
@@ -966,39 +999,6 @@
       "price": "$51.00",
       "orig_price": "$85.00",
       "created_at": "2026-12-22T12:31:37.792258+00:00"
-    },
-    {
-      "id": 6109,
-      "title": "Levi's Type I Denim Trucker Jacket",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/outerwear/type-i-denim-trucker-jacket/p/A31740004",
-      "discount_pct": 60,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_A3174-0004_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$43.98",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-22T10:57:39.600349+00:00"
-    },
-    {
-      "id": 6108,
-      "title": "Michael Kors Outlet Mercer Medium Logo and Leather Accordion Crossbody Bag (brown pwd blsh mlt)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/mercer-medium-logo-and-leather-accordion-crossbody-bag",
-      "discount_pct": 81,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/8e542ad685e94ab6b6eabff1fcf474dd.jpg?v=1780913791",
-      "price": "$63.20",
-      "orig_price": "$328.00",
-      "created_at": "2026-12-22T10:57:29.52574+00:00"
-    },
-    {
-      "id": 6104,
-      "title": "Michael Kors Outlet Jet Set Small Signature Logo Camera Crossbody Bag (lt crm multi)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/jet-set-small-signature-logo-camera-crossbody-bag-3",
-      "discount_pct": 83,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/32800bacde4f4a82a009511d41eafef7.jpg?v=1780914041",
-      "price": "$39.20",
-      "orig_price": "$228.00",
-      "created_at": "2026-12-21T22:44:30.845548+00:00"
     }
   ]
 }
