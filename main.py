@@ -2800,6 +2800,9 @@ BLOCKED_PAGE_MARKERS: tuple[str, ...] = (
     "perimeterx",
     "px-captcha",
     "enable javascript and cookies to continue",
+    "istlwashere",
+    "we've noticed some unusual activity",
+    "apply to join the nordstrom affiliate network",
 )
 
 
@@ -2908,6 +2911,8 @@ async def verify_url_live_http(url: str) -> tuple[str, float | None, str | None]
             if code != 200:
                 return "blocked", None, None
             final_url = str(resp.url or real_url)
+            if "siteclosed." in final_url.lower():
+                return "blocked", None, None
             final_path = (urlparse(final_url).path or "").strip("/").lower()
             if any(tok in final_path for tok in ("404", "not-found", "page-not-found")):
                 return "dead", None, None
@@ -2915,8 +2920,18 @@ async def verify_url_live_http(url: str) -> tuple[str, float | None, str | None]
                 return "dead", None, None
             page_html = resp.text or ""
             head_low = page_html[:15000].lower()
+            if any(m in head_low for m in ("istlwashere", "siteclosed.", "we've noticed some unusual activity")):
+                return "blocked", None, None
             if len(page_html) < 25000 and any(bm in head_low for bm in BLOCKED_PAGE_MARKERS):
                 return "blocked", None, None
+            if "<script" in head_low:
+                t_m = re.search(r"<title[^>]*>(.*?)</title>", page_html[:15000], re.S | re.I)
+                title_txt = clean_text(html.unescape(t_m.group(1))) if t_m else ""
+                if not title_txt:
+                    shell_vis = re.sub(r"<(script|style|noscript)[^>]*>.*?</\1>", " ", page_html[:60000], flags=re.S | re.I)
+                    shell_vis = clean_text(re.sub(r"<[^>]+>", " ", shell_vis))
+                    if len(shell_vis) < 40:
+                        return "blocked", None, None
             if is_dead_product_html(page_html):
                 return "dead", None, None
             live_price = extract_live_price_from_html(page_html, final_url)
@@ -7371,6 +7386,15 @@ async def publish_direct_deal(deal: dict) -> bool:
             if (disc or 0) >= 70 or expected_usd <= 10.0 or len(sizes) <= 1:
                 logger.info("⏭ Пропущен непроверенный подозрительный Rakuten-лот [%s]: %s (%s, -%s%%)", deal["store"], title[:55], price, disc or "?")
                 return False
+        if live_status == "blocked" and "nordstromrack.com" in target_link.lower():
+            # Nordstrom Rack PDPs serve an F5 Shape JS challenge to HTTP clients; only allow direct scanner items
+            # that passed strict SSR uniform-price + Fulfillment Center stock + freshness checks.
+            if int(deal.get("nr_ship_qty") or 0) < 15 or int(deal.get("nr_sku_count") or 0) < 4:
+                logger.info(
+                    "⏭ Пропущен непроверенный Nordstrom Rack лот [%s]: %s (%s)",
+                    deal["store"], title[:55], price,
+                )
+                return False
         if live_status == "live":
             if not image_url and page_html:
                 image_url = extract_page_image(page_html, target_link)
@@ -7483,6 +7507,11 @@ async def publish_direct_deal(deal: dict) -> bool:
             feed_block = "\n⚠️ <i>Необычно низкая цена по фиду Rakuten — проверьте на сайте перед покупкой!</i>"
         else:
             feed_block = "\nℹ️ <i>Цена по данным фида Rakuten — проверьте на сайте перед покупкой.</i>"
+    elif deal.get("feed_note") == "nordstromrack_ctr":
+        ctr_p = int(deal.get("nr_ctr_pct") or 25)
+        feed_block = f"\n🏷 <i>Nordstrom Rack Clear The Rack (-{ctr_p}% уже в цене, Final Sale) — проверьте наличие нужного размера на сайте.</i>"
+    elif deal.get("feed_note") == "nordstromrack":
+        feed_block = "\nℹ️ <i>Nordstrom Rack Clearance — наличие быстро меняется, проверьте размер на сайте.</i>"
 
     post_text = (
         f"{drop_note}"
@@ -8047,6 +8076,7 @@ async def scan_nordstromrack_sale(fast_only: bool = False) -> list[dict]:
     target_urls = [NORDSTROM_RACK_FAST_URL] if fast_only else NORDSTROM_RACK_CLEARANCE_URLS
     store_label = "NordstromRack.com • NEW" if fast_only else "NordstromRack.com"
     ctr_checked = False
+    now_utc = datetime.now(timezone.utc)
     try:
         async with AsyncSession() as s:
             for batch_url in target_urls:
@@ -8083,25 +8113,71 @@ async def scan_nordstromrack_sale(fast_only: bool = False) -> list[dict]:
                         p0 = props[0] if props and isinstance(props[0], dict) else {}
                         if (p0.get("salability") or {}).get("status") != "SELLABLE":
                             continue
-                        ship_qty = int((p0.get("availability") or {}).get("shipQuantity") or 0)
-                        if ship_qty <= 0:
+                        if (pr.get("inventoryWarning") or "").strip().lower() == "low-inventory":
+                            continue
+                        avail = p0.get("availability") or {}
+                        if avail.get("isPickAndNotShip"):
+                            continue
+                        ship_qty = int(avail.get("shipQuantity") or 0)
+                        pick_qty = int(avail.get("pickQuantity") or 0)
+                        if ship_qty < 15:
+                            continue
+                        if pick_qty > ship_qty * 15 and ship_qty < 30:
+                            continue
+                        chans = avail.get("fulfillmentChannels") or []
+                        if not any(
+                            isinstance(c, dict) and c.get("type") == "FULFILLMENT_CENTER" and c.get("isShipAvailable")
+                            for c in chans
+                        ):
                             continue
 
-                        sale_raw = (p0.get("sellingRetailPriceRange") or {}).get("min")
+                        avail_choices = [
+                            c for c in (p0.get("coreChoiceSelections") or [])
+                            if isinstance(c, dict) and c.get("isAvailable")
+                        ]
+                        sku_count = sum(len(c.get("sellableSkus") or []) for c in avail_choices)
+                        if sku_count < 4:
+                            continue
+
+                        as_of_raw = p0.get("asOf")
+                        if isinstance(as_of_raw, str) and as_of_raw:
+                            try:
+                                as_of_dt = datetime.fromisoformat(as_of_raw.replace("Z", "+00:00"))
+                                age_h = (now_utc - as_of_dt).total_seconds() / 3600.0
+                                if age_h > 12.0 or (age_h > 6.0 and ship_qty < 40):
+                                    continue
+                            except ValueError:
+                                pass
+
+                        sell_rng = p0.get("sellingRetailPriceRange") or {}
+                        sale_min_raw = sell_rng.get("min")
+                        sale_max_raw = sell_rng.get("max")
                         orig_raw = (
                             (p0.get("compareAtRetailPriceRange") or {}).get("max")
                             or (p0.get("baseRetailPriceRange") or {}).get("max")
                         )
                         try:
-                            sale_val = float(sale_raw) if sale_raw is not None else 0.0
+                            sale_min = float(sale_min_raw) if sale_min_raw is not None else 0.0
                         except (TypeError, ValueError):
-                            sale_val = 0.0
+                            sale_min = 0.0
+                        try:
+                            sale_max = float(sale_max_raw) if sale_max_raw is not None else sale_min
+                        except (TypeError, ValueError):
+                            sale_max = sale_min
                         try:
                             orig_val = float(orig_raw) if orig_raw is not None else 0.0
                         except (TypeError, ValueError):
                             orig_val = 0.0
-                        if sale_val <= 1.0:
+                        if sale_min <= 1.0:
                             continue
+                        # Reject multi-price "select items" bait where only 1 odd color/size is cheap and default color is full price
+                        if sale_max > sale_min * 1.10 and (sale_max - sale_min) > 3.0:
+                            continue
+                        # Use conservative upper bound (equal to min for uniform-price items, at most +10%/$3 otherwise)
+                        sale_val = max(sale_min, sale_max)
+
+                        promo_clr = p0.get("promotionPercentageOffClearanceRange") or {}
+                        ctr_extra_pct = int(promo_clr.get("min") or 0) if isinstance(promo_clr, dict) else 0
 
                         if orig_val > sale_val:
                             disc = int(round((orig_val - sale_val) / orig_val * 100))
@@ -8142,6 +8218,8 @@ async def scan_nordstromrack_sale(fast_only: bool = False) -> list[dict]:
                         if is_basketball_shoe(title=full_title, url=full_url):
                             continue
                         cat_nr = detect_deal_category(full_title, url=full_url)
+                        if cat_nr == "footwear" and sku_count < 5:
+                            continue
                         if cat_nr != "footwear" and is_nba_fan_apparel(title=full_title, url=full_url):
                             continue
                         if cat_nr == "footwear" and is_pure_running_shoe(title=full_title, url=full_url):
@@ -8175,6 +8253,10 @@ async def scan_nordstromrack_sale(fast_only: bool = False) -> list[dict]:
                             "url": full_url,
                             "image_url": img_url,
                             "sizes": [],
+                            "nr_ship_qty": ship_qty,
+                            "nr_sku_count": sku_count,
+                            "nr_ctr_pct": ctr_extra_pct,
+                            "feed_note": "nordstromrack_ctr" if ctr_extra_pct > 0 else "nordstromrack",
                         })
                 except Exception as e:
                     logger.warning("⚠️ NordstromRack parse error (%s): %s", batch_url[:70], e)
@@ -8691,6 +8773,8 @@ def _root_store_key(store: str, url: str = "") -> str:
         return "shopsimon"
     if "shoebacca" in s or "shoebacca.com" in u:
         return "shoebacca"
+    if "nordstromrack" in s or "nordstromrack.com" in u:
+        return "nordstromrack"
     return s
 
 
@@ -8708,7 +8792,8 @@ def _annotate_price_drop_or_glitch(d: dict) -> None:
         d["is_price_glitch"] = True
         d["flash_drop_from"] = f"${prev[0]:.2f}"
         d["flash_drop_pct"] = int(round((prev[0] - cur_usd) / prev[0] * 100))
-    if (d.get("discount_pct") or 0) >= 75 and cur_usd <= 25.0:
+    st_root = _root_store_key(d.get("store") or "", d.get("url") or "")
+    if st_root != "nordstromrack" and (d.get("discount_pct") or 0) >= 75 and cur_usd <= 25.0:
         d["is_price_glitch"] = True
     _PRICE_SNAPSHOT_CACHE[did] = (cur_usd, time.time())
     if len(_PRICE_SNAPSHOT_CACHE) > 15000:
@@ -8785,6 +8870,8 @@ async def _publish_ranked_direct_batch(
             store_cap = min(max_per_store, 3 if max_total <= 8 else 4)
         elif st_key == "shoebacca":
             store_cap = min(max_per_store, 2 if max_total <= 8 else 3)
+        elif st_key == "nordstromrack":
+            store_cap = min(max_per_store, 2)
         if not is_glitch and (store_posted[st_key] >= store_cap or brand_posted[br_key] >= max_per_brand):
             continue
         _IN_FLIGHT_DEAL_IDS.add(did)

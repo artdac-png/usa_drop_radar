@@ -7,7 +7,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from urllib.parse import urlparse
 
@@ -300,12 +300,29 @@ def main() -> None:
     seen_skus: set[tuple[str, str]] = set()
     brand_counts: dict[str, int] = {}
     MAX_PER_BRAND = 12
+    nr_count = 0
+    MAX_NORDSTROMRACK = 6
+    nr_cutoff = datetime.now(timezone.utc) - timedelta(hours=24)
     for r in rows:
         raw_title = (r.get("title") or "").strip()
         url = (r.get("url") or "").strip()
         brand = (r.get("brand") or "").strip() or "Fashion"
         if not raw_title or not url or not url.startswith("http") or raw_title.startswith("[DEAD]"):
             continue
+        is_nr = "nordstromrack.com" in url.lower()
+        if is_nr:
+            if nr_count >= MAX_NORDSTROMRACK:
+                continue
+            created_raw = (r.get("created_at") or "").strip()
+            if created_raw:
+                try:
+                    created_dt = datetime.fromisoformat(created_raw.replace("Z", "+00:00"))
+                    if created_dt.tzinfo is None:
+                        created_dt = created_dt.replace(tzinfo=timezone.utc)
+                    if created_dt < nr_cutoff:
+                        continue
+                except ValueError:
+                    pass
         if is_non_us(raw_title, url, brand, price=r.get("price"), orig_price=r.get("orig_price")):
             continue
         img = normalize_image_url(r.get("image_url"))
@@ -326,6 +343,8 @@ def main() -> None:
         for sk in row_skus:
             seen_skus.add((brand.lower(), sk))
         brand_counts[brand.lower()] = brand_counts.get(brand.lower(), 0) + 1
+        if is_nr:
+            nr_count += 1
         orig_raw = r.get("orig_price")
         orig_price = str(orig_raw).strip() if orig_raw is not None else ""
         clean.append({
@@ -358,7 +377,7 @@ def main() -> None:
         for pr in p_rows:
             brand_p = (pr.get("brand") or "").strip()
             code_p = (pr.get("code") or "").strip().upper()
-            if brand_p and code_p and brand_p.lower() != "asos":
+            if brand_p and code_p and brand_p.lower() != "asos" and code_p not in ("CLEAR_THE_RACK", "AUTO_CART"):
                 promos.append({
                     "brand": brand_p.title(),
                     "code": code_p,
