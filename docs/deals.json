@@ -1,15 +1,147 @@
 {
-  "updated_at": "2026-12-28T08:07:07.686009+00:00",
+  "updated_at": "2026-12-28T14:09:52.648147+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Shoecarnival",
       "code": "HOLIDAY25",
       "pct": 25,
-      "expires_at": "2026-12-28T18:29:01.393409+00:00"
+      "expires_at": "2026-12-29T14:07:02.353336+00:00"
     }
   ],
   "deals": [
+    {
+      "id": 6326,
+      "title": "Calvin Klein Ultralight Logo Jacquard Mini Tote Bag",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/sale/women/accessories/ultralight-logo-jacquard-mini-tote-bag/4F3354G-RYN.html?journey=Folder_0000044",
+      "discount_pct": 65,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3354G_RYN_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$41.65",
+      "orig_price": "$119.00",
+      "created_at": "2026-12-28T14:09:36.954885+00:00"
+    },
+    {
+      "id": 6325,
+      "title": "Michael Kors Jet Set Medium Leather Travel Kit (black)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/jet-set-medium-leather-travel-kit-1",
+      "discount_pct": 64,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/abe6d0a1fafc465c97b90e765f6412e3.jpg?v=1780914327",
+      "price": "$35.40",
+      "orig_price": "$98.00",
+      "created_at": "2026-12-28T13:28:31.132592+00:00"
+    },
+    {
+      "id": 6324,
+      "title": "Michael Kors Striped Cotton Poplin Shirt Jacket (chambray)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/striped-cotton-poplin-shirt-jacket",
+      "discount_pct": 79,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/7469631bb5da4ad5b640fbb170de7be5.jpg?v=1780914786",
+      "price": "$41.99",
+      "orig_price": "$199.50",
+      "created_at": "2026-12-28T12:42:37.451199+00:00"
+    },
+    {
+      "id": 6323,
+      "title": "Michael Kors Hayes Two-Tone Leather Platform Sneaker (black/white)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/hayes-two-tone-leather-platform-sneaker",
+      "discount_pct": 73,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/e79200842c864a8fa94ee5c7bd075e5d.jpg?v=1780914018",
+      "price": "$47.40",
+      "orig_price": "$175.00",
+      "created_at": "2026-12-28T12:42:32.473189+00:00"
+    },
+    {
+      "id": 6322,
+      "title": "Michael Kors Izzy Small Nubuck Barrel Pochette (moss heather grey)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/izzy-small-nubuck-barrel-pochette-1",
+      "discount_pct": 61,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/2bdf7abe1bb14805bd251a67beaf543d.jpg?v=1791490038",
+      "price": "$51.00",
+      "orig_price": "$129.50",
+      "created_at": "2026-12-28T12:42:26.30217+00:00"
+    },
+    {
+      "id": 6321,
+      "title": "Michael Kors Willis Stretch Knit Trainer (black)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/willis-stretch-knit-trainer-1",
+      "discount_pct": 64,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/0200c66add7245fca0deb2e6331d09b6.jpg?v=1780914210",
+      "price": "$59.40",
+      "orig_price": "$165.00",
+      "created_at": "2026-12-28T11:56:33.357294+00:00"
+    },
+    {
+      "id": 6320,
+      "title": "Michael Kors Keely Trainer (deep red)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/keely-trainer",
+      "discount_pct": 70,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/c67ec4584cdb4aa7a8c4905beacd0a38.jpg?v=1786651645",
+      "price": "$42.00",
+      "orig_price": "$139.50",
+      "created_at": "2026-12-28T11:56:28.676537+00:00"
+    },
+    {
+      "id": 6319,
+      "title": "Michael Kors Hayes Snake Embossed Platform Sneaker (optic white)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/hayes-snake-embossed-platform-sneaker",
+      "discount_pct": 75,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/6a4d6febd9a54aa9bb6c03920e1f32e1.jpg?v=1780913994",
+      "price": "$47.99",
+      "orig_price": "$195.00",
+      "created_at": "2026-12-28T11:56:21.708445+00:00"
+    },
+    {
+      "id": 6318,
+      "title": "Michael Kors Tribeca Large Leopard Print Calf Hair Convertible Crossbody Bag (black combo)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/tribeca-large-leopard-print-calf-hair-convertible-crossbody-bag",
+      "discount_pct": 82,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/9c01353cb4d34be8a4e957dc030aff97.jpg?v=1797013438",
+      "price": "$46.20",
+      "orig_price": "$258.00",
+      "created_at": "2026-12-28T11:10:20.049431+00:00"
+    },
+    {
+      "id": 6317,
+      "title": "Michael Kors Lulu Small Camouflage Print Calf Hair Satchel (smoky olive multi)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/lulu-small-camouflage-print-calf-hair-satchel",
+      "discount_pct": 79,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/c16b6675c7594624a1b8ecc4982d44a1.jpg?v=1797017809",
+      "price": "$47.88",
+      "orig_price": "$228.00",
+      "created_at": "2026-12-28T11:10:13.990148+00:00"
+    },
+    {
+      "id": 6316,
+      "title": "Michael Kors Cooper Signature Logo Wallet (black admrl/plblue)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/cooper-signature-logo-wallet-2",
+      "discount_pct": 83,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/0730e1dabdfc47abae242f43909fe27d.jpg?v=1780914304",
+      "price": "$23.20",
+      "orig_price": "$138.00",
+      "created_at": "2026-12-28T10:42:16.408841+00:00"
+    },
+    {
+      "id": 6315,
+      "title": "New Balance 740",
+      "brand": "New Balance",
+      "url": "https://www.zappos.com/p/new-balance-classics-740-pink-granite-pink-chalk/product/10048771/color/1131950",
+      "discount_pct": 50,
+      "image_url": "https://m.media-amazon.com/images/I/811SSXlSNYL._SX700_.jpg",
+      "price": "$57.47",
+      "orig_price": "$115.00",
+      "created_at": "2026-12-28T09:38:30.62538+00:00"
+    },
     {
       "id": 6311,
       "title": "Hoka Speedgoat 6 GTX",
@@ -86,17 +218,6 @@
       "price": "$51.98",
       "orig_price": "$130.00",
       "created_at": "2026-12-27T13:41:05.999415+00:00"
-    },
-    {
-      "id": 6304,
-      "title": "Converse Chuck 70 Floral Canvas Low Top Sneaker",
-      "brand": "Converse",
-      "url": "https://www.nordstromrack.com/s/converse-chuck-70-floral-canvas-low-top-sneaker-women/8853178",
-      "discount_pct": 81,
-      "image_url": "https://n.nordstrommedia.com/it/7f689b53-d989-4354-b8aa-faf2679b3d72.jpeg",
-      "price": "$19.48",
-      "orig_price": "$105.00",
-      "created_at": "2026-12-27T13:40:59.788177+00:00"
     },
     {
       "id": 6303,
@@ -427,17 +548,6 @@
       "price": "$17.00",
       "orig_price": "$85.00",
       "created_at": "2026-12-24T12:24:23.181375+00:00"
-    },
-    {
-      "id": 6235,
-      "title": "Calvin Klein Rhinestone Monologo Fleece Sweatpants",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/apparel/bottoms/rhinestone-monologo-fleece-sweatpants/47J498G-P74.html?journey=womens-sweatshirts-sweatpants",
-      "discount_pct": 80,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/47J498G_P74_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$17.80",
-      "orig_price": "$89.00",
-      "created_at": "2026-12-24T12:24:18.24723+00:00"
     },
     {
       "id": 6228,
@@ -781,28 +891,6 @@
       "created_at": "2026-12-21T01:24:00.764041+00:00"
     },
     {
-      "id": 5988,
-      "title": "Michael Kors Laila Small Signature Logo Satchel (loden chartreuse)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/laila-small-signature-logo-satchel-3",
-      "discount_pct": 61,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/cb00bb016ab541b0a829b12f6b3ec30b.jpg?v=1784912319",
-      "price": "$51.00",
-      "orig_price": "$129.50",
-      "created_at": "2026-12-21T00:37:40.847261+00:00"
-    },
-    {
-      "id": 5980,
-      "title": "Michael Kors Jet Set Medium Leather Crossbody Bag (heather grey)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/jet-set-medium-leather-crossbody-bag-2",
-      "discount_pct": 57,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/ca06bafb7ef6420cb5b58fe118039042.jpg?v=1788457076",
-      "price": "$84.99",
-      "orig_price": "$199.50",
-      "created_at": "2026-12-21T00:36:59.449558+00:00"
-    },
-    {
       "id": 5963,
       "title": "Puma Palermo Weathered Lace Up Sneakers",
       "brand": "Puma",
@@ -834,17 +922,6 @@
       "price": "$11.98",
       "orig_price": "$39.95",
       "created_at": "2026-12-20T22:14:24.289884+00:00"
-    },
-    {
-      "id": 5920,
-      "title": "Michael Kors Basso Quilted Puffer Jacket (amazon green heather grey)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/basso-quilted-puffer-jacket",
-      "discount_pct": 72,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/558e00448a474b3fb7a3171ed2f25383.jpg?v=1795194860",
-      "price": "$79.20",
-      "orig_price": "$278.00",
-      "created_at": "2026-12-20T22:12:26.821369+00:00"
     },
     {
       "id": 5913,
@@ -891,28 +968,6 @@
       "created_at": "2026-12-20T21:57:50.448357+00:00"
     },
     {
-      "id": 5885,
-      "title": "Michael Kors Laila Small Leather Pochette (black)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/laila-small-leather-pochette",
-      "discount_pct": 61,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/bfe952b3b14545e9bf8a3d9474a93916.jpg?v=1785749198",
-      "price": "$51.00",
-      "orig_price": "$129.50",
-      "created_at": "2026-12-20T21:57:36.637647+00:00"
-    },
-    {
-      "id": 5884,
-      "title": "Michael Kors Izzy Small Pebbled Leather Barrel Pochette (black prussin blue)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/izzy-small-pebbled-leather-barrel-pochette",
-      "discount_pct": 61,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/ffeb197f00244021ae55a58cbc49f283.jpg?v=1780914893",
-      "price": "$51.00",
-      "orig_price": "$129.50",
-      "created_at": "2026-12-20T21:57:30.523261+00:00"
-    },
-    {
       "id": 5875,
       "title": "Puma Palermo Moda Velvet Dream Lace Up Womens Size 7.5 M Sneakers Casual Shoes",
       "brand": "Puma",
@@ -944,61 +999,6 @@
       "price": "$96.00",
       "orig_price": "$160.00",
       "created_at": "2026-12-20T21:27:14.814867+00:00"
-    },
-    {
-      "id": 5851,
-      "title": "Carhartt WIP NIMBUS PULLOVER (DRAGON)",
-      "brand": "Carhartt",
-      "url": "https://www.privatesneakers.com/products/carhartt-nimbus-pullover-dragon",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0359/3348/7148/files/27-11-2018_carhartt_nimbuspulloverjacket_dragon_i014046-03m00_ka_1.jpg?v=1705346931",
-      "price": "$35.00",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-20T21:27:06.590059+00:00"
-    },
-    {
-      "id": 5849,
-      "title": "W CARHARTT WIP SWEATSHIRT WHITE",
-      "brand": "Carhartt",
-      "url": "https://www.privatesneakers.com/products/w-carhartt-sweatshirt",
-      "discount_pct": 50,
-      "image_url": "https://cdn.shopify.com/s/files/1/0359/3348/7148/files/M047952_1.jpg?v=1704987632",
-      "price": "$25.00",
-      "orig_price": "$50.00",
-      "created_at": "2026-12-20T21:26:56.789156+00:00"
-    },
-    {
-      "id": 5848,
-      "title": "Converse PATTA X CHUCK 70 HI \"NATURAL IVY\"",
-      "brand": "Converse",
-      "url": "https://www.socialstatuspgh.com/products/patta-x-chuck-70-hi-natural-ivy",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0262/2475/files/CHUCKXPATTABEIGE-1.jpg?v=1733843344",
-      "price": "$66.00",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-20T21:26:52.729451+00:00"
-    },
-    {
-      "id": 5837,
-      "title": "2PC Air Jordan Lunch Backpack - 18L (White/Black)",
-      "brand": "Jordan",
-      "url": "https://www.shopwss.com/products/9a0775-f00-jordan-2pc-air-jordan-lunch-backpack-18l-white-black",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0069/3442/9751/files/9A0775F00_1.jpg?v=1719600682",
-      "price": "$33.00",
-      "orig_price": "$55.00",
-      "created_at": "2026-12-20T21:25:27.675292+00:00"
-    },
-    {
-      "id": 5831,
-      "title": "Mizuno Pro Fp Low Tpu",
-      "brand": "Mizuno",
-      "url": "https://www.6pm.com/p/mizuno-pro-fp-low-tpu-white-black/product/9974373/color/65817",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/618oeskk4RL._SX700_.jpg",
-      "price": "$36.00",
-      "orig_price": "$120.00",
-      "created_at": "2026-12-20T21:23:58.597644+00:00"
     }
   ]
 }
