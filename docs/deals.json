@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-28T14:09:52.648147+00:00",
+  "updated_at": "2026-12-28T19:01:46.806311+00:00",
   "count": 90,
   "promos": [
     {
@@ -10,6 +10,28 @@
     }
   ],
   "deals": [
+    {
+      "id": 6330,
+      "title": "Michael Kors Outlet Jet Set Travel Medium Dome Crossbody Bag (black)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/jet-set-travel-medium-dome-crossbody-bag",
+      "discount_pct": 76,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/d9d277c0bf334e7a89777f1739324f56.jpg?v=1780913671",
+      "price": "$63.20",
+      "orig_price": "$258.00",
+      "created_at": "2026-12-28T18:03:47.08242+00:00"
+    },
+    {
+      "id": 6327,
+      "title": "Nike Mens Club H86 Adjustable Cap (white/black)",
+      "brand": "Nike",
+      "url": "https://shop.simon.com/products/nike-mens-club-h86-adjustable-cap-7",
+      "discount_pct": 64,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/25a32230a8f3428c88b47936a9a895c3_d8943260-d49f-4cb4-8cbd-268c625ad948.png?v=1793366585",
+      "price": "$9.99",
+      "orig_price": "$28.00",
+      "created_at": "2026-12-28T15:00:19.587003+00:00"
+    },
     {
       "id": 6326,
       "title": "Calvin Klein Ultralight Logo Jacquard Mini Tote Bag",
@@ -383,17 +405,6 @@
       "price": "$58.48",
       "orig_price": "$190",
       "created_at": "2026-12-27T05:20:15.341671+00:00"
-    },
-    {
-      "id": 6286,
-      "title": "Nike Flex Train Men's Workout Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/flex-train-mens-workout-shoes-7HuyM0ew/HV9972-104",
-      "discount_pct": 69,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/88087608-7413-4644-a6ea-fbcb977eaa59/NIKE+FLEX+TRAIN.png",
-      "price": "$24.73",
-      "orig_price": "$80",
-      "created_at": "2026-12-27T05:20:07.311352+00:00"
     },
     {
       "id": 6261,
@@ -779,17 +790,6 @@
       "price": "$63.20",
       "orig_price": "$328.00",
       "created_at": "2026-12-22T10:57:29.52574+00:00"
-    },
-    {
-      "id": 6104,
-      "title": "Michael Kors Outlet Jet Set Small Signature Logo Camera Crossbody Bag (lt crm multi)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/jet-set-small-signature-logo-camera-crossbody-bag-3",
-      "discount_pct": 83,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/32800bacde4f4a82a009511d41eafef7.jpg?v=1780914041",
-      "price": "$39.20",
-      "orig_price": "$228.00",
-      "created_at": "2026-12-21T22:44:30.845548+00:00"
     },
     {
       "id": 6101,
