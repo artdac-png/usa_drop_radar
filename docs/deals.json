@@ -1,15 +1,26 @@
 {
-  "updated_at": "2026-12-28T19:01:46.806311+00:00",
+  "updated_at": "2026-12-29T00:14:34.269245+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Shoecarnival",
       "code": "HOLIDAY25",
       "pct": 25,
-      "expires_at": "2026-12-29T14:07:02.353336+00:00"
+      "expires_at": "2026-12-30T00:12:09.466261+00:00"
     }
   ],
   "deals": [
+    {
+      "id": 6333,
+      "title": "UGG Tasman 3-Pack",
+      "brand": "UGG",
+      "url": "https://www.6pm.com/p/ugg-tasman-3-pack-sand-tahoe-blue-black/product/10057102/color/1137686",
+      "discount_pct": 40,
+      "image_url": "https://m.media-amazon.com/images/I/81AcUtkK3dL._SX700_.jpg",
+      "price": "$36.00",
+      "orig_price": "$60.00",
+      "created_at": "2026-12-28T21:07:12.308559+00:00"
+    },
     {
       "id": 6330,
       "title": "Michael Kors Outlet Jet Set Travel Medium Dome Crossbody Bag (black)",
@@ -988,17 +999,6 @@
       "price": "$39.95",
       "orig_price": "$100.00",
       "created_at": "2026-12-20T21:52:16.514288+00:00"
-    },
-    {
-      "id": 5853,
-      "title": "New Balance 1906 UTILITY - ECLIPSE/ MINTFLASH",
-      "brand": "New Balance",
-      "url": "https://undefeated.com/products/new-balance-1906-utility-eclipse-mintflash",
-      "discount_pct": 40,
-      "image_url": "https://cdn.shopify.com/s/files/1/0282/5850/files/footwear_new-balance_1906-utility_U1906NG.view_1.jpg?v=1791837258",
-      "price": "$96.00",
-      "orig_price": "$160.00",
-      "created_at": "2026-12-20T21:27:14.814867+00:00"
     }
   ]
 }
