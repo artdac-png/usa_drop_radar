@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T02:24:35.812017+00:00",
+  "updated_at": "2026-12-29T10:58:37.335805+00:00",
   "count": 90,
   "promos": [
     {
@@ -10,6 +10,28 @@
     }
   ],
   "deals": [
+    {
+      "id": 6342,
+      "title": "Nike Men's React HyperSet Indoor Court Shoes (white)",
+      "brand": "Nike",
+      "url": "https://shop.simon.com/products/mens-react-hyperset-indoor-court-shoes-1",
+      "discount_pct": 59,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/dc6f5ed35a1546478e65501c46483716.png?v=1784318703",
+      "price": "$56.97",
+      "orig_price": "$140.00",
+      "created_at": "2026-12-29T10:55:23.611453+00:00"
+    },
+    {
+      "id": 6341,
+      "title": "adidas Ozweego Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/ozweego-lace-up-sneakers-id5751",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/ID5751_1l.jpg?v=1796516575",
+      "price": "$59.95",
+      "orig_price": "$120.00",
+      "created_at": "2026-12-29T08:37:30.427631+00:00"
+    },
     {
       "id": 6333,
       "title": "UGG Tasman 3-Pack",
@@ -405,17 +427,6 @@
       "price": "$67.48",
       "orig_price": "$140",
       "created_at": "2026-12-27T05:20:21.811447+00:00"
-    },
-    {
-      "id": 6287,
-      "title": "Nike Air Max 95 Big Bubble Premium Men's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/air-max-95-big-bubble-premium-mens-shoes-RrmHX5n7/IV6425-060",
-      "discount_pct": 69,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3a67b0e9-2b9c-4966-a061-98d45ca407e6/NIKE+AIR+MAX+95+BIG+BUBBLE+PRM.png",
-      "price": "$58.48",
-      "orig_price": "$190",
-      "created_at": "2026-12-27T05:20:15.341671+00:00"
     },
     {
       "id": 6261,
@@ -856,17 +867,6 @@
       "price": "$25.35",
       "orig_price": "$49.99",
       "created_at": "2026-12-21T08:22:03.327418+00:00"
-    },
-    {
-      "id": 6061,
-      "title": "adidas Campus ADV Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/campus-90s-adv-shoes-jp8206",
-      "discount_pct": 35,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JP8206_1l.jpg?v=1796504238",
-      "price": "$64.95",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-21T07:35:59.710082+00:00"
     },
     {
       "id": 6026,
