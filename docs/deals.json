@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-29T13:32:09.216098+00:00",
+  "updated_at": "2026-12-29T18:50:34.978194+00:00",
   "count": 90,
   "promos": [
     {
@@ -10,6 +10,28 @@
     }
   ],
   "deals": [
+    {
+      "id": 6346,
+      "title": "adidas Campus ADV Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/campus-adv-lace-up-sneakers-b22716",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/B22716_1l.jpg?v=1797670590",
+      "price": "$49.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-29T14:44:53.162302+00:00"
+    },
+    {
+      "id": 6345,
+      "title": "Puma Palermo Moda Elevated Lace Up Sneakers",
+      "brand": "Puma",
+      "url": "https://www.shoebacca.com/products/palermo-moda-elevated-lace-up-sneakers-39852702",
+      "discount_pct": 65,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/39852702_1l.jpg?v=1795332036",
+      "price": "$34.95",
+      "orig_price": "$100.00",
+      "created_at": "2026-12-29T14:44:47.773877+00:00"
+    },
     {
       "id": 6344,
       "title": "Tommy Hilfiger Plaid Varsity Hilfiger Logo Sweatshirt",
@@ -858,17 +880,6 @@
       "created_at": "2026-12-21T12:57:47.428002+00:00"
     },
     {
-      "id": 6066,
-      "title": "adidas Terrex Trailmaker 2.0 Mid GoreTex Hiking Womens Brown Sneakers Athletic",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/407307181537",
-      "discount_pct": 57,
-      "image_url": "https://i.ebayimg.com/images/g/brsAAeSwHERq~Lsi/s-l1600.jpg",
-      "price": "$59.95",
-      "orig_price": "$140.00",
-      "created_at": "2026-12-21T09:07:59.858359+00:00"
-    },
-    {
       "id": 6064,
       "title": "Crocs Classic Clog",
       "brand": "Crocs",
@@ -988,17 +999,6 @@
       "price": "$29.95",
       "orig_price": "$120.00",
       "created_at": "2026-12-20T21:57:50.448357+00:00"
-    },
-    {
-      "id": 5875,
-      "title": "Puma Palermo Moda Velvet Dream Lace Up Womens Size 7.5 M Sneakers Casual Shoes",
-      "brand": "Puma",
-      "url": "https://www.ebay.com/itm/407446551991",
-      "discount_pct": 53,
-      "image_url": "https://i.ebayimg.com/images/g/tvkAAeSwdO5rKEyi/s-l1600.jpg",
-      "price": "$44.95",
-      "orig_price": "$95.00",
-      "created_at": "2026-12-20T21:53:53.368403+00:00"
     }
   ]
 }
