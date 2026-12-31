@@ -1,15 +1,26 @@
 {
-  "updated_at": "2026-12-31T18:46:23.050822+00:00",
+  "updated_at": "2026-12-31T20:34:53.802058+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Tommy Hilfiger",
       "code": "NEWYEAR",
       "pct": 15,
-      "expires_at": "2027-01-01T13:03:05.7857+00:00"
+      "expires_at": "2027-01-01T20:34:08.499069+00:00"
     }
   ],
   "deals": [
+    {
+      "id": 6366,
+      "title": "Tommy Hilfiger 1985 Flag Logo T-Shirt",
+      "brand": "Tommy Hilfiger",
+      "url": "https://usa.tommy.com/en/men/clothing/tops/1985-flag-logo-t-shirt/XM09005-BDS.html?journey=Tier_18819388",
+      "discount_pct": 68,
+      "image_url": "https://shoptommy.scene7.com/is/image/ShopTommy/XM09005_BDS_main?wid=600&fmt=jpeg",
+      "price": "$14.44",
+      "orig_price": "$44.50",
+      "created_at": "2026-12-31T20:34:44.668622+00:00"
+    },
     {
       "id": 6364,
       "title": "Converse Sport Casual Sneaker",
@@ -988,17 +999,6 @@
       "price": "$34.95",
       "orig_price": "$80.00",
       "created_at": "2026-12-20T23:49:56.516384+00:00"
-    },
-    {
-      "id": 5951,
-      "title": "Crocs Unisex Classic Two-Strap Slide Sandals - Bone",
-      "brand": "Crocs",
-      "url": "https://shop.simon.com/products/crocs-unisex-classic-two-strap-slide-sandals-bone-1",
-      "discount_pct": 54,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/def9jjeuv6aqvfq0vimy.jpg?v=1785951706",
-      "price": "$18.59",
-      "orig_price": "$39.99",
-      "created_at": "2026-12-20T22:47:37.319284+00:00"
     }
   ]
 }
