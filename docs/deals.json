@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-30T22:05:53.101609+00:00",
+  "updated_at": "2026-12-31T02:42:45.054621+00:00",
   "count": 90,
   "promos": [
     {
@@ -10,6 +10,17 @@
     }
   ],
   "deals": [
+    {
+      "id": 6360,
+      "title": "Nike Field General \"Ref\" Men's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/field-general-ref-mens-shoes-MMjfAd3J/HF3165-001",
+      "discount_pct": 50,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/9b6f1471-47c4-4feb-920f-ef8dd5ad3613/NIKE+FIELD+GENERAL.png",
+      "price": "$52.97",
+      "orig_price": "$105",
+      "created_at": "2026-12-31T01:58:55.664559+00:00"
+    },
     {
       "id": 6355,
       "title": "Tommy Hilfiger Athletic Department Logo Hoodie",
@@ -471,17 +482,6 @@
       "price": "$10.48",
       "orig_price": "$30",
       "created_at": "2026-12-27T06:06:49.472718+00:00"
-    },
-    {
-      "id": 6291,
-      "title": "Nike Charge Suede Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/charge-suede-womens-shoes-N3HKcli2/IM4399-001",
-      "discount_pct": 69,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/aff38493-3fe6-440c-ba5a-97a556efcc23/W+NIKE+CHARGE+SUEDE.png",
-      "price": "$21.73",
-      "orig_price": "$70",
-      "created_at": "2026-12-27T05:20:37.871209+00:00"
     },
     {
       "id": 6290,
