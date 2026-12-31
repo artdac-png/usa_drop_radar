@@ -1,5 +1,5 @@
 {
-  "updated_at": "2026-12-31T13:04:02.552903+00:00",
+  "updated_at": "2026-12-31T18:46:23.050822+00:00",
   "count": 90,
   "promos": [
     {
@@ -10,6 +10,28 @@
     }
   ],
   "deals": [
+    {
+      "id": 6364,
+      "title": "Converse Sport Casual Sneaker",
+      "brand": "Converse",
+      "url": "https://www.6pm.com/p/converse-sport-casual-sneaker-vintage-white-black-dark-honey/product/10002917/color/1102828",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/61uT5ZgI+2L._SX700_.jpg",
+      "price": "$18.00",
+      "orig_price": "$60.00",
+      "created_at": "2026-12-31T17:18:28.910193+00:00"
+    },
+    {
+      "id": 6362,
+      "title": "Converse Chuck Taylor All Star Peached Canvas High-Top",
+      "brand": "Converse",
+      "url": "https://www.6pm.com/p/converse-chuck-taylor-all-star-peached-canvas-high-top-sage-smoke-egret-black/product/10042816/color/1127748",
+      "discount_pct": 70,
+      "image_url": "https://m.media-amazon.com/images/I/617q98fm9CL._SX700_.jpg",
+      "price": "$21.00",
+      "orig_price": "$70.00",
+      "created_at": "2026-12-31T13:28:51.504208+00:00"
+    },
     {
       "id": 6361,
       "title": "Tommy Hilfiger Varsity Hilfiger 85 Logo T-Shirt",
@@ -977,28 +999,6 @@
       "price": "$18.59",
       "orig_price": "$39.99",
       "created_at": "2026-12-20T22:47:37.319284+00:00"
-    },
-    {
-      "id": 5936,
-      "title": "Crocs Classic 2.0 Sandals",
-      "brand": "Crocs",
-      "url": "https://www.6pm.com/p/crocs-crocs-classic-2-0-sandals-dragon-fruit/product/9929309/color/144507",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/71CKTnWxl0L._SX700_.jpg",
-      "price": "$11.98",
-      "orig_price": "$39.95",
-      "created_at": "2026-12-20T22:14:24.289884+00:00"
-    },
-    {
-      "id": 5913,
-      "title": "Under Armour Rival Fleece Gym Pants",
-      "brand": "Under Armour",
-      "url": "https://www.zappos.com/p/under-armour-rival-fleece-gym-pants-ultimate-black-white/product/10048851/color/1118117",
-      "discount_pct": 40,
-      "image_url": "https://m.media-amazon.com/images/I/71qLlDby00L._SX700_.jpg",
-      "price": "$36.00",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-20T22:07:22.224587+00:00"
     }
   ]
 }
