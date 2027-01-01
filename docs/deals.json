@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T21:59:47.688198+00:00",
+  "updated_at": "2027-01-01T23:38:11.859403+00:00",
   "count": 90,
   "promos": [
     {
@@ -22,6 +22,270 @@
     }
   ],
   "deals": [
+    {
+      "id": 5906,
+      "title": "Nike P-6000 SE Men's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/p-6000-se-mens-shoes-nX3hJMZg/IR0923-001",
+      "discount_pct": 50,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/8ca1d05d-fc71-4876-9681-1006e1b82820/NIKE+P-6000+SE.png",
+      "price": "$62.97",
+      "orig_price": "$125",
+      "created_at": "2027-01-01T23:31:37.241798+00:00"
+    },
+    {
+      "id": 5983,
+      "title": "Nike Air Force 1 Low Retro White / Pink - Gum Yellow DM0576-101 Men's",
+      "brand": "Nike",
+      "url": "https://shop.simon.com/products/nike-air-force-1-low-retro-white-pink-gum-yellow-dm0576-101-mens",
+      "discount_pct": 47,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/eaujjwaw5q6qbrjtfui1.jpg?v=1785748153",
+      "price": "$80.00",
+      "orig_price": "$150.00",
+      "created_at": "2027-01-01T23:31:24.235649+00:00"
+    },
+    {
+      "id": 4620,
+      "title": "adidas women Essentials French Terry Shorts",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/157747312925",
+      "discount_pct": 69,
+      "image_url": "https://i.ebayimg.com/images/g/k5QAAeSwDlFrIZx3/s-l1600.jpg",
+      "price": "$11.00",
+      "orig_price": "$35.00",
+      "created_at": "2027-01-01T23:31:20.118291+00:00"
+    },
+    {
+      "id": 6025,
+      "title": "Women's adidas Ultimate365 Solid Sleeveless Polo Shirt (white)",
+      "brand": "Adidas",
+      "url": "https://shop.simon.com/products/womens-adidas-ultimate365-solid-sleeveless-polo-shirt-1",
+      "discount_pct": 73,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/f7d0942f0a7b41a28862418cc90d2b6b.jpg?v=1734690178",
+      "price": "$15.00",
+      "orig_price": "$55.00",
+      "created_at": "2027-01-01T23:31:16.03783+00:00"
+    },
+    {
+      "id": 6228,
+      "title": "Crocs InMotion LiteRide Flip",
+      "brand": "Crocs",
+      "url": "https://www.crocs.com/p/inmotion-literide-flip/211101.html",
+      "discount_pct": 50,
+      "image_url": "https://media.crocs.com/images/t_ok_card/f_auto%2Cq_auto/products/211101_410_ALT100/crocs-inmotion-literide-flip-navy-side-view",
+      "price": "$24.99",
+      "orig_price": "$49.99",
+      "created_at": "2027-01-01T23:31:12.321592+00:00"
+    },
+    {
+      "id": 6473,
+      "title": "adidas Gazelle Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/gazelle-shoes-jh5393",
+      "discount_pct": 65,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JH5393_1l.jpg?v=1796393058",
+      "price": "$34.95",
+      "orig_price": "$100.00",
+      "created_at": "2027-01-01T23:31:07.802121+00:00"
+    },
+    {
+      "id": 5973,
+      "title": "adidas Stan Smith Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/stan-smith-shoes-ji2934",
+      "discount_pct": 65,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JI2934_1l.jpg?v=1796359916",
+      "price": "$34.95",
+      "orig_price": "$100.00",
+      "created_at": "2027-01-01T23:31:01.632842+00:00"
+    },
+    {
+      "id": 6471,
+      "title": "adidas Rivalry Low Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/rivalry-low-lace-up-sneakers-fz6327",
+      "discount_pct": 65,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/FZ6327_1l.jpg?v=1796329649",
+      "price": "$34.95",
+      "orig_price": "$100.00",
+      "created_at": "2027-01-01T23:30:57.074197+00:00"
+    },
+    {
+      "id": 6470,
+      "title": "Columbia Paracutie Cropped Cargo Windbreaker",
+      "brand": "Columbia",
+      "url": "https://www.nordstromrack.com/s/columbia-paracutie-cropped-cargo-windbr/9298466",
+      "discount_pct": 70,
+      "image_url": "https://n.nordstrommedia.com/it/153c5cb7-2ab1-48c0-9438-adb5e5765f20.jpeg",
+      "price": "$23.60",
+      "orig_price": "$80.00",
+      "created_at": "2027-01-01T22:45:03.884884+00:00"
+    },
+    {
+      "id": 4361,
+      "title": "Nike Pacific Suede Women's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/pacific-suede-womens-shoes-f877d1Or/IQ6582-600",
+      "discount_pct": 59,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/131c216b-61ff-4a45-8a1e-a8fd226ab0ce/W+NIKE+PACIFIC+SUEDE.png",
+      "price": "$32.97",
+      "orig_price": "$80",
+      "created_at": "2027-01-01T22:44:59.229438+00:00"
+    },
+    {
+      "id": 1943,
+      "title": "Nike Pacific Women's Shoes",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/pacific-womens-shoes-f877d1Or/HM4771-502",
+      "discount_pct": 59,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/82198ea8-8ded-4245-89d1-d7e6266aa76f/W+NIKE+PACIFIC.png",
+      "price": "$32.97",
+      "orig_price": "$80",
+      "created_at": "2027-01-01T22:44:54.352886+00:00"
+    },
+    {
+      "id": 6467,
+      "title": "Salomon Motomesh Crewneck Pullover - Women's (Blue Nights Whisper White)",
+      "brand": "Salomon",
+      "url": "https://www.evo.com/products/283873-salomon-motomesh-crewneck-pullover-women-s",
+      "discount_pct": 69,
+      "image_url": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1275109.jpg?v=1772130016",
+      "price": "$30.95",
+      "orig_price": "$100.00",
+      "created_at": "2027-01-01T22:44:47.756899+00:00"
+    },
+    {
+      "id": 6157,
+      "title": "New Balance Minimus TR BOA Sneaker - Multiple Widths Available",
+      "brand": "New Balance",
+      "url": "https://www.nordstromrack.com/s/new-balance-minimus-tr-boa-sneaker-multiple-widths-available-women/8737883",
+      "discount_pct": 77,
+      "image_url": "https://n.nordstrommedia.com/it/4262655d-4adb-46e0-bb51-899788a4aede.jpeg",
+      "price": "$37.49",
+      "orig_price": "$159.99",
+      "created_at": "2027-01-01T22:44:43.973012+00:00"
+    },
+    {
+      "id": 6465,
+      "title": "Nike Womens NSW Chill Knit Waffle Shorts (hydrogen blue/sail)",
+      "brand": "Nike",
+      "url": "https://shop.simon.com/products/nike-womens-nsw-chill-knit-waffle-shorts-1",
+      "discount_pct": 60,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/fcc5671ecf624b8ea5dc953423c110be.png?v=1793379490",
+      "price": "$16.80",
+      "orig_price": "$42.00",
+      "created_at": "2027-01-01T22:44:39.438745+00:00"
+    },
+    {
+      "id": 6239,
+      "title": "Nike Mens Club Sport Shorts (obsidian/white)",
+      "brand": "Nike",
+      "url": "https://shop.simon.com/products/nike-mens-club-sport-shorts-16",
+      "discount_pct": 73,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/e147b999014a417a89873c70a260117c_333883f5-193f-47c8-b8d8-34d10b42610d.png?v=1793685357",
+      "price": "$14.99",
+      "orig_price": "$55.00",
+      "created_at": "2027-01-01T22:44:32.784007+00:00"
+    },
+    {
+      "id": 6231,
+      "title": "Nike Mens Dri-FIT DNA 8 Inch Shorts (black/white)",
+      "brand": "Nike",
+      "url": "https://shop.simon.com/products/nike-mens-dri-fit-dna-8-inch-shorts-6",
+      "discount_pct": 73,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/2974e0f5deec4e01a8af6859de51c62a_6f112151-bd56-422a-b87d-40c58d6a1834.png?v=1793684589",
+      "price": "$14.99",
+      "orig_price": "$55.00",
+      "created_at": "2027-01-01T22:44:28.946349+00:00"
+    },
+    {
+      "id": 5291,
+      "title": "adidas men SL 72 RS Shoes",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/158007868021",
+      "discount_pct": 69,
+      "image_url": "https://i.ebayimg.com/images/g/UAUAAeSwQw1rMT6a/s-l1600.jpg",
+      "price": "$31.00",
+      "orig_price": "$100.00",
+      "created_at": "2027-01-01T22:44:19.634293+00:00"
+    },
+    {
+      "id": 6101,
+      "title": "adidas Gazelle ADV Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/gazelle-adv-lace-up-sneakers-hq7547",
+      "discount_pct": 65,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/HQ7547_1l.jpg?v=1797668309",
+      "price": "$34.95",
+      "orig_price": "$100.00",
+      "created_at": "2027-01-01T22:44:15.760433+00:00"
+    },
+    {
+      "id": 4919,
+      "title": "adidas men HANDBALL SPEZIAL SHOES",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/158174786292",
+      "discount_pct": 74,
+      "image_url": "https://i.ebayimg.com/images/g/C3EAAeSwv4hrMo5g/s-l1600.jpg",
+      "price": "$34.00",
+      "orig_price": "$130.00",
+      "created_at": "2027-01-01T22:44:11.227522+00:00"
+    },
+    {
+      "id": 5956,
+      "title": "adidas Terrex Free Hiker 2.0 Low GORE-TEX Hiking Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/terrex-free-hiker-2-low-gtx-hiking-shoes-ih3540-a",
+      "discount_pct": 69,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/IH3540-A_1l.jpg?v=1796324447",
+      "price": "$54.95",
+      "orig_price": "$180.00",
+      "created_at": "2027-01-01T22:44:06.990192+00:00"
+    },
+    {
+      "id": 6017,
+      "title": "adidas Ny Windbreaker",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/half-zip-windbreaker-is1398-a",
+      "discount_pct": 78,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/IS1398-A_1l.jpg?v=1781048886",
+      "price": "$19.95",
+      "orig_price": "$90.00",
+      "created_at": "2027-01-01T22:44:02.147451+00:00"
+    },
+    {
+      "id": 5393,
+      "title": "adidas men's Utility Patch 5-Panel",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960324033895",
+      "discount_pct": 50,
+      "image_url": "https://i.ebayimg.com/images/g/vFMAAeSwq6lrJEyt/s-l1600.jpg",
+      "price": "$14.00",
+      "orig_price": "$28.00",
+      "created_at": "2027-01-01T22:00:46.555726+00:00"
+    },
+    {
+      "id": 5392,
+      "title": "adidas women's Petals Snapback",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960324035244",
+      "discount_pct": 50,
+      "image_url": "https://i.ebayimg.com/images/g/eeYAAeSw1JtrKHGT/s-l1600.jpg",
+      "price": "$14.00",
+      "orig_price": "$28.00",
+      "created_at": "2027-01-01T22:00:39.140271+00:00"
+    },
+    {
+      "id": 1939,
+      "title": "Nike Calm 2.0 Women's Marbled Slides",
+      "brand": "Nike",
+      "url": "https://www.nike.com/t/calm-2-womens-marbled-slides-IC47u696/II7271-102",
+      "discount_pct": 60,
+      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/56d098e1-c5d1-4586-9e2a-ba863b652cb6/W+NIKE+CALM+SLIDE+2.0+MARBLE.png",
+      "price": "$21.97",
+      "orig_price": "$55",
+      "created_at": "2027-01-01T22:00:33.458661+00:00"
+    },
     {
       "id": 6453,
       "title": "On Running Cloud 6 Geo Waterproof, Dew | Dew, Women – Outdoor",
@@ -221,127 +485,6 @@
       "created_at": "2027-01-01T21:57:38.101867+00:00"
     },
     {
-      "id": 6435,
-      "title": "Nike SB Zoom Janoski OG+ Skate Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/sb-zoom-janoski-og-skate-shoes-L5n84l/FD6757-102",
-      "discount_pct": 59,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/3393711d-1535-4ca4-989e-5de935456a62/NIKE+SB+ZOOM+JANOSKI+OG%2B.png",
-      "price": "$40.97",
-      "orig_price": "$100",
-      "created_at": "2027-01-01T21:57:31.527263+00:00"
-    },
-    {
-      "id": 5901,
-      "title": "adidas Terrex Free Hiker 2.0 GORE-TEX Hiking Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/terrex-free-hiker-2-gtx-hiking-shoes-ih1318",
-      "discount_pct": 70,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/IH1318_1l.jpg?v=1796333275",
-      "price": "$64.95",
-      "orig_price": "$220.00",
-      "created_at": "2027-01-01T21:57:14.991911+00:00"
-    },
-    {
-      "id": 5570,
-      "title": "adidas women Workout Essentials Scoop Neck T-Shirt",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960324035506",
-      "discount_pct": 52,
-      "image_url": "https://i.ebayimg.com/images/g/~4YAAeSwWeNrNAMx/s-l1600.jpg",
-      "price": "$12.00",
-      "orig_price": "$25.00",
-      "created_at": "2027-01-01T21:57:11.56742+00:00"
-    },
-    {
-      "id": 5077,
-      "title": "adidas women SL 72 OG Shoes",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960180506832",
-      "discount_pct": 64,
-      "image_url": "https://i.ebayimg.com/images/g/el8AAeSwM-NrN9SO/s-l1600.jpg",
-      "price": "$36.00",
-      "orig_price": "$100.00",
-      "created_at": "2027-01-01T21:57:08.103904+00:00"
-    },
-    {
-      "id": 5524,
-      "title": "adidas men Long Sleeve Fresh Tee",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960324036315",
-      "discount_pct": 52,
-      "image_url": "https://i.ebayimg.com/images/g/rwEAAeSw0whrKH4W/s-l1600.jpg",
-      "price": "$12.00",
-      "orig_price": "$25.00",
-      "created_at": "2027-01-01T21:57:06.251152+00:00"
-    },
-    {
-      "id": 5207,
-      "title": "adidas men City Tech 3 Stripes High Pile Fleece Vest",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960324036216",
-      "discount_pct": 57,
-      "image_url": "https://i.ebayimg.com/images/g/1YMAAeSwhEFrN9Sd/s-l1600.jpg",
-      "price": "$30.00",
-      "orig_price": "$70.00",
-      "created_at": "2027-01-01T21:56:59.2889+00:00"
-    },
-    {
-      "id": 4654,
-      "title": "adidas women TERREX EASTRAIL 3 W Shoes",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960222404033",
-      "discount_pct": 65,
-      "image_url": "https://i.ebayimg.com/images/g/R9QAAeSwZGhrNotX/s-l1600.jpg",
-      "price": "$28.00",
-      "orig_price": "$80.00",
-      "created_at": "2027-01-01T21:56:59.258865+00:00"
-    },
-    {
-      "id": 5814,
-      "title": "adidas Terrex Free Hiker 2.0 Low Hiking Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/terrex-free-hiker-2-low-hiking-shoes-ih0614",
-      "discount_pct": 72,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/IH0614_1l.jpg?v=1796340187",
-      "price": "$44.95",
-      "orig_price": "$160.00",
-      "created_at": "2027-01-01T21:56:50.157001+00:00"
-    },
-    {
-      "id": 5838,
-      "title": "adidas Terrex Agravic Speed Trail Running Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/terrex-agravic-speed-trail-running-shoes-jq1617",
-      "discount_pct": 72,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JQ1617_1l.jpg?v=1796288836",
-      "price": "$44.95",
-      "orig_price": "$160.00",
-      "created_at": "2027-01-01T21:56:45.381142+00:00"
-    },
-    {
-      "id": 5148,
-      "title": "adidas women Tricot 3-Stripes Track Jacket (Plus Size)",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960324034292",
-      "discount_pct": 58,
-      "image_url": "https://i.ebayimg.com/images/g/4SkAAeSwufxrNAYf/s-l1600.jpg",
-      "price": "$23.00",
-      "orig_price": "$55.00",
-      "created_at": "2027-01-01T21:52:57.115979+00:00"
-    },
-    {
-      "id": 5011,
-      "title": "adidas men Essentials 3-Stripes Stanford Pants Open Hem",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960324036123",
-      "discount_pct": 58,
-      "image_url": "https://i.ebayimg.com/images/g/1MoAAeSwctNrKuIr/s-l1600.jpg",
-      "price": "$19.00",
-      "orig_price": "$45.00",
-      "created_at": "2027-01-01T21:52:52.731321+00:00"
-    },
-    {
       "id": 4422,
       "title": "Under Armour Rival Fleece Hoodie",
       "brand": "Under Armour",
@@ -351,61 +494,6 @@
       "price": "$34.93",
       "orig_price": "$55.00",
       "created_at": "2027-01-01T21:52:48.562947+00:00"
-    },
-    {
-      "id": 5277,
-      "title": "adidas women FIREBIRD TRACK TOP LOOSE",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960324003037",
-      "discount_pct": 72,
-      "image_url": "https://i.ebayimg.com/images/g/vzcAAeSwdrNrNouR/s-l1600.jpg",
-      "price": "$24.00",
-      "orig_price": "$85.00",
-      "created_at": "2027-01-01T21:52:43.846682+00:00"
-    },
-    {
-      "id": 6163,
-      "title": "Air Force 1 '07 Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/air-force-1-07-womens-shoes-PqdxJw/IR5450-600",
-      "discount_pct": 54,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/82d27a44-5d42-49df-8602-1eae134754ee/W+AIR+FORCE+1+%2707.png",
-      "price": "$56.97",
-      "orig_price": "$125",
-      "created_at": "2027-01-01T21:52:39.252891+00:00"
-    },
-    {
-      "id": 6210,
-      "title": "Nike Air Max 90 Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/air-max-90-womens-shoes-2ZsM2w/DH8010-002",
-      "discount_pct": 55,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/80b8277d-ede8-4885-9c37-2fe1cdf341aa/WMNS+AIR+MAX+90.png",
-      "price": "$60.97",
-      "orig_price": "$135",
-      "created_at": "2027-01-01T21:52:33.895002+00:00"
-    },
-    {
-      "id": 3032,
-      "title": "Nike Air Force 1 '07 \"Game Day\" Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/air-force-1-07-game-day-womens-shoes-PqdxJw/IV5685-365",
-      "discount_pct": 58,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/e388952d-a88c-438f-bf65-faa0da3cc656/WMNS+AIR+FORCE+1+%2707.png",
-      "price": "$51.97",
-      "orig_price": "$125",
-      "created_at": "2027-01-01T21:52:28.150358+00:00"
-    },
-    {
-      "id": 4713,
-      "title": "adidas women Tricot 3-Stripes Track Pants (Plus Size)",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960324003949",
-      "discount_pct": 64,
-      "image_url": "https://i.ebayimg.com/images/g/GPQAAeSwy6VrNsqg/s-l1600.jpg",
-      "price": "$16.00",
-      "orig_price": "$45.00",
-      "created_at": "2027-01-01T21:49:33.824947+00:00"
     },
     {
       "id": 5910,
@@ -463,17 +551,6 @@
       "created_at": "2027-01-01T21:48:34.250509+00:00"
     },
     {
-      "id": 5861,
-      "title": "Nike Womens NSW Chill Knit Mid Crop (white/platinum tint)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-womens-nsw-chill-knit-mid-crop",
-      "discount_pct": 70,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/cf4eacc39cc04e96ba16f40bcd3b894a.png?v=1793374597",
-      "price": "$11.10",
-      "orig_price": "$37.00",
-      "created_at": "2027-01-01T21:48:28.510931+00:00"
-    },
-    {
       "id": 4419,
       "title": "Puma Palermo Moda Xtra Gum Shoes",
       "brand": "Puma",
@@ -485,17 +562,6 @@
       "created_at": "2027-01-01T21:48:20.893422+00:00"
     },
     {
-      "id": 5965,
-      "title": "Nike Mens LAS Short Sleeve Crew T-Shirt (white/cosmic clay)",
-      "brand": "Nike",
-      "url": "https://shop.simon.com/products/nike-mens-las-short-sleeve-crew-t-shirt-3",
-      "discount_pct": 70,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/918cb7e589d7484c8b6a4e47c94ac865_ca295377-eea3-45c6-bde1-22568725e807.png?v=1793391473",
-      "price": "$11.10",
-      "orig_price": "$37.00",
-      "created_at": "2027-01-01T21:48:16.240135+00:00"
-    },
-    {
       "id": 6405,
       "title": "Crocs InMotion LiteRide Flip (navy)",
       "brand": "Crocs",
@@ -505,17 +571,6 @@
       "price": "$24.99",
       "orig_price": "$49.99",
       "created_at": "2027-01-01T21:48:11.813704+00:00"
-    },
-    {
-      "id": 6189,
-      "title": "Nike ACG Dri-FIT Boxy Mystery Snail T-Shirt - Women's (Light Orewood Brown)",
-      "brand": "Nike",
-      "url": "https://www.evo.com/products/282150-nike-acg-dri-fit-boxy-mystery-snail-t-shirt-women-s",
-      "discount_pct": 54,
-      "image_url": "https://cdn.shopify.com/s/files/1/0679/7882/1782/files/product-image-1305687.jpg?v=1781124746",
-      "price": "$22.95",
-      "orig_price": "$50.00",
-      "created_at": "2027-01-01T21:48:03.579644+00:00"
     },
     {
       "id": 5864,
@@ -538,17 +593,6 @@
       "price": "$14.70",
       "orig_price": "$49.00",
       "created_at": "2027-01-01T21:46:21.745036+00:00"
-    },
-    {
-      "id": 4362,
-      "title": "Nike Dunk Low SE \"Gloss\" Women's Shoes",
-      "brand": "Nike",
-      "url": "https://www.nike.com/t/dunk-low-se-gloss-womens-shoes-ppQwKZ/IV5104-100",
-      "discount_pct": 58,
-      "image_url": "https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/a4d5cab7-dad0-4cc1-bfd3-1a9234c9e4aa/WMNS+NIKE+DUNK+LOW+SE+STREET1.png",
-      "price": "$49.97",
-      "orig_price": "$120",
-      "created_at": "2027-01-01T21:46:07.166602+00:00"
     },
     {
       "id": 6186,
@@ -936,17 +980,6 @@
       "created_at": "2026-12-24T12:24:28.260194+00:00"
     },
     {
-      "id": 6228,
-      "title": "Crocs InMotion LiteRide Flip",
-      "brand": "Crocs",
-      "url": "https://www.crocs.com/p/inmotion-literide-flip/211101.html",
-      "discount_pct": 50,
-      "image_url": "https://media.crocs.com/images/t_ok_card/f_auto%2Cq_auto/products/211101_410_ALT100/crocs-inmotion-literide-flip-navy-side-view",
-      "price": "$24.99",
-      "orig_price": "$49.99",
-      "created_at": "2026-12-24T08:24:33.354823+00:00"
-    },
-    {
       "id": 6227,
       "title": "Crocs Brooklyn 4U Cross Strap Sandal",
       "brand": "Crocs",
@@ -978,39 +1011,6 @@
       "price": "$80.00",
       "orig_price": "$200.00",
       "created_at": "2026-12-22T22:09:10.348703+00:00"
-    },
-    {
-      "id": 6109,
-      "title": "Levi's Type I Denim Trucker Jacket",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/men/outerwear/type-i-denim-trucker-jacket/p/A31740004",
-      "discount_pct": 60,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MT_A3174-0004_GLO_CM_DA?fmt=jpeg&qlt=85&wid=800&hei=1000",
-      "price": "$43.98",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-22T10:57:39.600349+00:00"
-    },
-    {
-      "id": 6064,
-      "title": "Crocs Classic Clog",
-      "brand": "Crocs",
-      "url": "https://www.6pm.com/p/crocs-classic-clog-blue-haze/product/7153812/color/10232",
-      "discount_pct": 49,
-      "image_url": "https://m.media-amazon.com/images/I/61ncYjgP2fL._SX700_.jpg",
-      "price": "$25.35",
-      "orig_price": "$49.99",
-      "created_at": "2026-12-21T08:22:03.327418+00:00"
-    },
-    {
-      "id": 6026,
-      "title": "Hoka Mafate Speed 2 Sneakers in Cosmic Grey/Alabaster | Women Low-Top",
-      "brand": "Hoka",
-      "url": "https://shop.simon.com/products/hoka-mafate-speed-2-sneakers-in-cosmic-grey-alabaster-women-low-top",
-      "discount_pct": 42,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/77e7a066638844b19b89f717fcf850b9.jpg?v=1794593898",
-      "price": "$98.00",
-      "orig_price": "$170.00",
-      "created_at": "2026-12-21T03:44:08.307854+00:00"
     }
   ]
 }
