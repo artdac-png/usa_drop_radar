@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-01T00:36:04.832542+00:00",
+  "updated_at": "2027-01-01T08:20:29.694048+00:00",
   "count": 90,
   "promos": [
     {
@@ -10,6 +10,28 @@
     }
   ],
   "deals": [
+    {
+      "id": 6368,
+      "title": "Michael Kors Jet Set Small Signature Logo Convertible Crossbody Bag (deep red)",
+      "brand": "Michael Kors",
+      "url": "https://shop.simon.com/products/jet-set-small-signature-logo-convertible-crossbody-bag-1",
+      "discount_pct": 74,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/82846c333f1640a288c7694b32aee1be.jpg?v=1780914838",
+      "price": "$41.40",
+      "orig_price": "$159.50",
+      "created_at": "2027-01-01T04:47:19.9893+00:00"
+    },
+    {
+      "id": 6367,
+      "title": "The North Face Borealis Backpack (purple)",
+      "brand": "The North Face",
+      "url": "https://shop.simon.com/products/the-north-face-borealis-backpack-9",
+      "discount_pct": 53,
+      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/aaf31dbc69a344659797f22b695f21b9.jpg?v=1797434450",
+      "price": "$53.99",
+      "orig_price": "$115.00",
+      "created_at": "2027-01-01T02:34:16.563265+00:00"
+    },
     {
       "id": 6366,
       "title": "Tommy Hilfiger 1985 Flag Logo T-Shirt",
@@ -902,17 +924,6 @@
       "created_at": "2026-12-22T10:57:39.600349+00:00"
     },
     {
-      "id": 6108,
-      "title": "Michael Kors Outlet Mercer Medium Logo and Leather Accordion Crossbody Bag (brown pwd blsh mlt)",
-      "brand": "Michael Kors",
-      "url": "https://shop.simon.com/products/mercer-medium-logo-and-leather-accordion-crossbody-bag",
-      "discount_pct": 81,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/8e542ad685e94ab6b6eabff1fcf474dd.jpg?v=1780913791",
-      "price": "$63.20",
-      "orig_price": "$328.00",
-      "created_at": "2026-12-22T10:57:29.52574+00:00"
-    },
-    {
       "id": 6101,
       "title": "adidas Gazelle ADV Shoes",
       "brand": "Adidas",
@@ -988,17 +999,6 @@
       "price": "$44.95",
       "orig_price": "$210.00",
       "created_at": "2026-12-21T01:24:00.764041+00:00"
-    },
-    {
-      "id": 5963,
-      "title": "Puma Palermo Weathered Lace Up Sneakers",
-      "brand": "Puma",
-      "url": "https://www.shoebacca.com/products/palermo-weathered-lace-up-sneakers-40172202",
-      "discount_pct": 56,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/40172202_1l.jpg?v=1792729244",
-      "price": "$34.95",
-      "orig_price": "$80.00",
-      "created_at": "2026-12-20T23:49:56.516384+00:00"
     }
   ]
 }
