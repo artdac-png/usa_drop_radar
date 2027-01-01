@@ -1,15 +1,115 @@
 {
-  "updated_at": "2027-01-01T08:20:29.694048+00:00",
+  "updated_at": "2027-01-01T13:38:12.827884+00:00",
   "count": 90,
   "promos": [
     {
       "brand": "Tommy Hilfiger",
       "code": "NEWYEAR",
       "pct": 15,
-      "expires_at": "2027-01-01T20:34:08.499069+00:00"
+      "expires_at": "2027-01-02T13:36:06.253456+00:00"
+    },
+    {
+      "brand": "Calvin Klein",
+      "code": "SALE40WOMEN",
+      "pct": 40,
+      "expires_at": "2027-01-02T13:35:48.776537+00:00"
+    },
+    {
+      "brand": "Oldnavy",
+      "code": "ENJOY",
+      "pct": 15,
+      "expires_at": "2027-01-02T13:35:25.341651+00:00"
     }
   ],
   "deals": [
+    {
+      "id": 6376,
+      "title": "Calvin Klein Faux Wool Stand Collar Jacket",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/apparel/womens-outerwear/faux-wool-stand-collar-jacket/47H569G-P7E.html?rec=RECO_SF_newarrivals_PLP_sale:men:clothing",
+      "discount_pct": 76,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/47H569G_P7E_main?wid=600&fmt=jpeg",
+      "price": "$47.76",
+      "orig_price": "$199.00",
+      "created_at": "2027-01-01T13:38:03.034013+00:00"
+    },
+    {
+      "id": 6375,
+      "title": "Calvin Klein 3 Pack Liner Socks",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/socks/3-pack-liner-socks/LS000503-136.html?journey=Folder_0000140",
+      "discount_pct": 67,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/LS000503_136_main?wid=600&fmt=jpeg",
+      "price": "$5.94",
+      "orig_price": "$18.00",
+      "created_at": "2027-01-01T13:37:57.91864+00:00"
+    },
+    {
+      "id": 6374,
+      "title": "EXCLUSIVE adidas Originals Samba Average customer rating - [5 out of 5 stars], 944 reviews (944) Women's This item is on sale. Price dropped",
+      "brand": "Adidas",
+      "url": "https://www.footlocker.com/product/adidas-originals-samba-womens/LA6395.html",
+      "discount_pct": 45,
+      "image_url": "https://images.footlocker.com/is/image/EBFL2/LA6395?wid=250&hei=250",
+      "price": "$59.99",
+      "orig_price": "$110.00",
+      "created_at": "2027-01-01T13:37:53.334768+00:00"
+    },
+    {
+      "id": 6373,
+      "title": "Calvin Klein Allover Emblem Logo Backpack",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/bags/allover-emblem-logo-backpack/4F3271G-2XB.html?journey=Tier_0000010",
+      "discount_pct": 67,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3271G_2XB_main?wid=600&fmt=jpeg",
+      "price": "$49.17",
+      "orig_price": "$149.00",
+      "created_at": "2027-01-01T13:37:48.246932+00:00"
+    },
+    {
+      "id": 6372,
+      "title": "Tommy Hilfiger Athletic Department Logo T-Shirt",
+      "brand": "Tommy Hilfiger",
+      "url": "https://usa.tommy.com/en/sale/mens-sale/clothing/athletic-department-logo-t-shirt/XM08448-P61.html?journey=Folder_18819436",
+      "discount_pct": 66,
+      "image_url": "https://shoptommy.scene7.com/is/image/ShopTommy/XM08448_P61_main?wid=600&fmt=jpeg",
+      "price": "$15.13",
+      "orig_price": "$44.50",
+      "created_at": "2027-01-01T13:37:36.72996+00:00"
+    },
+    {
+      "id": 6371,
+      "title": "Calvin Klein Metallic Monogram Camera Bag",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/accessories/bags/metallic-monogram-camera-bag/4F3907G-3JG.html?journey=Tier_0000010",
+      "discount_pct": 67,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3907G_3JG_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$32.67",
+      "orig_price": "$99.00",
+      "created_at": "2027-01-01T13:37:27.690269+00:00"
+    },
+    {
+      "id": 6370,
+      "title": "Calvin Klein Allover Emblem Logo Small Tote Bag with Pouch",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/final-sale/allover-emblem-logo-small-tote-bag-with-pouch/4F3267G-2XB.html?journey=Tier_0000010",
+      "discount_pct": 76,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3267G_2XB_main?wid=600&fmt=jpeg",
+      "price": "$33.36",
+      "orig_price": "$139.00",
+      "created_at": "2027-01-01T13:37:20.32543+00:00"
+    },
+    {
+      "id": 6369,
+      "title": "adidas Superstar ADV Sneaker",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/superstar-adv-skate-shoes-ki5727",
+      "discount_pct": 50,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/KI5727_1l.jpg?v=1797664336",
+      "price": "$49.95",
+      "orig_price": "$100.00",
+      "created_at": "2027-01-01T13:12:15.845435+00:00"
+    },
     {
       "id": 6368,
       "title": "Michael Kors Jet Set Small Signature Logo Convertible Crossbody Bag (deep red)",
@@ -605,17 +705,6 @@
       "created_at": "2026-12-25T12:08:57.186877+00:00"
     },
     {
-      "id": 6257,
-      "title": "Calvin Klein Metallic Monogram Camera Bag",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/accessories/bags/metallic-monogram-camera-bag/4F3907G-E7T.html?journey=Tier_0000036",
-      "discount_pct": 80,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3907G_E7T_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$15.80",
-      "orig_price": "$79.00",
-      "created_at": "2026-12-25T12:08:49.257756+00:00"
-    },
-    {
       "id": 6256,
       "title": "Calvin Klein Monogram Jacquard Shoulder Bag",
       "brand": "Calvin Klein",
@@ -647,50 +736,6 @@
       "price": "$9.80",
       "orig_price": "$49.00",
       "created_at": "2026-12-24T19:35:36.253069+00:00"
-    },
-    {
-      "id": 6246,
-      "title": "Calvin Klein Monogram Fleece Joggers",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/apparel/bottoms/monogram-fleece-joggers/47H417G-P74.html",
-      "discount_pct": 80,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/47H417G_P74_main?wid=600&fmt=jpeg",
-      "price": "$15.80",
-      "orig_price": "$79.00",
-      "created_at": "2026-12-24T19:35:29.926918+00:00"
-    },
-    {
-      "id": 6245,
-      "title": "Calvin Klein Embossed Emblem Logo Small Tote Bag",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/accessories/bags/embossed-emblem-logo-small-tote-bag/4F3197G-BAP.html?journey=Folder_0000044",
-      "discount_pct": 84,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3197G_BAP_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$36.64",
-      "orig_price": "$229.00",
-      "created_at": "2026-12-24T19:35:24.482+00:00"
-    },
-    {
-      "id": 6244,
-      "title": "Calvin Klein Monogram Jacquard Tote Bag",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/accessories/bags/monogram-jacquard-tote-bag/4F4128G-YKH.html?journey=Tier_0000010",
-      "discount_pct": 80,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F4128G_YKH_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$25.80",
-      "orig_price": "$129.00",
-      "created_at": "2026-12-24T19:35:18.979598+00:00"
-    },
-    {
-      "id": 6243,
-      "title": "Calvin Klein Sculpted Monogram Shoulder Bag",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/accessories/bags/sculpted-monogram-shoulder-bag/4F3908G-E7T.html?journey=Tier_0000002",
-      "discount_pct": 80,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3908G_E7T_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
-      "price": "$21.80",
-      "orig_price": "$109.00",
-      "created_at": "2026-12-24T19:35:12.836086+00:00"
     },
     {
       "id": 6238,
@@ -924,28 +969,6 @@
       "created_at": "2026-12-22T10:57:39.600349+00:00"
     },
     {
-      "id": 6101,
-      "title": "adidas Gazelle ADV Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/gazelle-adv-lace-up-sneakers-hq7547",
-      "discount_pct": 65,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/HQ7547_1l.jpg?v=1797668309",
-      "price": "$34.95",
-      "orig_price": "$100.00",
-      "created_at": "2026-12-21T20:26:37.448553+00:00"
-    },
-    {
-      "id": 6080,
-      "title": "adidas Tobacco Gruen Shoes",
-      "brand": "Adidas",
-      "url": "https://www.shoebacca.com/products/tobacco-gruen-lace-up-sneakers-gx6940",
-      "discount_pct": 68,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/GX6940_1l.jpg?v=1796334965",
-      "price": "$34.95",
-      "orig_price": "$110.00",
-      "created_at": "2026-12-21T13:43:55.662449+00:00"
-    },
-    {
       "id": 6079,
       "title": "Puma Cloudspun High Waist Wide Leg Pants Womens Size L Casual Athletic Bottoms",
       "brand": "Puma",
@@ -988,17 +1011,6 @@
       "price": "$29.95",
       "orig_price": "$85.00",
       "created_at": "2026-12-21T01:24:53.526659+00:00"
-    },
-    {
-      "id": 5995,
-      "title": "Puma Voyage NITRO 2 GTX Trail Running Shoes",
-      "brand": "Puma",
-      "url": "https://www.shoebacca.com/products/voyage-nitro-2-gtx-trail-running-shoes-37694502",
-      "discount_pct": 79,
-      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/37694502_1l.jpg?v=1792739305",
-      "price": "$44.95",
-      "orig_price": "$210.00",
-      "created_at": "2026-12-21T01:24:00.764041+00:00"
     }
   ]
 }
