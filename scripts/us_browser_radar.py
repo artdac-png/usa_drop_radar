@@ -1,6 +1,6 @@
 """
 GitHub Actions US Browser Radar (Playwright Chromium on US runners, 0% load on Oracle Cloud).
-Scans JS-rendered US Sale catalogs (Puma US, Gap Factory, Gap, Foot Locker),
+Scans JS-rendered US Sale catalogs (Levi's, Calvin Klein, Puma, Tommy Hilfiger, and US multi-brand outlets; Gap/Old Navy in Tall DM radar),
 auto-detects site-wide & card-level extra promo codes/discounts, computes final prices,
 applies the same brand + category sniper + 7-day dedup rules, and posts top deals to Telegram.
 """
@@ -37,8 +37,8 @@ CHANNEL_ID = os.getenv("CHANNEL_ID", "").strip()
 SUPABASE_URL = os.getenv("SUPABASE_URL", "").strip()
 SUPABASE_KEY = os.getenv("SUPABASE_KEY", "").strip()
 US_PROXY_URL = os.getenv("US_PROXY_URL", "").strip()
-BROWSER_MAX_PER_STORE = int(os.getenv("BROWSER_MAX_PER_STORE", "5"))
-BROWSER_MAX_PER_BRAND = int(os.getenv("BROWSER_MAX_PER_BRAND", "5"))
+BROWSER_MAX_PER_STORE = int(os.getenv("BROWSER_MAX_PER_STORE", "6"))
+BROWSER_MAX_PER_BRAND = int(os.getenv("BROWSER_MAX_PER_BRAND", "6"))
 BROWSER_MAX_TOTAL = int(os.getenv("BROWSER_MAX_TOTAL", "18"))
 ADMIN_USER_ID = int(os.getenv("ADMIN_USER_ID", "0") or "0")
 TALL_MAX_PRICE_USD = float(os.getenv("TALL_MAX_PRICE_USD", "50"))
@@ -69,6 +69,46 @@ def parse_proxy_config(proxy_url: str) -> dict | None:
 
 # High-margin US browser targets for personal UA resale (Gap / Old Navy removed from main channel, kept in TALL_BROWSER_TARGETS only)
 TARGETS = [
+    {
+        "store": "Levi.com",
+        "prefix": "levis",
+        "brand_prefix": "Levi's",
+        "promo_key": "levi's",
+        "url": "https://www.levi.com/US/en_US/sale/c/levi_clothing_sale_us?sort=price-asc",
+        "wait_selector": ".product-cell, [class*='product-cell'], [class*='product-tile'], [class*='product-card'], article",
+    },
+    {
+        "store": "Levi.com",
+        "prefix": "levis",
+        "brand_prefix": "Levi's",
+        "promo_key": "levi's",
+        "url": "https://www.levi.com/US/en_US/sale/mens-sale/jeans/c/levi_clothing_men_sale_jeans_us?sort=price-asc",
+        "wait_selector": ".product-cell, [class*='product-cell'], [class*='product-tile'], [class*='product-card'], article",
+    },
+    {
+        "store": "Levi.com",
+        "prefix": "levis",
+        "brand_prefix": "Levi's",
+        "promo_key": "levi's",
+        "url": "https://www.levi.com/US/en_US/sale/mens-sale/sweaters-sweatshirts/c/levi_clothing_men_sale_sweaters_sweatshirts_us?sort=price-asc",
+        "wait_selector": ".product-cell, [class*='product-cell'], [class*='product-tile'], [class*='product-card'], article",
+    },
+    {
+        "store": "Levi.com",
+        "prefix": "levis",
+        "brand_prefix": "Levi's",
+        "promo_key": "levi's",
+        "url": "https://www.levi.com/US/en_US/sale/accessories/c/levi_clothing_sale_accessories_us?sort=price-asc",
+        "wait_selector": ".product-cell, [class*='product-cell'], [class*='product-tile'], [class*='product-card'], article",
+    },
+    {
+        "store": "Levi.com",
+        "prefix": "levis",
+        "brand_prefix": "Levi's",
+        "promo_key": "levi's",
+        "url": "https://www.levi.com/US/en_US/sale/womens-sale/c/levi_clothing_women_sale_us?sort=price-asc",
+        "wait_selector": ".product-cell, [class*='product-cell'], [class*='product-tile'], [class*='product-card'], article",
+    },
     {
         "store": "CalvinKlein.us",
         "prefix": "calvinklein",
@@ -102,14 +142,6 @@ TARGETS = [
         "wait_selector": "[data-testid*='product'], .product-tile, [class*='ProductTile'], article",
     },
     {
-        "store": "MichaelKors.com",
-        "prefix": "michaelkors",
-        "brand_prefix": "Michael Kors",
-        "promo_key": "michael kors",
-        "url": "https://www.michaelkors.com/sale/view-all-sale/",
-        "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
-    },
-    {
         "store": "Lacoste.com",
         "prefix": "lacoste",
         "brand_prefix": "Lacoste",
@@ -132,14 +164,6 @@ TARGETS = [
         "promo_key": "hugo boss",
         "url": "https://www.hugoboss.com/us/sale/",
         "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
-    },
-    {
-        "store": "CoachOutlet.com",
-        "prefix": "coachoutlet",
-        "brand_prefix": "Coach",
-        "promo_key": "coachoutlet",
-        "url": "https://www.coach.com/shop/outlet/clearance/view-all?srule=price-low-to-high",
-        "wait_selector": "[data-qa='product-tile'], .product-tile, [class*='product-card'], article",
     },
     {
         "store": "UGG.com",
@@ -284,7 +308,7 @@ TARGETS = [
         "prefix": "steepandcheap",
         "brand_prefix": "",
         "promo_key": "steepandcheap",
-        "url": "https://www.steepandcheap.com/rc/mens-jackets-on-sale",
+        "url": "https://www.steepandcheap.com/rc/mens-clothing-on-sale",
         "wait_selector": "[data-id='PLI'], [data-id='productCard'], [class*='product-card'], [class*='ProductCard'], article",
     },
     # Al's Sporting Goods (verified 36-42 cards/page, 0% 403, 0 MB proxy)
@@ -450,11 +474,10 @@ TALL_BROWSER_TARGETS = [
     },
 ]
 
-# Smart Camoufox + US_PROXY_URL mode (bounded MB/run -> 5 GB lasts many months at 4 runs/day!).
-# Empirical test (run 50684997663) proved Camoufox unlocks CalvinKlein.us (32 cards), MichaelKors.com (36 cards),
-# HugoBoss.com (23 cards), CoachOutlet.com (16 cards), while ArmaniExchange returned 0 cards even via Camoufox.
-# TommyHilfiger.com shares PVH/SFCC stack with CalvinKlein.us, so replace armaniexchange with tommyhilfiger.
-PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "10"))
+# Smart Camoufox + US_PROXY_URL mode (bounded MB/run -> keeps residential proxy usage tight at 4 runs/day).
+# Priority proxy roster: 1) Levi's, 2) Calvin Klein, 3) Puma, 4) Tommy Hilfiger.
+# Michael Kors & Coach disabled everywhere; Hugo Boss removed from proxy (0 deals ever); The North Face stays free Stage 1A only.
+PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "15"))
 PROXY_BLOCKED_DOMAINS: tuple[str, ...] = (
     "google-analytics.com", "googletagmanager.com", "doubleclick.net", "googlesyndication.com",
     "facebook.net", "facebook.com/tr", "connect.facebook.net", "analytics.tiktok.com",
@@ -465,17 +488,18 @@ PROXY_BLOCKED_DOMAINS: tuple[str, ...] = (
     "youtube.com", "ytimg.com", "vimeo.com", "quantummetric.com", "fullstory.com",
     "contentsquare.net", "medallia.com", "onetrust.com", "cookielaw.org",
 )
-# Only allow Stage 1B Camoufox proxy retry for official stores proven to yield live cards via Camoufox (plus PVH sibling Tommy Hilfiger)
+# Only allow Stage 1B Camoufox proxy retry for top-priority official stores (Levi's, Calvin Klein, Puma, Tommy Hilfiger).
+# Keep TheNorthFace.com excluded from paid proxy retries (free Stage 1A only).
 PROXY_ALLOW_RETRY_PREFIXES: set[str] = {
-    "calvinklein", "tommyhilfiger", "michaelkors", "hugoboss", "coachoutlet",
+    "levis", "calvinklein", "puma", "tommyhilfiger",
 }
 PROXY_TARGETS: list[dict] = []
 
 STORE_PROMO_CONFIG = {
+    "levi's": {"cf": "levi.com", "cart": "https://www.levi.com/US/en_US/cart"},
     "calvin klein": {"cf": "calvinklein.us", "cart": "https://www.calvinklein.us/en/cart"},
     "tommy hilfiger": {"cf": "usa.tommy.com", "cart": "https://usa.tommy.com/en/cart"},
     "under armour": {"cf": "underarmour.com", "cart": "https://www.underarmour.com/en-us/cart"},
-    "michael kors": {"cf": "michaelkors.com", "cart": "https://www.michaelkors.com/checkout/shoppingCart.jsp"},
     "lacoste": {"cf": "lacoste.com", "cart": "https://www.lacoste.com/us/cart"},
     "armani exchange": {"cf": "armaniexchange.com", "cart": "https://www.armaniexchange.com/us/cart"},
     "hugo boss": {"cf": "hugoboss.com", "cart": "https://www.hugoboss.com/us/cart"},
@@ -485,7 +509,6 @@ STORE_PROMO_CONFIG = {
     "footlocker": {"cf": "footlocker.com", "cart": "https://www.footlocker.com/cart"},
     "columbia": {"cf": "columbia.com", "cart": "https://www.columbia.com/cart"},
     "timberland": {"cf": "timberland.com", "cart": "https://www.timberland.com/en-us/cart"},
-    "coachoutlet": {"cf": "coachoutlet.com", "cart": "https://www.coachoutlet.com/cart"},
     "converse": {"cf": "converse.com", "cart": "https://www.converse.com/cart"},
     "gap": {"cf": "gap.com", "cart": "https://www.gap.com/shopping-bag"},
     "oldnavy": {"cf": "oldnavy.com", "cart": "https://oldnavy.gap.com/shopping-bag"},
@@ -708,9 +731,12 @@ def extract_extra_promo(text: str | None) -> dict | None:
         if code not in BAD_PROMO_CODES and not code.isdigit():
             return {"code": code, "pct": None, "free_shipping": True, "auto_cart": False}
 
-    # 3. Automatic extra % off in cart / at checkout (no code required, e.g. Gap Factory "Extra 50% off at checkout")
+    # 3. Automatic extra % off in cart / at checkout (no code required, e.g. Levi's / Gap Factory "Extra 50% Off Sale Styles. Auto-applied at checkout.")
     m_cart = re.search(
-        r"(?:extra|additional)\s+(\d{1,2})%\s*off\s+(?:in\s+(?:cart|bag)|at\s+checkout)",
+        r"\b(?:extra|additional)\s+(\d{1,2})\s*%\s*off\b"
+        r"(?:\s+(?:all\s+|select\s+|eligible\s+)?(?:sale|clearance|outlet|markdowns?|end[- ]of[- ]season|warehouse|styles?|items?)){0,4}"
+        r"(?:[\s.,:;—–\-]+(?:which\s+is|is|will\s+be|discount(?:\s+is)?))?[\s.,:;—–\-]*"
+        r"(?:(?:auto(?:matically)?[\s\-]+applied|applied|taken)(?:\s+(?:to|in)\s+(?:your\s+)?(?:cart|bag))?\s+(?:at|in)\s+(?:checkout|cart|bag)|auto(?:matically)?[\s\-]+applied|(?:at|in)\s+(?:checkout|cart|bag))\b",
         t,
         re.IGNORECASE,
     )
@@ -801,11 +827,12 @@ def load_active_promos_from_db() -> dict[str, dict]:
                         continue
                 except Exception:
                     pass
+            is_auto_cart = (code == "AUTO_CART")
             promos[bk] = {
-                "code": code,
+                "code": None if is_auto_cart else code,
                 "pct": r.get("pct"),
                 "free_shipping": False,
-                "auto_cart": False,
+                "auto_cart": is_auto_cart,
                 "verified_in_cart": (r.get("source") or "").lower() == "verified_cart",
             }
     except Exception as e:
@@ -814,18 +841,24 @@ def load_active_promos_from_db() -> dict[str, dict]:
 
 
 def save_official_promo_to_db(promo_key: str, promo: dict, source: str = "official") -> None:
-    if not promo_key or not promo.get("code"):
+    if not promo_key or not promo:
         return
+    is_auto_cart = bool(promo.get("auto_cart") and promo.get("pct"))
+    code = promo.get("code")
+    if not code and not is_auto_cart:
+        return
+    db_code = code if code else "AUTO_CART"
+    db_source = source if code else "авто в корзине"
     try:
         now = datetime.now(timezone.utc)
         supabase.table("active_promos").upsert(
             {
                 "brand": promo_key.lower(),
-                "code": promo["code"],
+                "code": db_code,
                 "pct": promo.get("pct"),
                 "fixed": None,
                 "fixed_cur": None,
-                "source": source,
+                "source": db_source,
                 "expires_at": (now + timedelta(seconds=bot_main.PROMO_TTL_SECONDS)).isoformat(),
                 "updated_at": now.isoformat(),
             },
@@ -1100,17 +1133,54 @@ async def send_telegram_deal(
     return False
 
 
+def _parse_iso_utc(raw: str | None) -> datetime | None:
+    if not raw:
+        return None
+    s = str(raw).strip()
+    if s.endswith(("Z", "z")):
+        s = s[:-1] + "+00:00"
+    elif re.search(r"[+-]\d{2}$", s):
+        s = s + ":00"
+    try:
+        dt = datetime.fromisoformat(s)
+        return dt if dt.tzinfo is not None else dt.replace(tzinfo=timezone.utc)
+    except Exception:
+        return None
+
+
 def is_already_posted(deal_id: str, title: str, brand: str, url: str, new_price: str) -> tuple[bool, str | None]:
     try:
-        if supabase.table("posted_deals").select("id").eq("deal_id", deal_id).limit(1).execute().data:
-            return True, None
-        since_iso = (datetime.now(timezone.utc) - timedelta(days=bot_main.DEAL_DEDUP_DAYS)).isoformat()
+        now = datetime.now(timezone.utc)
+        existing = (
+            supabase.table("posted_deals")
+            .select("id,title,price,created_at")
+            .eq("deal_id", deal_id)
+            .limit(1)
+            .execute()
+            .data
+            or []
+        )
+        if existing:
+            row = existing[0]
+            row_title = row.get("title") or ""
+            dt = _parse_iso_utc(row.get("created_at"))
+            age_sec = (now - dt).total_seconds() if dt is not None else None
+            if row_title.startswith("[DEAD]"):
+                if age_sec is not None and age_sec < 48 * 3600:
+                    return True, None
+            elif age_sec is None or age_sec < bot_main.DEAL_DEDUP_DAYS * 86400:
+                prev_price = bot_main.format_db_price(row.get("price"))
+                if bot_main.is_price_drop(prev_price, new_price):
+                    return False, prev_price
+                return True, None
+
+        since_iso = (now - timedelta(days=bot_main.DEAL_DEDUP_DAYS)).isoformat()
         recent = (
             supabase.table("posted_deals")
             .select("title,url,price")
             .eq("brand", brand)
             .gte("created_at", since_iso)
-            .order("id", desc=True)
+            .order("created_at", desc=True)
             .limit(150)
             .execute()
             .data
@@ -1118,8 +1188,11 @@ def is_already_posted(deal_id: str, title: str, brand: str, url: str, new_price:
         )
         norm_u = bot_main.normalize_url_for_dedup(url)
         for row in recent:
+            row_title = row.get("title") or ""
+            if row_title.startswith("[DEAD]"):
+                continue
             same_u = bool(norm_u and row.get("url") and bot_main.normalize_url_for_dedup(row["url"]) == norm_u)
-            same_t = bool(row.get("title") and bot_main.is_similar_product(title, row["title"], url_a=url, url_b=row.get("url") or ""))
+            same_t = bool(row_title and bot_main.is_similar_product(title, row_title, url_a=url, url_b=row.get("url") or ""))
             if same_u or same_t:
                 prev_price = bot_main.format_db_price(row.get("price"))
                 if bot_main.is_price_drop(prev_price, new_price):
@@ -1207,9 +1280,13 @@ async def _scan_target_list(
             page_title = extracted.get("title", "")
             raw_cards = extracted.get("cards", [])
             page_promo = extract_extra_promo(extracted.get("promoText", ""))
-            if page_promo and page_promo.get("code") and promo_key:
+            if page_promo and (page_promo.get("code") or (page_promo.get("auto_cart") and page_promo.get("pct"))) and promo_key:
                 store_banner_promos[promo_key] = page_promo
-                save_official_promo_to_db(promo_key, page_promo, source="official")
+                save_official_promo_to_db(
+                    promo_key,
+                    page_promo,
+                    source="official" if page_promo.get("code") else "авто в корзине",
+                )
             if not page_promo and promo_key and promo_key in db_promos:
                 page_promo = db_promos[promo_key]
 
@@ -1826,24 +1903,22 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
         if tall_out is not None and ADMIN_USER_ID > 0:
             await _scan_target_list(page, TALL_BROWSER_TARGETS, db_promos, tall_raw, store_samples, store_banner_promos, tag="[TALL] ")
 
-        # Stage 1B: Smart Camoufox + US_PROXY_URL — ONLY proven high-yield official brands that failed Stage 1A
+        # Stage 1B: Smart Camoufox + US_PROXY_URL — ONLY priority official brands that failed Stage 1A
         proxy_ctx = None
         proxy_page = None
         proxy_queue: list[dict] = []
         seen_proxy_urls: set[str] = set()
-        # Priority #1: Super-core UA brand sites (CalvinKlein.us)
-        for t in failed_free_targets:
-            if t.get("prefix") in PROXY_ALLOW_RETRY_PREFIXES and t.get("promo_key") in ("calvin klein", "nike", "levis") and t["url"] not in seen_proxy_urls:
-                proxy_queue.append(t)
-                seen_proxy_urls.add(t["url"])
-        # Priority #2: Dedicated PROXY_TARGETS (if any)
+        # Exact user priority order: 1) levis, 2) calvinklein, 3) puma, 4) tommyhilfiger
+        for prio_prefix in ("levis", "calvinklein", "puma", "tommyhilfiger"):
+            if prio_prefix not in PROXY_ALLOW_RETRY_PREFIXES:
+                continue
+            for t in failed_free_targets:
+                if t.get("prefix") == prio_prefix and t["url"] not in seen_proxy_urls:
+                    proxy_queue.append(t)
+                    seen_proxy_urls.add(t["url"])
+        # Priority #5: Any explicit PROXY_TARGETS (deduped by URL)
         for t in PROXY_TARGETS:
             if t["url"] not in seen_proxy_urls:
-                proxy_queue.append(t)
-                seen_proxy_urls.add(t["url"])
-        # Priority #3: Proven Camoufox-unlocked official sites (MichaelKors, HugoBoss, CoachOutlet, ArmaniExchange)
-        for t in failed_free_targets:
-            if t.get("prefix") in PROXY_ALLOW_RETRY_PREFIXES and t["url"] not in seen_proxy_urls:
                 proxy_queue.append(t)
                 seen_proxy_urls.add(t["url"])
 
@@ -1860,7 +1935,7 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
                 await route.continue_()
 
             logger.info(
-                "🛡️ Умный прокси (Camoufox + US_PROXY_URL): %d проверенных целей (%s; лимит %.0f МБ, медиа/трекеры отключены)",
+                "🛡️ Умный прокси (Camoufox + US_PROXY_URL): %d приоритетных целей (%s; лимит %.0f МБ, медиа/трекеры отключены)",
                 len(proxy_queue),
                 ", ".join(t["store"] for t in proxy_queue),
                 PROXY_MAX_MB_PER_RUN,
@@ -2067,11 +2142,15 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
                                         target_host, rd["price"], live_p, final_disc, rd["title"][:50],
                                     )
                                     try:
-                                        supabase.table("posted_deals").insert({
-                                            "deal_id": rd["deal_id"],
-                                            "title": f"[DEAD] {rd['title'][:120]}",
-                                            "brand": rd["brand"],
-                                        }).execute()
+                                        supabase.table("posted_deals").upsert(
+                                            {
+                                                "deal_id": rd["deal_id"],
+                                                "title": f"[DEAD] {rd['title'][:120]}",
+                                                "brand": rd["brand"],
+                                                "created_at": datetime.now(timezone.utc).isoformat(),
+                                            },
+                                            on_conflict="deal_id",
+                                        ).execute()
                                     except Exception:
                                         pass
                                     continue
@@ -2107,11 +2186,15 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
                         hs["dead"] += 1
                         logger.info("❌ Rakuten [%s] мёртвый (%s): %s", target_host, res.get("reason"), rd["title"][:50])
                         try:
-                            supabase.table("posted_deals").insert({
-                                "deal_id": rd["deal_id"],
-                                "title": f"[DEAD] {rd['title'][:120]}",
-                                "brand": rd["brand"],
-                            }).execute()
+                            supabase.table("posted_deals").upsert(
+                                {
+                                    "deal_id": rd["deal_id"],
+                                    "title": f"[DEAD] {rd['title'][:120]}",
+                                    "brand": rd["brand"],
+                                    "created_at": datetime.now(timezone.utc).isoformat(),
+                                },
+                                on_conflict="deal_id",
+                            ).execute()
                         except Exception:
                             pass
                     else:
@@ -2323,32 +2406,34 @@ def mark_tall_browser_seen(deal_key: str, brand: str, title: str, url: str, eff_
 
 
 def save_posted_deal_sync(d: dict, disc: int | None) -> int | None:
-    """Insert into posted_deals preserving image_url/orig_price/price across both TEXT and legacy NUMERIC price columns."""
+    """Upsert into posted_deals preserving image_url/orig_price/price across both TEXT and legacy NUMERIC price columns."""
     price_str = d.get("eval_price") or d.get("price")
+    now_iso = datetime.now(timezone.utc).isoformat()
     base_payload = {
         "deal_id": d["deal_id"],
         "title": d["title"],
         "brand": d["brand"],
         "url": d["url"],
         "discount_pct": disc,
+        "created_at": now_iso,
     }
     attempts = (
         {**base_payload, "image_url": d.get("image_url"), "price": price_str, "orig_price": d.get("orig_price")},
         {**base_payload, "image_url": d.get("image_url"), "price": bot_main._extract_numeric_price(price_str), "orig_price": d.get("orig_price")},
         base_payload,
-        {"deal_id": d["deal_id"], "title": d["title"], "brand": d["brand"]},
+        {"deal_id": d["deal_id"], "title": d["title"], "brand": d["brand"], "created_at": now_iso},
     )
     last_err: Exception | None = None
     for payload in attempts:
         try:
-            ins = supabase.table("posted_deals").insert(payload).execute()
+            ins = supabase.table("posted_deals").upsert(payload, on_conflict="deal_id").execute()
             if ins.data:
                 return ins.data[0].get("id")
             return None
         except Exception as e:
             last_err = e
     if last_err:
-        logger.warning("DB insert warning: %s", last_err)
+        logger.warning("DB upsert warning: %s", last_err)
     return None
 
 

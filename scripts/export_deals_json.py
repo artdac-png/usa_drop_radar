@@ -203,6 +203,8 @@ def is_non_us(title: str, url: str, brand: str = "", price=None, orig_price=None
         return True
     if any(d in host for d in NON_US_DOMAINS) or any(d in host for d in BLOCKED_AGGREGATOR_DOMAINS) or "saucony.com" in host or "drmartens.com" in host:
         return True
+    if any(host == d or host.endswith("." + d) for d in ("coach.com", "coachoutlet.com", "michaelkors.com")):
+        return True
     if path.endswith("/search") or "/search/" in path or "/search?" in url.lower() or "search.php" in path:
         return True
     if "dkny" in url.lower() or re.search(r"\bdkny\b", title, re.IGNORECASE):
@@ -210,7 +212,7 @@ def is_non_us(title: str, url: str, brand: str = "", price=None, orig_price=None
     if any(m in path for m in NON_US_PATHS):
         return True
     brand_low = brand.strip().lower()
-    if brand_low in ("reebok", "saucony", "dkny", "donna karan", "dr. martens", "dr martens", "doc martens", "old navy", "gap", "zara", "h&m", "mango"):
+    if brand_low in ("reebok", "saucony", "dkny", "donna karan", "dr. martens", "dr martens", "doc martens", "coach", "michael kors", "old navy", "gap", "zara", "h&m", "mango"):
         return True
     if brand_low == "jordan" and re.search(r"\b(?:becca|hipster|bikini|swim|bottom|bra)\b", title, re.IGNORECASE):
         return True
@@ -232,11 +234,11 @@ def is_non_us(title: str, url: str, brand: str = "", price=None, orig_price=None
             return True
         if re.search(r"\b(?:handbags?|tote\s*bags?|totes?|crossbody|shoulder\s*bags?|satchels?|backpacks?|purses?|nolita|tabby|rowan|klare|mercer|jet\s*set)\b", t_low) and p_val > 85.0:
             return True
-        if re.search(r"\b(?:tees?|t-?shirts?|polos?|shorts?|jorts?)\b", t_low) and p_val > 24.0:
+        if re.search(r"\b(?:tees?|t-?shirts?|polos?|shorts?|jorts?)\b", t_low) and p_val > 28.0:
             return True
-        if re.search(r"\b(?:jeans?|denim)\b", t_low) and not re.search(r"\b(?:jacket|coat|trucker|sherpa|shorts?|jorts?)\b", t_low) and p_val > 32.0:
+        if re.search(r"\b(?:jeans?|denim)\b", t_low) and not re.search(r"\b(?:jacket|coat|trucker|sherpa|shorts?|jorts?)\b", t_low) and p_val > 42.0:
             return True
-        if re.search(r"\b(?:hoodies?|sweatshirts?|crewnecks?|joggers?|sweatpants?|track\s*pants?|pants?)\b", t_low) and p_val > 38.0:
+        if re.search(r"\b(?:hoodies?|sweatshirts?|crewnecks?|joggers?|sweatpants?|track\s*pants?|pants?)\b", t_low) and p_val > 46.0:
             return True
         if re.search(r"\b(?:shoes?|sneakers?|trainers?|boots?|clogs?|runners?|footwear|air\s*force|air\s*max|dunk|shox|samba|campus|forum|superstar|stan\s*smith|mafate|cloudhorizon)\b", t_low) and p_val > 100.0:
             return True
@@ -277,7 +279,7 @@ def main() -> None:
             sb.table("posted_deals")
             .select("id,title,brand,url,discount_pct,image_url,price,orig_price,created_at")
             .not_.is_("url", "null")
-            .order("id", desc=True)
+            .order("created_at", desc=True)
             .limit(800)
             .execute()
             .data
@@ -288,7 +290,7 @@ def main() -> None:
             sb.table("posted_deals")
             .select("id,title,brand,url,discount_pct,created_at")
             .not_.is_("url", "null")
-            .order("id", desc=True)
+            .order("created_at", desc=True)
             .limit(800)
             .execute()
             .data
