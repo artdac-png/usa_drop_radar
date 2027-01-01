@@ -14,6 +14,25 @@ ALTER TABLE posted_deals
   ADD COLUMN IF NOT EXISTS image_url TEXT,
   ADD COLUMN IF NOT EXISTS orig_price TEXT;
 
+-- Гарантируем уникальность posted_deals.deal_id для upsert(..., on_conflict='deal_id') (идемпотентно)
+DO $$
+BEGIN
+  IF NOT EXISTS (
+    SELECT 1
+    FROM pg_index i
+    JOIN pg_class t ON t.oid = i.indrelid
+    JOIN pg_namespace n ON n.oid = t.relnamespace
+    JOIN pg_attribute a ON a.attrelid = t.oid AND a.attnum = ANY(i.indkey)
+    WHERE n.nspname = 'public'
+      AND t.relname = 'posted_deals'
+      AND i.indisunique
+      AND i.indnatts = 1
+      AND a.attname = 'deal_id'
+  ) THEN
+    CREATE UNIQUE INDEX posted_deals_deal_id_uidx ON posted_deals(deal_id);
+  END IF;
+END $$;
+
 -- Безопасно переводим posted_deals.price из numeric в TEXT (идемпотентно)
 DO $$
 BEGIN

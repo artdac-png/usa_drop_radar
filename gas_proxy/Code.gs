@@ -11,23 +11,30 @@ function doGet(e) {
     return jsonResponse({ status: "error", message: "Missing url parameter" });
   }
 
-  // Raw RSS/XML pass-through for feeds that block datacenter IPs (403/429)
+  // Raw RSS/XML or HTML pass-through for feeds/pages that block datacenter IPs (403/429)
   if (e && e.parameter && e.parameter.raw === "1") {
     try {
+      var isFeed = /[?&]rss=1|\.(?:rss|xml)\b|\/rss\b|\/feed\b/i.test(url);
+      var rawHeaders = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
+        "Accept": isFeed
+          ? "application/rss+xml, application/xml, text/xml, */*"
+          : "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8"
+      };
+      if (!isFeed) {
+        rawHeaders["Accept-Language"] = "en-US,en;q=0.9";
+      }
       var rawResp = UrlFetchApp.fetch(url, {
         muteHttpExceptions: true,
         followRedirects: true,
-        headers: {
-          "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/131.0.0.0 Safari/537.36",
-          "Accept": "application/rss+xml, application/xml, text/xml, */*"
-        }
+        headers: rawHeaders
       });
       if (rawResp.getResponseCode() !== 200) {
         return ContentService.createTextOutput("").setMimeType(ContentService.MimeType.TEXT);
       }
       return ContentService
         .createTextOutput(rawResp.getContentText())
-        .setMimeType(ContentService.MimeType.XML);
+        .setMimeType(isFeed ? ContentService.MimeType.XML : ContentService.MimeType.TEXT);
     } catch (rawErr) {
       return ContentService.createTextOutput("").setMimeType(ContentService.MimeType.TEXT);
     }

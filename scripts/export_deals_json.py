@@ -309,7 +309,7 @@ def main() -> None:
         raw_title = (r.get("title") or "").strip()
         url = (r.get("url") or "").strip()
         brand = (r.get("brand") or "").strip() or "Fashion"
-        if not raw_title or not url or not url.startswith("http") or raw_title.startswith("[DEAD]"):
+        if not raw_title or not url or not url.startswith("http") or raw_title.startswith(("[DEAD]", "[FLASH]")):
             continue
         is_nr = "nordstromrack.com" in url.lower()
         if is_nr:
@@ -376,12 +376,19 @@ def main() -> None:
             .data
             or []
         )
+        EXCLUDED_PROMO_BRANDS = {
+            "asos", "oldnavy", "old navy", "gap", "gapfactory", "coach",
+            "coachoutlet", "michael kors", "michaelkors", "dr. martens",
+            "dr martens", "zara", "h&m", "mango",
+        }
         for pr in p_rows:
             brand_p = (pr.get("brand") or "").strip()
             code_p = (pr.get("code") or "").strip().upper()
-            if brand_p and code_p and brand_p.lower() != "asos" and code_p not in ("CLEAR_THE_RACK", "AUTO_CART"):
+            brand_key = brand_p.lower()
+            if brand_p and code_p and brand_key not in EXCLUDED_PROMO_BRANDS and code_p not in ("CLEAR_THE_RACK", "AUTO_CART"):
+                brand_label = f"{brand_p.title()} (Women's)" if re.search(r"WOMEN|WMN|LADIES", code_p) else brand_p.title()
                 promos.append({
-                    "brand": brand_p.title(),
+                    "brand": brand_label,
                     "code": code_p,
                     "pct": pr.get("pct"),
                     "expires_at": pr.get("expires_at"),
