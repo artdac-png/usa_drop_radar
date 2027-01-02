@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T12:10:52.566777+00:00",
+  "updated_at": "2027-01-02T14:29:15.131918+00:00",
   "count": 90,
   "promos": [
     {
@@ -16,6 +16,72 @@
     }
   ],
   "deals": [
+    {
+      "id": 6622,
+      "title": "adidas men M FOUNDATION SPT STRAPBACK HAT",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/158299446517",
+      "discount_pct": 50,
+      "image_url": "https://i.ebayimg.com/images/g/ARkAAeSwskRrKLC-/s-l1600.jpg",
+      "price": "$14.00",
+      "orig_price": "$28.00",
+      "created_at": "2027-01-02T13:33:50.412772+00:00"
+    },
+    {
+      "id": 6621,
+      "title": "adidas men Miami Hurricanes Cap",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960213446017",
+      "discount_pct": 53,
+      "image_url": "https://i.ebayimg.com/images/g/5REAAeSwMwxq~j5R/s-l1600.jpg",
+      "price": "$14.00",
+      "orig_price": "$30.00",
+      "created_at": "2027-01-02T13:33:46.22734+00:00"
+    },
+    {
+      "id": 6620,
+      "title": "adidas men MOTION CAP",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960213445520",
+      "discount_pct": 57,
+      "image_url": "https://i.ebayimg.com/images/g/3fgAAeSwpM1q~j5P/s-l1600.jpg",
+      "price": "$12.00",
+      "orig_price": "$28.00",
+      "created_at": "2027-01-02T13:33:41.988904+00:00"
+    },
+    {
+      "id": 5151,
+      "title": "adidas women’s Signature Strapback",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960187493121",
+      "discount_pct": 57,
+      "image_url": "https://i.ebayimg.com/images/g/V0MAAeSwYiFq~hph/s-l1600.jpg",
+      "price": "$12.00",
+      "orig_price": "$28.00",
+      "created_at": "2027-01-02T13:33:37.605016+00:00"
+    },
+    {
+      "id": 5160,
+      "title": "adidas women Pacer Workout Woven High Rise Shorts",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960206429923",
+      "discount_pct": 60,
+      "image_url": "https://i.ebayimg.com/images/g/aNEAAeSwaWprNo3H/s-l1600.jpg",
+      "price": "$12.00",
+      "orig_price": "$30.00",
+      "created_at": "2027-01-02T13:33:31.745327+00:00"
+    },
+    {
+      "id": 6617,
+      "title": "Crocs Saw Billy Classic Clog",
+      "brand": "Crocs",
+      "url": "https://www.crocs.com/p/saw-billy-classic-clog/213832.html",
+      "discount_pct": 50,
+      "image_url": "https://media.crocs.com/images/t_ok_card/f_auto%2Cq_auto/products/213832_90H_ALT100/crocs-saw-billy-classic-clog-multi-side-view",
+      "price": "$35.00",
+      "orig_price": "$69.99",
+      "created_at": "2027-01-02T12:47:35.154512+00:00"
+    },
     {
       "id": 6236,
       "title": "Calvin Klein Monologo Fleece Relaxed Sweatshirt",
@@ -270,17 +336,6 @@
       "created_at": "2027-01-02T10:29:09.679174+00:00"
     },
     {
-      "id": 5287,
-      "title": "adidas men Tiro 25 Competition Match Jersey",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960071975738",
-      "discount_pct": 73,
-      "image_url": "https://i.ebayimg.com/images/g/tUoAAeSwVTdq~iWK/s-l1600.jpg",
-      "price": "$16.00",
-      "orig_price": "$60.00",
-      "created_at": "2027-01-02T10:29:00.753011+00:00"
-    },
-    {
       "id": 6589,
       "title": "New Balance Athletics Sling Bag",
       "brand": "New Balance",
@@ -400,50 +455,6 @@
       "price": "$9.59",
       "orig_price": "$25.99",
       "created_at": "2027-01-02T09:45:30.593327+00:00"
-    },
-    {
-      "id": 5075,
-      "title": "adidas women Team Base Tee",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/157596452243",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/8eMAAeSwIbdrEZqQ/s-l1600.jpg",
-      "price": "$10.00",
-      "orig_price": "$25.00",
-      "created_at": "2027-01-02T09:41:55.727632+00:00"
-    },
-    {
-      "id": 4969,
-      "title": "adidas men Tabela 23 Jersey",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/157703291846",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/22EAAeSw9FBrNoRc/s-l1600.jpg",
-      "price": "$10.00",
-      "orig_price": "$25.00",
-      "created_at": "2027-01-02T09:41:50.987169+00:00"
-    },
-    {
-      "id": 5600,
-      "title": "adidas men Puremotion Jacket",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960213423430",
-      "discount_pct": 62,
-      "image_url": "https://i.ebayimg.com/images/g/QyMAAeSwVTtrNoRZ/s-l1600.jpg",
-      "price": "$32.00",
-      "orig_price": "$85.00",
-      "created_at": "2027-01-02T09:41:45.2651+00:00"
-    },
-    {
-      "id": 5446,
-      "title": "adidas men CAMO CREW SOCK 2 PAIRS",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960127068798",
-      "discount_pct": 62,
-      "image_url": "https://i.ebayimg.com/images/g/dF0AAeSwC3JrKs5B/s-l1600.jpg",
-      "price": "$6.00",
-      "orig_price": "$16.00",
-      "created_at": "2027-01-02T09:41:40.878359+00:00"
     },
     {
       "id": 6566,
@@ -994,17 +1005,6 @@
       "price": "$87.50",
       "orig_price": "$175.00",
       "created_at": "2027-01-01T17:48:24.685792+00:00"
-    },
-    {
-      "id": 6379,
-      "title": "Crocs Classic 2.0 Slides",
-      "brand": "Crocs",
-      "url": "https://www.6pm.com/p/crocs-crocs-classic-2-0-slides-pink-milk/product/9929310/color/1017119",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/51a+LfcdA8L._AC_SR768,1024_.jpg",
-      "price": "$8.98",
-      "orig_price": "$29.95",
-      "created_at": "2027-01-01T17:48:19.609224+00:00"
     }
   ]
 }
