@@ -824,8 +824,9 @@ def _strip_card_ui_noise(text: str) -> str:
     s = re.sub(r"\+\s*\d+\s*(?:more\s+)?(?:colors?|more)\b", " ", s, flags=re.IGNORECASE)
     s = re.sub(r"\b\d+\s+more\s+colors?\b", " ", s, flags=re.IGNORECASE)
     s = re.sub(r"(?:^|\s)\+\s*\d+(?=\s|$)", " ", s)
-    # Strip swatch/carousel digit runs like "1 2 3 4 5"
+    # Strip swatch/carousel digit runs like "1 2 3 4 5" and star ratings like "4.1 (1250)"
     s = re.sub(r"(?:^|\s)(?:[1-9]\s+){2,8}[1-9](?=\s|$)", " ", s)
+    s = re.sub(r"(?:^|\s)\d(?:\.\d)?\s*\(\d[\d,]*\)(?=\s|$)", " ", s)
     s = re.sub(r"\s+", " ", s).strip(" -|•,:")
     for _ in range(6):
         updated = _CARD_NOISE_PREFIX_RE.sub("", s).strip(" -|•,:")
@@ -833,7 +834,7 @@ def _strip_card_ui_noise(text: str) -> str:
             break
         s = updated
     # Strip trailing leftover price labels (e.g. "... Shoulder Bag Was" when "$299.50" was stripped)
-    s = re.sub(r"(?:\s+\b(?:was|now|orig(?:inal)?|sale|reg(?:ular)?|from|current\s+price|original\s+price)\b)+\s*$", "", s, flags=re.IGNORECASE).strip(" -|•,:")
+    s = re.sub(r"(?:\s+\b(?:was|now|orig(?:inal)?|sale\s+price|sale|reg(?:ular)?|from|save|price\s+reduced(?:\s+to)?|current\s+price|original\s+price)\b)+\s*$", "", s, flags=re.IGNORECASE).strip(" -|•,:")
     # Collapse accidental consecutive duplicate words (e.g. "Crocs Crocs", "Premium Premium")
     s = re.sub(r"\b([A-Za-z][A-Za-z'&-]{1,20})\s+\1\b", r"\1", s, flags=re.IGNORECASE)
     s = re.sub(r"\s+", " ", s).strip(" -|•,:")
@@ -1304,8 +1305,23 @@ async def _verify_scene7_image_url(session: aiohttp.ClientSession, img_url: str 
                 candidates.append(cand)
     for cand in candidates:
         try:
-            if await bot_main._is_valid_scene7_product_image(cand, session):
-                return cand
+            async with session.head(
+                cand,
+                headers={"User-Agent": "Mozilla/5.0"},
+                timeout=aiohttp.ClientTimeout(total=5),
+                allow_redirects=True,
+            ) as resp:
+                if resp.status in (405, 501):
+                    if await bot_main._is_valid_scene7_product_image(cand, session):
+                        return cand
+                    continue
+                if resp.status != 200:
+                    continue
+                ct = (resp.headers.get("Content-Type") or "").lower().split(";", 1)[0].strip()
+                cl_raw = (resp.headers.get("Content-Length") or "").strip()
+                cl = int(cl_raw) if cl_raw.isdigit() else None
+                if ct.startswith("image/") and (cl is None or cl >= 1024):
+                    return cand
         except Exception:
             pass
     return None
