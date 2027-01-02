@@ -1,5 +1,5 @@
 {
-  "updated_at": "2027-01-02T10:25:18.793767+00:00",
+  "updated_at": "2027-01-02T12:10:52.566777+00:00",
   "count": 90,
   "promos": [
     {
@@ -16,6 +16,270 @@
     }
   ],
   "deals": [
+    {
+      "id": 6236,
+      "title": "Calvin Klein Monologo Fleece Relaxed Sweatshirt",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/apparel/tops/monologo-fleece-relaxed-sweatshirt/47H494G-UB1.html?journey=womens-sweatshirts-sweatpants",
+      "discount_pct": 60,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/47H494G_UB1_alternate1?wid=428&hei=564&qlt=80%2C0&resMode=sharp2&op_usm=0.9%2C1.0%2C8%2C0&iccEmbed=0&fmt=jpeg",
+      "price": "$34.00",
+      "orig_price": "$85.00",
+      "created_at": "2027-01-02T12:10:46.253342+00:00"
+    },
+    {
+      "id": 6238,
+      "title": "Patagonia Nano Puff Jacket - Men's (1)",
+      "brand": "Patagonia",
+      "url": "https://www.als.com/patagonia-nano-puff-jacket-mens-10607459/p?_fromSales=true",
+      "discount_pct": 62,
+      "image_url": "https://alssports.vtexassets.com/arquivos/ids/3653474/10607459x1308658.jpg?v=638972256728800000",
+      "price": "$89.99",
+      "orig_price": "$239.00",
+      "created_at": "2027-01-02T12:10:41.18675+00:00"
+    },
+    {
+      "id": 6614,
+      "title": "New Balance Fresh Foam X Cruz v3",
+      "brand": "New Balance",
+      "url": "https://www.joesnewbalanceoutlet.com/pd/fresh-foam-x-cruz-v3/WCRUZV3-42987-PMG-NA.html?dwvar_WCRUZV3-42987-PMG-NA_style=WCRUZLY3",
+      "discount_pct": 62,
+      "image_url": "https://nb.scene7.com/is/image/NB/wcruzly3_nb_02_i?$pdpflexf2$&wid=440&hei=440",
+      "price": "$35.99",
+      "orig_price": "$94.99",
+      "created_at": "2027-01-02T12:10:36.234357+00:00"
+    },
+    {
+      "id": 6613,
+      "title": "New Balance Harmony High Rise Sport Cycle Short",
+      "brand": "New Balance",
+      "url": "https://www.joesnewbalanceoutlet.com/pd/harmony-high-rise-sport-cycle-short/LAKG0083.html?dwvar_LAKG0083_style=LAKG0083BK",
+      "discount_pct": 62,
+      "image_url": "https://nb.scene7.com/is/image/NB/lakg0083bk_nb_70_i?$pdpflexf2$&wid=440&hei=440",
+      "price": "$11.39",
+      "orig_price": "$29.99",
+      "created_at": "2027-01-02T12:10:32.28511+00:00"
+    },
+    {
+      "id": 6612,
+      "title": "New Balance Athletic Tank",
+      "brand": "New Balance",
+      "url": "https://www.joesnewbalanceoutlet.com/pd/athletic-tank/LAKG0081.html?dwvar_LAKG0081_style=LAKG0081BK",
+      "discount_pct": 64,
+      "image_url": "https://nb.scene7.com/is/image/NB/lakg0081bk_nb_70_i?$pdpflexf2$&wid=440&hei=440",
+      "price": "$10.19",
+      "orig_price": "$27.99",
+      "created_at": "2027-01-02T12:10:28.521604+00:00"
+    },
+    {
+      "id": 6611,
+      "title": "Calvin Klein Monogram Logo Fleece Zip Hoodie",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/apparel/tops/monogram-logo-fleece-zip-hoodie/47H415G-P74.html?journey=logo-women",
+      "discount_pct": 60,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/47H415G_P74_main?wid=600&fmt=jpeg",
+      "price": "$39.60",
+      "orig_price": "$99.00",
+      "created_at": "2027-01-02T12:10:22.908344+00:00"
+    },
+    {
+      "id": 6610,
+      "title": "Levi's Austen Button-Up Short-Sleeve Top",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/women/shirts/basic-t-shirts/austen-button-up-short-sleeve-top/p/0087U0004",
+      "discount_pct": 81,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WT_0087U-0004_GLO_CM_DA?fmt=jpeg&qlt=70&resMode=sharp2&fit=crop,1&op_usm=0.6,0.6,8&wid=1000&hei=1334",
+      "price": "$5.69",
+      "orig_price": "$29.95",
+      "created_at": "2027-01-02T12:10:17.184974+00:00"
+    },
+    {
+      "id": 6609,
+      "title": "Levi's Superlow Loose Women's Jeans",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/women/jeans/loose/superlow-loose-womens-jeans/p/A74980028",
+      "discount_pct": 81,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WB_A7498-0028_GLO_CM_DA?fmt=jpeg&qlt=70&resMode=sharp2&fit=crop,1&op_usm=0.6,0.6,8&wid=1000&hei=1334",
+      "price": "$16.49",
+      "orig_price": "$84.95",
+      "created_at": "2027-01-02T12:10:12.119746+00:00"
+    },
+    {
+      "id": 6608,
+      "title": "Levi's Middy Wide-Leg Ankle Women's Jeans",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/women/jeans/loose-baggy-jeans/middy-wide-leg-ankle-womens-jeans/p/005D90003",
+      "discount_pct": 82,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WB_005D9-0003_GLO_CM_DA?fmt=jpeg&qlt=70&resMode=sharp2&fit=crop,1&op_usm=0.6,0.6,8&wid=1000&hei=1334",
+      "price": "$13.49",
+      "orig_price": "$74.95",
+      "created_at": "2027-01-02T12:10:07.770418+00:00"
+    },
+    {
+      "id": 6607,
+      "title": "New Balance RC42 Unisex Lifestyle",
+      "brand": "New Balance",
+      "url": "https://www.joesnewbalanceoutlet.com/pd/rc42/URC42V1-48875-PMG-NA.html?dwvar_URC42V1-48875-PMG-NA_style=URC42EA",
+      "discount_pct": 58,
+      "image_url": "https://nb.scene7.com/is/image/NB/urc42ea_nb_02_i?$pdpflexf2$&wid=440&hei=440",
+      "price": "$41.99",
+      "orig_price": "$99.99",
+      "created_at": "2027-01-02T12:10:02.162996+00:00"
+    },
+    {
+      "id": 6606,
+      "title": "New Balance 471 Unisex Lifestyle",
+      "brand": "New Balance",
+      "url": "https://www.joesnewbalanceoutlet.com/pd/471/U471V1-51464-PMG-NA.html?dwvar_U471V1-51464-PMG-NA_style=U471706",
+      "discount_pct": 59,
+      "image_url": "https://nb.scene7.com/is/image/NB/u471706_nb_02_i?$pdpflexf2$&wid=440&hei=440",
+      "price": "$44.99",
+      "orig_price": "$109.99",
+      "created_at": "2027-01-02T12:09:57.394703+00:00"
+    },
+    {
+      "id": 6605,
+      "title": "Levi's Ribcage Wide-Leg Women's Jeans",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/women/jeans/loose-baggy-jeans/ribcage-wide-leg-womens-jeans/p/A60810009",
+      "discount_pct": 70,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WB_A6081-0009_GLO_CM_DA?fmt=jpeg&qlt=70&resMode=sharp2&fit=crop,1&op_usm=0.6,0.6,8&wid=1000&hei=1334",
+      "price": "$38.49",
+      "orig_price": "$130.00",
+      "created_at": "2027-01-02T12:09:53.044418+00:00"
+    },
+    {
+      "id": 6246,
+      "title": "Calvin Klein Monogram Fleece Joggers",
+      "brand": "Calvin Klein",
+      "url": "https://www.calvinklein.us/en/women/apparel/bottoms/monogram-fleece-joggers/47H417G-P74.html",
+      "discount_pct": 60,
+      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/47H417G_P74_main?wid=600&fmt=jpeg",
+      "price": "$31.60",
+      "orig_price": "$79.00",
+      "created_at": "2027-01-02T12:09:49.297916+00:00"
+    },
+    {
+      "id": 6603,
+      "title": "New Balance 1000 Unisex Lifestyle",
+      "brand": "New Balance",
+      "url": "https://www.joesnewbalanceoutlet.com/pd/1000/M1000V1-49086-PMG-NA.html?dwvar_M1000V1-49086-PMG-NA_style=U1000166",
+      "discount_pct": 64,
+      "image_url": "https://nb.scene7.com/is/image/NB/u1000166_nb_02_i?$pdpflexf2$&wid=440&hei=440",
+      "price": "$53.99",
+      "orig_price": "$149.99",
+      "created_at": "2027-01-02T12:09:44.790797+00:00"
+    },
+    {
+      "id": 6602,
+      "title": "Levi's 510™ Skinny Men's Jeans Sale Price is",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/men/jeans/skinny/510TM-skinny-mens-jeans/p/055101409",
+      "discount_pct": 65,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/MB_05510-1409_GLO_CM_DA?fmt=jpeg&qlt=70&resMode=sharp2&fit=crop,1&op_usm=0.6,0.6,8&wid=1000&hei=1334",
+      "price": "$25.99",
+      "orig_price": "$74.95",
+      "created_at": "2027-01-02T12:09:39.603269+00:00"
+    },
+    {
+      "id": 6601,
+      "title": "Levi's Wedgie Straight Ankle Women's Jeans",
+      "brand": "Levi's",
+      "url": "https://www.levi.com/US/en_US/clothing/women/jeans/straight/wedgie-straight-ankle-womens-jeans/p/349640216",
+      "discount_pct": 86,
+      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WB_34964-0216_GLO_CM_DA?fmt=jpeg&qlt=70&resMode=sharp2&fit=crop,1&op_usm=0.6,0.6,8&wid=1000&hei=1334",
+      "price": "$14.99",
+      "orig_price": "$110.00",
+      "created_at": "2027-01-02T12:09:28.347106+00:00"
+    },
+    {
+      "id": 4892,
+      "title": "adidas men D4T PrimeLift Aop T-Shirt",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/158070394819",
+      "discount_pct": 70,
+      "image_url": "https://i.ebayimg.com/images/g/uqAAAeSwJD5rNou1/s-l1600.jpg",
+      "price": "$15.00",
+      "orig_price": "$50.00",
+      "created_at": "2027-01-02T11:15:46.365846+00:00"
+    },
+    {
+      "id": 4600,
+      "title": "adidas men Tech Intensity AOP Shorts",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960206649363",
+      "discount_pct": 70,
+      "image_url": "https://i.ebayimg.com/images/g/pB4AAeSwjbprNCN6/s-l1600.jpg",
+      "price": "$15.00",
+      "orig_price": "$50.00",
+      "created_at": "2027-01-02T11:15:42.146926+00:00"
+    },
+    {
+      "id": 4619,
+      "title": "adidas women Beyond The Course Twistknit Sleeveless Polo Shirt",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960072526606",
+      "discount_pct": 72,
+      "image_url": "https://i.ebayimg.com/images/g/RQcAAeSwNQ1rOBrr/s-l1600.jpg",
+      "price": "$18.00",
+      "orig_price": "$65.00",
+      "created_at": "2027-01-02T11:15:37.111997+00:00"
+    },
+    {
+      "id": 4842,
+      "title": "adidas women Workout Essentials 3-Stripes Woven Shorts",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960206430807",
+      "discount_pct": 67,
+      "image_url": "https://i.ebayimg.com/images/g/elwAAeSw4RZrGGMc/s-l1600.jpg",
+      "price": "$10.00",
+      "orig_price": "$30.00",
+      "created_at": "2027-01-02T11:15:32.426677+00:00"
+    },
+    {
+      "id": 6595,
+      "title": "adidas Gazelle Bold Shoes",
+      "brand": "Adidas",
+      "url": "https://www.shoebacca.com/products/gazelle-bold-lace-up-sneakers-js3906",
+      "discount_pct": 67,
+      "image_url": "https://cdn.shopify.com/s/files/1/0753/7914/7034/files/JS3906_1l.jpg?v=1796383097",
+      "price": "$39.95",
+      "orig_price": "$120.00",
+      "created_at": "2027-01-02T11:15:22.246671+00:00"
+    },
+    {
+      "id": 6594,
+      "title": "adidas men Relaxed Trefoil Strapback Hat",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960213445821",
+      "discount_pct": 54,
+      "image_url": "https://i.ebayimg.com/images/g/V4EAAeSwrwNq~j5g/s-l1600.jpg",
+      "price": "$13.00",
+      "orig_price": "$28.00",
+      "created_at": "2027-01-02T10:29:26.47261+00:00"
+    },
+    {
+      "id": 4736,
+      "title": "adidas men Core adidas Performance Primegreen Polo Shirt",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/158299410203",
+      "discount_pct": 72,
+      "image_url": "https://i.ebayimg.com/images/g/078AAeSwi7xrNoHI/s-l1600.jpg",
+      "price": "$17.00",
+      "orig_price": "$60.00",
+      "created_at": "2027-01-02T10:29:09.679174+00:00"
+    },
+    {
+      "id": 5287,
+      "title": "adidas men Tiro 25 Competition Match Jersey",
+      "brand": "Adidas",
+      "url": "https://www.ebay.com/itm/960071975738",
+      "discount_pct": 73,
+      "image_url": "https://i.ebayimg.com/images/g/tUoAAeSwVTdq~iWK/s-l1600.jpg",
+      "price": "$16.00",
+      "orig_price": "$60.00",
+      "created_at": "2027-01-02T10:29:00.753011+00:00"
+    },
     {
       "id": 6589,
       "title": "New Balance Athletics Sling Bag",
@@ -70,17 +334,6 @@
       "price": "$18.99",
       "orig_price": "$75.00",
       "created_at": "2027-01-02T09:46:08.83348+00:00"
-    },
-    {
-      "id": 6581,
-      "title": "Levi's Wedgie Straight Ankle Women's Jeans",
-      "brand": "Levi's",
-      "url": "https://www.levi.com/US/en_US/clothing/women/jeans/straight/wedgie-straight-ankle-womens-jeans/p/349640250",
-      "discount_pct": 77,
-      "image_url": "https://lscoglobal.scene7.com/is/image/lscoglobal/WB_34964-0250_GLO_CM_DA?fmt=jpeg&qlt=70&resMode=sharp2&fit=crop,1&op_usm=0.6,0.6,8&wid=1000&hei=1334",
-      "price": "$24.99",
-      "orig_price": "$110.00",
-      "created_at": "2027-01-02T09:46:03.073388+00:00"
     },
     {
       "id": 6580,
@@ -193,17 +446,6 @@
       "created_at": "2027-01-02T09:41:40.878359+00:00"
     },
     {
-      "id": 6567,
-      "title": "adidas men GAZELLE SHOES",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960288558704",
-      "discount_pct": 57,
-      "image_url": "https://i.ebayimg.com/images/g/FLcAAeSwuMNrNCO5/s-l1600.jpg",
-      "price": "$47.00",
-      "orig_price": "$110.00",
-      "created_at": "2027-01-02T09:41:26.413613+00:00"
-    },
-    {
       "id": 6566,
       "title": "Puma Easy Rider Mesh Lace Up Sneakers",
       "brand": "Puma",
@@ -213,61 +455,6 @@
       "price": "$39.95",
       "orig_price": "$100.00",
       "created_at": "2027-01-02T09:33:38.418664+00:00"
-    },
-    {
-      "id": 5099,
-      "title": "adidas men Tiro26 League Windbreaker",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960237117931",
-      "discount_pct": 63,
-      "image_url": "https://i.ebayimg.com/images/g/2YYAAeSwQlZrN9SZ/s-l1600.jpg",
-      "price": "$28.00",
-      "orig_price": "$75.00",
-      "created_at": "2027-01-02T09:33:33.341975+00:00"
-    },
-    {
-      "id": 4717,
-      "title": "adidas men WORKOUT ESSENTIALS FEELREADY 3 STRIPES T-SHIRT",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960180545135",
-      "discount_pct": 63,
-      "image_url": "https://i.ebayimg.com/images/g/iUgAAeSwdkRrJrAx/s-l1600.jpg",
-      "price": "$11.00",
-      "orig_price": "$30.00",
-      "created_at": "2027-01-02T09:33:28.47167+00:00"
-    },
-    {
-      "id": 4651,
-      "title": "adidas women Essentials 3-Stripes Fleece Pants",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/157722174887",
-      "discount_pct": 64,
-      "image_url": "https://i.ebayimg.com/images/g/K6gAAeSwbdZrNTBD/s-l1600.jpg",
-      "price": "$18.00",
-      "orig_price": "$50.00",
-      "created_at": "2027-01-02T09:33:24.183898+00:00"
-    },
-    {
-      "id": 4458,
-      "title": "adidas women Workout Essentials V-Neck T-Shirt",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/158299446751",
-      "discount_pct": 64,
-      "image_url": "https://i.ebayimg.com/images/g/0ikAAeSwjPtq~LVE/s-l1600.jpg",
-      "price": "$9.00",
-      "orig_price": "$25.00",
-      "created_at": "2027-01-02T09:33:20.321626+00:00"
-    },
-    {
-      "id": 5232,
-      "title": "adidas men D4T ESSENTIALS T-SHIRT",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960127069037",
-      "discount_pct": 66,
-      "image_url": "https://i.ebayimg.com/images/g/cRwAAeSw8i9rJj2u/s-l1600.jpg",
-      "price": "$12.00",
-      "orig_price": "$35.00",
-      "created_at": "2027-01-02T09:33:15.984804+00:00"
     },
     {
       "id": 6560,
@@ -312,28 +499,6 @@
       "price": "$79.95",
       "orig_price": "$150.00",
       "created_at": "2027-01-02T08:01:20.95056+00:00"
-    },
-    {
-      "id": 5030,
-      "title": "adidas women SORRY I HAVE PRACTICE GRAPHIC T-SHIRT",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960288558817",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/Z4QAAeSwy15rH9du/s-l1600.jpg",
-      "price": "$12.00",
-      "orig_price": "$30.00",
-      "created_at": "2027-01-02T08:01:16.953473+00:00"
-    },
-    {
-      "id": 4842,
-      "title": "adidas women Workout Essentials 3-Stripes Woven Shorts",
-      "brand": "Adidas",
-      "url": "https://www.ebay.com/itm/960206430807",
-      "discount_pct": 60,
-      "image_url": "https://i.ebayimg.com/images/g/elwAAeSw4RZrGGMc/s-l1600.jpg",
-      "price": "$12.00",
-      "orig_price": "$30.00",
-      "created_at": "2027-01-02T08:01:13.083919+00:00"
     },
     {
       "id": 6546,
@@ -622,17 +787,6 @@
       "created_at": "2027-01-01T22:44:47.756899+00:00"
     },
     {
-      "id": 6157,
-      "title": "New Balance Minimus TR BOA Sneaker - Multiple Widths Available",
-      "brand": "New Balance",
-      "url": "https://www.nordstromrack.com/s/new-balance-minimus-tr-boa-sneaker-multiple-widths-available-women/8737883",
-      "discount_pct": 77,
-      "image_url": "https://n.nordstrommedia.com/it/4262655d-4adb-46e0-bb51-899788a4aede.jpeg",
-      "price": "$37.49",
-      "orig_price": "$159.99",
-      "created_at": "2027-01-01T22:44:43.973012+00:00"
-    },
-    {
       "id": 6453,
       "title": "On Running Cloud 6 Geo Waterproof, Dew | Dew, Women – Outdoor",
       "brand": "On Running",
@@ -776,17 +930,6 @@
       "created_at": "2027-01-01T21:48:42.860273+00:00"
     },
     {
-      "id": 4465,
-      "title": "New Balance 530",
-      "brand": "New Balance",
-      "url": "https://www.6pm.com/p/new-balance-classics-530-flat-taupe-black-cement/product/9975364/color/1107606",
-      "discount_pct": 50,
-      "image_url": "https://m.media-amazon.com/images/I/71tbLng39sL._SX700_.jpg",
-      "price": "$54.97",
-      "orig_price": "$110.00",
-      "created_at": "2027-01-01T21:48:39.001968+00:00"
-    },
-    {
       "id": 5905,
       "title": "Jordan Brooklyn Women's Graphic T-Shirt",
       "brand": "Jordan",
@@ -862,149 +1005,6 @@
       "price": "$8.98",
       "orig_price": "$29.95",
       "created_at": "2027-01-01T17:48:19.609224+00:00"
-    },
-    {
-      "id": 6378,
-      "title": "The North Face TNF Performance Fleece ¼ Zip",
-      "brand": "The North Face",
-      "url": "https://www.6pm.com/p/the-north-face-tnf-performance-fleece-zip-space/product/10009739/color/4196",
-      "discount_pct": 80,
-      "image_url": "https://m.media-amazon.com/images/I/712pRDQ101L._SX700_.jpg",
-      "price": "$16.00",
-      "orig_price": "$80.00",
-      "created_at": "2027-01-01T17:48:13.965442+00:00"
-    },
-    {
-      "id": 6376,
-      "title": "Calvin Klein Faux Wool Stand Collar Jacket",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/apparel/womens-outerwear/faux-wool-stand-collar-jacket/47H569G-P7E.html?rec=RECO_SF_newarrivals_PLP_sale:men:clothing",
-      "discount_pct": 76,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/47H569G_P7E_main?wid=600&fmt=jpeg",
-      "price": "$47.76",
-      "orig_price": "$199.00",
-      "created_at": "2027-01-01T13:38:03.034013+00:00"
-    },
-    {
-      "id": 6375,
-      "title": "Calvin Klein 3 Pack Liner Socks",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/accessories/socks/3-pack-liner-socks/LS000503-136.html?journey=Folder_0000140",
-      "discount_pct": 67,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/LS000503_136_main?wid=600&fmt=jpeg",
-      "price": "$5.94",
-      "orig_price": "$18.00",
-      "created_at": "2027-01-01T13:37:57.91864+00:00"
-    },
-    {
-      "id": 6373,
-      "title": "Calvin Klein Allover Emblem Logo Backpack",
-      "brand": "Calvin Klein",
-      "url": "https://www.calvinklein.us/en/women/accessories/bags/allover-emblem-logo-backpack/4F3271G-2XB.html?journey=Tier_0000010",
-      "discount_pct": 67,
-      "image_url": "https://calvinklein.scene7.com/is/image/CalvinKlein/4F3271G_2XB_main?wid=600&fmt=jpeg",
-      "price": "$49.17",
-      "orig_price": "$149.00",
-      "created_at": "2027-01-01T13:37:48.246932+00:00"
-    },
-    {
-      "id": 6372,
-      "title": "Tommy Hilfiger Athletic Department Logo T-Shirt",
-      "brand": "Tommy Hilfiger",
-      "url": "https://usa.tommy.com/en/sale/mens-sale/clothing/athletic-department-logo-t-shirt/XM08448-P61.html?journey=Folder_18819436",
-      "discount_pct": 66,
-      "image_url": "https://shoptommy.scene7.com/is/image/ShopTommy/XM08448_P61_main?wid=600&fmt=jpeg",
-      "price": "$15.13",
-      "orig_price": "$44.50",
-      "created_at": "2027-01-01T13:37:36.72996+00:00"
-    },
-    {
-      "id": 6367,
-      "title": "The North Face Borealis Backpack (purple)",
-      "brand": "The North Face",
-      "url": "https://shop.simon.com/products/the-north-face-borealis-backpack-9",
-      "discount_pct": 53,
-      "image_url": "https://cdn.shopify.com/s/files/1/0291/4536/6588/files/aaf31dbc69a344659797f22b695f21b9.jpg?v=1797434450",
-      "price": "$53.99",
-      "orig_price": "$115.00",
-      "created_at": "2027-01-01T02:34:16.563265+00:00"
-    },
-    {
-      "id": 6366,
-      "title": "Tommy Hilfiger 1985 Flag Logo T-Shirt",
-      "brand": "Tommy Hilfiger",
-      "url": "https://usa.tommy.com/en/men/clothing/tops/1985-flag-logo-t-shirt/XM09005-BDS.html?journey=Tier_18819388",
-      "discount_pct": 68,
-      "image_url": "https://shoptommy.scene7.com/is/image/ShopTommy/XM09005_BDS_main?wid=600&fmt=jpeg",
-      "price": "$14.44",
-      "orig_price": "$44.50",
-      "created_at": "2026-12-31T20:34:44.668622+00:00"
-    },
-    {
-      "id": 6364,
-      "title": "Converse Sport Casual Sneaker",
-      "brand": "Converse",
-      "url": "https://www.6pm.com/p/converse-sport-casual-sneaker-vintage-white-black-dark-honey/product/10002917/color/1102828",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/61uT5ZgI+2L._SX700_.jpg",
-      "price": "$18.00",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-31T17:18:28.910193+00:00"
-    },
-    {
-      "id": 6362,
-      "title": "Converse Chuck Taylor All Star Peached Canvas High-Top",
-      "brand": "Converse",
-      "url": "https://www.6pm.com/p/converse-chuck-taylor-all-star-peached-canvas-high-top-sage-smoke-egret-black/product/10042816/color/1127748",
-      "discount_pct": 70,
-      "image_url": "https://m.media-amazon.com/images/I/617q98fm9CL._SX700_.jpg",
-      "price": "$21.00",
-      "orig_price": "$70.00",
-      "created_at": "2026-12-31T13:28:51.504208+00:00"
-    },
-    {
-      "id": 6361,
-      "title": "Tommy Hilfiger Varsity Hilfiger 85 Logo T-Shirt",
-      "brand": "Tommy Hilfiger",
-      "url": "https://usa.tommy.com/en/men/clothing/tops/varsity-hilfiger-85-logo-t-shirt/XM08435-C7G.html?journey=Tier_18819401",
-      "discount_pct": 68,
-      "image_url": "https://shoptommy.scene7.com/is/image/ShopTommy/XM08435_C7G_main?wid=600&fmt=jpeg",
-      "price": "$14.44",
-      "orig_price": "$44.50",
-      "created_at": "2026-12-31T13:03:50.804247+00:00"
-    },
-    {
-      "id": 6355,
-      "title": "Tommy Hilfiger Athletic Department Logo Hoodie",
-      "brand": "Tommy Hilfiger",
-      "url": "https://usa.tommy.com/en/sale/mens-sale/clothing/athletic-department-logo-hoodie/XM08602-XLD.html?journey=Tier_18819401",
-      "discount_pct": 65,
-      "image_url": "https://shoptommy.scene7.com/is/image/ShopTommy/XM08602_XLD_main?wid=600&fmt=jpeg",
-      "price": "$34.82",
-      "orig_price": "$99.50",
-      "created_at": "2026-12-30T12:48:29.206742+00:00"
-    },
-    {
-      "id": 6344,
-      "title": "Tommy Hilfiger Plaid Varsity Hilfiger Logo Sweatshirt",
-      "brand": "Tommy Hilfiger",
-      "url": "https://usa.tommy.com/en/men/clothing/tops/plaid-varsity-hilfiger-logo-sweatshirt/XM08954-C7G.html?journey=Tier_18819401",
-      "discount_pct": 60,
-      "image_url": "https://shoptommy.scene7.com/is/image/ShopTommy/XM08954_C7G_main?wid=600&fmt=jpeg",
-      "price": "$35.80",
-      "orig_price": "$89.50",
-      "created_at": "2026-12-29T13:32:01.208677+00:00"
-    },
-    {
-      "id": 6333,
-      "title": "UGG Tasman 3-Pack",
-      "brand": "UGG",
-      "url": "https://www.6pm.com/p/ugg-tasman-3-pack-sand-tahoe-blue-black/product/10057102/color/1137686",
-      "discount_pct": 40,
-      "image_url": "https://m.media-amazon.com/images/I/81AcUtkK3dL._SX700_.jpg",
-      "price": "$36.00",
-      "orig_price": "$60.00",
-      "created_at": "2026-12-28T21:07:12.308559+00:00"
     }
   ]
 }
