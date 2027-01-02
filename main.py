@@ -2751,7 +2751,9 @@ async def _is_valid_scene7_product_image(img_url: str, client: aiohttp.ClientSes
             hm = re.search(r'"image\.height":"(\d+)"', txt)
             if not wm or not hm:
                 return False
-            return int(wm.group(1)) >= 400 and int(hm.group(1)) >= 400
+            w = int(wm.group(1))
+            h = int(hm.group(1))
+            return max(w, h) >= 400 and min(w, h) >= 240
     except Exception:
         return False
 

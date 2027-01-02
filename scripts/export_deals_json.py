@@ -113,9 +113,10 @@ TITLE_STANDALONE_PLUS_NUM_RE = re.compile(r"(?:^|\s)\+\s*\d+(?=\s|$)")
 TITLE_SWATCH_RUN_RE = re.compile(r"(?:^|\s)(?:[1-9]\s+){2,8}[1-9](?=\s|$)")
 TITLE_LEADING_PRICE_RE = re.compile(r"^\$\d+(?:\.\d{1,2})?\s*[:\-–|]\s*")
 TITLE_TRAILING_PRICE_LABEL_RE = re.compile(
-    r"(?:\s+\b(?:was|now|orig(?:inal)?|reg(?:ular)?)\b)+\s*$",
+    r"(?:\s+\b(?:was|now|orig(?:inal)?|sale\s+price|sale|reg(?:ular)?|save|price\s+reduced(?:\s+to)?)\b)+\s*$",
     re.IGNORECASE,
 )
+TITLE_RATING_RE = re.compile(r"(?:^|\s)\d(?:\.\d)?\s*\(\d[\d,]*\)(?=\s|$)")
 TITLE_DUP_WORD_RE = re.compile(r"\b([A-Za-z][A-Za-z'&-]{1,20})\s+\1\b", re.IGNORECASE)
 
 
@@ -153,6 +154,7 @@ def clean_deal_title(title: str, brand: str = "") -> str:
     s = TITLE_COLOR_COUNT_RE.sub(" ", s)
     s = TITLE_STANDALONE_PLUS_NUM_RE.sub(" ", s)
     s = TITLE_SWATCH_RUN_RE.sub(" ", s)
+    s = TITLE_RATING_RE.sub(" ", s)
     s = re.sub(r"\s+", " ", s).strip(" -|•,:")
     s = TITLE_TRAILING_PRICE_LABEL_RE.sub("", s).strip(" -|•,:")
     s = TITLE_DUP_WORD_RE.sub(r"\1", s)
