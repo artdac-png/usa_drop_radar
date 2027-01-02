@@ -1,6 +1,6 @@
 """
 GitHub Actions US Browser Radar (Playwright Chromium on US runners, 0% load on Oracle Cloud).
-Scans JS-rendered US Sale catalogs (Levi's, Calvin Klein, Puma, Tommy Hilfiger, and US multi-brand outlets; Gap/Old Navy in Tall DM radar),
+Scans JS-rendered US Sale catalogs (Levi's, Calvin Klein, Joe's New Balance Outlet, Puma, Tommy Hilfiger, and US multi-brand outlets; Gap/Old Navy in Tall DM radar),
 auto-detects site-wide & card-level extra promo codes/discounts, computes final prices,
 applies the same brand + category sniper + 7-day dedup rules, and posts top deals to Telegram.
 """
@@ -132,6 +132,41 @@ TARGETS = [
         "promo_key": "calvin klein",
         "url": "https://www.calvinklein.us/en/sale/women/accessories",
         "wait_selector": ".product-tile, [class*='product-tile'], [class*='product-card'], article",
+    },
+    {
+        "store": "JoesNewBalanceOutlet.com",
+        "prefix": "joesnb",
+        "brand_prefix": "New Balance",
+        "promo_key": "joesnb",
+        "url": "https://www.joesnewbalanceoutlet.com/final-sale/",
+        "wait_selector": ".product-tile, [class*='product-tile'], [data-pid], article",
+    },
+    {
+        "store": "JoesNewBalanceOutlet.com",
+        "prefix": "joesnb",
+        "brand_prefix": "New Balance",
+        "promo_key": "joesnb",
+        "footwear_only": True,
+        "url": "https://www.joesnewbalanceoutlet.com/shoes/lifestyle/",
+        "wait_selector": ".product-tile, [class*='product-tile'], [data-pid], article",
+    },
+    {
+        "store": "JoesNewBalanceOutlet.com",
+        "prefix": "joesnb",
+        "brand_prefix": "New Balance",
+        "promo_key": "joesnb",
+        "footwear_only": True,
+        "url": "https://www.joesnewbalanceoutlet.com/men-under-75/",
+        "wait_selector": ".product-tile, [class*='product-tile'], [data-pid], article",
+    },
+    {
+        "store": "JoesNewBalanceOutlet.com",
+        "prefix": "joesnb",
+        "brand_prefix": "New Balance",
+        "promo_key": "joesnb",
+        "footwear_only": True,
+        "url": "https://www.joesnewbalanceoutlet.com/women-under-75/",
+        "wait_selector": ".product-tile, [class*='product-tile'], [data-pid], article",
     },
     {
         "store": "UnderArmour.com",
@@ -308,7 +343,7 @@ TARGETS = [
         "prefix": "steepandcheap",
         "brand_prefix": "",
         "promo_key": "steepandcheap",
-        "url": "https://www.steepandcheap.com/rc/mens-clothing-on-sale",
+        "url": "https://www.steepandcheap.com/rc/mens-apparel-on-sale",
         "wait_selector": "[data-id='PLI'], [data-id='productCard'], [class*='product-card'], [class*='ProductCard'], article",
     },
     # Al's Sporting Goods (verified 36-42 cards/page, 0% 403, 0 MB proxy)
@@ -475,7 +510,7 @@ TALL_BROWSER_TARGETS = [
 ]
 
 # Smart Camoufox + US_PROXY_URL mode (bounded MB/run -> keeps residential proxy usage tight at 4 runs/day).
-# Priority proxy roster: 1) Levi's, 2) Calvin Klein, 3) Puma, 4) Tommy Hilfiger.
+# Priority proxy roster: 1) Levi's, 2) Calvin Klein, 3) Joe's New Balance, 4) Puma, 5) Tommy Hilfiger.
 # Michael Kors & Coach disabled everywhere; Hugo Boss removed from proxy (0 deals ever); The North Face stays free Stage 1A only.
 PROXY_MAX_MB_PER_RUN = float(os.getenv("PROXY_MAX_MB_PER_RUN", "15"))
 PROXY_BLOCKED_DOMAINS: tuple[str, ...] = (
@@ -488,16 +523,17 @@ PROXY_BLOCKED_DOMAINS: tuple[str, ...] = (
     "youtube.com", "ytimg.com", "vimeo.com", "quantummetric.com", "fullstory.com",
     "contentsquare.net", "medallia.com", "onetrust.com", "cookielaw.org",
 )
-# Only allow Stage 1B Camoufox proxy retry for top-priority official stores (Levi's, Calvin Klein, Puma, Tommy Hilfiger).
+# Only allow Stage 1B Camoufox proxy retry for top-priority official stores (Levi's, Calvin Klein, Joe's NB, Puma, Tommy Hilfiger).
 # Keep TheNorthFace.com excluded from paid proxy retries (free Stage 1A only).
 PROXY_ALLOW_RETRY_PREFIXES: set[str] = {
-    "levis", "calvinklein", "puma", "tommyhilfiger",
+    "levis", "calvinklein", "joesnb", "puma", "tommyhilfiger",
 }
 PROXY_TARGETS: list[dict] = []
 
 STORE_PROMO_CONFIG = {
     "levi's": {"cf": "levi.com", "cart": "https://www.levi.com/US/en_US/cart"},
     "calvin klein": {"cf": "calvinklein.us", "cart": "https://www.calvinklein.us/en/cart"},
+    "joesnb": {"cf": "joesnewbalanceoutlet.com", "cart": "https://www.joesnewbalanceoutlet.com/cart"},
     "tommy hilfiger": {"cf": "usa.tommy.com", "cart": "https://usa.tommy.com/en/cart"},
     "under armour": {"cf": "underarmour.com", "cart": "https://www.underarmour.com/en-us/cart"},
     "lacoste": {"cf": "lacoste.com", "cart": "https://www.lacoste.com/us/cart"},
@@ -590,7 +626,7 @@ EXTRACT_CARDS_JS = """
     if (!a) continue;
     const href = a.href;
     if (!href || seen.has(href) || href.includes("/itm/123456")) continue;
-    if (/Error_Page|rrec=true/i.test(href)) continue;
+    if (/Error_Page|rrec=true|[?&]rec=RECO_/i.test(href)) continue;
     if (/\\/category\\/|\\/collections?\\//i.test(href) && !isProductHref(href)) continue;
     const text = (card.innerText || "").replace(/\\s+/g, " ").trim();
     if (!text || text.length < 6 || text.startsWith("Shop on eBay")) continue;
@@ -713,11 +749,13 @@ def extract_extra_promo(text: str | None) -> dict | None:
                 code, pct_s = m.group(1).upper(), m.group(2)
             pct = int(pct_s)
             if 5 <= pct <= 75 and code not in BAD_PROMO_CODES and not code.isdigit():
+                window = t[max(0, m.start() - 40): min(len(t), m.end() + 40)]
                 return {
                     "code": code,
                     "pct": pct,
                     "free_shipping": _has_free_shipping_near(t, m.start(), m.end()),
                     "auto_cart": False,
+                    "gender_scope": bot_main._detect_promo_gender_scope(code, window),
                 }
 
     # 2. Free shipping promo code (even without % off, e.g. "Free shipping with code GFSHIP")
@@ -729,25 +767,32 @@ def extract_extra_promo(text: str | None) -> dict | None:
     if m_fs:
         code = m_fs.group(1).upper()
         if code not in BAD_PROMO_CODES and not code.isdigit():
-            return {"code": code, "pct": None, "free_shipping": True, "auto_cart": False}
+            window = t[max(0, m_fs.start() - 40): min(len(t), m_fs.end() + 40)]
+            return {
+                "code": code,
+                "pct": None,
+                "free_shipping": True,
+                "auto_cart": False,
+                "gender_scope": bot_main._detect_promo_gender_scope(code, window),
+            }
 
-    # 3. Automatic extra % off in cart / at checkout (no code required, e.g. Levi's / Gap Factory "Extra 50% Off Sale Styles. Auto-applied at checkout.")
+    # 3. Automatic extra % off in cart / at checkout (no code required, e.g. Levi's / Gap Factory "Extra 50% Off Sale Styles! Auto-applied at checkout.")
     m_cart = re.search(
-        r"\b(?:extra|additional)\s+(\d{1,2})\s*%\s*off\b"
-        r"(?:\s+(?:all\s+|select\s+|eligible\s+)?(?:sale|clearance|outlet|markdowns?|end[- ]of[- ]season|warehouse|styles?|items?)){0,4}"
-        r"(?:[\s.,:;—–\-]+(?:which\s+is|is|will\s+be|discount(?:\s+is)?))?[\s.,:;—–\-]*"
-        r"(?:(?:auto(?:matically)?[\s\-]+applied|applied|taken)(?:\s+(?:to|in)\s+(?:your\s+)?(?:cart|bag))?\s+(?:at|in)\s+(?:checkout|cart|bag)|auto(?:matically)?[\s\-]+applied|(?:at|in)\s+(?:checkout|cart|bag))\b",
+        r"\b(?:extra|additional)\s+(\d{1,2})\s*%\s*off[^<\n\"'%]{0,95}?"
+        r"(?:auto(?:matically)?[\s\-]+applied|(?:applied|taken)(?:\s+(?:to|in)\s+(?:your\s+)?(?:cart|bag))?\s+(?:at|in)\s+(?:checkout|cart|bag)|no\s+code\s+(?:needed|required)|(?:at|in)\s+(?:checkout|cart|bag))\b",
         t,
         re.IGNORECASE,
     )
     if m_cart:
         pct = int(m_cart.group(1))
         if 5 <= pct <= 75:
+            window = t[max(0, m_cart.start() - 40): min(len(t), m_cart.end() + 40)]
             return {
                 "code": None,
                 "pct": pct,
                 "free_shipping": _has_free_shipping_near(t, m_cart.start(), m_cart.end()),
                 "auto_cart": True,
+                "gender_scope": bot_main._detect_promo_gender_scope(None, window),
             }
 
     return None
@@ -834,6 +879,7 @@ def load_active_promos_from_db() -> dict[str, dict]:
                 "free_shipping": False,
                 "auto_cart": is_auto_cart,
                 "verified_in_cart": (r.get("source") or "").lower() == "verified_cart",
+                "gender_scope": bot_main._detect_promo_gender_scope(None if is_auto_cart else code),
             }
     except Exception as e:
         logger.warning("active_promos load warning: %s", e)
@@ -1240,6 +1286,31 @@ def _resolve_card_image_url(image_url: str | None, product_url: str) -> str | No
     return None
 
 
+async def _verify_scene7_image_url(session: aiohttp.ClientSession, img_url: str | None) -> str | None:
+    """Verify Calvin Klein / Tommy Hilfiger Scene7 image URL and fall back across _main/_alternate1/_alternate2."""
+    if not img_url:
+        return None
+    low = img_url.lower()
+    if "calvinklein.scene7.com/is/image/" not in low and "shoptommy.scene7.com/is/image/" not in low:
+        return img_url
+    base = img_url.split("?", 1)[0]
+    candidates = [img_url]
+    m_suf = re.match(r"^(.*)_(main|alternate1|alternate2)$", base, re.IGNORECASE)
+    if m_suf:
+        stem = m_suf.group(1)
+        for suf in ("_main", "_alternate1", "_alternate2"):
+            cand = f"{stem}{suf}?wid=600&fmt=jpeg"
+            if cand.split("?", 1)[0].lower() != base.lower():
+                candidates.append(cand)
+    for cand in candidates:
+        try:
+            if await bot_main._is_valid_scene7_product_image(cand, session):
+                return cand
+        except Exception:
+            pass
+    return None
+
+
 async def _scan_target_list(
     page,
     target_list: list[dict],
@@ -1251,11 +1322,16 @@ async def _scan_target_list(
     proxy_bytes: list[int] | None = None,
 ) -> list[dict]:
     failed_targets: list[dict] = []
+    blocked_by_prefix: Counter[str] = Counter()
     for target in target_list:
         if proxy_bytes is not None and (proxy_bytes[0] / (1024 * 1024)) >= PROXY_MAX_MB_PER_RUN:
             logger.info("🛑 Достигнут лимит трафика прокси (%.1f МБ) — останавливаю прокси-сканирование.", PROXY_MAX_MB_PER_RUN)
             break
         store = target["store"]
+        prefix = target.get("prefix") or store.lower()
+        if tag == "[PROXY] " and blocked_by_prefix[prefix] >= 2:
+            logger.info("⏭️ %s%s (%s): пропущен (2+ подряд 403/блок для %s)", tag, store, target["url"][:50], prefix)
+            continue
         url = target["url"]
         promo_key = target.get("promo_key", "")
         try:
@@ -1263,6 +1339,7 @@ async def _scan_target_list(
             status = resp.status if resp else 0
             if status in (403, 429, 503):
                 logger.info("🌐 %s%s (%s): HTTP %s | пропущен (блок)", tag, store, url[:50], status)
+                blocked_by_prefix[prefix] += 1
                 failed_targets.append(target)
                 continue
             try:
@@ -1280,7 +1357,13 @@ async def _scan_target_list(
             page_title = extracted.get("title", "")
             raw_cards = extracted.get("cards", [])
             page_promo = extract_extra_promo(extracted.get("promoText", ""))
-            if page_promo and (page_promo.get("code") or (page_promo.get("auto_cart") and page_promo.get("pct"))) and promo_key:
+            if (
+                page_promo
+                and (page_promo.get("code") or (page_promo.get("auto_cart") and page_promo.get("pct")))
+                and promo_key
+                and tag != "[TALL] "
+                and not page_promo.get("gender_scope")
+            ):
                 store_banner_promos[promo_key] = page_promo
                 save_official_promo_to_db(
                     promo_key,
@@ -1312,6 +1395,7 @@ async def _scan_target_list(
             if not raw_cards:
                 failed_targets.append(target)
                 continue
+            blocked_by_prefix[prefix] = 0
 
             for c in raw_cards:
                 prices = c["prices"]
@@ -1320,6 +1404,15 @@ async def _scan_target_list(
                 orig_val, orig_str = (nums[-1] if len(nums) >= 2 and nums[-1][0] > cur_val else (None, None))
 
                 card_promo = extract_extra_promo(c["text"]) or page_promo
+                if card_promo:
+                    p_gender = card_promo.get("gender_scope") or bot_main._detect_promo_gender_scope(card_promo.get("code"))
+                    if p_gender:
+                        item_gender = bot_main._detect_item_gender(
+                            c.get("domTitle") or c.get("text") or "",
+                            c.get("url") or url,
+                        )
+                        if item_gender != p_gender:
+                            card_promo = None
                 final_val = cur_val
                 final_str = cur_str
                 if card_promo and card_promo.get("pct"):
@@ -1652,7 +1745,7 @@ async def _launch_camoufox_context(proxy_cfg: dict | None):
         base_kwargs["proxy"] = proxy_cfg
         base_kwargs["geoip"] = True
 
-    for mode in ("virtual", True):
+    for mode in (True, "virtual"):
         try:
             cm = AsyncCamoufox(headless=mode, **base_kwargs)
             cf_browser = await cm.__aenter__()
@@ -1908,15 +2001,15 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
         proxy_page = None
         proxy_queue: list[dict] = []
         seen_proxy_urls: set[str] = set()
-        # Exact user priority order: 1) levis, 2) calvinklein, 3) puma, 4) tommyhilfiger
-        for prio_prefix in ("levis", "calvinklein", "puma", "tommyhilfiger"):
+        # Exact user priority order: 1) levis, 2) calvinklein, 3) joesnb, 4) puma, 5) tommyhilfiger
+        for prio_prefix in ("levis", "calvinklein", "joesnb", "puma", "tommyhilfiger"):
             if prio_prefix not in PROXY_ALLOW_RETRY_PREFIXES:
                 continue
             for t in failed_free_targets:
                 if t.get("prefix") == prio_prefix and t["url"] not in seen_proxy_urls:
                     proxy_queue.append(t)
                     seen_proxy_urls.add(t["url"])
-        # Priority #5: Any explicit PROXY_TARGETS (deduped by URL)
+        # Priority #6: Any explicit PROXY_TARGETS (deduped by URL)
         for t in PROXY_TARGETS:
             if t["url"] not in seen_proxy_urls:
                 proxy_queue.append(t)
@@ -1964,6 +2057,13 @@ async def scrape_store_cards(db_promos: dict[str, dict], tall_out: list[dict] | 
                     await proxy_ctx.route("**/*", _proxy_route_filter)
                     proxy_ctx.on("response", _on_proxy_resp)
                     proxy_page = await proxy_ctx.new_page()
+
+                if any(t.get("prefix") == "levis" for t in proxy_queue):
+                    try:
+                        await proxy_page.goto("https://www.levi.com/US/en_US/", wait_until="domcontentloaded", timeout=20000)
+                        await proxy_page.wait_for_timeout(2500)
+                    except Exception:
+                        pass
 
                 await _scan_target_list(
                     proxy_page,
@@ -2493,6 +2593,7 @@ async def run() -> None:
                     logger.info("📉 Пропущен [%s] (слабая маржа в UA: +$%.0f, x%.2f): %s", d["store"], prof_usd, mult, d["title"][:55])
                     continue
 
+            d["image_url"] = await _verify_scene7_image_url(session, d.get("image_url"))
             row_id = save_posted_deal_sync(d, disc)
 
             price_multi = bot_main.format_price_multi(d["price"])
